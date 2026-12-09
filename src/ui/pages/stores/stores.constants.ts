@@ -126,8 +126,49 @@ export const BASKET_TEST_IDS = {
   lineName: 'basket-line-name',
   lineSize: 'basket-line-size',
   lineQuantity: 'basket-line-quantity',
+  linePrice: 'basket-line-price',
   empty: 'basket-empty',
   checkout: 'basket-checkout',
+  resume: 'basket-resume',
+} as const;
+
+const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The basket's note for an order this tab left unpaid, and its button back to Stripe (`#6008`). */
+export const BASKET_RESUME_BUTTON = 'Return to payment';
+/** Just the number-bearing start of the note, for the "names its number" check. */
+export const basketResumeNamesOrder = (orderNumber: string): RegExp =>
+  new RegExp(`^Order ${escapeRegExp(orderNumber)} is waiting for payment\\.`);
+export const BASKET_RESUME_HELD_UNTIL = /Its items are held for you until \d{1,2}:\d{2}( ?[AaPp][Mm])?\.$/;
+
+export const CHECKOUT_TEST_IDS = {
+  root: 'checkout-page',
+  submit: 'checkout-submit',
+  error: 'checkout-error',
+  changes: 'checkout-changes',
+  change: 'checkout-change',
+  itemsTotal: 'checkout-items-total',
+  delivery: 'checkout-delivery',
+  total: 'checkout-total',
+} as const;
+
+/** The checkout's pay button names the sum (`Pay €45.00`). */
+export const checkoutPayLabel = (total: string): string => `Pay ${total}`;
+
+/** The checkout's notice when the basket changed under the visitor (`merch.checkout.changedHeading`, `#6010`). */
+export const CHECKOUT_CHANGED_HEADING = 'Your basket changed';
+/** One line of that notice for a changed price (`merch.checkout.changes.PRICE_CHANGED`). */
+export const checkoutPriceChanged = (name: string, size: string, price: string): string =>
+  `${name}, size ${size}, now costs ${price}.`;
+
+/** Checkout form labels (`merch.checkout` in the app's content). */
+export const CHECKOUT_FIELDS = {
+  name: 'Full name',
+  email: 'Email',
+  line1: 'Address line 1',
+  town: 'Town or city',
+  county: 'County',
+  terms: 'I accept the terms of sale, including the right to cancel within 14 days.',
 } as const;
 
 /** The basket address. */

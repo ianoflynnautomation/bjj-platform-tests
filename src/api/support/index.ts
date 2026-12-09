@@ -8,5 +8,6 @@ export * from './openapi-schemas';
 export * from './problem';
 export * from './routes';
 export * from './schemas';
+export * from './stripe-test-mode';
 export * from './types';
 export * from './sitemap';

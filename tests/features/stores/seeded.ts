@@ -143,3 +143,6 @@ export const SEEDED_ORDER_REFUND_FAILED = { number: 'BJE-20261201-RFFAIL' } as c
 
 /** Seeded order: paid after its hold ended, its automatic refund FAILED (listed as "Paid late"). Read only: never retry it. */
 export const SEEDED_ORDER_PAID_LATE = { number: 'BJE-20261201-LATEPD' } as const;
+
+/** The seeded organisation location "BJJ Éire" (open, EUR): the location a test's own product sells from. */
+export const SEEDED_LOCATION_BJJ_EIRE_ID = 'bbbbbbbbbbbbbbbbbbbbbbbb';

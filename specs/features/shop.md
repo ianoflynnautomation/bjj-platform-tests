@@ -61,8 +61,11 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 39. visitor should find the store that sorts last on the last page of the directory · `#4003`
 40. visitor should stay on the same page of stores after reloading · `#4003`
 41. visitor should keep seeing the merch while paging the store directory · `#6004`
+42. visitor should return to the same payment page from the basket while the order is held · `#6008`
+43. visitor should be told a price changed before paying and see the basket updated · `#6010`
+44. visitor should see checkout fit a phone · `#6006`
 
-All in `stores.ui.acceptance.spec.ts` except 18, 19, 30, 31, 39 and 40, which are in `stores-seed-cases.ui.acceptance.spec.ts`, and 20, 21, 24, 25, 28, 29, 32, 33, 34 and 35, which are in `stores-merch.ui.acceptance.spec.ts`, and 41, which is in `stores-merch-paging.ui.acceptance.spec.ts`, and 36, 37 and 38, which are in `stores-merch-admin.ui.acceptance.spec.ts`, and 22 and 23, which are in `stores-merch-phone.ui.acceptance.spec.ts`, and 26 and 27, which are in `stores-merch.a11y.acceptance.spec.ts`; 6–8 are mocked; 12 is data-driven over two old links; 9 runs in its own `describe` at a
+All in `stores.ui.acceptance.spec.ts` except 18, 19, 30, 31, 39 and 40, which are in `stores-seed-cases.ui.acceptance.spec.ts`, and 20, 21, 24, 25, 28, 29, 32, 33, 34 and 35, which are in `stores-merch.ui.acceptance.spec.ts`, and 41, which is in `stores-merch-paging.ui.acceptance.spec.ts`, and 36, 37 and 38, which are in `stores-merch-admin.ui.acceptance.spec.ts`, and 22, 23 and 44, which are in `stores-merch-phone.ui.acceptance.spec.ts`, and 26 and 27, which are in `stores-merch.a11y.acceptance.spec.ts`, and 42 and 43, which are in `stores-merch-checkout.ui.acceptance.spec.ts`; 6–8 are mocked; 12 is data-driven over two old links; 9 runs in its own `describe` at a
 360px viewport on the desktop project; 17 runs in its own `@mobile` describe on the mobile projects only.
 
 ### API
@@ -82,6 +85,9 @@ All in `stores.ui.acceptance.spec.ts` except 18, 19, 30, 31, 39 and 40, which ar
 13. client should be refused a checkout whose quantities are out of bounds <case> · `#6005`
 14. client should receive the delivery fee and the countries the shop delivers to · `#6006`
 15. client should receive a product photo as a long-lived image · `#6002`
+16. client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
+
+Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; the others are in `stores.api.acceptance.spec.ts` and `stores-merch.api.acceptance.spec.ts`.
 
 Scenarios 4 and 5 are data-driven over `tests/features/common/testdata/invalid-values.ts`
 (non-numeric paging values; the paging bounds). Scenario 6 reads `/sitemap.xml` from the app host (`BASE_URL`), not the API, and compares the path of each `<loc>` entry. Errors are asserted as RFC 9457 problem
@@ -1076,7 +1082,7 @@ The app repo's test dataset gained these on 2026-12-02 (`bjjeire-java/seeder/dat
   - `SENDAA` (buyer's account) and `SENDBB` (guest): paid in the last two hours, waiting to be sent.
   - `LATEPD`: paid after its hold ended; its automatic refund failed ("Paid late").
   - `ABNDND`: never paid ("Not paid").
-- **Account:** `buyer@acceptance.bjjeire.test` (Niamh Ní Dhónaill), through the local account sign-in, owns `DSPTCH`, `RFNDED` and `SENDAA` and matches `RFFAIL` by email.
+- **Account:** `buyer@acceptance.bjj-platform.test` (Niamh Ní Dhónaill), through the local account sign-in, owns `DSPTCH`, `RFNDED` and `SENDAA` and matches `RFFAIL` by email.
 
 These records are shared by every run: assert them, never change them. Dispatching or refunding `SENDAA` or `SENDBB` would change them for every later test, so those journeys stay under Held.
 
@@ -1437,7 +1443,171 @@ Test design: A11y · @acceptance @merch-on · seeded `harp-rashguard` · not moc
 
 Test design: A11y · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · default seed · in `tests/features/stores/stores-merch.a11y.acceptance.spec.ts`. Scan once with the sizes shown. The basket and checkout forms are not added here: one journey each for the sale-critical screens is enough, and the app's integration tests own field-level labelling.
 
+### Paid orders (`#6007`, `#6008`, `#6019`, `#6020`, planned 2026-12-07)
+
+Moved from Held: each needed a payment the suite could not make, or a paid order a test could change. They pay as
+`competitions.md` Constraints § "Paying in a test" says (`@stripe-paid`): the order is started for real, Stripe's page
+is never opened, and the test sends a signed `checkout.session.completed` to the shop's webhook with a real test
+PaymentIntent behind it. Each test creates its own product (unique slug, hidden afterwards) and its own order, so no
+seeded order or seeded stock changes. Never assert the seeded catalogue's stock.
+
+#### shopper should get a confirmed order after paying, with the stock of each size reduced
+
+- Covers: `#6007`
+- Oracle: the product the test creates (stock M 5) and the quantity the test buys (2); the app's copy "Your payment is confirmed and a receipt is on its way to your email."
+- Steps:
+  1. Given the organiser has published a product with stock in size M (setup)
+  2. And a visitor has two of size M in their basket
+  3. When the visitor checks out as a guest and Stripe confirms the payment
+  4. And the visitor returns from payment
+- Expected results:
+  - Then the page thanks them, gives the order number and says the payment is confirmed
+  - And the product shows 3 left in size M
+  - And the organiser's orders list the order as paid, for the amount the session charged
+- Why: a paid order that never confirms, or that leaves its stock on sale, sells goods twice or loses a payment.
+
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product as the organiser and hides it afterwards; guest checkout in the browser, stopped at the `checkout.stripe.com` navigation; payment by the signed event · not mocked · local, docker and minikube. The receipt mail is a separate scenario once Mailpit runs on every stack the tag covers (minikube has none).
+
+#### shopper should be charged nothing and see the stock back on sale after leaving the payment page
+
+- Covers: `#6008`
+- Oracle: the product the test creates (stock M 5); the app's copy "This order was not paid, so nothing was charged." and "Back to basket".
+- Steps:
+  1. Given the organiser has published a product with stock in size M (setup)
+  2. And a visitor has started paying for two of size M
+  3. When the visitor leaves the payment page and Stripe ends the session
+- Expected results:
+  - Then the page says the order was not paid and nothing was charged
+  - And it offers "Back to basket"
+  - And the product shows 5 left in size M again
+- Why: stock held for a payment that never comes must go back on sale, and the shopper must know they were not charged.
+
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product · the test expires the session at Stripe and sends the signed `checkout.session.expired`, then opens the session's `cancel_url` · not mocked. Before Stripe ends the session the page offers "Return to payment" instead; this block does not assert that state.
+
+#### organiser should mark a paid order dispatched with a tracking reference
+
+- Covers: `#6019`
+- Oracle: the order the test pays for; the tracking reference the test types (`PW-` and the test id); the app's copy "<number> is marked dispatched and the shopper was emailed." and "Tracking: <reference>".
+- Steps:
+  1. Given a paid order for the test's own product (setup)
+  2. When the organiser marks it dispatched with a tracking reference
+- Expected results:
+  - Then the organiser is told it is marked dispatched and the shopper was emailed
+  - And the order is listed as "Dispatched" with that tracking reference
+- Why: a dispatch that is not recorded leaves the shopper with no tracking and the organiser unsure what was sent.
+
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and order; the order is placed through the API (`POST /api/v1/order`) and paid by the signed event · not mocked. The mail itself waits for Mailpit, as above.
+
+#### organiser should cancel a paid order with a full refund and see its stock back on sale
+
+- Covers: `#6020`
+- Oracle: the order the test pays for and the amount its Stripe session charged; the product's stock before the order; the refund as Stripe holds it (`GET /v1/refunds?payment_intent=`); the app's copy for the confirmation and "Refund completed".
+- Steps:
+  1. Given a paid order for two of the test's own product in size M (setup)
+  2. When the organiser cancels it with a refund and confirms
+- Expected results:
+  - Then the confirmation named the order and its full amount before the organiser confirmed
+  - And the order is listed as "Refunded"
+  - And Stripe holds a refund of the full amount for that payment
+  - And the product's stock of size M is back to what it was before the order
+- Why: a cancelled order that keeps the money, or keeps its stock off sale, costs the shopper or the shop.
+
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and order · the refund is real at Stripe test mode, which refunds a `pm_card_visa` payment at once · not mocked.
+
+#### organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out
+
+- Covers: `#6020`
+- Oracle: the app's copy "<number> was already dispatched: the goods have left. Refund <amount> in full anyway? Its stock will not come back on sale."; the product's stock after the order.
+- Steps:
+  1. Given a paid order for the test's own product, marked dispatched (setup)
+  2. When the organiser cancels it with a refund and confirms the warning
+- Expected results:
+  - Then the warning said the goods had left and the stock would not come back
+  - And the order is listed as "Refunded"
+  - And the product's stock is unchanged by the refund
+- Why: putting stock that already left back on sale sells goods the shop no longer has.
+
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and order, dispatched through the API · real test refund · not mocked.
+
+### Checkout, payment hand-off and price changes (`#6006`, `#6008`, `#6010`, `#6012`, planned 2026-12-09)
+
+Planned against the app's `specs/stc/shop/spec.md`, where `#6006`, `#6008`, `#6010` and `#6012` name `bjjeire-tests`
+as T6 and no block here claimed their payment-side halves. Stripe test mode is live on the local stack, so these start
+a real checkout and stop at the `checkout.stripe.com` navigation (`competitions.md` Constraints § "Paying in a test").
+The planner's browser seed pins `Merch` off, so the merch screens could not be opened during planning: the copy below
+comes from `src/config/content/merch.ts` in the app, and the generator confirms it and the test ids when rehearsing.
+Every block creates its own product as the organiser (unique slug), and ends the Stripe session it started so no hold
+outlives the test (the per-email and per-address limit of 3 unpaid orders is shared by every block that starts one).
+
+#### visitor should return to the same payment page from the basket while the order is held
+
+- Covers: `#6008`
+- Oracle: the order the test starts (its number and Stripe session) and the app's copy "Order <number> is waiting for payment. Its items are held for you until <time>." with the button "Return to payment".
+- Steps:
+  1. Given the organiser has published a product with stock in size M (setup)
+  2. And a visitor has started paying for one of size M and left Stripe's page without paying
+  3. When the visitor opens the basket in the same tab
+  4. And chooses Return to payment
+- Expected results:
+  - Then the basket says the order is waiting for payment and names its number
+  - And it says its items are held until a time
+  - And the visitor is taken to Stripe's payment page for the same session as before
+  - And the product's size M shows one fewer available while the order is held
+- Why: a shopper who closed Stripe's page by mistake must not have to start again or leave the stock to expire.
+  Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product as the organiser and hides it afterwards; the session is expired at Stripe in teardown · not mocked · local (minikube) and docker only. Stop both navigations to `checkout.stripe.com` (do not load Stripe's page) and compare the two session addresses. The stock check reads `GET /api/v1/product/<slug>` after returning to payment: stock 5 less the one held. Same tab only: the app offers this "from the basket in the tab that started it". The account route to the same state is in `accounts.md`.
+
+#### visitor should be told a price changed before paying and see the basket updated
+
+- Covers: `#6010`
+- Oracle: the product the test creates (price €30.00, then €32.00 set by the organiser) and the app's STC overlay `#6010` (`basket-changed` lists `PRICE_CHANGED` with the new price; nothing is held or charged).
+- Steps:
+  1. Given the organiser has published a product at €30.00 with stock in size M (setup)
+  2. And a visitor's basket holds one of size M and is at checkout with valid details
+  3. When the organiser changes the price to €32.00
+  4. And the visitor asks to pay
+- Expected results:
+  - Then the visitor is told the price changed
+  - And the basket shows the line at €32.00
+  - And the visitor is not taken to Stripe's payment page
+  - And the product still shows its full stock in size M
+- Why: nobody should pay a price they were not shown, and a shopper who is simply refused with no reason abandons the sale.
+  Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and hides it afterwards; the price is changed through the organiser admin (UI or API, as the generator finds simpler) · not mocked · local (minikube) and docker only. Same caching note as the organiser blocks (another replica's copy of the price can live 30 seconds; on a multi-replica environment poll). The sold-out-in-the-basket half is the existing block "visitor should be told an item sold out before paying". The stock check reads `GET /api/v1/product/<slug>`, so a hold that leaked on the refused checkout fails the test. The delivery-fee-changed and off-sale lines are T2/T4.
+
+#### client should start a guest checkout and receive a Stripe payment for the items plus delivery
+
+- Covers: `#6006`, `#6012`
+- Oracle: the product the test creates (price, quantity bought), the delivery fee read from `GET /api/v1/order/delivery`, and Stripe's own record of the session (`GET /v1/checkout/sessions/{id}`). Not a calculation shared with the app.
+- Steps:
+  1. Given the organiser has published a product with stock in size M (setup)
+  2. When a client with no token starts a checkout for two of size M to an Irish address
+- Expected results:
+  - Then an order number and a Stripe payment page address are returned
+  - And Stripe's session is for the items total plus the delivery fee
+  - And the product shows two fewer of size M available
+- Why: this is the hand-off that takes the shopper's money; a session at the wrong amount charges the wrong thing.
+  Test design: API · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and its own order; the session is expired at Stripe in teardown, which also returns the held stock · not mocked · local (minikube) and docker only. Assert amounts in cents, parsing the success body with `orderCheckoutSchema`: there is no generated order schema, so `orders.schemas.ts` is hand-written because `POST /order` is not in the contract. Stripe's session is read with the test secret key, as the paid-order blocks do. No token is sent, which is the `#6012` half (never asked to sign in). The delivery address is sent in the request but not asserted at Stripe: it travels on the PaymentIntent (`payment_intent_data.shipping`), which exists only after payment, so the session shows no shipping address before payment. Checking it after a test payment is deferred until a paying fixture exists.
+
+#### visitor should see checkout fit a phone
+
+- Covers: `#6006`
+- Oracle: the seeded rashguard's price and the delivery fee the API reports (`GET /api/v1/order/delivery`). Not a calculation shared with the app.
+- Steps:
+  1. Given the merch shop is switched on
+  2. And the visitor's basket holds one of the seeded rashguard
+  3. When the visitor goes to checkout on a phone
+- Expected results:
+  - Then the order summary shows the items total, the delivery fee and their sum
+  - And the visitor is asked for a name, an email and a delivery address
+  - And the pay button names the sum
+  - And the page does not scroll sideways
+- Why: most shoppers pay from a phone, and a form or pay button that overflows the screen loses the sale at the last step.
+  Test design: UI · `@mobile` · `@acceptance` · `@merch-on` · seeded `harp-rashguard` · not mocked · phone viewport (mobile-iphone and mobile-galaxy projects), in the same `@mobile` describe as the merch phone blocks. Nothing is submitted, so nothing is held. Reuse the page-fits-screen assertion the phone scenarios use.
+
 ## Held for a product decision
+
+Re-assessed 2026-12-07: the suite can now pay (`competitions.md` Constraints § "Paying in a test"). `#6007`, `#6008`,
+`#6019` and both `#6020` scenarios moved to Planned ("Paid orders"). What follows is the record from before; the
+`#6021` line stays held, as it says.
 
 Basket and guest checkout (slice 3, planned 2026-11-23). These need a payment completed on Stripe's hosted Checkout,
 which the suite cannot drive (`competitions.md` F26). Lower tiers own them: the app's `OrderWebhookIT`,
@@ -1458,7 +1628,7 @@ tiers own them: the app's `OrderAdminIT`, `OrderRefundWebhookIT` and `admin-shop
 - **organiser should mark a paid order dispatched with a tracking reference and the shopper should be emailed** (`#6019`): the order shows "Dispatched" with the tracking reference, and one mail with it reaches the shopper (Mailpit on the local stack).
 - **organiser should cancel a paid order with a full refund, see its stock back on sale, and the shopper should be emailed** (`#6020`): needs Stripe test mode to refund a real test payment.
 - **organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out** (`#6020`).
-- **organiser should see a refund Stripe could not complete as "refund pending" and retry it** (`#6021`): needs Stripe to fail a refund; owned by `OrderAdminIT` and `OrderRefundWebhookIT` with the recording Stripe fake.
+- **organiser should see a refund Stripe could not complete as "refund pending" and retry it** (`#6021`): Still held after 2026-12-07: paying is no longer the blocker, making Stripe fail the refund is; the seeded `RFFAIL` order covers the view (scenario 37). needs Stripe to fail a refund; owned by `OrderAdminIT` and `OrderRefundWebhookIT` with the recording Stripe fake.
 
 ## Rejected
 
@@ -1480,8 +1650,17 @@ Recommendations for `bjjeire-java` (not T6; planned 2026-11-28):
   - A store's description on its card, and reaching a store's website from its card · none · none · Already asserted by UI 1 and the phone block (name, description, website link) and by the Burren Mats block (link target); a further block would repeat them.
 - Basket caps of 20 lines and of 10 per line · T3 `basket.unit.test.ts`, T2 `OrderIT` · Why not T6: arithmetic at a boundary; the T6 blocks prove the available-stock cap once and the server refusal once.
 
+Recommendations for `bjjeire-java` (not T6; planned 2026-12-09):
+
+- Limit of 3 unpaid orders per email and per client address, exact under concurrency (`#6012`) · T2 `OrderIT` (unique indexes, `too-many-unpaid`), `OrderConcurrencyIT` · Why not T6: the limit is shared by every checkout the suite starts from one address, so a test that fills it blocks every other checkout block for the hold's 30 minutes, and the data policy forbids leaving that behind. The rule and its concurrency are service rules.
+- Delivery fee range (between €0 and €50) and a settings save from an old copy being refused (`#6018` Settings tab) · T2 `OrderAdminIT`, T4 `admin-shop-orders.integration.test.tsx` · Why not T6: a validation bound and a version check; the T6 block "visitor should pay the delivery fee the organiser set" proves the fee reaches checkout once.
+- Basket-changed lines for a changed delivery fee and for a product taken off sale (`#6010`) · T2 `OrderIT`, T4 `basket-checkout.integration.test.tsx` · Why not T6: further line types of one rule; the T6 blocks prove the visitor is told of a sold-out size and of a price change.
+- A payment arriving after the hold ended, refunded automatically when the stock is gone (`#6009`, FR-013) · T2 `OrderWebhookIT`, `OrderConcurrencyIT` · Why not T6: the app's Acceptance Coverage marks it "Not T6"; it needs two shoppers racing for the last stock and a refund Stripe may delay.
+- A confirmation mail with the items, the amount paid and "View your order" (`#6007`) · T2 `OrderWebhookIT` · Why not T6 yet: needs Mailpit, which minikube lacks; the paid-order block says the same. Revisit when every stack the `@stripe-paid` tag covers has a mailbox.
+
 ## Findings
 
+- **2026-12-09, planner seed cannot reach merch**: `tests/agents/seed.spec.ts` pins `Merch` off in the browser (`src/ui/fixtures/feature-flags.fixture.ts`), so `/shop` and every merch address redirect to `/unavailable` while the real flag is on. The 2026-12-09 blocks use the app's source copy and are unrehearsed.
 - **F2 (guarded)**: one long unbroken word pushed the whole page sideways on a phone.
   Source: `specs/exploration/2026-10-31-stores-review.md`. Guarded by scenario UI 9.
 - **F1, F3–F5**: see the same report (F1 resolved 2026-10-31; F3 is the shared header,

@@ -104,7 +104,9 @@ See `tests/features/_template/README.md`; scaffold with `/add-feature`.
      POST to the sign-up route, the sign-up checkout route and the order route (`POST /api/v1/order`, which opens a
      Stripe payment) and fails the test if the page sent one. The seeded sessions (`medallistSession`,
      `shopperSession` in the accounts fixtures) abort and record any `PUT` or `DELETE` to `/api/v1/account/me`, and
-     an order `POST`, and fail the same way.
+     an order `POST`, and fail the same way. The exception is a `@stripe-paid` spec: it takes `shopPayment`
+     (`tests/features/stores/shop-payment.ts`) instead, lets the page's order `POST` through, stops the navigation to
+     `checkout.stripe.com`, and expires every session it started in teardown so no hold outlives the test.
    - Never update or delete a seeded record or another test's record, and never rely on
      test order. Every test must pass under `fullyParallel` and `--repeat-each`.
    - Because other workers' records can exist at the same time, list assertions stay

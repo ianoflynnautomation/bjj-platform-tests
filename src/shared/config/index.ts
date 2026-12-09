@@ -4,5 +4,6 @@ export * from './cf-access';
 export * from './profile-defaults';
 export * from './process-env';
 export * from './profile';
+export * from './stripe-test';
 export * from './timeouts';
 export { createBaseConfig } from './playwright';
