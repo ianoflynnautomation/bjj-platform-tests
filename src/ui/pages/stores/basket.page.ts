@@ -1,6 +1,15 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
-import { BASKET_ROUTE, BASKET_TEST_IDS, SHOP_ROUTE } from './stores.constants';
+import {
+  BASKET_RESUME_BUTTON,
+  BASKET_ROUTE,
+  BASKET_TEST_IDS,
+  CHECKOUT_FIELDS,
+  CHECKOUT_TEST_IDS,
+  BASKET_RESUME_HELD_UNTIL,
+  basketResumeNamesOrder,
+  SHOP_ROUTE,
+} from './stores.constants';
 
 /** The merch basket (`/shop/basket`) and its icon in the navigation. */
 export class BasketPage {
@@ -10,7 +19,7 @@ export class BasketPage {
     return this.page.getByTestId(BASKET_TEST_IDS.root);
   }
 
-  /** Opens the basket address directly. */
+  /** Opens the basket address directly, in the current tab (so the tab's session storage is kept). */
   async goTo(): Promise<void> {
     await gotoRoute(this.page, BASKET_ROUTE, this.root);
   }
@@ -47,7 +56,45 @@ export class BasketPage {
     await expect(lines.getByTestId(BASKET_TEST_IDS.lineQuantity)).toHaveValue(String(quantity));
   }
 
+  /** The basket's only line shows this unit price (`€32.00 each`). */
+  async expectSingleLinePrice(price: string): Promise<void> {
+    await expect(this.root.getByTestId(BASKET_TEST_IDS.line).getByTestId(BASKET_TEST_IDS.linePrice)).toHaveText(
+      `${price} each`,
+    );
+  }
+
   async expectNavigationCount(items: number): Promise<void> {
     await expect(this.page.getByTestId(BASKET_TEST_IDS.badgeCount)).toHaveText(String(items));
+  }
+
+  /** Goes on from the basket to the checkout form. */
+  async goToCheckout(): Promise<void> {
+    await this.root.getByTestId(BASKET_TEST_IDS.checkout).click();
+    // Ready when the checkout form has rendered; not an assertion about it.
+    await this.page.getByTestId(CHECKOUT_TEST_IDS.root).getByRole('textbox', { name: CHECKOUT_FIELDS.name }).waitFor();
+  }
+
+  private get resume(): Locator {
+    return this.root.getByTestId(BASKET_TEST_IDS.resume);
+  }
+
+  /** The note's sentence, without the button beside it. */
+  private get resumeMessage(): Locator {
+    return this.resume.getByRole('paragraph');
+  }
+
+  /** The basket says an order is waiting for payment, and names its number. */
+  async expectOrderWaitingForPayment(orderNumber: string): Promise<void> {
+    await expect(this.resumeMessage).toHaveText(basketResumeNamesOrder(orderNumber));
+  }
+
+  /** The note says the order's items are held until a time of day. */
+  async expectHeldUntilATime(): Promise<void> {
+    await expect(this.resumeMessage).toHaveText(BASKET_RESUME_HELD_UNTIL);
+  }
+
+  /** Chooses "Return to payment": the page leaves for Stripe's payment page again. */
+  async returnToPayment(): Promise<void> {
+    await this.resume.getByRole('button', { name: BASKET_RESUME_BUTTON }).click();
   }
 }

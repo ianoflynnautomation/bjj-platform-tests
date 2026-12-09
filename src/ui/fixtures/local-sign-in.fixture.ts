@@ -12,7 +12,7 @@ import { LOCAL_ORGANISER_SESSION_KEY, seedLocalSession } from '@ui/support/local
 /** The two requests that take a place or open payment. No UI test may send them (data policy rule 5). */
 export const SIGN_UP_SUBMIT_ROUTES = /\/api\/v[12]\/registration(?:\/[^/?]+\/checkout)?(?:\?|$)/i;
 
-/** The request that creates a merch order and opens Stripe payment (`POST /api/v1/order`). No UI test may send it. */
+/** The request that creates a merch order and opens Stripe payment (`POST /api/v1/order`). No UI test may send it (data policy rule 5), except a `@stripe-paid` spec, which takes `shopPayment` and ends the hold in teardown. */
 export const ORDER_SUBMIT_ROUTE = /\/api\/v[12]\/order(?:\?|$)/i;
 
 /**

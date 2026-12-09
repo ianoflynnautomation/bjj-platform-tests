@@ -22,7 +22,7 @@ combination and the save rules; this suite proves the visitor sees the account, 
 | `#7004`                   | App repo; planned UI below                                                                                                                 |
 | `#7005`                   | Withdrawn 2026-11-29                                                                                                                       |
 | `#7006`                   | App repo; planned UI below                                                                                                                 |
-| `#7007`                   | App repo (API)                                                                                                                             |
+| `#7007`                   | App repo (API); planned UI below (`@stripe-paid`)                                                                                          |
 | `#7008`                   | App repo; planned UI below                                                                                                                 |
 | `#7009`                   | App repo; planned UI below                                                                                                                 |
 | `#7010`                   | App repo (API)                                                                                                                             |
@@ -118,8 +118,8 @@ Scenarios 1 to 4 are in `accounts.api.acceptance.spec.ts`. The app names the fai
   (`#7004`), and on the Details page only once details exist. A scenario that needs that form therefore either gives
   the details at the first sign-up step and never submits the sign-up, or starts from an account created with details
   through the API and edits it in the UI.
-- **Seeded accounts.** `medallist@acceptance.bjjeire.test` has complete competitor details;
-  `shopper@acceptance.bjjeire.test` (new in app slice 1) has a name and no competitor details, and owns one confirmed
+- **Seeded accounts.** `medallist@acceptance.bjj-platform.test` has complete competitor details;
+  `shopper@acceptance.bjj-platform.test` (new in app slice 1) has a name and no competitor details, and owns one confirmed
   order, `BJE-20260121-ACCNT1` (one Harp Rashguard, size M; €51.50 with delivery; seeded paid, app slice 2). Its email
   also holds one confirmed guest order, `BJE-20260110-GUEST1` (two Harp Rashguards, size M; €96.50 with delivery;
   placed 10 January 2026, before the account existed; no account link; app slice 3), which appears in the shopper's
@@ -233,15 +233,33 @@ Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · split 
 
 ### Orders placed while signed in (`#7006`, `#7008`, `#7009`, `#7011`, planned 2026-11-29, app slice 2)
 
-Behaviour: `bjjeire-java/specs/features/accounts.md` User Story 2 and `bjjeire-java/specs/stc/accounts/spec.md`. Paying
-at Stripe stays out of reach of the suite (`shop.md` § Held); these use the seeded order or stop before payment.
+Behaviour: `bjjeire-java/specs/features/accounts.md` User Story 2 and `bjjeire-java/specs/stc/accounts/spec.md`. These
+use the seeded order or stop before payment. Since 2026-12-07 a block may pay without Stripe's page
+(`competitions.md` Constraints § "Paying in a test", `@stripe-paid`); the one that does is below.
+
+#### account holder should place an order signed in and see it in Orders, owned by their account
+
+- Covers: `#7007`
+- Oracle: the product the test creates and the quantity it buys; the order number the thank-you page shows; the fresh account's email, which the test chose.
+- Steps:
+  1. Given the organiser has published a product with stock (setup)
+  2. And a signed-in account holder with it in their basket
+  3. When the account holder checks out and Stripe confirms the payment
+  4. And the account holder opens Orders
+- Expected results:
+  - Then the order is listed with the number the thank-you page gave, the product and "Paid"
+  - And opening it shows the account's email as the buyer
+  - And a second fresh account does not find that order
+- Why: an order paid while signed in that does not land in the account is lost to the shopper, and one that lands in another account leaks it.
+
+Test design: UI · @acceptance @local-sign-in @merch-on @stripe-paid · own product (hidden afterwards) and two fresh accounts · payment by the signed `checkout.session.completed` to the shop's webhook · not mocked · local, docker and minikube. The second account is checked through the API (`GET /api/v1/account/orders` does not list it). A paid order belongs to the account; teardown hides the product and deletes both accounts, and the deleted account's order is released (`#7024`) as designed.
 
 #### account holder should see their name and account email filled in at checkout
 
 - Covers: `#7006`
 - Oracle: the app spec (`#7006`): signed in, the name and verified email are filled in, and the email cannot be changed.
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. And a seeded product in their basket
   3. When the account holder opens checkout
 - Expected results:
@@ -257,7 +275,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and se
 - Covers: `#7008`
 - Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260121-ACCNT1`, one Harp Rashguard size M, €51.50, confirmed). Narrowed 2026-11-30 from "…their orders newest first…": one seeded order cannot show an order of two, so the title claims only what the steps prove.
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. When the account holder opens Orders in their account
 - Expected results:
   - Then order `BJE-20260121-ACCNT1` is listed
@@ -272,7 +290,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and or
 - Covers: `#7009`
 - Oracle: the seed file `acceptance-orders.json` (lines, €45.00 items, €6.50 delivery, €51.50 paid, delivering to Seán Ó Briain, 1 Shop Street, Galway, H91 E2K3).
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. When the account holder opens order `BJE-20260121-ACCNT1` from Orders
 - Expected results:
   - Then the order shows "Confirmed"
@@ -307,9 +325,9 @@ case and `+` tags, and a changed email are owned by the app's T2 `GuestOrderLink
 #### account holder should see the guest order placed with their email before they had an account
 
 - Covers: `#7012`
-- Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260110-GUEST1`: no `accountId`, email `shopper@acceptance.bjjeire.test`, two Harp Rashguards size M, €96.50, confirmed, placed 10 January 2026) and `seeder/data-test/accounts/acceptance-shopper.json` (created 20 January 2026).
+- Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260110-GUEST1`: no `accountId`, email `shopper@acceptance.bjj-platform.test`, two Harp Rashguards size M, €96.50, confirmed, placed 10 January 2026) and `seeder/data-test/accounts/acceptance-shopper.json` (created 20 January 2026).
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. When the account holder opens Orders in their account
 - Expected results:
   - Then order `BJE-20260110-GUEST1` is listed
@@ -322,7 +340,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and se
 ### Order history after fulfilment (`#7009`, `#7012`, planned 2026-12-02)
 
 The app repo's test dataset gained a second shopper on 2026-12-02 so these read seeded states, never ones a run made:
-`seeder/data-test/accounts/acceptance-buyer.json` (`buyer@acceptance.bjjeire.test`, Niamh Ní Dhónaill, basic details
+`seeder/data-test/accounts/acceptance-buyer.json` (`buyer@acceptance.bjj-platform.test`, Niamh Ní Dhónaill, basic details
 only) and `seeder/data-test/orders/acceptance-order-states.json`, whose times are relative to the seed run. The
 buyer's account owns `BJE-20261201-DSPTCH` (dispatched, tracking `AN123456789IE`), `BJE-20261201-RFNDED` (refunded in
 full) and `BJE-20261201-SENDAA` (paid, waiting to be sent), and matches the guest order `BJE-20261201-RFFAIL` (refund
@@ -334,7 +352,7 @@ the four orders to `seeded.ts` as the blocks are automated. Shared by every run:
 - Covers: `#7009`
 - Oracle: the seed file (`BJE-20261201-DSPTCH`: two Logo T-Shirts size M and one Competition Shorts size M, €91.50 with €6.50 delivery, tracking `AN123456789IE`).
 - Steps:
-  1. Given an account holder signed in as `buyer@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `buyer@acceptance.bjj-platform.test`
   2. When the account holder opens order `BJE-20261201-DSPTCH` from Orders in their account
 - Expected results:
   - Then it shows "On its way" and "Your order has been sent. Tracking reference: AN123456789IE."
@@ -348,7 +366,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and orde
 - Covers: `#7009`
 - Oracle: the seed file (`BJE-20261201-RFNDED`: refund completed, €51.50).
 - Steps:
-  1. Given an account holder signed in as `buyer@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `buyer@acceptance.bjj-platform.test`
   2. When the account holder opens order `BJE-20261201-RFNDED`
 - Expected results:
   - Then it shows "Refunded" and "This order was refunded in full to your original payment method."
@@ -362,7 +380,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and orde
 - Covers: `#7009`, `#7012`
 - Oracle: the seed file (`BJE-20261201-RFFAIL`: no `accountId`, the buyer's email, a Belfast address, refund `FAILED`) and the app's `AccountOrderPage` rule (a refund not yet completed reads as issued, never as failed).
 - Steps:
-  1. Given an account holder signed in as `buyer@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `buyer@acceptance.bjj-platform.test`
   2. When the account holder opens Orders in their account
 - Expected results:
   - Then `BJE-20261201-RFFAIL` is listed, though it was placed as a guest
@@ -376,7 +394,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and gues
 - Covers: `#7009`
 - Oracle: the seed files (the shopper's `BJE-20260121-ACCNT1` and `BJE-20260110-GUEST1`; the buyer's orders above).
 - Steps:
-  1. Given an account holder signed in as `buyer@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `buyer@acceptance.bjj-platform.test`
   2. When the account holder opens Orders in their account
 - Expected results:
   - Then neither of the shopper's orders is listed
@@ -396,11 +414,11 @@ check in the app's `docs/account-operations.md`, not a test here. The order link
 #### account holder should see their order after signing in from its order link
 
 - Covers: `#7018`
-- Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260121-ACCNT1`, id `acce77000000000000000001`, owned by `shopper@acceptance.bjjeire.test`).
+- Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260121-ACCNT1`, id `acce77000000000000000001`, owned by `shopper@acceptance.bjj-platform.test`).
 - Steps:
   1. Given a visitor who is not signed in
   2. When they open the order link of `BJE-20260121-ACCNT1`
-  3. And they sign in as `shopper@acceptance.bjjeire.test` from that page
+  3. And they sign in as `shopper@acceptance.bjj-platform.test` from that page
 - Expected results:
   - Then they are on the order's own address
   - And order `BJE-20260121-ACCNT1` shows
@@ -526,15 +544,15 @@ PATCH or POST route and of any edit control (`#7032`, T2 `AccountAdminIT`, T4 `a
 #### organiser should see an account's details and linked orders when searching its exact email
 
 - Covers: `#7030`
-- Oracle: the seed (`shopper@acceptance.bjjeire.test`: a name and no competitor details; its owned order
+- Oracle: the seed (`shopper@acceptance.bjj-platform.test`: a name and no competitor details; its owned order
   `BJE-20260121-ACCNT1` and its guest order `BJE-20260110-GUEST1`, both linked) and the app's copy in
   `bjjeire-java/src/bjjeire-app/src/config/content/account-admin.ts` (`competitor.none`, `signUps.none`).
 - Steps:
   1. Given the organiser is signed in
   2. When the organiser opens Accounts in the admin area
-  3. And the organiser searches for the account `shopper@acceptance.bjjeire.test`
+  3. And the organiser searches for the account `shopper@acceptance.bjj-platform.test`
 - Expected results:
-  - Then the account shows the email `shopper@acceptance.bjjeire.test` and the shopper's name
+  - Then the account shows the email `shopper@acceptance.bjj-platform.test` and the shopper's name
   - And it says no competitor details were given
   - And it lists the orders `BJE-20260121-ACCNT1` and `BJE-20260110-GUEST1`
   - And it offers to delete the account and no way to change its details
@@ -587,16 +605,16 @@ nothing about anyone else (`#7029`, T2 `AccountExportIT`).
 #### account holder should download a file with their details and medals when choosing Download my data
 
 - Covers: `#7028`
-- Oracle: `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain, `medallist@acceptance.bjjeire.test`, Blue belt): gold in the Gi
+- Oracle: `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain, `medallist@acceptance.bjj-platform.test`, Blue belt): gold in the Gi
   female adult blue -64 kg division and silver in the No-Gi one of `acceptance-finished`. The app's copy in
   `bjjeire-java/src/bjjeire-app/src/config/content/account.ts` (`account.exportData`).
 - Steps:
-  1. Given an account holder signed in as `medallist@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `medallist@acceptance.bjj-platform.test`
   2. When the account holder opens Details in their account
   3. And the account holder chooses "Download my data"
 - Expected results:
   - Then a file named `bjjeire-account-data.json` is saved
-  - And it holds the email `medallist@acceptance.bjjeire.test` and the name Aoife Ní Bhriain
+  - And it holds the email `medallist@acceptance.bjj-platform.test` and the name Aoife Ní Bhriain
   - And it holds the competitor details with the Blue belt
   - And it holds the two sign-ups of Acceptance Finished, one with the gold medal and one with the silver
 - Why: a person asking what BJJ Éire holds about them must get it all in one step, results included, without writing to
@@ -620,7 +638,7 @@ Behaviour: `bjjeire-java/specs/features/accounts.md` User Stories 1 and 2.
 - Covers: `#7004`
 - Oracle: `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain, Blue belt, Liffey BJJ, Atlantic Alliance, complete competitor details).
 - Steps:
-  1. Given an account holder signed in as `medallist@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `medallist@acceptance.bjj-platform.test`
   2. When the account holder opens Details in their account
 - Expected results:
   - Then the account shows the name Aoife Ní Bhriain
@@ -635,7 +653,7 @@ Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · seeded
 - Covers: `#7008`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the seeded shopper's Orders list with `BJE-20260121-ACCNT1` listed. Not a calculation shared with the app.
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. When the account holder opens Orders in their account
 - Expected results:
   - Then the orders list shows no accessibility violations
@@ -648,7 +666,7 @@ Test design: A11y · @acceptance @merch-on @local-sign-in · seeded shopper and 
 - Covers: `#7009`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the page of order `BJE-20260121-ACCNT1`. Not a calculation shared with the app.
 - Steps:
-  1. Given an account holder signed in as `shopper@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `shopper@acceptance.bjj-platform.test`
   2. When the account holder opens the page of order `BJE-20260121-ACCNT1`
 - Expected results:
   - Then the order page shows no accessibility violations
@@ -735,7 +753,7 @@ Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in · own ac
 - Covers: `#5039`
 - Oracle: the seeded account `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain): gold in the Gi female adult blue -64 kg division and silver in the No-Gi one of `acceptance-finished`.
 - Steps:
-  1. Given an account holder signed in as `medallist@acceptance.bjjeire.test`
+  1. Given an account holder signed in as `medallist@acceptance.bjj-platform.test`
   2. When the account holder opens Details in their account
 - Expected results:
   - Then the medal totals show one gold, one silver and no bronze
@@ -852,10 +870,10 @@ Test design: API · @acceptance @bjjeire-competitions-on · data-driven over `<r
 
 ## Held for a product decision
 
-- **account holder should place an order signed in and see it in Orders, owned by their account** (`#7007`): paying at Stripe stays out of reach of the suite (`shop.md` § Held). T2 `AccountOrderIT` owns the rule.
+- _Moved to Planned 2026-12-07 ("Orders placed while signed in")_: **account holder should place an order signed in and see it in Orders, owned by their account** (`#7007`). The suite pays without Stripe's page (`competitions.md` Constraints § "Paying in a test").
 - **visitor should sign in with their email and a code and have their account created** (`#5006`), **visitor should not get a second account when registering with an email that already has one** (`#5010`): moved from `competitions.md` Held on 2026-12-03 (app task T061). The account tenant's hosted pages exist in no environment yet (app tasks T005, T039); the local sign-in takes a typed email and no code, so neither could fail here. Owner: Ian. The signed-out account page of `#5006` is the planned block "visitor should be offered to sign in or create an account when opening their account".
 - **account holder should be offered Return to payment for an unpaid order** (`#7008`): needs a seeded order awaiting payment inside its hold. Gap for the app seeder; the hold is a clock, so the seeded order would expire. T2 `AccountOrderIT` and T4 `account-orders-page.integration.test.tsx` own it.
-- ~~**account holder should see a dispatched order's tracking reference and a refund** (`#7009`)~~: no longer Held. The 2026-12-02 seed added a dispatched and a refunded order for `buyer@acceptance.bjjeire.test`; see "Order history after fulfilment" under Planned.
+- ~~**account holder should see a dispatched order's tracking reference and a refund** (`#7009`)~~: no longer Held. The 2026-12-02 seed added a dispatched and a refunded order for `buyer@acceptance.bjj-platform.test`; see "Order history after fulfilment" under Planned.
 - **account holder should see an order that was not paid in time as not paid** (`#7009`): the 2026-12-02 seed holds expired orders (`BJE-20261201-ABNDND`, `-LATEPD`), but both are guest orders under emails that have no seeded account (`abandoned@…`, `late@…`), so a run would have to create an account on a seeded guest's email, and parallel workers would collide on it. Gap for the app seeder: an expired order owned by the buyer account (the order page says "Not paid" and "This order was not paid in time, so its items went back on sale. Nothing was charged."). Planned 2026-12-02, no block until seeded.
 - **account holder should see an order mail link open the order** (`#7018`): needs a confirmed order and Mailpit. T2 `AccountOrderIT`, `OrderWebhookIT` and `OrderAdminIT` own the links. What the link opens is planned above (app slice 4).
 - **Product decision for the user: should the academy picker show a gym's county?** (mutation audit 2026-12-01, `specs/mutation/2026-12-01-accounts.md`) The picker shows only the gym name, so two directory gyms with the same name in different counties look identical. The product spec (competitions BE2, "Academy") says only that the picker "searches every directory gym by name"; it does not say what an option shows. The app session recommends yes: Irish gyms often share names across counties and the directory already stores the county (confirmed 2026-12-01: `Gym.county` in `src/bjjeire-api/.../gym/Gym.java`, `GymDto.county` is `@NotNull`, and the gym list route takes a `county` filter). No data change is needed, so what remains is an app `/spec` decision on showing the county on the option, and two seeded gyms with the same name in different counties (gap for the app seeder). No scenario until decided. To test it, a T6 block would pick one of two same-named gyms by county.

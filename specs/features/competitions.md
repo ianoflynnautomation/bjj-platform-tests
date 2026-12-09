@@ -170,6 +170,38 @@ Data-driven rows are listed in each block's Test design.
   aborts any POST to the sign-up and checkout routes and fails the test if the page sent one.
 - Registration times are shown in Irish time whatever the browser's time zone. `acceptance-open`'s and
   `acceptance-closed`'s windows are relative to the seed run, so oracles read the instants from the API and render them with the suite's own `dublin-time.ts`.
+- **Paying in a test (`@stripe-paid`, planned 2026-12-07).** The suite never drives Stripe's hosted Checkout page:
+  Stripe's bot protection blocks automated tests there, and Stripe's own guidance is to test at the API and webhook
+  level (F26). A scenario that needs a paid sign-up or order pays the way Stripe's SDKs build test events:
+  1. The test starts payment as a visitor or client would, and stops at the navigation to `checkout.stripe.com`.
+  2. It reads the session as Stripe holds it (`GET /v1/checkout/sessions/{id}` with the test secret key):
+     `client_reference_id`, metadata (with `bjjeireKind`), `amount_total`, `success_url`, `cancel_url`.
+  3. It pays a real test PaymentIntent for `amount_total` in the session's currency (`pm_card_visa`, confirmed), so a
+     later refund reaches a real charge at Stripe.
+  4. It sends `checkout.session.completed` with that session, `payment_status: "paid"` and that PaymentIntent to the
+     webhook the session belongs to, signed with the stack's webhook secret (`Stripe-Signature`, `t=` and `v1=`
+     HMAC-SHA256 of `t.body`).
+  5. It opens the session's `success_url` with the session id filled in, as Stripe's redirect would.
+
+  Leaving payment is the same, with `checkout.session.expired`: the test expires the session at Stripe
+  (`POST /v1/checkout/sessions/{id}/expire`) and sends the signed event, so the hold ends without waiting 30 minutes or
+  depending on a forwarder. A test owns every sign-up and order it makes (data policy rule 5). In teardown it cancels a
+  paid sign-up (a real test refund) or expires an unpaid one, which gives the seeded place back, before deleting the
+  account. The paying fixture is not the `competitor` fixture, which aborts every sign-up POST: it is a separate fixture
+  that lifts that guard for its own competition only.
+
+  What this proves: the app's answer to a correctly signed Stripe event, the page the visitor returns to, and real
+  refunds. What it does not: Stripe's delivery to the stack. The forwarder in the deploy repo
+  (`bjj-platform/artifact/local/stripe-cli.yaml`) and the compose `stripe` profile cover delivery, by hand. Nor does it
+  prove the hosted page itself; the app's integration tests with the recording Stripe fake own the rest.
+
+  `@stripe-paid` needs `STRIPE_TEST_SECRET_KEY` (the stack's `sk_test_` or `rk_test_` key) and
+  `STRIPE_TEST_WEBHOOK_SECRET` (the stack's `whsec_`), and is excluded unless both are set. The runner refuses a key
+  that does not start `sk_test_` or `rk_test_`, so a live key can never pay. Local, docker and minikube only, never dev
+  or staging. `@stripe-test` (already used by `shop.md` and `accounts.md`) is the weaker tag: the stack has test keys,
+  so checkout can start, and the test stops at Stripe's page. Neither tag is in the suite's config yet: adding both, and
+  the paying fixture, is the first task of this block.
+
 - A draft is never visible to a visitor (`#5001`). The app's API integration tests own that rule; the test dataset
   seeds no drafts.
 - `#5036` (the directory stays readable without an account) is proven by the gyms, events, competitions and stores
@@ -552,7 +584,7 @@ Test design: UI · @acceptance @bjjeire-competitions-on · seeded acceptance BJJ
 
 ### Results and leaderboard (planned 2026-11-16, slice 5)
 
-Behaviour: `bjjeire-java/specs/features/competitions.md` § User Story BE5. Tests 33 and 49–52 claim these blocks. The test dataset seeds `acceptance-finished` (`/competitions/acceptance-finished`, id `acce88000000000000000004`): a finished competition with a recorded podium in each of five divisions, and the account `medallist@acceptance.bjjeire.test` (local account sign-in) owning a gold and a silver. Expected leaderboard, worked out from the seed files: academies Lee Valley Jiu-Jitsu 22, Liffey BJJ 15, Corrib Grappling 12, Shannon Combat Club 2; affiliations Atlantic Alliance 27, Celtic Collective 22; winners Lee Valley Jiu-Jitsu and Atlantic Alliance; the brown belt -94.3 kg division had one competitor and adds no points. The seed is fixed: a scenario that records, corrects or finishes must use its own competition. The public leaderboard is `GET /api/v1/competition/{id}/leaderboard`; the organiser's results section reads `GET /api/v1/competition/admin/{id}/result`.
+Behaviour: `bjjeire-java/specs/features/competitions.md` § User Story BE5. Tests 33 and 49–52 claim these blocks. The test dataset seeds `acceptance-finished` (`/competitions/acceptance-finished`, id `acce88000000000000000004`): a finished competition with a recorded podium in each of five divisions, and the account `medallist@acceptance.bjj-platform.test` (local account sign-in) owning a gold and a silver. Expected leaderboard, worked out from the seed files: academies Lee Valley Jiu-Jitsu 22, Liffey BJJ 15, Corrib Grappling 12, Shannon Combat Club 2; affiliations Atlantic Alliance 27, Celtic Collective 22; winners Lee Valley Jiu-Jitsu and Atlantic Alliance; the brown belt -94.3 kg division had one competitor and adds no points. The seed is fixed: a scenario that records, corrects or finishes must use its own competition. The public leaderboard is `GET /api/v1/competition/{id}/leaderboard`; the organiser's results section reads `GET /api/v1/competition/admin/{id}/result`.
 
 #### visitor should see that results will follow before any division has finished
 
@@ -1219,11 +1251,141 @@ Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in · data-
 
 Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in · data-driven over a sign-up that does not exist with a real division id of `acceptance-closed` (404), a malformed sign-up id (400 `Id` INVALID_FORMAT), a missing division (400 `DivisionId` NOT_NULL), a malformed division id (400 `DivisionId` INVALID_FORMAT); validation runs before the lookup · competitor token only, nothing moved · not mocked.
 
+### Paid sign-ups (planned 2026-12-07)
+
+Moved from Held: each needed a payment the suite could not make. They pay as Constraints § "Paying in a test" says,
+on `acceptance-open` (the only seeded competition open for sign-up). The test's competitor is a fresh account, and
+every sign-up it makes is cancelled or expired in teardown, so the seeded place comes back. Never assert the
+division's place count, which other workers move: assert the test's own competitor.
+
+#### competitor should be signed up and listed after paying for a division
+
+- Covers: `#5015`
+- Oracle: the seeded `acceptance-open` division and its fee; the competitor's own name, which the test chose.
+- Steps:
+  1. Given a signed-in competitor with their details saved (setup)
+  2. When the competitor signs up for a division of the open competition
+  3. And Stripe confirms the payment
+  4. And the competitor returns from payment
+- Expected results:
+  - Then the page says the sign-up is confirmed, for that competition and division
+  - And the competitor's name is in that division's public competitor list
+  - And "My sign-ups" lists it as confirmed, with the division's fee
+- Why: a paid competitor missing from the list, or still shown as awaiting payment, is the failure the whole payment exists to prevent.
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · `acceptance-open` (seeded), fresh account · the payment is a signed `checkout.session.completed` and a real test PaymentIntent, nothing mocked · teardown cancels the sign-up (refund) and deletes the account · local, docker and minikube. Find the competitor by name; never assert a count.
+
+#### competitor should be charged nothing and able to try again after leaving the payment page
+
+- Covers: `#5016`
+- Oracle: the app spec's copy, "Your payment was not completed and nothing was charged. Your place is still held for a short while." and "Return to payment".
+- Steps:
+  1. Given a signed-in competitor with their details saved (setup)
+  2. When the competitor signs up for a division of the open competition
+  3. And the competitor leaves the payment page without paying
+- Expected results:
+  - Then the page says the payment was not completed and nothing was charged
+  - And it offers to return to payment
+  - And returning to payment leads to the same payment page
+- Why: a competitor who backs out must know they were not charged and must not lose the place they are holding.
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · opens the session's `cancel_url` (what leaving Stripe's page does); "the same payment page" is the same session id at the `checkout.stripe.com` navigation, which the test stops · teardown expires the session at Stripe and sends the signed `checkout.session.expired`, which ends the hold · not mocked. Replaces Held `#3010` (the cancel return address) as well.
+
+#### competitor should see each sign-up with its competition, division, amount and status
+
+- Covers: `#5021`
+- Oracle: the seeded `acceptance-open` competition, the division the test chose and its fee; "Awaiting payment" and "Confirmed" from the app spec.
+- Steps:
+  1. Given a competitor holding an unpaid sign-up in one division of the open competition (setup)
+  2. And a paid sign-up in another division (setup)
+  3. When the competitor opens "My sign-ups"
+- Expected results:
+  - Then the unpaid one shows its competition, division, fee and "Awaiting payment", with "Pay now"
+  - And the paid one shows its competition, division, fee and "Confirmed", with no "Pay now"
+- Why: the sign-ups page is where a competitor checks they are entered and what they paid.
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · `acceptance-open` needs two divisions one fresh competitor may enter (gi and no-gi of the same belt and weight). If the seed has none, this block waits on the app seeder (as Held `#5018` and `#5024` do) · both sign-ups made through the API; one paid as Constraints says · teardown cancels the paid one and expires the unpaid one · not mocked.
+
+#### client should be refused a second sign-up in a division the competitor already holds
+
+- Covers: `#5017`
+- Oracle: the app's STC overlay: a second sign-up in a held division is `409 urn:bjjeire:already-registered`.
+- Steps:
+  1. Given a competitor with a paid sign-up in a division of the open competition (setup)
+  2. When the competitor asks to sign up for the same division again
+- Expected results:
+  - Then the request is refused as already registered
+  - And no second payment page is returned
+- Why: a second sign-up in one division charges the competitor twice for one place.
+
+Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · teardown cancels the paid sign-up · not mocked · `expectProblem`.
+
+#### client should be refused a third unpaid sign-up in one competition
+
+- Covers: `#5042`
+- Oracle: the app's STC overlay: a third unpaid hold in one competition is `409 urn:bjjeire:too-many-unpaid`.
+- Steps:
+  1. Given a competitor holding two unpaid sign-ups in one competition (setup)
+  2. When the competitor asks to sign up for a third division of it
+- Expected results:
+  - Then the request is refused as too many unpaid sign-ups
+  - And no payment page is returned
+- Why: unpaid holds take places nobody pays for, so one competitor may not block a division by holding many.
+
+Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · needs three divisions one competitor may enter on `acceptance-open` (gap for the app seeder if not) · teardown expires both holds at Stripe with signed `checkout.session.expired` events · not mocked · `expectProblem`.
+
+#### competitor should be refunded in full and leave the competitor list when cancelling before registration closes
+
+- Covers: `#5022`
+- Oracle: the app spec's copy, "You will be refunded €25.00 in full to your original payment method." and "Your sign-up is cancelled. A refund of €25.00 is on its way.", with the fee read from the seeded division; the refund as Stripe holds it (`GET /v1/refunds?payment_intent=`).
+- Steps:
+  1. Given a competitor with a paid sign-up in a division of the open competition (setup)
+  2. When the competitor cancels it
+- Expected results:
+  - Then the competitor is told the full fee will be refunded before they confirm
+  - And after confirming, the sign-up shows as cancelled with the refund on its way
+  - And Stripe holds a refund of the full fee for that payment
+  - And the competitor's name is no longer in the division's public competitor list
+- Why: a competitor who cancels in time is owed their money back and must not stay on the list.
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · the refund is real (test mode refunds a `pm_card_visa` payment at once) · the test cancels, so teardown only deletes the account · not mocked.
+
+#### client should be refused cancelling another competitor's sign-up
+
+- Covers: none, an access rule in the app's STC overlay (403 for a sign-up the token does not own) with no requirement issue of its own
+- Oracle: the app's STC overlay: cancelling a sign-up of another account is 403.
+- Steps:
+  1. Given one competitor with a paid sign-up in the open competition (setup)
+  2. And a second signed-in competitor (setup)
+  3. When the second competitor asks to cancel the first one's sign-up
+- Expected results:
+  - Then the request is refused as forbidden
+  - And the first competitor's sign-up is still confirmed
+- Why: anyone who guessed a sign-up id could cancel somebody else's entry and trigger their refund.
+
+Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · two fresh accounts · teardown cancels the first sign-up as its owner · not mocked · `expectProblem`.
+
+#### client should be refused cancelling an unpaid sign-up
+
+- Covers: none, a rule in the app's STC overlay (cancel accepts only a confirmed sign-up) with no requirement issue of its own
+- Oracle: the app's STC overlay: cancelling a sign-up that is awaiting payment is `409 urn:bjjeire:conflict`.
+- Steps:
+  1. Given a competitor holding an unpaid sign-up in the open competition (setup)
+  2. When the competitor asks to cancel it
+- Expected results:
+  - Then the request is refused as a conflict
+  - And the sign-up is still awaiting payment
+- Why: a "cancel" of an unpaid hold would promise a refund for money never taken.
+
+Test design: API · @acceptance @bjjeire-competitions-on @local-sign-in @stripe-paid · fresh account · teardown expires the hold (signed `checkout.session.expired`) · not mocked · `expectProblem`. Uses `@stripe-paid` only for that teardown.
+
 ## Held for a product decision
 
-- **competitor should return to the competitions sign-up address after leaving payment** (`#3010`): the return address is only reached by abandoning Stripe's hosted Checkout, which the suite cannot drive (F26 below, and the Held entries for the paid scenarios). It was planned here first on 2026-11-16 and withdrawn the same day. Lower tiers own the return URLs.
+- _Moved to Planned 2026-12-07 ("Paid sign-ups")_: **competitor should return to the competitions sign-up address after leaving payment** (`#3010`). The test now opens the session's own return address (Constraints § "Paying in a test"), inside the `#5016` block.
 
-Folded from the tournaments spec on 2026-11-17 (titles renamed; nothing here is implemented). Re-assessed against
+Re-assessed 2026-12-07: the suite can now pay and release its own sign-ups (Constraints § "Paying in a test"), so the
+scenarios below that needed only a payment moved to Planned ("Paid sign-ups"). What stays here is held for another reason,
+named on each line. History: folded from the tournaments spec on 2026-11-17 (titles renamed; nothing here is implemented). Re-assessed against
 slice 4 on 2026-11-16: nothing sign-up-creating is safe. The cancel route (`POST /api/v1/registration/{id}/cancel`)
 accepts only a CONFIRMED sign-up, so it cannot return an unpaid hold, and a confirmed one needs a paid Stripe Checkout
 the suite cannot drive (F26). An unpaid or confirmed sign-up blocks deleting its competitor and takes a seeded place
@@ -1231,19 +1393,13 @@ that only the 30-minute hold sweep, a paid cancel or a reseed gives back (data p
 Unblock with a paid sign-up the fixture can cancel in teardown, a test-only way to remove a sign-up, or a throwaway
 competition the test creates and publishes as the organiser (the `organiser` fixture signs in locally, F13).
 
-- **competitor should be signed up and listed after paying for a division** (`#5015`): pays through Stripe Checkout and confirms through the webhook; a confirmed sign-up stays in the public list.
-- **competitor should be charged nothing and able to try again after leaving the payment page** (`#5016`): starting payment holds a place for 30 minutes. Oracle when unblocked: "Your payment was not completed and nothing was charged. Your place is still held for a short while." and "Return to payment".
-- **competitor should see each sign-up with its competition, division, amount and status** (`#5021`): needs a sign-up. Oracle when unblocked: competition, division, €25.00, "Awaiting payment", "Pay now" at `/account/signups`.
-- **competitor should be refused a second sign-up in a division they already hold** (`#5017`): needs a first sign-up; 409 `already-registered`.
-- **competitor should be refused a third unpaid sign-up in one competition** (`#5042`): needs two held sign-ups; 409 `too-many-unpaid`.
-- **competitor should be told the competition is full and not be charged when it has reached its limit** (`#5020`, `#3012` at T2): needs a competition at its limit; `acceptance-open` holds 200 places. The problem is `urn:bjjeire:competition-full`.
-- **competitor should sign up separately for a gi and a no-gi division** (`#5018`): two held places.
+- **competitor should be told the competition is full and not be charged when it has reached its limit** (`#5020`, `#3012` at T2): needs a competition at its limit; `acceptance-open` holds 200 places. The problem is `urn:bjjeire:competition-full`. Still held after 2026-12-07: paying is no longer the blocker, filling 200 places is. Unblock with a throwaway competition of one place that the `organiser` fixture creates and publishes.
+- **competitor should sign up separately for a gi and a no-gi division** (`#5018`): two held places. Still held: needs two divisions one competitor may enter on `acceptance-open` (gap for the app seeder).
 - **competitor should be told Stripe is unavailable when payment cannot start** (none): needs a stack with a placeholder Stripe secret (503) or an unreachable Stripe (502).
-- **competitor should be refunded in full and leave the competitor list when cancelling before registration closes** (`#5022`): needs a confirmed sign-up. Oracle when unblocked: "You will be refunded €25.00 in full to your original payment method.", then "Your sign-up is cancelled. A refund of €25.00 is on its way."
-- **competitor should be warned that no refund is due before cancelling after registration closes** (`#5023`): needs a confirmed sign-up on a closed competition. Oracle: "Registration has closed, so no refund is due. You will be removed from the competitor list."
-- **competitor should move to another division at no extra charge while registration is open** (`#5024`): needs a confirmed sign-up and two divisions one competitor may enter (gap for the app seeder). Oracle: "Your sign-up was moved. There is no extra charge."
-- **competitor should be told to wait when returning to the payment of a sign-up Stripe has already taken** (none): 409 `payment-received`, `hold-expired` and 403 for another competitor's sign-up need a real sign-up; the app's integration tests with the recording Stripe fake own them.
-- **competitor should be refused cancelling an unpaid sign-up and another competitor's sign-up** (none): 409 `conflict` and 403 both need a real sign-up.
+- **competitor should be warned that no refund is due before cancelling after registration closes** (`#5023`): Still held: a sign-up can only be paid while registration is open, so this needs a throwaway competition the organiser closes after the test pays. needs a confirmed sign-up on a closed competition. Oracle: "Registration has closed, so no refund is due. You will be removed from the competitor list."
+- **competitor should move to another division at no extra charge while registration is open** (`#5024`): needs a confirmed sign-up and two divisions one competitor may enter (gap for the app seeder). Still held after 2026-12-07 for the seeder gap only; the payment is no longer a blocker. Oracle: "Your sign-up was moved. There is no extra charge."
+- **competitor should be told to wait when returning to the payment of a sign-up Stripe has already taken** (none): Still held after 2026-12-07: the signed test event confirms the sign-up but leaves the session open at Stripe, so the app's "Stripe has the money" check cannot be reached this way. 409 `payment-received`, `hold-expired` and 403 for another competitor's sign-up need a real sign-up; the app's integration tests with the recording Stripe fake own them.
+- _Moved to Planned 2026-12-07 ("Paid sign-ups")_: `#5015`, `#5016`, `#5017`, `#5021`, `#5022`, `#5042`, and the refusals to cancel an unpaid sign-up or another competitor's (two blocks there).
 - _Moved to `accounts.md` 2026-12-03 (app task T061):_ the account scenarios `#5006` (signing in by email and a code, and the signed-out account page), `#5010` (no second account for one email), `#5012` (creating the account again after deleting it) and `#5039` (medals on the account). Their issues stay theirs; `accounts.md` holds the blocks, and the two Held ones are in its Held section.
 - _Withdrawn 2026-12-01:_ **competitor should regain access through their email after forgetting their password** (`#5011`). There is no password: sign-in is by email code only (app accounts FR-009, `#7016`). Do not write a test for it. The id stays withdrawn; it is not reused.
 - **visitor should see the organiser's screens after signing in as the organiser** (`#5001`, `#3013`): needs an organiser browser sign-in (MSAL, or the local organiser sign-in, `POST /api/v1/local-sign-in` with no body, F13). Owner: Ian.
@@ -1335,8 +1491,8 @@ before the fold and are not carried over; its F9 and F10 are F26 and F22 here, n
 - **F22 (spec vs app, informational)**: the app's tasks say `GET /api/v1/account/me` (then `/competitor/me`) is 404 before an account is saved; the code answers 200 with an unsaved account, which the app's `AccountIT` now owns (the competitions API test for it was removed, see the accounts spec Rejected).
 - **F23 (app, informational)**: "My sign-ups" (`/account/signups`) is linked only from an open competition's page and the sign-up-complete page; the header's account icon leads to the account's Details. The account's Sign-ups tab now leads there, and accounts owns the empty-list scenario.
 - **F24 (app, open, 2026-11-16)**: signing in again in the same second as deleting the account leaves the competitor stuck on "Failed to load your profile" with only Retry: the API refuses a token whose whole-second `iat` is not later than the deletion, but the SPA treats the sign-in as successful. The accounts scenario `account holder should be able to create an account again with the same email after deleting their account` waits for the API to accept a fresh sign-in; it does not encode the dead end.
-- **F25 (stack data, open)**: `acceptance-open` carries one confirmed competitor on the Docker stack (`placesTaken: 1`, the owner's manual Stripe test-mode run, observed 2026-11-16), so no scenario asserts "0 of 200 taken" on it. A reseed removes it.
-- **F26 (not automatable)**: Stripe test-mode checkout works on the Docker stack (F25 is a paid sign-up), but the suite cannot drive Stripe's hosted page, so no scenario depends on a paid sign-up.
+- **F25 (stack data, open)**: `acceptance-open` carries one confirmed competitor on the Docker stack (`placesTaken: 1`, the owner's manual Stripe test-mode run, observed 2026-11-16), so no scenario asserts "0 of 200 taken" on it. A reseed removes it. Paid scenarios (2026-12-07) never assert a place count, so F25 does not block them.
+- **F26 (resolved 2026-12-07)**: Stripe test-mode checkout works on the Docker stack (F25 is a paid sign-up), but the suite cannot drive Stripe's hosted page, so no scenario depends on a paid sign-up. Resolved by paying without the hosted page: Constraints § "Paying in a test" (`@stripe-paid`), which follows Stripe's guidance to test at the API and webhook level.
 
 ## Out of scope
 

@@ -1,4 +1,3 @@
-// BjjEire acceptance tests — Playwright + TypeScript dev container.
 // Reference: https://containers.dev/implementors/json_reference/
 {
   "name": "BjjEire Acceptance Tests",
@@ -13,7 +12,11 @@
   // out of shared memory (same setting as docker-compose.yml);
   // --add-host makes host.docker.internal resolve on Linux hosts too, which the
   // host-relay depends on.
-  "runArgs": ["--init", "--ipc=host", "--add-host=host.docker.internal:host-gateway"],
+  "runArgs": [
+    "--init",
+    "--ipc=host",
+    "--add-host=host.docker.internal:host-gateway"
+  ],
   "hostRequirements": {
     "cpus": 4,
     "memory": "8gb",
@@ -66,7 +69,9 @@
     // Host ports the relay re-publishes on the container's loopback. Covers the
     // minikube ingress (8080), the app-repo compose stack (3000/5000/5003) and
     // the OTLP collector (4318). Ports already bound are skipped.
-    "HOST_RELAY_PORTS": "8080,3000,5000,5003,4318"
+    "HOST_RELAY_PORTS": "8080,3000,5000,5003,4318",
+    "GROK_HOME": "/home/vscode/.grok",
+    "XAI_API_KEY": "${localEnv:XAI_API_KEY}"
   },
   "mounts": [
     // The workspace is bind-mounted from macOS, where node_modules holds
@@ -75,15 +80,24 @@
     // bind-mount I/O penalty on macOS.
     "source=bjjeire-tests-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
     "source=bjjeire-tests-npm-cache,target=/home/vscode/.npm,type=volume",
-    // Keeps the Claude Code login across rebuilds.
+    // Keeps the Claude Code and Grok logins across rebuilds.
     "source=bjjeire-tests-claude,target=/home/vscode/.claude,type=volume",
+    "source=bjjeire-tests-grok,target=/home/vscode/.grok,type=volume",
     // The app and product specs, for test work that needs the app source. The
     // host folder must exist or the container will not start.
     "source=${localEnv:HOME}/Sources/bjjeire-java,target=/workspaces/bjjeire-java,type=bind"
   ],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postStartCommand": "bash .devcontainer/post-start.sh",
-  "forwardPorts": [9323],
+  // ${containerEnv:PATH} keeps the image PATH (Node, npm, Playwright). The
+  // terminal is zsh, and the Grok installer only edits the shell named by
+  // $SHELL during post-create, so the binary is also prepended here.
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/bin:/home/vscode/.grok/bin:${containerEnv:PATH}"
+  },
+  "forwardPorts": [
+    9323
+  ],
   "portsAttributes": {
     "9323": {
       "label": "Playwright HTML report",
@@ -178,7 +192,9 @@
         },
         // ── Misc ────────────────────────────────────────────────────────────
         "files.eol": "\n",
-        "editor.rulers": [120],
+        "editor.rulers": [
+          120
+        ],
         "redhat.telemetry.enabled": false,
         "cSpell.words": [
           "ADCC",

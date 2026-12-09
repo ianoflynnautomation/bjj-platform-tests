@@ -5,8 +5,10 @@ import { cfAccessHeaders } from './cf-access';
 import { InvalidEnvVarError } from './config-errors';
 import { env } from './env';
 import type { FlagState } from './profile-defaults';
+import { isRemoteProfile } from './profile-defaults';
 import { readEnv } from './process-env';
 import { resolveRunId } from './run-id';
+import { stripeTestKeys } from './stripe-test';
 import { TIMEOUTS } from './timeouts';
 
 resolveRunId();
@@ -83,6 +85,25 @@ export function competitionsOrMerchFlagExclusions(
   return [COMPETITIONS_OR_MERCH_ON_TAG];
 }
 
+// Specs that pay (or leave payment) through Stripe's test mode carry this tag. They need the stack's test secret key and
+// webhook secret, and they never run against dev or staging.
+export const STRIPE_PAID_TAG = /@stripe-paid/;
+
+/** `@stripe-paid` unless both Stripe test secrets are set and the environment is local or docker. The runner says why. */
+export function stripePaidExclusions(
+  hasKeys: boolean = stripeTestKeys() !== undefined,
+  remote: boolean = isRemoteProfile(env.profile),
+): RegExp[] {
+  if (hasKeys && !remote) return [];
+  if (process.env['TEST_WORKER_INDEX'] === undefined)
+    process.stderr.write(
+      remote
+        ? `APP_ENV=${env.profile} is a remote environment: skipping @stripe-paid specs, which pay in Stripe test mode on local and docker only.\n`
+        : 'STRIPE_TEST_SECRET_KEY and STRIPE_TEST_WEBHOOK_SECRET are not both set: skipping @stripe-paid specs.\n',
+    );
+  return [STRIPE_PAID_TAG];
+}
+
 /** Every exclusion that applies to every project. A project's own `grepInvert` replaces the config's, so it restates this. */
 export const COMMON_GREP_INVERT: RegExp[] = [
   QUARANTINE_TAG,
@@ -90,6 +111,7 @@ export const COMMON_GREP_INVERT: RegExp[] = [
   ...localSignInExclusions(),
   ...merchFlagExclusions(),
   ...competitionsOrMerchFlagExclusions(),
+  ...stripePaidExclusions(),
 ];
 
 function resolveWorkers(): number | string {

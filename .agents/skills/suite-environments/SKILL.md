@@ -186,6 +186,16 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   is on for local and docker, off for dev and staging, and `COMMON_GREP_INVERT` excludes `@local-sign-in` when off (the
   runner prints why). Specs get a signed-in `competitor` from the feature's fixtures (`tests/features/competitions/fixtures.api.ts`
   for API, `fixtures.ts` for UI); see the data policy in `suite-conventions`.
+- **Stripe test mode.** Specs that start a shop order or a sign-up payment and end it through Stripe's API carry `@stripe-paid`.
+  `STRIPE_TEST_SECRET_KEY` (`sk_test_` or `rk_test_`) and `STRIPE_TEST_WEBHOOK_SECRET` (`whsec_`) are read through
+  `src/shared/config/stripe-test.ts`; `COMMON_GREP_INVERT` excludes the tag unless both are set and the profile is local or docker
+  (the runner prints why), and a non-test key fails the run by variable name, never by value. Never print either value.
+  `src/api/support/stripe-test-mode.ts` expires a session at Stripe and sends the signed `checkout.session.expired` event;
+  the shop's `shopPayment` fixture (`tests/features/stores/shop-payment.ts`) uses it in teardown. The API allows three unpaid orders
+  per email and per client address, and every worker shares one address, so `@stripe-paid` tests (UI and API, any file) run only in
+  the one-worker projects `chromium-desktop-stripe` and `api-stripe` (project-level `workers: 1`). `chromium-desktop` and `api` exclude
+  the tag. Every hold is released in teardown, so the two projects together hold at most two or three unpaid orders, within the limit of three; they are not chained (a teardown project cannot have the `api-setup` dependency).
+  Select the tests with `--project=chromium-desktop-stripe` (UI) or `--project=api-stripe`.
 - Reusable runners live in `bjj-platform-ci-templates`: `playwright-docker-tests.yml`
   (compose stack + shards) and `playwright-tests.yml` / `acceptance-gate.yml` (existing
   or Flux ephemeral AKS). The app repo pins those workflows by commit SHA; the SHA pins

@@ -18,6 +18,7 @@ devcontainer exec --workspace-folder . npm run test:smoke
 | User           | `vscode` (uid 1000, passwordless sudo), never root                     |
 | Browsers       | Pre-baked at `/ms-playwright`; nothing to download on first start      |
 | Features       | common-utils (zsh), github-cli, kubectl, docker-in-docker, claude-code |
+| Grok           | Installed on create into `~/.grok`; login kept on `bjjeire-tests-grok` |
 | `node_modules` | Named volume — the host tree holds darwin-arm64 binaries               |
 
 Using the CI image as the dev base is deliberate. Screenshot baselines are
@@ -64,6 +65,19 @@ tail -f /var/log/host-relay.log        # what got bound, what got skipped
 Remote environments (`APP_ENV=dev|staging`) need no relay — set `BASE_URL` /
 `API_URL` in `.env` and go.
 
+## Grok
+
+`postCreateCommand` installs the Grok CLI with the same installer the app
+container uses (`https://x.ai/cli/install.sh`). The binary is `~/.grok/bin/grok`,
+and that directory is on `PATH` for the zsh terminal. Sign in once:
+
+```sh
+grok login
+```
+
+The `bjjeire-tests-grok` volume keeps that login across rebuilds. A headless
+session can use `XAI_API_KEY` from the host environment instead.
+
 ## App source
 
 `~/Sources/bjjeire-java` on the host is bind-mounted read-write at
@@ -108,4 +122,11 @@ container. To start completely clean:
 
 ```sh
 docker volume rm bjjeire-tests-node-modules bjjeire-tests-npm-cache
+```
+
+Leave `bjjeire-tests-grok` in place if you want to keep the Grok login. Remove
+it only when you want to sign in again:
+
+```sh
+docker volume rm bjjeire-tests-grok
 ```

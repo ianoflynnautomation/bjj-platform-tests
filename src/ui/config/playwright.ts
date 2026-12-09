@@ -1,7 +1,7 @@
 import { devices, type PlaywrightTestOptions, type PlaywrightWorkerOptions, type Project } from '@playwright/test';
 import { env } from '@shared/config/env';
 import { readEnvFlag } from '@shared/config/process-env';
-import { COMMON_GREP_INVERT, DESKTOP_VIEWPORT } from '@shared/config/playwright';
+import { COMMON_GREP_INVERT, DESKTOP_VIEWPORT, STRIPE_PAID_TAG } from '@shared/config/playwright';
 
 export const STORAGE_STATE_PATH = 'playwright/.auth/ui-user.json';
 
@@ -16,6 +16,8 @@ const WIDE_TAGS_GREP = /@layout|@wide/;
 const MOBILE_TAGS_GREP = /@smoke|@mobile/;
 const MOBILE_TAG = /@mobile/;
 const THEME_TAG = /@theme/;
+
+export const STRIPE_PAID_UI_PROJECT = 'chromium-desktop-stripe';
 
 const WIDE_VIEWPORT = { width: 1728, height: 1117 };
 
@@ -70,7 +72,18 @@ function desktopProjects(ctx: AuthContext): Project[] {
     {
       name: 'chromium-desktop',
       testMatch: UI_TEST_MATCH,
+      grepInvert: excluding(MOBILE_TAG, STRIPE_PAID_TAG),
+      dependencies: ctx.dependencies,
+      use: desktopUse(ctx, CHROMIUM_DESKTOP_DEVICE),
+    },
+    {
+      // The API allows three unpaid orders per client address and every worker shares one, so the tests that start an
+      // order (`@stripe-paid`) run here, one at a time, and nowhere else.
+      name: STRIPE_PAID_UI_PROJECT,
+      testMatch: UI_TEST_MATCH,
+      grep: STRIPE_PAID_TAG,
       grepInvert: excluding(MOBILE_TAG),
+      workers: 1,
       dependencies: ctx.dependencies,
       use: desktopUse(ctx, CHROMIUM_DESKTOP_DEVICE),
     },

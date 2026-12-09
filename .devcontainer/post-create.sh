@@ -14,7 +14,7 @@ cd "${WORKSPACE}"
 # vscode while packages inside were written by root; npm ci then dies with
 # EACCES on unlink. Claim the whole tree, not just the mount point.
 echo "==> Claiming cache volumes"
-for dir in "${WORKSPACE}/node_modules" "${HOME}/.npm" "${HOME}/.claude"; do
+for dir in "${WORKSPACE}/node_modules" "${HOME}/.npm" "${HOME}/.claude" "${HOME}/.grok"; do
   [ -d "${dir}" ] || continue
   sudo chown -R "$(id -u):$(id -g)" "${dir}"
 done
@@ -62,6 +62,13 @@ if ! command -v kubelogin >/dev/null 2>&1; then
   rm -rf "${kubelogin_tmp}"
 fi
 
+# Native installer writes into the vscode home directory, on the grok volume.
+# The terminal is zsh; post-create's own shell is bash, so name zsh or the
+# installer edits ~/.bashrc and `grok` stays missing.
+echo "==> Installing Grok Build..."
+curl -fsSL https://x.ai/cli/install.sh | SHELL=/bin/zsh bash
+export PATH="${HOME}/.grok/bin:${PATH}"
+
 if [ ! -f "${WORKSPACE}/.env" ]; then
   echo "==> Seeding .env (local profile via the host relay)"
   cat > "${WORKSPACE}/.env" <<'EOF'
@@ -83,6 +90,7 @@ printf '  %-14s %s\n' "playwright" "$(npx playwright --version | awk '{print $2}
 printf '  %-14s %s\n' "browsers"   "$(ls /ms-playwright | tr '\n' ' ')"
 printf '  %-14s %s\n' "kubectl"    "$(kubectl version --client -o yaml 2>/dev/null | awk '/gitVersion/{if (!seen++) print $2}')"
 printf '  %-14s %s\n' "kubelogin"  "$(kubelogin --version 2>/dev/null | awk -F'[ /]' '/git hash/{print $3}')"
+printf '  %-14s %s\n' "grok"       "$(grok --version 2>/dev/null | head -1)"
 
 cat <<'EOF'
 
@@ -91,6 +99,10 @@ cat <<'EOF'
 
  The compose stack runs on your Mac. localhost in here is the relay, which
  forwards 8080/3000/5000/5003/4318 to the host.
+
+ Sign in once: grok login
+ The login is kept on the bjjeire-tests-grok volume. Headless runs can use
+ XAI_API_KEY from the host environment instead.
 
  Minikube is started in the bjjeire-deploy dev container. From that container:
 

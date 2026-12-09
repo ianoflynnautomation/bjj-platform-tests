@@ -1,14 +1,14 @@
 # Acceptance spec: Platform
 
 **App spec**: `bjjeire-java/specs/features/platform.md` (overlay: `bjjeire-java/specs/stc/platform/spec.md`; design record: `bjjeire-java/specs/006-retire-irish-directory/spec.md`)
-**Requirements**: `bjjeire/requirements` · platform epic (`#9001`–`#9016`, provisional: the epic and issues do not exist in GitLab yet; replace these ids when they do)
+**Requirements**: `bjjeire/requirements` · platform epic (`#9001`–`#9016`, and spec 007 slice 4 `#9110`, `#9111`, `#9113`, `#9130`, `#9050`, and spec 009 `#9180`–`#9188`. Provisional: the epic and issues do not exist in GitLab yet; replace these ids when they do)
 **Slice**: `tests/features/platform/` · `src/ui/pages/platform/` (planned)
 **Seeded**: none of its own. Uses the BJJ Éire competition, account and product seed; the directory seed is gone
 **Agent seed**: `tests/agents/seed.spec.ts`
 **Status**: planned · **Written**: 2026-12-03
 
 The Irish directory of gyms, events, other organisers' competitions and other stores is retired. Visitors see only
-BJJ Éire's own competitions and merch: the navigation offers Competitions, Shop and About; old directory links land on
+BJJ Éire's own competitions and merch: the navigation offers Competitions and Shop; old directory links land on
 a closure page at `/directory-closed`; the home address lands on the first live page. Competitors type their academy,
 with names already shown on confirmed sign-ups offered as suggestions. The app's tests own every flag combination,
 the 410 answers of the retired API routes, the switch list and the academy-key migration; this suite proves the
@@ -33,12 +33,26 @@ visitor's journeys through the real stack.
 | `#9013`          | App repo (T2 route, T4 picker); planned UI below                                       |
 | `#9014`          | App repo (T2). No scenario here                                                        |
 | `#9015`, `#9016` | Operator run-book (`bjjeire-java/docs/directory-archive.md`). No scenario here         |
+| `#9140`          | This suite: planned UI below (name in the header, contact in the footer)              |
+| `#9141`          | App repo (T4 branding). No separate scenario here                                      |
+| `#9142`          | App repo (T3 config parser, T2 startup, T4 error page). No scenario here               |
+| `#9163`          | This suite: planned UI below (`/about` and the unavailable page)                       |
+| `#9110`          | This suite: planned UI below (the organiser adds a location)                           |
+| `#9111`          | This suite: planned UI below (a visitor reads times in the location's zone)           |
+| `#9112`          | App repo (T2 `LocationIT`). No scenario here                                           |
+| `#9113`          | This suite: planned UI below (a competition hosted at a chosen location)              |
+| `#9130`          | This suite: planned API below (seeded records survive start-up and name a location)   |
+| `#9050`          | This suite: planned API below (a basket that spans two locations is refused)          |
+| `#9182`, `#9187` | This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009) |
+| `#9183`          | App repo's preview pipeline (`pr-env-validation`). No scenario here                    |
+| `#9186`          | This suite: planned UI below (the organisation is still BJJ Éire after the rename)    |
+| `#9180`, `#9181`, `#9184`, `#9185`, `#9188` | Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here |
 
 ## Scenarios (must match test titles)
 
 ### UI
 
-1. visitor should see Competitions, Shop and About in the navigation and no Gyms or Events (`@smoke`) · `#9001`
+1. visitor should see Competitions and Shop in the navigation and no Gyms, Events or About (`@smoke`) · `#9001`
 2. visitor should land on Competitions when opening the home page · `#9008`
 3. visitor should see only BJJ Éire competitions on Competitions, with no search · `#9003`, `#9006`
 4. visitor should still sign up for a BJJ Éire competition from Competitions · `#9003`
@@ -55,29 +69,37 @@ visitor's journeys through the real stack.
 ### API
 
 14. client should find only live pages in the site map and noindex on the closure page · `#9005`
+15. visitor should see the organisation's name in the header and its contact email in the footer · `#9140`
+16. visitor should leave `/about` the same way as an unknown address · `#9163`
+17. visitor should see that the site is unavailable when competitions and the shop are both off · `#9163`
+18. organiser should add a location and see it listed · `#9110`
+19. organiser should host a competition at a chosen location · `#9113`
+20. visitor should see a competition's sign-up times in its location's time zone · `#9111`
+21. client should find the seeded records present after start-up, each naming a location · `#9130`
+22. client should be refused a checkout that spans two locations · `#9050`
 
 ## Planned
 
 ### The site without the directory (`#9001`, `#9003`, `#9006`–`#9008`)
 
-#### visitor should see Competitions, Shop and About in the navigation and no Gyms or Events
+#### visitor should see Competitions and Shop in the navigation and no Gyms, Events or About
 
 - Covers: `#9001`
-- Oracle: the app spec `specs/features/platform.md` User Story 1 (no Gyms or Events entry). Not a calculation shared with the app.
+- Oracle: the app spec `specs/features/platform.md` User Story 1 (no Gyms, Events or About entry). Not a calculation shared with the app.
 - Steps:
   1. Given BJJ Éire competitions and merch are switched on
   2. When a visitor opens the home page
 - Expected results:
-  - Then the header offers Competitions, Shop and About, in that order
-  - And the header offers no Gyms and no Events link
-  - And the footer quick links offer no Gyms and no Events link
+  - Then the header offers Competitions and Shop, in that order
+  - And the header offers no Gyms, no Events and no About link
+  - And the footer quick links offer no Gyms, no Events and no About link
 
 Test design: UI · @acceptance @smoke @bjjeire-competitions-on @merch-on · no data · not mocked · default seed
 
 #### visitor should land on Competitions when opening the home page
 
 - Covers: `#9008`
-- Oracle: the app spec FR-004 (the first of Competitions, Shop, About that is on). Not a calculation shared with the app.
+- Oracle: the app spec `#9008` (the first of Competitions or Shop that is on). Not a calculation shared with the app.
 - Steps:
   1. Given BJJ Éire competitions are switched on
   2. When a visitor opens `/`
@@ -165,11 +187,11 @@ Test design: UI · @acceptance @bjjeire-competitions-on @merch-on · no data · 
 - Covers: `#9002`
 - Oracle: the app spec User Story 2 (the redirect replaces the history entry). Not a calculation shared with the app.
 - Steps:
-  1. When a visitor opens About
+  1. When a visitor opens Competitions
   2. And the visitor opens `/gyms`
   3. And the visitor goes back
 - Expected results:
-  - Then the address is `/about`
+  - Then the address is `/competitions`
 
 Test design: UI · @acceptance · no data · not mocked · default seed
 
@@ -190,13 +212,13 @@ Test design: UI · @acceptance @merch-on · no data · not mocked · default see
 #### client should find only live pages in the site map and noindex on the closure page
 
 - Covers: `#9005`
-- Oracle: the app spec User Story 2 (site map: `/`, `/competitions`, `/shop`, `/about`; `X-Robots-Tag: noindex` on the closure page and old addresses). Not a calculation shared with the app.
+- Oracle: the app spec User Story 2 (site map: `/`, `/competitions`, `/shop`; no `/about` and no `/unavailable`; `X-Robots-Tag: noindex` on the closure page and old addresses). Not a calculation shared with the app.
 - Steps:
   1. When a client requests the site map from the app
   2. And requests `/directory-closed` and `/gyms` from the app host
 - Expected results:
-  - Then the site map lists exactly the home page, Competitions, Shop and About
-  - And it lists no `/gyms`, `/events`, `/stores` or `/directory-closed` address
+  - Then the site map lists exactly the home page, Competitions and Shop
+  - And it lists no `/about`, `/unavailable`, `/gyms`, `/events`, `/stores` or `/directory-closed` address
   - And both responses carry `X-Robots-Tag: noindex`
 
 Test design: API (static files on the app host) · @acceptance · not mocked. Caddy sets the header, so it runs where the frontend image serves the app (docker, dev), not against the Vite dev server.
@@ -256,20 +278,163 @@ Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in · seeded
 
 Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in · a run-unique name · not mocked · default seed. Restore the account's academy afterwards.
 
+#### visitor should see the organisation's name in the header and its contact email in the footer
+
+- Covers: `#9140`
+- Oracle: the organisation name and contact email served in `/config.json` for this stack (the placeholder organisation until a new name is set). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. When a visitor opens the home page
+- Expected results:
+  - Then the header shows the organisation's name
+  - And, when no logo is set, the header shows that name and no logo image
+  - And the footer offers the organisation's contact email as a mailto link
+  - And the document title contains the organisation's name
+
+Test design: UI · @acceptance @bjjeire-competitions-on · no data · not mocked · default seed. Read the expected name and email from `/config.json`, do not hard-code them.
+
+#### visitor should leave `/about` the same way as an unknown address
+
+- Covers: `#9163`
+- Oracle: the app spec `#9163` (`/about` is an unknown address). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. When a visitor opens `/about`
+- Expected results:
+  - Then the address is `/competitions`
+  - And no About page is shown
+
+Test design: UI · @acceptance @bjjeire-competitions-on · no data · not mocked · default seed
+
+#### visitor should see that the site is unavailable when competitions and the shop are both off
+
+- Covers: `#9163`
+- Oracle: the app spec `#9163` (the unavailable page only says the site is unavailable). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions and merch are both switched off
+  2. When a visitor opens `/`
+- Expected results:
+  - Then the address is `/unavailable`
+  - And the page says the site is unavailable
+  - And it tells no organisation story
+  - And the header offers no About link
+
+Test design: UI · @acceptance · both feature flags off · no data · not mocked · a flag fixture with both off, not the default seed's flag set
+
+#### organiser should add a location and see it listed
+
+- Covers: `#9110`
+- Oracle: the app spec `#9110` (a location with a name, address, country, time zone and currency is listed). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And the organiser is signed in
+  3. When they open Locations and add a location with a name, street, postcode, city, country `ie`, time zone `Europe/Dublin` and currency `eur`
+- Expected results:
+  - Then the new location is listed
+  - And its country is stored as `IE` and its currency as `EUR`
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in · the seeded locations · not mocked · default seed
+
+#### organiser should host a competition at a chosen location
+
+- Covers: `#9113`
+- Oracle: the app spec `#9113` (the competition belongs to the chosen location and uses its currency). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And the organiser is signed in
+  3. And the seeded location New York Open exists (`America/New_York`, USD)
+  4. When they create a competition and choose New York Open as the hosting location
+- Expected results:
+  - Then the saved competition names that location
+  - And its currency is USD
+
+Test design: UI · @acceptance @bjjeire-competitions-on @local-sign-in · seeded locations · not mocked · default seed. Remove the competition afterwards.
+
+#### visitor should see a competition's sign-up times in its location's time zone
+
+- Covers: `#9111`
+- Oracle: the app spec `#9111` (a date that belongs to the location is shown in that zone and labelled with the zone id). The expected clock is that instant in `America/New_York`, worked out by the test. Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And a published competition is hosted at the seeded New York location
+  3. When a visitor opens that competition
+- Expected results:
+  - Then the registration window is shown in `America/New_York`
+  - And the window is labelled `America/New_York`
+  - And it is not labelled Irish time
+
+Test design: UI · @acceptance @bjjeire-competitions-on · a competition created at the seeded New York location · not mocked · default seed
+
+#### client should find the seeded records present after start-up, each naming a location
+
+- Covers: `#9130`
+- Oracle: the app spec `#9130` (the move keeps every seeded competition, sign-up, product and order, and each names a location). Not a calculation shared with the app.
+- Steps:
+  1. Given the API has started on the test seed
+  2. When a client reads the seeded competitions, the finished competition's sign-ups, the catalogue and the seeded orders
+- Expected results:
+  - Then each of those records is present
+  - And each competition, sign-up, product and order names a location
+  - And a second start has not duplicated the organisation or its bootstrap location
+
+Test design: API · @acceptance · seeded competitions, sign-ups, products, orders, organisation and locations · not mocked · default seed
+
+#### client should be refused a checkout that spans two locations
+
+- Covers: `#9050`
+- Oracle: the app spec `#9050` (a basket that names two locations is refused, and a published product still appears on the shop). Not a calculation shared with the app.
+- Steps:
+  1. Given merch is switched on
+  2. And two published products belong to two different locations
+  3. When a shopper opens the shop
+  4. And a client checks out a basket that contains both products
+- Expected results:
+  - Then the shop lists the published products
+  - And the checkout is refused because the products belong to different locations
+  - And no stock is held
+
+Test design: API · @acceptance @merch-on · two products at two seeded locations · not mocked · default seed. The shop listing is the visitor's check; the refusal is the API's.
+
+### Platform rename (`#9182`, `#9186`, `#9187`; design record `bjjeire-java/specs/009-bjj-platform-rename/spec.md`)
+
+The platform's infrastructure is renamed to `bjj-platform`: clusters, namespace, databases, charts and settings. The
+organisation stays BJJ Éire. `#9182` and `#9187` are proven by the existing smoke, competition and merch journeys,
+run against each environment after it moves. A move that loses a journey fails them. One scenario is added, for
+`#9186`.
+
+#### visitor should still see BJJ Éire as the organisation after the platform rename
+
+- Covers: `#9186`
+- Oracle: the BJJ Éire organisation values in the environment's gitops overlay (name "BJJ Éire", its public address
+  and contact email). Unlike `#9140`, which reads `/config.json`, this oracle is outside the app, so a rename that
+  wrongly rewrites the organisation's values is caught.
+- Steps:
+  1. Given an environment that has moved to its renamed cluster, namespace and database
+  2. When a visitor opens the home page
+- Expected results:
+  - Then the header shows "BJJ Éire"
+  - And the footer offers the overlay's contact email as a mailto link
+  - And the document title contains "BJJ Éire"
+  - And no visible text says "BJJ Platform"
+
+Test design: UI · @smoke @acceptance @competitions-on (the tag FR-013 renames `@bjjeire-competitions-on` to) · no data · not mocked · default seed. Read the expected values from the suite's environment profile, which mirrors the overlay, not from `/config.json`.
+
 ## Rejected
 
 - Every retired path (`/gyms`, `/events/:id`, `/stores`, deeper paths) redirects to the closure page · T4 · `#9002` · `bjjeire-react` route test for `/gyms/*`, `/events/*`, `/stores/*` · Why not T6: one journey per retired area already proves the redirect through the real stack; the route table is mechanics
 - Stale `/shop` query keeps non-directory params such as a campaign tag and drops `search` and `page` · T4 · `#9009` · Shop route test · Why not T6: query-string mechanics; the visitor journey follows one old search link
-- Nav and closure-page links per flag combination (competitions off, merch off, both off, `/` lands on About) · T4 · `#9001`, `#9008`, `#9010` · navigation and `/directory-closed` page tests · Why not T6: this stack has one flag set; every combination belongs to the app
+- Nav and closure-page links per flag combination (competitions off, merch off, both off, `/` lands on `/unavailable`) · T4 · `#9001`, `#9008`, `#9010`, `#9163` · navigation and `/directory-closed` page tests · Why not T6: this stack has one flag set; every combination belongs to the app
 - Retired API routes answer 410 `urn:bjjeire:directory-closed` on every method, with and without a token · T2 · `#9004` · `RetiredDirectoryIT` · Why not T6: no visitor sees it, and the app repo owns it
 - Switch list omits the six directory flags · T2 · `#9011` · `FeatureFlagIT` · Why not T6: API contract check, owned by the app
 - `GET /competition/academies?q=` limits to ten, names only, never a private-profile name, case and accent matching · T2 · `#9013` · academies suggestion IT · Why not T6: query rules; the UI scenario proves one suggestion
 - Directory gym id on a profile or organiser merge gets 400 `ACADEMY_GYM_RETIRED`; organiser typed target accepted · T1/T2 · `#9013`, `#9014` · account and organiser validators · Why not T6: invalid-value matrix
 - Team key ignores case, spacing and accents; migration of saved academies (including each medallist's academy on a finished leaderboard staying unchanged) · T2 · `#9012` · academy migration IT in bjjeire-java · Why not T6: the seed already stores the migrated academy shape, so no seeded journey can prove the migration; the competitions leaderboard scenarios cover how academies render
 - Closure page in the competition theme, and each theme's contrast · T4 · `#9010` · `/directory-closed` page test · Why not T6: one axe scenario covers dark and light
+- Closing a location that still has a competition to come, or a paid order not yet sent · T2 · `#9112` · `LocationIT` · Why not T6: the refusal is a data rule with seeded edge states; the locations page proves an owner can add a location
 
 ## Constraints
 
 - **Flags.** Amended by app spec 007 slice 1: the competitions module follows `Competitions` (`FEATURE_COMPETITIONS`) and Shop follows `Merch`. The directory flags (`Gyms`, `BjjEvents`, `Stores`, `GymsMap`, `EventsMap`) no longer exist. The wire key `Competitions` names the module, so the fixtures keep it and pin it off for shared chrome. Remove the directory-only keys from the flag fixtures in the coordinated pull request.
 - **Zod.** The published contract drops the directory paths, `academy.gymId` and `targetGymId`, and adds
-  `GET /api/v1/competition/academies`. Regenerate the schemas from the new contract.
+  `GET /api/v1/competition/academies`. Spec 007 slice 4 adds the organisation and location routes and requires
+  `locationId` on competition and product writes. Regenerate the schemas from the new contract.
