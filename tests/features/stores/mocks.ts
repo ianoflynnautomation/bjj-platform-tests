@@ -1,14 +1,7 @@
 import type { Page } from '@playwright/test';
-import { storesPageSchema } from '@api/features/stores/stores.schemas';
 import { problemDetailSchema } from '@api/support';
-import { PRODUCTS_ROUTE, STORES_ROUTE } from '@ui/pages/stores/stores.constants';
-import { mockJsonResponse, parseMockBody } from '@ui/mocks/json-response.mock';
-
-export { STORES_ROUTE };
-
-export async function mockStores(page: Page, body: unknown): Promise<void> {
-  await mockJsonResponse(page, STORES_ROUTE, parseMockBody(storesPageSchema, body, 'stores'));
-}
+import { PRODUCTS_ROUTE } from '@ui/pages/stores/stores.constants';
+import { parseMockBody } from '@ui/mocks/json-response.mock';
 
 const SERVER_PROBLEM = {
   type: 'urn:bjjeire:internal-error',

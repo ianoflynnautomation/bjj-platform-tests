@@ -33,13 +33,13 @@ const inTheFuture = (): string => new Date(Date.now() + DAYS_AHEAD * MS_PER_DAY)
 // acts, and even a regressed rule would meet an empty body (400) or an id that exists nowhere (404): never a seeded id,
 // never a body that would create a record. Raw requests, because a feature never imports another feature's client.
 const ORGANISER_ONLY_ROUTES = [
-  { route: 'a new gym', method: 'POST', path: API_ROUTES.gyms, data: {} },
-  { route: 'a store deletion', method: 'DELETE', path: resourcePath(API_ROUTES.stores, UNPUBLISHED_OBJECT_ID) },
-  { route: 'the organiser competition list', method: 'GET', path: `${API_ROUTES.bjjEireCompetitions}/admin` },
+  { route: 'a new location', method: 'POST', path: `${API_ROUTES.organisation}/admin/location`, data: {} },
+  { route: 'a new product', method: 'POST', path: `${API_ROUTES.products}/admin`, data: {} },
+  { route: 'the organiser competition list', method: 'GET', path: `${API_ROUTES.competition}/admin` },
   {
     route: "a competition's sign-up list",
     method: 'GET',
-    path: `${resourcePath(API_ROUTES.bjjEireCompetitions, UNPUBLISHED_OBJECT_ID)}/registration`,
+    path: `${resourcePath(API_ROUTES.competition, UNPUBLISHED_OBJECT_ID)}/registration`,
   },
 ] as const;
 
@@ -59,7 +59,7 @@ test.describe('Accounts API acceptance', { tag: ['@accounts', '@api', '@squash']
 
   test(
     'client should be refused an account save when the date of birth is in the future',
-    { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'], annotation: SQUASH },
+    { tag: ['@acceptance', '@competitions-on', '@local-sign-in'], annotation: SQUASH },
     async ({ request, account }) => {
       await test.step('Given the environment has BJJ Éire competitions switched on', givenSwitchedOn);
 
@@ -94,7 +94,7 @@ test.describe('Accounts API acceptance', { tag: ['@accounts', '@api', '@squash']
   for (const { route, method, path, ...rest } of ORGANISER_ONLY_ROUTES) {
     test(
       `client should be refused organiser-only routes with an account token when requesting ${route}`,
-      { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'], annotation: SQUASH },
+      { tag: ['@acceptance', '@competitions-on', '@local-sign-in'], annotation: SQUASH },
       async ({ request, account }) => {
         await test.step('Given the environment has BJJ Éire competitions switched on', givenSwitchedOn);
 
@@ -119,7 +119,7 @@ test.describe('Accounts API acceptance', { tag: ['@accounts', '@api', '@squash']
   for (const { route, method, path } of ACCOUNT_ROUTES) {
     test(
       `client should be refused the account routes without a token when requesting ${route}`,
-      { tag: ['@acceptance', '@bjjeire-competitions-on'], annotation: SQUASH },
+      { tag: ['@acceptance', '@competitions-on'], annotation: SQUASH },
       async ({ request, extraHTTPHeaders }) => {
         await test.step('Given the environment has BJJ Éire competitions switched on', () => {
           givenSwitchedOn();
@@ -142,7 +142,7 @@ test.describe('Accounts API acceptance', { tag: ['@accounts', '@api', '@squash']
 
     test(
       'account holder should keep one account when saving it twice and signing in again with the same email',
-      { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'], annotation: SQUASH },
+      { tag: ['@acceptance', '@competitions-on', '@local-sign-in'], annotation: SQUASH },
       async ({ request, account }) => {
         const secondName = `${account.displayName} second`;
 

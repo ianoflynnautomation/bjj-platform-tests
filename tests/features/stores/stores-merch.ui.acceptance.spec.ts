@@ -9,7 +9,6 @@ import {
   SEEDED_PRODUCT_HARP_RASHGUARD,
   SEEDED_PRODUCTS_BY_CATALOGUE_ORDER,
   SEEDED_RASHGUARD,
-  SEEDED_STORE_ARAN_FIGHT_GEAR,
 } from './seeded';
 import { squash } from '@squash/annotations';
 
@@ -19,7 +18,7 @@ test.describe('Stores UI acceptance: merch', { tag: ['@stores', '@ui', '@desktop
   const givenSwitchedOn = merchSwitchedOnGiven();
 
   test(
-    'visitor should see BJJ Éire merch above the store directory when opening Shop',
+    'visitor should see BJJ Éire merch when opening Shop',
     {
       tag: ['@acceptance'],
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
@@ -33,8 +32,8 @@ test.describe('Stores UI acceptance: merch', { tag: ['@stores', '@ui', '@desktop
         await storesPage.goTo();
       });
 
-      await test.step('Then a "BJJ Éire merch" section is shown above the directory search', async () => {
-        await storesPage.expectMerchSectionAboveSearch();
+      await test.step('Then a "BJJ Éire merch" section is shown', async () => {
+        await storesPage.expectMerchSection();
       });
 
       await test.step('And it lists the seeded rashguard, shorts and t-shirt, in that order', async () => {
@@ -50,10 +49,6 @@ test.describe('Stores UI acceptance: merch', { tag: ['@stores', '@ui', '@desktop
 
       await test.step(`And the seeded rashguard's card has no "Out of stock" mark`, async () => {
         await storesPage.expectMerchCardNotOutOfStock(SEEDED_RASHGUARD.name);
-      });
-
-      await test.step('And the store directory still lists stores below', async () => {
-        await storesPage.expectStoreDirectoryBelowMerch();
       });
     },
   );
@@ -104,39 +99,6 @@ test.describe('Stores UI acceptance: merch', { tag: ['@stores', '@ui', '@desktop
 
       await test.step("And the product page's first photo is the photo its card showed on Shop", async () => {
         await productPage.expectFirstPhotoSrc(cardPhotoSrc);
-      });
-    },
-  );
-
-  test(
-    'visitor should still see the store directory when the merch cannot be loaded',
-    {
-      tag: ['@acceptance'],
-      annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
-    },
-    async ({ storesPage, mockProductsServerError }) => {
-      await test.step('Given the merch shop is switched on', () => {
-        givenSwitchedOn();
-      });
-
-      await test.step('And the merch catalogue answers with a server error', async () => {
-        await mockProductsServerError();
-      });
-
-      await test.step('When a visitor opens Shop', async () => {
-        await storesPage.goToAfterCatalogueAnswers(500);
-      });
-
-      await test.step('Then there is no "BJJ Éire merch" section', async () => {
-        await storesPage.expectNoMerchSection();
-      });
-
-      await test.step('And no error message is shown', async () => {
-        await storesPage.expectNoErrorAlert();
-      });
-
-      await test.step("And a seeded store's card is listed", async () => {
-        await storesPage.expectCardListed(SEEDED_STORE_ARAN_FIGHT_GEAR.name);
       });
     },
   );

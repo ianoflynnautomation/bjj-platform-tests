@@ -18,7 +18,7 @@ Only the constitution is kept, adopted in place:
 | `../specs/templates/`    | Templates to copy (feature spec, exploration and mutation) |
 | `../specs/`              | Living acceptance specs                                    |
 
-Spec Kit runs in `bjjeire-java` (Claude integration). This suite does not copy
+Spec Kit runs in `bjj-platform` (Claude integration). This suite does not copy
 those AC-IDs. Requirements and epics live in GitLab (`bjjeire/requirements`);
 `playwright-test-planner` records `Covers:` as the requirement issue.
 `npm run spec:check` keeps the scenario titles and the tests in step. Product

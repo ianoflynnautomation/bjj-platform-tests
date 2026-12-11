@@ -24,11 +24,6 @@ export function expectRelativeOrder<T, V>(
   expect(actualOrder).toEqual([...expectedInOrder]);
 }
 
-export function expectAllFromCounty(data: readonly Readonly<{ county: string }>[], county: string): void {
-  expect(data.length, `expected at least one item from county '${county}'`).toBeGreaterThan(0);
-  expect(data.filter(item => item.county !== county)).toEqual([]);
-}
-
 function pageParamOf(url: string | null | undefined): string | null {
   return url ? new URL(url, 'http://resolve.invalid').searchParams.get('page') : null;
 }

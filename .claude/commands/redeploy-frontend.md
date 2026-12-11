@@ -3,7 +3,7 @@ description: Rebuild the bjj-frontend image from the app repo working tree and r
 ---
 
 Redeploy the frontend to the local minikube cluster so tests run against current app
-code. Follows §7 of `~/Sources/bjjeire-deploy/bjj-eire/artifact/LOCAL_DEVELOPMENT.md` —
+code. Follows §7 of `~/Sources/bjjeire-deploy/bjj-platform/artifact/LOCAL_DEVELOPMENT.md` —
 read it if anything below fails; do not improvise around the image-loading pitfalls.
 
 Steps:
@@ -34,14 +34,14 @@ Steps:
 4. Roll and wait:
 
    ```sh
-   kubectl rollout restart deployment/bjj-frontend -n bjjeire-app
-   kubectl rollout status deployment/bjj-frontend -n bjjeire-app --timeout=5m
+   kubectl rollout restart deployment/bjj-frontend -n bjj-platform-app
+   kubectl rollout status deployment/bjj-frontend -n bjj-platform-app --timeout=5m
    ```
 
 5. The rollout kills the pod behind any existing port-forward. Check
    `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/` — if not 200,
    restart it in the background:
-   `kubectl port-forward -n bjjeire-app service/bjj-frontend 8080:80` (tell the user
+   `kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80` (tell the user
    their own port-forward terminal is now dead).
 6. Verify by **behavior**, not image ID (kubelet may report the old ID): run a quick
    spec that exercises the change, e.g.

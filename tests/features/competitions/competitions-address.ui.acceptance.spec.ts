@@ -20,10 +20,10 @@ test.describe(
     test(
       "visitor should open a featured BJJ Éire competition's page at its competitions address",
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@competitions-on'],
         annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
-      async ({ competitionsPage, bjjEireCompetitionPage }) => {
+      async ({ competitionsPage, competitionPage }) => {
         await test.step('When a visitor opens Competitions', async () => {
           await competitionsPage.goTo();
         });
@@ -33,13 +33,13 @@ test.describe(
         });
 
         await test.step('Then the address is the address of the Acceptance Open competition under Competitions', async () => {
-          await bjjEireCompetitionPage.expectAddress(ACCEPTANCE_OPEN_SLUG);
+          await competitionPage.expectAddress(ACCEPTANCE_OPEN_SLUG);
         });
 
         await test.step('And the page shows its details, fee, registration window in Irish time and divisions', async () => {
-          await bjjEireCompetitionPage.expectDetails(acceptanceOpen);
-          await bjjEireCompetitionPage.expectRegistrationWindowInIrishTime();
-          await bjjEireCompetitionPage.expectDivisions(ACCEPTANCE_OPEN_DIVISIONS);
+          await competitionPage.expectDetails(acceptanceOpen);
+          await competitionPage.expectRegistrationWindowInIrishTime();
+          await competitionPage.expectDivisions(ACCEPTANCE_OPEN_DIVISIONS);
         });
       },
     );
@@ -47,20 +47,20 @@ test.describe(
     test(
       'visitor should be told a competition was not found for an unknown competitions address',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@competitions-on'],
         annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
-      async ({ bjjEireCompetitionPage }) => {
+      async ({ competitionPage }) => {
         await test.step('When a visitor opens a competitions address no competition has', async () => {
-          await bjjEireCompetitionPage.goToUnknownAddress(UNKNOWN_SLUG);
+          await competitionPage.goToUnknownAddress(UNKNOWN_SLUG);
         });
 
         await test.step('Then the page says "Competition not found"', async () => {
-          await bjjEireCompetitionPage.expectNotFound();
+          await competitionPage.expectNotFound();
         });
 
         await test.step('And its link leads back to Competitions', async () => {
-          await bjjEireCompetitionPage.expectBackLinkToList();
+          await competitionPage.expectBackLinkToList();
         });
       },
     );
@@ -68,7 +68,7 @@ test.describe(
     test(
       'visitor should keep their theme when opening a BJJ Éire competition',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@competitions-on'],
         annotation: squash({ weight: 'low', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ competitionsPage, headerSection }) => {
@@ -95,7 +95,7 @@ test.describe(
       test(
         `visitor should land on the default page when opening a retired address "${address}"`,
         {
-          tag: ['@acceptance', '@bjjeire-competitions-on'],
+          tag: ['@acceptance', '@competitions-on'],
           annotation: squash({
             weight: 'medium',
             status: 'work in progress',
@@ -103,13 +103,13 @@ test.describe(
             type: 'regression',
           }),
         },
-        async ({ bjjEireCompetitionPage }) => {
+        async ({ competitionPage }) => {
           await test.step(`When a visitor opens ${address}`, async () => {
-            await bjjEireCompetitionPage.goToRetiredAddress(address);
+            await competitionPage.goToRetiredAddress(address);
           });
 
-          await test.step('Then they land on the Events page', async () => {
-            await bjjEireCompetitionPage.expectDefaultPageShown();
+          await test.step('Then they land on Competitions', async () => {
+            await competitionPage.expectDefaultPageShown();
           });
         },
       );

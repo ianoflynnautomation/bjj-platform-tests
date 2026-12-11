@@ -1,7 +1,7 @@
 ---
 name: playwright-cli
 description: >
-  Drive the browser with `npx playwright cli` from the bjjeire-tests repo root:
+  Drive the browser with `npx playwright cli` from the bjj-platform-tests repo root:
   open, snapshot, attach, console, requests, and generate-locator. Use when
   healing or exploring with the CLI. Do not install a global `playwright-cli`.
   The planner and generator use the playwright-test MCP server instead. Where

@@ -5,8 +5,8 @@
 #   scripts/refresh-env.sh [dev|staging|prod]   # defaults to dev
 #
 # Env var overrides:
-#   TF_DIR     path to bjjeire-terraform-azurerm-aks (default: ~/Sources/bjjeire-terraform-azurerm-aks)
-#   TESTS_DIR  path to bjjeire-tests                  (default: this repo root)
+#   TF_DIR     path to bjj-platform-terraform-azurerm-aks (default: ~/Sources/bjjeire-terraform-azurerm-aks)
+#   TESTS_DIR  path to bjj-platform-tests             (default: this repo root)
 #
 # Behavior:
 #   1. Re-init terraform against environments/<profile>/backend.hcl (so this
@@ -65,14 +65,14 @@ tf_out() {
 }
 
 echo ">> reading outputs…"
-TENANT_ID=$(tf_out bjjeire_spa_msal_tenant_id)
-TESTS_CLIENT_ID=$(tf_out bjjeire_tests_client_id)
-TESTS_CLIENT_SECRET=$(tf_out bjjeire_tests_client_secret)
-API_AUDIENCE=$(tf_out bjjeire_api_audience)
-CF_CLIENT_ID=$(tf_out bjjeire_cloudflare_tests_service_token_client_id)
-CF_CLIENT_SECRET=$(tf_out bjjeire_cloudflare_tests_service_token_client_secret)
-PW_USER=$(tf_out bjjeire_pw_test_user_upn)
-PW_PASS=$(tf_out bjjeire_pw_test_user_password)
+TENANT_ID=$(tf_out bjj_platform_spa_msal_tenant_id)
+TESTS_CLIENT_ID=$(tf_out bjj_platform_tests_client_id)
+TESTS_CLIENT_SECRET=$(tf_out bjj_platform_tests_client_secret)
+API_AUDIENCE=$(tf_out bjj_platform_api_audience)
+CF_CLIENT_ID=$(tf_out bjj_platform_cloudflare_tests_service_token_client_id)
+CF_CLIENT_SECRET=$(tf_out bjj_platform_cloudflare_tests_service_token_client_secret)
+PW_USER=$(tf_out bjj_platform_pw_test_user_upn)
+PW_PASS=$(tf_out bjj_platform_pw_test_user_password)
 
 OUT="$TESTS_DIR/.env.$PROFILE.local"
 TMP="$(mktemp "${TMPDIR:-/tmp}/refresh-env.XXXXXX")"

@@ -1,7 +1,8 @@
 # AGENTS.md
 
-Playwright + TypeScript acceptance test suite for the BjjEire web application: gyms, events,
-competitions, and stores. Tests run against local (minikube),
+Playwright + TypeScript acceptance test suite for the BJJ Platform web application: competitions, the merch
+shop, accounts and the organiser's admin. The Irish directory (gyms, events, stores) and About are retired; their
+specs are kept in `specs/retired/`. Tests run against local (minikube),
 Docker, and remote (dev / staging) environments. This suite adds only T6 acceptance, the top of the pyramid in `bjjeire-java/docs/testing-strategy.md`. A rule at T0–T5 is a recommendation for the app repository (`~/Sources/bjjeire-java`, `/workspaces/bjjeire-java` in the dev container), not a test here. The pyramid rule is in the `suite-conventions` skill. Live AKS **dev** (origins, Cloudflare Access, when a Bearer is sent) is in the `suite-environments` skill.
 
 ## Stack
@@ -36,7 +37,7 @@ npm run squash:prune      # Preview (or --yes: delete) sync-created Squash cases
 ## Running the suite
 
 - Work in the dev container (`.devcontainer/`). Do not install tools on the Mac. The app under test runs outside it and is reached through a relay.
-- **Check the API rate limit before a full run.** A 429 on `/featureflag` silently redirects every feature route to `/about`.
+- **Check the API rate limit before a full run.** A 429 on `/featureflag` silently sends every route to `/unavailable` (both flags read as off).
 - Chromium desktop is the system of record. Other browsers, the light theme and mobile run `@smoke` only. The suite defaults to dark mode.
 - Projects, environments, CI, auth artefacts, Squash TM and tracing are in the `suite-environments` skill.
 
@@ -55,9 +56,9 @@ Two-tier taxonomy:
 - `@quarantine` marks known-flaky tests: excluded from every run via config
   `grepInvert` (`QUARANTINE_TAG` in `src/shared/config/playwright.ts`) but kept in
   the repo so they stay greppable. Fix or delete promptly — never let the list grow.
-- `@bjjeire-competitions-on` marks specs that need the environment's real `Competitions` flag on (`FEATURE_COMPETITIONS`); `BJJEIRE_COMPETITIONS_FLAG=on|off` (on for local and docker, off for dev and staging) excludes them via config unless it is `on`, see `suite-environments`.
+- `@competitions-on` marks specs that need the environment's real `Competitions` flag on (`FEATURE_COMPETITIONS`); `COMPETITIONS_FLAG=on|off` (on for local and docker, off for dev and staging) excludes them via config unless it is `on`, see `suite-environments`.
 - `@merch-on` marks specs that need the environment's real `Merch` flag (BJJ Éire merch shop) on; `MERCH_FLAG=on|off` (on for local and docker, off for dev and staging) excludes them via config unless it is `on`. In the browser `Merch` is pinned off; `merchTestConfig` (stores fixtures) pins it on.
-- `@competitions-or-merch-on` marks specs for the admin area, which exists while either `Competitions` or `Merch` is on; they are excluded via config only when `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG` are both off, and the Given step is `featureSwitchedOnGiven.any(...)`.
+- `@competitions-or-merch-on` marks specs for the admin area, which exists while either `Competitions` or `Merch` is on; they are excluded via config only when `COMPETITIONS_FLAG` and `MERCH_FLAG` are both off, and the Given step is `featureSwitchedOnGiven.any(...)`.
 - `@local-sign-in` marks specs that need the stack's local competitor sign-in (a token for any email); `LOCAL_SIGN_IN=on|off` (on for local and docker, off for dev and staging) excludes them via config, see `suite-environments`.
 
 ## Spec-driven development
@@ -87,7 +88,7 @@ The `spec-review` and `playwright-fix` agentic workflows are described in the `s
 
 One instruction file, one skill tree. Harness folders are links, not copies.
 
-- **Instructions.** This file is the single source of agent instructions, same pattern as `bjjeire-java`. `CLAUDE.md` is an `@AGENTS.md` import so Claude Code loads this file. Edit this file only.
+- **Instructions.** This file is the single source of agent instructions, same pattern as `bjj-platform`. `CLAUDE.md` is an `@AGENTS.md` import so Claude Code loads this file. Edit this file only.
 - **Skills.** Each skill is `.agents/skills/<name>/SKILL.md` (Agent Skills layout: optional `scripts/`, `references/`, `assets/` beside that file). That directory is the copy you edit. `.claude/skills` and `.grok/skills` are symlinks to it, because Claude Code reads `.claude/skills` and Grok also reads `.grok/skills`. Codex, Cursor, and Copilot read `.agents/skills`. Grok keeps one skill per name. Do not add a root `skills/` directory, and do not replace the symlinks with copies or with a Markdown pointer.
 - **Copilot.** `.github/skills` is a symlink to `../.agents/skills`, so Copilot reads the same skill tree. `spec-review` and `playwright-fix` read `.github/aw/instructions.md` after the constitution.
 - **Commands.** Slash commands live once in `.claude/commands/`. Claude Code and Grok both read that directory. Do not add `.grok/commands`.
@@ -138,7 +139,7 @@ repository. No agent adds `test.fixme`, `test.skip` or
 
 The detailed rules, with their reasons, are in the `suite-conventions` skill. Read it before writing or healing a test. The rules that matter most:
 
-- **Pyramid:** add a test only when a visitor or API client would notice the failure on the running app, and one journey proves it. `/cover-feature` reviews the spec first. Anything below T6 is recommended for `bjjeire-java` and is not generated here.
+- **Pyramid:** add a test only when a visitor or API client would notice the failure on the running app, and one journey proves it. `/cover-feature` reviews the spec first. Anything below T6 is recommended for `bjj-platform` and is not generated here.
 - **Files:** `<feature>.ui.acceptance.spec.ts`, `.api.`, `.snapshot.`, `.a11y.`. Titles are `<actor> should <outcome> [when <context>]`, with Given/When/Then in top-level `test.step` titles.
 - **Slices:** a feature is exactly `tests/features/<f>/`, `src/ui/pages/<f>/` and `src/api/features/<f>/`. Scaffold with `/add-feature`. A feature never imports another feature.
 - **Data:** assert real seeded data from `seeded.ts`. Environments hold full datasets, so never assert a fixture is on page 1 of an unfiltered list. Mock with `route.fulfill()` only for empty, error, multi-page and snapshot states, parsed with `parseMockBody`. Seeded data is shared; a test that updates or deletes creates its own record in a fixture and deletes it afterwards, so every test is isolated and parallel-safe.

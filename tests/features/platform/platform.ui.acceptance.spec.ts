@@ -7,18 +7,17 @@ import {
   SEEDED_OPEN_COMPETITION,
   SEEDED_PUBLISHED_PRODUCT_NAMES,
   SEEDED_OPEN_WHITE_BELT_MALE_DIVISIONS,
-  SEEDED_UPCOMING_BJJEIRE_COMPETITION_NAMES,
+  SEEDED_UPCOMING_COMPETITION_NAMES,
 } from './seeded';
 import { featureSwitchedOnGiven } from '@api/support';
 import {
-  ABOUT,
   COMPETITIONS,
   DIRECTORY_CLOSED,
   HOME_LANDING,
   OLD_DIRECTORY_LINKS,
   SHOP,
   PLATFORM_NAV_LINK_NAMES,
-  RETIRED_DIRECTORY_LINK_NAMES,
+  RETIRED_LINK_NAMES,
 } from '@ui/pages/platform/platform.constants';
 
 test.use(platformTestConfig);
@@ -28,8 +27,8 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions', 'Merch');
 
     test(
-      'visitor should see Competitions, Shop and About in the navigation and no Gyms or Events',
-      { tag: ['@smoke', '@acceptance', '@bjjeire-competitions-on', '@merch-on'] },
+      'visitor should see Competitions and Shop in the navigation and no Gyms, Events or About',
+      { tag: ['@smoke', '@acceptance', '@competitions-on', '@merch-on'] },
       async ({ platformPage }) => {
         await test.step('Given BJJ Éire competitions and merch are switched on', () => {
           givenSwitchedOn();
@@ -39,24 +38,24 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
           await platformPage.openHome();
         });
 
-        await test.step('Then the header offers Competitions, Shop and About, in that order', async () => {
+        await test.step('Then the header offers Competitions and Shop, in that order', async () => {
           await platformPage.expectHeaderLinks(PLATFORM_NAV_LINK_NAMES);
         });
 
-        await test.step('And the header offers no Gyms and no Events link', async () => {
-          await platformPage.expectHeaderWithoutLinks(RETIRED_DIRECTORY_LINK_NAMES);
+        await test.step('And the header offers no Gyms, no Events and no About link', async () => {
+          await platformPage.expectHeaderWithoutLinks(RETIRED_LINK_NAMES);
           await platformPage.expectHeaderWithoutDirectoryLinks();
         });
 
-        await test.step('And the footer quick links offer no Gyms and no Events link', async () => {
-          await platformPage.expectFooterWithoutLinks(RETIRED_DIRECTORY_LINK_NAMES);
+        await test.step('And the footer quick links offer no Gyms, no Events and no About link', async () => {
+          await platformPage.expectFooterWithoutLinks(RETIRED_LINK_NAMES);
         });
       },
     );
 
     test(
       'visitor should reach Competitions and Shop from the closure page',
-      { tag: ['@acceptance', '@bjjeire-competitions-on', '@merch-on'] },
+      { tag: ['@acceptance', '@competitions-on', '@merch-on'] },
       async ({ platformPage }) => {
         await test.step('Given BJJ Éire competitions and merch are switched on', () => {
           givenSwitchedOn();
@@ -92,7 +91,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
 
     test(
       'visitor should land on Competitions when opening the home page',
-      { tag: ['@acceptance', '@bjjeire-competitions-on'] },
+      { tag: ['@acceptance', '@competitions-on'] },
       async ({ platformPage }) => {
         await test.step('Given BJJ Éire competitions are switched on', () => {
           givenCompetitionsSwitchedOn();
@@ -114,7 +113,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
 
     test(
       'visitor should see only BJJ Éire competitions on Competitions, with no search',
-      { tag: ['@acceptance', '@bjjeire-competitions-on'] },
+      { tag: ['@acceptance', '@competitions-on'] },
       async ({ platformPage }) => {
         await test.step('Given BJJ Éire competitions are switched on', () => {
           givenCompetitionsSwitchedOn();
@@ -125,7 +124,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
         });
 
         await test.step('Then the seeded upcoming BJJ Éire competitions are listed, earliest first', async () => {
-          await platformPage.expectCompetitionNames(SEEDED_UPCOMING_BJJEIRE_COMPETITION_NAMES);
+          await platformPage.expectCompetitionNames(SEEDED_UPCOMING_COMPETITION_NAMES);
         });
 
         await test.step('And there is no search box', async () => {
@@ -143,7 +142,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
 
       test(
         'visitor should still sign up for a BJJ Éire competition from Competitions',
-        { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'] },
+        { tag: ['@acceptance', '@competitions-on', '@local-sign-in'] },
         async ({ account, platformPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenCompetitionsSwitchedOn();
@@ -178,7 +177,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
 
       test(
         'account holder should be offered academy names other competitors used, and save one',
-        { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'] },
+        { tag: ['@acceptance', '@competitions-on', '@local-sign-in'] },
         async ({ account, platformPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenCompetitionsSwitchedOn();
@@ -216,7 +215,7 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
 
       test(
         'account holder should save an academy name of their own that nobody has used',
-        { tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'] },
+        { tag: ['@acceptance', '@competitions-on', '@local-sign-in'] },
         async ({ account, platformPage }) => {
           const ownAcademyName = `Unused Academy ${faker.string.alphanumeric({ length: 12, casing: 'upper' })}`;
 
@@ -338,8 +337,8 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
       'visitor should return to the page before an old directory link when going back',
       { tag: ['@acceptance'] },
       async ({ platformPage }) => {
-        await test.step('When a visitor opens About', async () => {
-          await platformPage.openAbout();
+        await test.step('When a visitor opens Competitions', async () => {
+          await platformPage.openCompetitionsPage();
         });
 
         await test.step('And the visitor opens `/gyms`', async () => {
@@ -350,8 +349,8 @@ test.describe('Platform UI acceptance', { tag: ['@platform', '@ui', '@desktop'] 
           await platformPage.goBack();
         });
 
-        await test.step('Then the address is `/about`', async () => {
-          await platformPage.expectAddress(ABOUT.route);
+        await test.step('Then the address is `/competitions`', async () => {
+          await platformPage.expectAddress(COMPETITIONS.route);
         });
       },
     );

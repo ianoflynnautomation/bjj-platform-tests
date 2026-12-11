@@ -72,6 +72,7 @@ export const zSizeStockDto = z.object({
 
 export const zUpdateProductCommand = z.object({
     slug: z.string().min(3).max(60).regex(/^(?!(?:admin|photo)$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(80),
     kind: z.enum([
         'RASHGUARD',
@@ -112,6 +113,7 @@ export const zAdminProductDto = z.object({
     description: z.string().optional(),
     priceCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
     photos: z.array(z.string()).optional(),
     sizes: z.array(zAdminProductSizeDto).optional(),
     status: z.enum([
@@ -129,9 +131,22 @@ export const zStockCommand = z.object({
     version: z.number()
 });
 
-export const zAffiliation = z.object({
+export const zUpdateOrganisationCommand = z.object({
+    name: z.string().min(0).max(80),
+    logoUrl: z.string().min(0).max(500).optional(),
+    faviconUrl: z.string().min(0).max(500).optional(),
+    contactEmail: z.email().min(1),
+    version: z.number()
+});
+
+export const zOrganisationAdminDto = z.object({
+    slug: z.string().optional(),
     name: z.string().optional(),
-    website: z.string().optional()
+    logoUrl: z.string().optional(),
+    faviconUrl: z.string().optional(),
+    contactEmail: z.string().optional(),
+    paymentMode: z.enum(['CENTRAL', 'PER_LOCATION']).optional(),
+    version: z.number().optional()
 });
 
 export const zGeoCoordinates = z.object({
@@ -139,8 +154,55 @@ export const zGeoCoordinates = z.object({
     coordinates: z.array(z.number()).optional(),
     placeName: z.string().optional(),
     placeId: z.string().optional(),
-    longitude: z.number().readonly().optional(),
-    latitude: z.number().readonly().optional()
+    latitude: z.number().readonly().optional(),
+    longitude: z.number().readonly().optional()
+});
+
+export const zLocationAddressCommand = z.object({
+    street: z.string().min(0).max(120),
+    postcode: z.string().min(0).max(16),
+    city: z.string().min(0).max(80),
+    region: z.string().min(0).max(80).optional(),
+    country: z.string().min(1)
+});
+
+export const zUpdateLocationCommand = z.object({
+    name: z.string().min(0).max(80),
+    address: zLocationAddressCommand,
+    coordinates: zGeoCoordinates.optional(),
+    timeZone: z.string().min(1),
+    currency: z.string().min(1),
+    version: z.number()
+});
+
+export const zLocationAddress = z.object({
+    street: z.string().optional(),
+    postcode: z.string().optional(),
+    city: z.string().optional(),
+    region: z.string().optional(),
+    country: z.string().optional()
+});
+
+export const zLocationDto = z.object({
+    id: z.string().optional(),
+    name: z.string().optional(),
+    address: zLocationAddress.optional(),
+    coordinates: zGeoCoordinates.optional(),
+    timeZone: z.string().optional(),
+    currency: z.string().optional(),
+    state: z.enum(['OPEN', 'CLOSED']).optional(),
+    closedAt: z.iso.datetime({ offset: true }).optional(),
+    version: z.number().optional()
+});
+
+export const zShopSettingsCommand = z.object({
+    deliveryFeeCents: z.int().gte(0).lte(5000),
+    version: z.number()
+});
+
+export const zShopSettingsDto = z.object({
+    deliveryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    version: z.number().optional()
 });
 
 export const zLocation = z.object({
@@ -149,317 +211,9 @@ export const zLocation = z.object({
     coordinates: zGeoCoordinates.optional()
 });
 
-export const zSocialMedia = z.object({
-    instagram: z.string().optional(),
-    facebook: z.string().optional(),
-    x: z.string().optional(),
-    youTube: z.string().optional()
-});
-
-export const zTrialOffer = z.object({
-    isAvailable: z.boolean().optional(),
-    freeClasses: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    freeDays: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    notes: z.string().optional()
-});
-
-export const zGymDto = z.object({
-    id: z.string().optional(),
-    name: z.string().min(0).max(100),
-    description: z.string().min(0).max(200).optional(),
-    status: z.enum([
-        'None',
-        'Active',
-        'PendingApproval',
-        'TemporarilyClosed',
-        'PermanentlyClosed',
-        'OpeningSoon',
-        'Draft',
-        'Rejected'
-    ]),
-    county: z.enum([
-        'None',
-        'Carlow',
-        'Cavan',
-        'Clare',
-        'Cork',
-        'Donegal',
-        'Dublin',
-        'Galway',
-        'Kerry',
-        'Kildare',
-        'Kilkenny',
-        'Laois',
-        'Leitrim',
-        'Limerick',
-        'Longford',
-        'Louth',
-        'Mayo',
-        'Meath',
-        'Monaghan',
-        'Offaly',
-        'Roscommon',
-        'Sligo',
-        'Tipperary',
-        'Waterford',
-        'Westmeath',
-        'Wexford',
-        'Wicklow',
-        'Antrim',
-        'Armagh',
-        'Derry',
-        'Down',
-        'Fermanagh',
-        'Tyrone'
-    ]),
-    affiliation: zAffiliation.optional(),
-    trialOffer: zTrialOffer,
-    location: zLocation,
-    socialMedia: zSocialMedia,
-    offeredClasses: z.array(z.enum([
-        'Uncategorized',
-        'BJJGiAllLevels',
-        'BJJNoGiAllLevels',
-        'WomensOnly',
-        'Wrestling',
-        'MuayThai',
-        'Boxing',
-        'StrengthTraining',
-        'YogaOrPilates',
-        'KidsBJJ',
-        'BJJGiFundamentals',
-        'BJJGiAdvanced',
-        'BJJNoGiFundamentals',
-        'BJJNoGiAdvanced',
-        'CompetitionTraining',
-        'ProTraining',
-        'Other'
-    ])).optional(),
-    website: z.string().optional(),
-    timetableUrl: z.string().optional(),
-    imageUrl: z.string().optional(),
-    thumbnailUrl: z.string().optional(),
-    version: z.number().optional()
-});
-
-export const zUpdateGymCommand = z.object({
-    data: zGymDto
-});
-
-export const zUpdateGymResponse = z.object({
-    data: zGymDto.optional()
-});
-
-export const zAcademyChoice = z.object({
-    gymId: z.string().regex(/^[0-9a-fA-F]{24}$/).optional(),
-    name: z.string().min(0).max(80).optional()
-});
-
-export const zPostalAddress = z.object({
-    street: z.string().min(0).max(200).optional(),
-    postcode: z.string().min(0).max(20).optional(),
-    city: z.string().min(0).max(100).optional(),
-    region: z.string().min(0).max(100).optional(),
-    country: z.string().optional()
-});
-
-export const zSaveCompetitorCommand = z.object({
-    firstName: z.string().min(0).max(60),
-    middleName: z.string().min(0).max(60).optional(),
-    lastName: z.string().min(0).max(60),
-    nationality: z.string().optional(),
-    dateOfBirth: z.iso.date(),
-    gender: z.enum(['MALE', 'FEMALE']).optional(),
-    belt: z.enum([
-        'WHITE',
-        'BLUE',
-        'PURPLE',
-        'BROWN',
-        'BLACK'
-    ]).optional(),
-    academy: zAcademyChoice.optional(),
-    affiliation: z.string().min(0).max(80).optional(),
-    phone: z.string().min(0).max(30).regex(/^\+?[0-9][0-9 ()-]{5,28}$/).optional(),
-    address: zPostalAddress.optional()
-});
-
-export const zAcademy = z.object({
-    gymId: z.string().optional(),
-    name: z.string().optional()
-});
-
-export const zCompetitorDto = z.object({
-    email: z.string().optional(),
-    firstName: z.string().optional(),
-    middleName: z.string().optional(),
-    lastName: z.string().optional(),
-    nationality: z.string().optional(),
-    dateOfBirth: z.iso.date().optional(),
-    gender: z.enum(['MALE', 'FEMALE']).optional(),
-    belt: z.enum([
-        'WHITE',
-        'BLUE',
-        'PURPLE',
-        'BROWN',
-        'BLACK'
-    ]).optional(),
-    academy: zAcademy.optional(),
-    affiliation: z.string().optional(),
-    phone: z.string().optional(),
-    address: zPostalAddress.optional(),
-    profileComplete: z.boolean().optional(),
-    saved: z.boolean().optional()
-});
-
-export const zBjjEventSession = z.object({
-    date: z.iso.datetime({ offset: true }).optional(),
-    day: z.enum([
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-    ]).optional(),
-    startTime: z.string().optional(),
-    endTime: z.string().optional(),
-    title: z.string().optional(),
-    types: z.array(z.enum([
-        'OpenMat',
-        'Seminar',
-        'Camp',
-        'Other'
-    ])).optional()
-});
-
-export const zBjjEventSchedule = z.object({
-    kind: z.enum(['FixedDates', 'WeeklyRecurring']).optional(),
-    startDate: z.iso.datetime({ offset: true }).optional(),
-    endDate: z.iso.datetime({ offset: true }).optional(),
-    sessions: z.array(zBjjEventSession).optional()
-});
-
-export const zCalculatedCost = z.object({
-    label: z.string().optional(),
-    unit: z.enum([
-        'Free',
-        'Total',
-        'PerDay',
-        'PerSession'
-    ]).optional(),
-    amount: z.number().optional(),
-    total: z.number().optional(),
-    currency: z.string().optional(),
-    appliesToTypes: z.array(z.enum([
-        'OpenMat',
-        'Seminar',
-        'Camp',
-        'Other'
-    ])).optional()
-});
-
-export const zOrganizer = z.object({
-    name: z.string().optional(),
-    website: z.string().optional()
-});
-
-export const zPricingModel = z.object({
-    type: z.enum([
-        'Free',
-        'FlatRate',
-        'PerSession',
-        'PerDay'
-    ]).optional(),
-    label: z.string().optional(),
-    appliesToTypes: z.array(z.enum([
-        'OpenMat',
-        'Seminar',
-        'Camp',
-        'Other'
-    ])).optional(),
-    amount: z.number().optional(),
-    durationDays: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    currency: z.string().optional()
-});
-
-export const zBjjEventDto = z.object({
-    id: z.string().optional(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-    types: z.array(z.enum([
-        'OpenMat',
-        'Seminar',
-        'Camp',
-        'Other'
-    ])).optional(),
-    organiser: zOrganizer.optional(),
-    status: z.enum([
-        'Postponed',
-        'Upcoming',
-        'RegistrationOpen',
-        'RegistrationClosed',
-        'Ongoing',
-        'Completed',
-        'Canceled'
-    ]).optional(),
-    statusReason: z.string().optional(),
-    socialMedia: zSocialMedia.optional(),
-    county: z.enum([
-        'None',
-        'Carlow',
-        'Cavan',
-        'Clare',
-        'Cork',
-        'Donegal',
-        'Dublin',
-        'Galway',
-        'Kerry',
-        'Kildare',
-        'Kilkenny',
-        'Laois',
-        'Leitrim',
-        'Limerick',
-        'Longford',
-        'Louth',
-        'Mayo',
-        'Meath',
-        'Monaghan',
-        'Offaly',
-        'Roscommon',
-        'Sligo',
-        'Tipperary',
-        'Waterford',
-        'Westmeath',
-        'Wexford',
-        'Wicklow',
-        'Antrim',
-        'Armagh',
-        'Derry',
-        'Down',
-        'Fermanagh',
-        'Tyrone'
-    ]).optional(),
-    location: zLocation.optional(),
-    schedule: zBjjEventSchedule.optional(),
-    pricingOptions: z.array(zPricingModel).optional(),
-    eventUrl: z.string().optional(),
-    imageUrl: z.string().optional(),
-    isActive: z.boolean().optional(),
-    version: z.number().optional(),
-    calculatedCosts: z.array(zCalculatedCost).readonly().optional()
-});
-
-export const zUpdateBjjEventCommand = z.object({
-    data: zBjjEventDto
-});
-
-export const zUpdateBjjEventResponse = z.object({
-    data: zBjjEventDto.optional()
-});
-
-export const zUpdateBjjEireCompetitionCommand = z.object({
+export const zUpdateCompetitionCommand = z.object({
     slug: z.string().min(0).max(80).regex(/^(?!admin$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(120),
     description: z.string().min(0).max(4000).optional(),
     date: z.iso.date(),
@@ -472,7 +226,7 @@ export const zUpdateBjjEireCompetitionCommand = z.object({
     version: z.number()
 });
 
-export const zBjjEireCompetitionDto = z.object({
+export const zCompetitionDto = z.object({
     id: z.string().optional(),
     slug: z.string().optional(),
     name: z.string().optional(),
@@ -481,6 +235,8 @@ export const zBjjEireCompetitionDto = z.object({
     venue: zLocation.optional(),
     entryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
+    timeZone: z.string().optional(),
     registrationOpensAt: z.iso.datetime({ offset: true }).optional(),
     registrationClosesAt: z.iso.datetime({ offset: true }).optional(),
     competitorLimit: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
@@ -503,6 +259,8 @@ export const zBjjEireCompetitionDto = z.object({
 
 export const zAdminRegistrationDto = z.object({
     registrationId: z.string().optional(),
+    competitionId: z.string().optional(),
+    competitionName: z.string().optional(),
     displayName: z.string().optional(),
     email: z.string().optional(),
     phone: z.string().optional(),
@@ -539,7 +297,8 @@ export const zAdminRegistrationDto = z.object({
     ]).optional(),
     paymentUnconfirmed: z.boolean().optional(),
     profileMismatch: z.boolean().optional(),
-    createdAt: z.iso.datetime({ offset: true }).optional()
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    currency: z.string().optional()
 });
 
 export const zRecordResultCommand = z.object({
@@ -568,6 +327,74 @@ export const zAdminDivisionResultDto = z.object({
     competitors: z.array(zResultCompetitorDto).optional()
 });
 
+export const zAcademyChoice = z.object({
+    name: z.string().min(0).max(80).optional()
+});
+
+export const zPostalAddress = z.object({
+    street: z.string().min(0).max(200).optional(),
+    postcode: z.string().min(0).max(20).optional(),
+    city: z.string().min(0).max(100).optional(),
+    region: z.string().min(0).max(100).optional(),
+    country: z.string().optional()
+});
+
+export const zSaveCompetitorDetailsCommand = z.object({
+    middleName: z.string().min(0).max(60).optional(),
+    nationality: z.string().optional(),
+    dateOfBirth: z.iso.date(),
+    gender: z.enum(['MALE', 'FEMALE']).optional(),
+    belt: z.enum([
+        'WHITE',
+        'BLUE',
+        'PURPLE',
+        'BROWN',
+        'BLACK'
+    ]).optional(),
+    academy: zAcademyChoice.optional(),
+    affiliation: z.string().min(0).max(80).optional(),
+    phone: z.string().min(0).max(30).regex(/^\+?[0-9][0-9 ()-]{5,28}$/).optional(),
+    address: zPostalAddress.optional()
+});
+
+export const zSaveAccountCommand = z.object({
+    firstName: z.string().min(0).max(60),
+    lastName: z.string().min(0).max(60),
+    competitorDetails: zSaveCompetitorDetailsCommand.optional()
+});
+
+export const zAcademy = z.object({
+    name: z.string().optional()
+});
+
+export const zCompetitorDetailsDto = z.object({
+    middleName: z.string().optional(),
+    nationality: z.string().optional(),
+    dateOfBirth: z.iso.date().optional(),
+    gender: z.enum(['MALE', 'FEMALE']).optional(),
+    belt: z.enum([
+        'WHITE',
+        'BLUE',
+        'PURPLE',
+        'BROWN',
+        'BLACK'
+    ]).optional(),
+    academy: zAcademy.optional(),
+    affiliation: z.string().optional(),
+    phone: z.string().optional(),
+    address: zPostalAddress.optional()
+});
+
+export const zAccountDto = z.object({
+    email: z.string().optional(),
+    emailVerified: z.boolean().optional(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    competitorDetails: zCompetitorDetailsDto.optional(),
+    profileComplete: z.boolean().optional(),
+    saved: z.boolean().optional()
+});
+
 export const zCreateRegistrationCommand = z.object({
     competitionId: z.string().regex(/^[0-9a-fA-F]{24}$/),
     divisionId: z.string().regex(/^[0-9a-fA-F]{24}$/),
@@ -593,6 +420,7 @@ export const zCancellationDto = z.object({
 
 export const zCreateProductCommand = z.object({
     slug: z.string().min(3).max(60).regex(/^(?!(?:admin|photo)$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(80),
     kind: z.enum([
         'RASHGUARD',
@@ -608,24 +436,140 @@ export const zPhotoUploadResponse = z.object({
     sha256: z.string().optional()
 });
 
-export const zCreateGymCommand = z.object({
-    data: zGymDto
+export const zCreateLocationCommand = z.object({
+    name: z.string().min(0).max(80),
+    address: zLocationAddressCommand,
+    coordinates: zGeoCoordinates.optional(),
+    timeZone: z.string().min(1),
+    currency: z.string().min(1)
 });
 
-export const zCreateGymResponse = z.object({
-    data: zGymDto.optional()
+export const zCloseLocationCommand = z.object({
+    version: z.number()
 });
 
-export const zCreateBjjEventCommand = z.object({
-    data: zBjjEventDto
+export const zDeliveryAddressDto = z.object({
+    name: z.string().min(0).max(100),
+    line1: z.string().min(0).max(100),
+    line2: z.string().min(0).max(100).optional(),
+    town: z.string().min(0).max(60),
+    county: z.string().min(0).max(60),
+    postcode: z.string().min(0).max(10).optional(),
+    country: z.string().min(1).regex(/^[A-Za-z]{2}$/),
+    phone: z.string().min(0).max(30).optional()
 });
 
-export const zCreateBjjEventResponse = z.object({
-    data: zBjjEventDto.optional()
+export const zOrderLineCommand = z.object({
+    productId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
+    sizeId: z.enum([
+        'XS',
+        'S',
+        'M',
+        'L',
+        'XL',
+        'XXL'
+    ]),
+    quantity: z.int().gte(1).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    unitPriceCents: z.int().gte(0).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
 });
 
-export const zCreateBjjEireCompetitionCommand = z.object({
+export const zCreateOrderCommand = z.object({
+    lines: z.array(zOrderLineCommand).min(1).max(100),
+    email: z.email().min(0).max(254),
+    address: zDeliveryAddressDto,
+    deliveryCents: z.int().gte(0).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    acceptTerms: z.boolean()
+});
+
+export const zOrderCheckoutDto = z.object({
+    orderId: z.string().optional(),
+    orderNumber: z.string().optional(),
+    checkoutUrl: z.string().optional(),
+    holdExpiresAt: z.iso.datetime({ offset: true }).optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+export const zRefundCommand = z.object({
+    confirmDispatched: z.boolean().optional()
+});
+
+export const zAdminOrderRefundDto = z.object({
+    status: z.enum([
+        'PENDING',
+        'REFUNDED',
+        'FAILED'
+    ]).optional(),
+    amountCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    attempts: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    requestedAt: z.iso.datetime({ offset: true }).optional(),
+    completedAt: z.iso.datetime({ offset: true }).optional(),
+    failureReason: z.string().optional()
+});
+
+export const zOrderDispatchDto = z.object({
+    dispatchedAt: z.iso.datetime({ offset: true }).optional(),
+    trackingReference: z.string().optional()
+});
+
+export const zOrderLineDto = z.object({
+    productId: z.string().optional(),
+    productName: z.string().optional(),
+    kind: z.enum([
+        'RASHGUARD',
+        'SHORTS',
+        'T_SHIRT'
+    ]).optional(),
+    sizeId: z.enum([
+        'XS',
+        'S',
+        'M',
+        'L',
+        'XL',
+        'XXL'
+    ]).optional(),
+    quantity: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    unitPriceCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    lineCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    photo: z.string().optional()
+});
+
+export const zAdminOrderDto = z.object({
+    id: z.string().optional(),
+    number: z.string().optional(),
+    status: z.enum([
+        'AWAITING_PAYMENT',
+        'CONFIRMED',
+        'DISPATCHED',
+        'EXPIRED',
+        'REFUNDED'
+    ]).optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    paidAt: z.iso.datetime({ offset: true }).optional(),
+    lines: z.array(zOrderLineDto).optional(),
+    itemsCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    deliveryCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    email: z.string().optional(),
+    address: zDeliveryAddressDto.optional(),
+    paymentStatus: z.enum([
+        'PENDING',
+        'PAID',
+        'FAILED'
+    ]).optional(),
+    paymentUnconfirmed: z.boolean().optional(),
+    refund: zAdminOrderRefundDto.optional(),
+    dispatch: zOrderDispatchDto.optional(),
+    releasedAt: z.iso.datetime({ offset: true }).optional()
+});
+
+export const zDispatchCommand = z.object({
+    trackingReference: z.string().min(0).max(100).optional()
+});
+
+export const zCreateCompetitionCommand = z.object({
     slug: z.string().min(0).max(80).regex(/^(?!admin$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(120),
     description: z.string().min(0).max(4000).optional(),
     date: z.iso.date(),
@@ -640,8 +584,7 @@ export const zCreateBjjEireCompetitionCommand = z.object({
 export const zMergeTeamsCommand = z.object({
     kind: z.enum(['ACADEMY', 'AFFILIATION']),
     fromKeys: z.array(z.string().min(0).max(120)).min(0).max(50),
-    target: z.string().min(0).max(80),
-    targetGymId: z.string().regex(/^[0-9a-fA-F]{24}$/).optional()
+    target: z.string().min(0).max(80)
 });
 
 export const zTeamMergeDto = z.object({
@@ -683,20 +626,6 @@ export const zPaginationMetadata = z.object({
     previousPageUrl: z.string().nullish()
 });
 
-export const zStoreDto = z.object({
-    id: z.string().optional(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-    websiteUrl: z.string().optional(),
-    logoUrl: z.string().optional(),
-    isActive: z.boolean().optional()
-});
-
-export const zPagedResponseStoreDto = z.object({
-    data: z.array(zStoreDto).optional(),
-    pagination: zPaginationMetadata.optional()
-});
-
 export const zProductSummaryDto = z.object({
     id: z.string().optional(),
     slug: z.string().optional(),
@@ -708,6 +637,7 @@ export const zProductSummaryDto = z.object({
     ]).optional(),
     priceCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
     photo: z.string().optional(),
     soldOut: z.boolean().optional()
 });
@@ -742,6 +672,7 @@ export const zProductDto = z.object({
     description: z.string().optional(),
     priceCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
     photos: z.array(z.string()).optional(),
     sizes: z.array(zProductSizeDto).optional(),
     soldOut: z.boolean().optional()
@@ -752,55 +683,117 @@ export const zPagedResponseAdminProductDto = z.object({
     pagination: zPaginationMetadata.optional()
 });
 
-export const zPagedResponseGymDto = z.object({
-    data: z.array(zGymDto).optional(),
-    pagination: zPaginationMetadata.optional()
-});
-
-export const zCompetitionMedalsDto = z.object({
-    competitionId: z.string().optional(),
-    slug: z.string().optional(),
+export const zOrganisationPublicDto = z.object({
     name: z.string().optional(),
-    date: z.iso.date().optional(),
-    gold: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    silver: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    bronze: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
-});
-
-export const zCompetitorHistoryDto = z.object({
-    gold: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    silver: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    bronze: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    competitions: z.array(zCompetitionMedalsDto).optional()
-});
-
-export const zCompetitionDto = z.object({
-    id: z.string().optional(),
-    slug: z.string().optional(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-    organisation: z.string().optional(),
-    country: z.string().optional(),
-    websiteUrl: z.string().optional(),
-    registrationUrl: z.string().optional(),
     logoUrl: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    startDate: z.iso.datetime({ offset: true }).optional(),
-    endDate: z.iso.datetime({ offset: true }).optional(),
-    isActive: z.boolean().optional()
+    faviconUrl: z.string().optional(),
+    contactEmail: z.string().optional(),
+    currency: z.string().optional()
 });
 
-export const zPagedResponseCompetitionDto = z.object({
-    data: z.array(zCompetitionDto).optional(),
+export const zPagedResponseLocationDto = z.object({
+    data: z.array(zLocationDto).optional(),
     pagination: zPaginationMetadata.optional()
 });
 
-export const zPagedResponseBjjEventDto = z.object({
-    data: z.array(zBjjEventDto).optional(),
+export const zShopDeliveryDto = z.object({
+    deliveryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    countries: z.array(z.string()).optional()
+});
+
+export const zCheckoutStatusDto = z.object({
+    orderNumber: z.string().optional(),
+    paymentState: z.enum([
+        'AWAITING_PAYMENT',
+        'CONFIRMED',
+        'NOT_PAID'
+    ]).optional()
+});
+
+export const zPagedResponseAdminOrderDto = z.object({
+    data: z.array(zAdminOrderDto).optional(),
     pagination: zPaginationMetadata.optional()
 });
 
-export const zBjjEireCompetitionSummaryDto = z.object({
+export const zOrderAdminSummaryDto = z.object({
+    awaitingDispatch: z.number().optional(),
+    unsettledRefunds: z.number().optional()
+});
+
+export const zDashboardSizeDto = z.object({
+    sizeId: z.enum([
+        'XS',
+        'S',
+        'M',
+        'L',
+        'XL',
+        'XXL'
+    ]).optional(),
+    units: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    cents: z.number().optional()
+});
+
+export const zDashboardProductDto = z.object({
+    productId: z.string().optional(),
+    name: z.string().optional(),
+    kind: z.enum([
+        'RASHGUARD',
+        'SHORTS',
+        'T_SHIRT'
+    ]).optional(),
+    units: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    cents: z.number().optional(),
+    bySize: z.array(zDashboardSizeDto).optional()
+});
+
+export const zDashboardCurrencyDto = z.object({
+    currency: z.string().optional(),
+    orders: z.number().optional(),
+    takenCents: z.number().optional(),
+    refundedCents: z.number().optional(),
+    netCents: z.number().optional(),
+    byProduct: z.array(zDashboardProductDto).optional()
+});
+
+export const zDashboardStockDto = z.object({
+    productId: z.string().optional(),
+    name: z.string().optional(),
+    sizeId: z.enum([
+        'XS',
+        'S',
+        'M',
+        'L',
+        'XL',
+        'XXL'
+    ]).optional(),
+    available: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    low: z.boolean().optional(),
+    soldOut: z.boolean().optional()
+});
+
+export const zDashboardDto = z.object({
+    period: z.enum([
+        'TODAY',
+        'LAST_7_DAYS',
+        'LAST_30_DAYS',
+        'THIS_YEAR',
+        'CUSTOM'
+    ]).optional(),
+    from: z.iso.date().optional(),
+    to: z.iso.date().optional(),
+    orders: z.number().optional(),
+    takenCents: z.number().optional(),
+    refundedCents: z.number().optional(),
+    netCents: z.number().optional(),
+    currency: z.string().optional(),
+    lowStockLevel: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    byProduct: z.array(zDashboardProductDto).optional(),
+    stock: z.array(zDashboardStockDto).optional(),
+    byCurrency: z.array(zDashboardCurrencyDto).optional()
+});
+
+export const zCompetitionSummaryDto = z.object({
     id: z.string().optional(),
     slug: z.string().optional(),
     name: z.string().optional(),
@@ -808,6 +801,8 @@ export const zBjjEireCompetitionSummaryDto = z.object({
     venue: zLocation.optional(),
     entryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
+    timeZone: z.string().optional(),
     registrationOpensAt: z.iso.datetime({ offset: true }).optional(),
     registrationClosesAt: z.iso.datetime({ offset: true }).optional(),
     competitorLimit: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
@@ -827,8 +822,8 @@ export const zBjjEireCompetitionSummaryDto = z.object({
     divisionCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPagedResponseBjjEireCompetitionSummaryDto = z.object({
-    data: z.array(zBjjEireCompetitionSummaryDto).optional(),
+export const zPagedResponseCompetitionSummaryDto = z.object({
+    data: z.array(zCompetitionSummaryDto).optional(),
     pagination: zPaginationMetadata.optional()
 });
 
@@ -883,11 +878,258 @@ export const zDivisionCompetitorsDto = z.object({
     competitors: z.array(zListedCompetitorDto).optional()
 });
 
+export const zCompetitionAdminSummaryDto = z.object({
+    openForSignUp: z.number().optional(),
+    awaitingPayment: z.number().optional()
+});
+
+export const zAcademySuggestionDto = z.object({
+    name: z.string().optional()
+});
+
+export const zAccountOrderSummaryDto = z.object({
+    id: z.string().optional(),
+    number: z.string().optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    status: z.enum([
+        'AWAITING_PAYMENT',
+        'CONFIRMED',
+        'DISPATCHED',
+        'EXPIRED',
+        'REFUNDED'
+    ]).optional(),
+    lines: z.array(zOrderLineDto).optional(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    canResumePayment: z.boolean().optional()
+});
+
+export const zPagedResponseAccountOrderSummaryDto = z.object({
+    data: z.array(zAccountOrderSummaryDto).optional(),
+    pagination: zPaginationMetadata.optional()
+});
+
+export const zAccountOrderDto = z.object({
+    id: z.string().optional(),
+    number: z.string().optional(),
+    status: z.enum([
+        'AWAITING_PAYMENT',
+        'CONFIRMED',
+        'DISPATCHED',
+        'EXPIRED',
+        'REFUNDED'
+    ]).optional(),
+    lines: z.array(zOrderLineDto).optional(),
+    itemsCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    deliveryCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    email: z.string().optional(),
+    address: zDeliveryAddressDto.optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    holdExpiresAt: z.iso.datetime({ offset: true }).optional(),
+    paidAt: z.iso.datetime({ offset: true }).optional(),
+    dispatch: zOrderDispatchDto.optional(),
+    refundStatus: z.enum([
+        'PENDING',
+        'REFUNDED',
+        'FAILED'
+    ]).optional(),
+    canResumePayment: z.boolean().optional()
+});
+
+export const zExportedAccountDto = z.object({
+    email: z.string().optional(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    lastSignInAt: z.iso.datetime({ offset: true }).optional(),
+    inactivityWarnedAt: z.iso.datetime({ offset: true }).optional()
+});
+
+export const zExportedAddressDto = z.object({
+    name: z.string().optional(),
+    line1: z.string().optional(),
+    line2: z.string().optional(),
+    town: z.string().optional(),
+    county: z.string().optional(),
+    postcode: z.string().optional(),
+    country: z.string().optional(),
+    phone: z.string().optional()
+});
+
+export const zExportedDispatchDto = z.object({
+    dispatchedAt: z.iso.datetime({ offset: true }).optional(),
+    trackingReference: z.string().optional()
+});
+
+export const zExportedDivisionDto = z.object({
+    discipline: z.enum(['GI', 'NO_GI']).optional(),
+    gender: z.enum(['MALE', 'FEMALE']).optional(),
+    ageCategory: z.enum([
+        'ADULT',
+        'MASTER_1',
+        'MASTER_2',
+        'MASTER_3',
+        'MASTER_4',
+        'MASTER_5'
+    ]).optional(),
+    belt: z.enum([
+        'WHITE',
+        'BLUE',
+        'PURPLE',
+        'BROWN',
+        'BLACK'
+    ]).optional(),
+    weightClass: z.string().optional()
+});
+
+export const zExportedOrderLineDto = z.object({
+    productName: z.string().optional(),
+    kind: z.string().optional(),
+    size: z.string().optional(),
+    quantity: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    unitPriceCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+export const zExportedPaymentDto = z.object({
+    amountCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    status: z.string().optional(),
+    paidAt: z.iso.datetime({ offset: true }).optional()
+});
+
+export const zExportedRefundDto = z.object({
+    amountCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    status: z.string().optional(),
+    requestedAt: z.iso.datetime({ offset: true }).optional(),
+    completedAt: z.iso.datetime({ offset: true }).optional()
+});
+
+export const zExportedOrderDto = z.object({
+    id: z.string().optional(),
+    number: z.string().optional(),
+    status: z.string().optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    lines: z.array(zExportedOrderLineDto).optional(),
+    itemsCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    deliveryCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional(),
+    email: z.string().optional(),
+    address: zExportedAddressDto.optional(),
+    paidAt: z.iso.datetime({ offset: true }).optional(),
+    expiredAt: z.iso.datetime({ offset: true }).optional(),
+    dispatch: zExportedDispatchDto.optional(),
+    refund: zExportedRefundDto.optional(),
+    refundedAt: z.iso.datetime({ offset: true }).optional()
+});
+
+export const zExportedSignUpDto = z.object({
+    id: z.string().optional(),
+    competitionId: z.string().optional(),
+    competitionName: z.string().optional(),
+    competitionDate: z.iso.date().optional(),
+    division: zExportedDivisionDto.optional(),
+    status: z.string().optional(),
+    displayName: z.string().optional(),
+    academy: zAcademy.optional(),
+    affiliation: z.string().optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    acceptedPublicListingAt: z.iso.datetime({ offset: true }).optional(),
+    acceptedTermsAt: z.iso.datetime({ offset: true }).optional(),
+    cancelledAt: z.iso.datetime({ offset: true }).optional(),
+    cancelledBy: z.string().optional(),
+    payment: zExportedPaymentDto.optional(),
+    refund: zExportedRefundDto.optional(),
+    medal: z.enum([
+        'GOLD',
+        'SILVER',
+        'BRONZE'
+    ]).optional()
+});
+
+export const zAccountDataExportDto = z.object({
+    exportedAt: z.iso.datetime({ offset: true }).optional(),
+    account: zExportedAccountDto.optional(),
+    competitorDetails: zCompetitorDetailsDto.optional(),
+    competitionSignUps: z.array(zExportedSignUpDto).optional(),
+    orders: z.array(zExportedOrderDto).optional()
+});
+
+export const zCompetitionMedalsDto = z.object({
+    competitionId: z.string().optional(),
+    slug: z.string().optional(),
+    name: z.string().optional(),
+    date: z.iso.date().optional(),
+    gold: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    silver: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    bronze: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+export const zCompetitorHistoryDto = z.object({
+    gold: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    silver: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    bronze: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    competitions: z.array(zCompetitionMedalsDto).optional()
+});
+
+export const zAdminAccountOrderDto = z.object({
+    id: z.string().optional(),
+    number: z.string().optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    status: z.string().optional(),
+    totalCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    currency: z.string().optional()
+});
+
+export const zAdminAccountSignUpDto = z.object({
+    id: z.string().optional(),
+    competitionId: z.string().optional(),
+    competitionName: z.string().optional(),
+    competitionDate: z.iso.date().optional(),
+    status: z.string().optional()
+});
+
+export const zAdminAccountDto = z.object({
+    id: z.string().optional(),
+    email: z.string().optional(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    competitorDetails: zCompetitorDetailsDto.optional(),
+    createdAt: z.iso.datetime({ offset: true }).optional(),
+    lastSignInAt: z.iso.datetime({ offset: true }).optional(),
+    signUps: z.array(zAdminAccountSignUpDto).optional(),
+    orders: z.array(zAdminAccountOrderDto).optional()
+});
+
 export const zGeoCoordinatesWritable = z.object({
     type: z.string().optional(),
     coordinates: z.array(z.number()).optional(),
     placeName: z.string().optional(),
     placeId: z.string().optional()
+});
+
+export const zUpdateLocationCommandWritable = z.object({
+    name: z.string().min(0).max(80),
+    address: zLocationAddressCommand,
+    coordinates: zGeoCoordinatesWritable.optional(),
+    timeZone: z.string().min(1),
+    currency: z.string().min(1),
+    version: z.number()
+});
+
+export const zLocationDtoWritable = z.object({
+    id: z.string().optional(),
+    name: z.string().optional(),
+    address: zLocationAddress.optional(),
+    coordinates: zGeoCoordinatesWritable.optional(),
+    timeZone: z.string().optional(),
+    currency: z.string().optional(),
+    state: z.enum(['OPEN', 'CLOSED']).optional(),
+    closedAt: z.iso.datetime({ offset: true }).optional(),
+    version: z.number().optional()
 });
 
 export const zLocationWritable = z.object({
@@ -896,169 +1138,9 @@ export const zLocationWritable = z.object({
     coordinates: zGeoCoordinatesWritable.optional()
 });
 
-export const zGymDtoWritable = z.object({
-    id: z.string().optional(),
-    name: z.string().min(0).max(100),
-    description: z.string().min(0).max(200).optional(),
-    status: z.enum([
-        'None',
-        'Active',
-        'PendingApproval',
-        'TemporarilyClosed',
-        'PermanentlyClosed',
-        'OpeningSoon',
-        'Draft',
-        'Rejected'
-    ]),
-    county: z.enum([
-        'None',
-        'Carlow',
-        'Cavan',
-        'Clare',
-        'Cork',
-        'Donegal',
-        'Dublin',
-        'Galway',
-        'Kerry',
-        'Kildare',
-        'Kilkenny',
-        'Laois',
-        'Leitrim',
-        'Limerick',
-        'Longford',
-        'Louth',
-        'Mayo',
-        'Meath',
-        'Monaghan',
-        'Offaly',
-        'Roscommon',
-        'Sligo',
-        'Tipperary',
-        'Waterford',
-        'Westmeath',
-        'Wexford',
-        'Wicklow',
-        'Antrim',
-        'Armagh',
-        'Derry',
-        'Down',
-        'Fermanagh',
-        'Tyrone'
-    ]),
-    affiliation: zAffiliation.optional(),
-    trialOffer: zTrialOffer,
-    location: zLocationWritable,
-    socialMedia: zSocialMedia,
-    offeredClasses: z.array(z.enum([
-        'Uncategorized',
-        'BJJGiAllLevels',
-        'BJJNoGiAllLevels',
-        'WomensOnly',
-        'Wrestling',
-        'MuayThai',
-        'Boxing',
-        'StrengthTraining',
-        'YogaOrPilates',
-        'KidsBJJ',
-        'BJJGiFundamentals',
-        'BJJGiAdvanced',
-        'BJJNoGiFundamentals',
-        'BJJNoGiAdvanced',
-        'CompetitionTraining',
-        'ProTraining',
-        'Other'
-    ])).optional(),
-    website: z.string().optional(),
-    timetableUrl: z.string().optional(),
-    imageUrl: z.string().optional(),
-    thumbnailUrl: z.string().optional(),
-    version: z.number().optional()
-});
-
-export const zUpdateGymCommandWritable = z.object({
-    data: zGymDtoWritable
-});
-
-export const zUpdateGymResponseWritable = z.object({
-    data: zGymDtoWritable.optional()
-});
-
-export const zBjjEventDtoWritable = z.object({
-    id: z.string().optional(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-    types: z.array(z.enum([
-        'OpenMat',
-        'Seminar',
-        'Camp',
-        'Other'
-    ])).optional(),
-    organiser: zOrganizer.optional(),
-    status: z.enum([
-        'Postponed',
-        'Upcoming',
-        'RegistrationOpen',
-        'RegistrationClosed',
-        'Ongoing',
-        'Completed',
-        'Canceled'
-    ]).optional(),
-    statusReason: z.string().optional(),
-    socialMedia: zSocialMedia.optional(),
-    county: z.enum([
-        'None',
-        'Carlow',
-        'Cavan',
-        'Clare',
-        'Cork',
-        'Donegal',
-        'Dublin',
-        'Galway',
-        'Kerry',
-        'Kildare',
-        'Kilkenny',
-        'Laois',
-        'Leitrim',
-        'Limerick',
-        'Longford',
-        'Louth',
-        'Mayo',
-        'Meath',
-        'Monaghan',
-        'Offaly',
-        'Roscommon',
-        'Sligo',
-        'Tipperary',
-        'Waterford',
-        'Westmeath',
-        'Wexford',
-        'Wicklow',
-        'Antrim',
-        'Armagh',
-        'Derry',
-        'Down',
-        'Fermanagh',
-        'Tyrone'
-    ]).optional(),
-    location: zLocationWritable.optional(),
-    schedule: zBjjEventSchedule.optional(),
-    pricingOptions: z.array(zPricingModel).optional(),
-    eventUrl: z.string().optional(),
-    imageUrl: z.string().optional(),
-    isActive: z.boolean().optional(),
-    version: z.number().optional()
-});
-
-export const zUpdateBjjEventCommandWritable = z.object({
-    data: zBjjEventDtoWritable
-});
-
-export const zUpdateBjjEventResponseWritable = z.object({
-    data: zBjjEventDtoWritable.optional()
-});
-
-export const zUpdateBjjEireCompetitionCommandWritable = z.object({
+export const zUpdateCompetitionCommandWritable = z.object({
     slug: z.string().min(0).max(80).regex(/^(?!admin$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(120),
     description: z.string().min(0).max(4000).optional(),
     date: z.iso.date(),
@@ -1071,7 +1153,7 @@ export const zUpdateBjjEireCompetitionCommandWritable = z.object({
     version: z.number()
 });
 
-export const zBjjEireCompetitionDtoWritable = z.object({
+export const zCompetitionDtoWritable = z.object({
     id: z.string().optional(),
     slug: z.string().optional(),
     name: z.string().optional(),
@@ -1080,6 +1162,8 @@ export const zBjjEireCompetitionDtoWritable = z.object({
     venue: zLocationWritable.optional(),
     entryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
+    timeZone: z.string().optional(),
     registrationOpensAt: z.iso.datetime({ offset: true }).optional(),
     registrationClosesAt: z.iso.datetime({ offset: true }).optional(),
     competitorLimit: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
@@ -1100,24 +1184,17 @@ export const zBjjEireCompetitionDtoWritable = z.object({
     version: z.number().optional()
 });
 
-export const zCreateGymCommandWritable = z.object({
-    data: zGymDtoWritable
+export const zCreateLocationCommandWritable = z.object({
+    name: z.string().min(0).max(80),
+    address: zLocationAddressCommand,
+    coordinates: zGeoCoordinatesWritable.optional(),
+    timeZone: z.string().min(1),
+    currency: z.string().min(1)
 });
 
-export const zCreateGymResponseWritable = z.object({
-    data: zGymDtoWritable.optional()
-});
-
-export const zCreateBjjEventCommandWritable = z.object({
-    data: zBjjEventDtoWritable
-});
-
-export const zCreateBjjEventResponseWritable = z.object({
-    data: zBjjEventDtoWritable.optional()
-});
-
-export const zCreateBjjEireCompetitionCommandWritable = z.object({
+export const zCreateCompetitionCommandWritable = z.object({
     slug: z.string().min(0).max(80).regex(/^(?!admin$)[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locationId: z.string().min(1).regex(/^[0-9a-fA-F]{24}$/),
     name: z.string().min(0).max(120),
     description: z.string().min(0).max(4000).optional(),
     date: z.iso.date(),
@@ -1129,17 +1206,12 @@ export const zCreateBjjEireCompetitionCommandWritable = z.object({
     divisions: z.array(zDivisionDto).min(0).max(500).optional()
 });
 
-export const zPagedResponseGymDtoWritable = z.object({
-    data: z.array(zGymDtoWritable).optional(),
+export const zPagedResponseLocationDtoWritable = z.object({
+    data: z.array(zLocationDtoWritable).optional(),
     pagination: zPaginationMetadata.optional()
 });
 
-export const zPagedResponseBjjEventDtoWritable = z.object({
-    data: z.array(zBjjEventDtoWritable).optional(),
-    pagination: zPaginationMetadata.optional()
-});
-
-export const zBjjEireCompetitionSummaryDtoWritable = z.object({
+export const zCompetitionSummaryDtoWritable = z.object({
     id: z.string().optional(),
     slug: z.string().optional(),
     name: z.string().optional(),
@@ -1147,6 +1219,8 @@ export const zBjjEireCompetitionSummaryDtoWritable = z.object({
     venue: zLocationWritable.optional(),
     entryFeeCents: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     currency: z.string().optional(),
+    locationId: z.string().optional(),
+    timeZone: z.string().optional(),
     registrationOpensAt: z.iso.datetime({ offset: true }).optional(),
     registrationClosesAt: z.iso.datetime({ offset: true }).optional(),
     competitorLimit: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
@@ -1166,7 +1240,7 @@ export const zBjjEireCompetitionSummaryDtoWritable = z.object({
     divisionCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPagedResponseBjjEireCompetitionSummaryDtoWritable = z.object({
-    data: z.array(zBjjEireCompetitionSummaryDtoWritable).optional(),
+export const zPagedResponseCompetitionSummaryDtoWritable = z.object({
+    data: z.array(zCompetitionSummaryDtoWritable).optional(),
     pagination: zPaginationMetadata.optional()
 });

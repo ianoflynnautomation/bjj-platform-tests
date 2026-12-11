@@ -1,6 +1,6 @@
 # Exploration: Stores search, content, URL state and failure states
 
-- **Date**: 2026-10-31 · **Environment**: `APP_ENV=docker` / `http://localhost:3000` · **App ref**: local rebuild of the `bjjeire-java` working tree, 10 stores
+- **Date**: 2026-10-31 · **Environment**: `APP_ENV=docker` / `http://localhost:3000` · **App ref**: local rebuild of the `bjj-platform` working tree, 10 stores
 - **Charter**: Explore Stores search and cards, with hostile content and failing or slow responses, against the other list pages to discover wrong results and inconsistencies
 - **Budget**: over the 60-action default if each scripted step counts as one (about 75 steps) · about 10 min
 - **Effort**: design and execution 75% · bug investigation 15% · setup 10%

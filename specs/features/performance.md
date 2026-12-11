@@ -13,7 +13,7 @@
 
 1. visitor should see <Route> load within budget on <profile> · none (budgets below)
 
-One test per header route (Events, Gyms, Competitions, Stores, About) and per profile
+One test per header route (Competitions and Shop since the directory and About were retired) and per profile
 (desktop broadband; slow 4G phone at 150 ms RTT, 1.6 Mbit/s, 4x CPU), cold cache. The
 visitor should see the route load within budget:
 

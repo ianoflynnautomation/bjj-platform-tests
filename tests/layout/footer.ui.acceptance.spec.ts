@@ -14,8 +14,8 @@ test.describe('Footer UI acceptance', { tag: ['@layout', '@footer', '@ui', '@des
         annotation: squash({ weight: 'medium', status: 'approved', nature: 'functional', type: 'regression' }),
       },
       async ({ page, footerSection }) => {
-        await test.step('When a visitor opens the About page', async () => {
-          await gotoAppShell(page, '/about');
+        await test.step('When a visitor opens Competitions', async () => {
+          await gotoAppShell(page, '/competitions');
         });
 
         const quickLink = footerSection.quickLink(name);

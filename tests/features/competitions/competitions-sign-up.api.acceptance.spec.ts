@@ -11,17 +11,17 @@ import {
   featureSwitchedOnGiven,
 } from '@api/support';
 import {
-  getBjjEireCompetitionBySlug,
+  getCompetitionBySlug,
   requestEligibleDivisions,
   requestCheckoutResume,
   requestSignUp,
   requestSignUpBody,
   requestSignUpRaw,
-} from '@api/features/competitions/bjjeire-competitions.service';
-import { bjjEireCompetitionSchema } from '@api/features/competitions/bjjeire-competitions.schemas';
+} from '@api/features/competitions/competition.service';
+import { competitionSchema } from '@api/features/competitions/competition.schemas';
 import { squash } from '@squash/annotations';
 import { INVALID_OBJECT_ID_VALUES, UNPUBLISHED_OBJECT_ID } from '../common/testdata/invalid-values';
-import { SEEDED_BJJEIRE_CLOSED, SEEDED_BJJEIRE_OPENS_LATER } from './seeded';
+import { SEEDED_COMPETITION_CLOSED, SEEDED_COMPETITION_OPENS_LATER } from './seeded';
 
 // Scenarios that sign in a competitor through the stack's local sign-in (@local-sign-in). Every request is one the
 // API must refuse before it takes a place, because a sign-up on a seeded competition can never be given back.
@@ -59,8 +59,8 @@ async function expectProfileSaved(
 // reads the live state and fails before any request unless it is the expected one (a seed change or a clock past
 // 1 May 2035 would otherwise slip through). Second barrier: NO_DIVISION_PROFILE.
 const CLOSED_WINDOW_COMPETITIONS = [
-  { slug: SEEDED_BJJEIRE_OPENS_LATER.slug, state: SEEDED_BJJEIRE_OPENS_LATER.registrationState },
-  { slug: SEEDED_BJJEIRE_CLOSED.slug, state: SEEDED_BJJEIRE_CLOSED.registrationState },
+  { slug: SEEDED_COMPETITION_OPENS_LATER.slug, state: SEEDED_COMPETITION_OPENS_LATER.registrationState },
+  { slug: SEEDED_COMPETITION_CLOSED.slug, state: SEEDED_COMPETITION_CLOSED.registrationState },
 ] as const;
 
 // A consent is the JSON value true. `false`, null and a missing field fail validation; a string or a number is the wrong
@@ -124,7 +124,7 @@ type ConsentField = 'acceptPublicListing' | 'acceptTerms';
 
 test.describe(
   'BJJ Éire competitions sign-up API acceptance (switched on)',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@api', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@api', '@squash'] },
   () => {
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions');
 
@@ -144,7 +144,7 @@ test.describe(
           const competition =
             await test.step('Given the environment has BJJ Éire competitions switched on', async () => {
               givenSwitchedOn();
-              const read = await getBjjEireCompetitionBySlug(request, bjjEireCompetitionSchema, slug);
+              const read = await getCompetitionBySlug(request, competitionSchema, slug);
               // Stop before any sign-up when the seed has aged: an open window would take a real place.
               expect(
                 read.registrationState,
@@ -197,7 +197,7 @@ test.describe(
         async ({ request, competitor }) => {
           const closed = await test.step('Given the environment has BJJ Éire competitions switched on', async () => {
             givenSwitchedOn();
-            return getBjjEireCompetitionBySlug(request, bjjEireCompetitionSchema, SEEDED_BJJEIRE_CLOSED.slug);
+            return getCompetitionBySlug(request, competitionSchema, SEEDED_COMPETITION_CLOSED.slug);
           });
 
           await test.step('And a competitor has signed in with a new account that has competitor details', () =>

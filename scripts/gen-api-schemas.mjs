@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tsVersion = '6.0.3';
-const prefix = path.join(os.homedir(), '.cache', 'bjjeire-tests', `typescript-${tsVersion}`);
+const prefix = path.join(os.homedir(), '.cache', 'bjj-platform-tests', `typescript-${tsVersion}`);
 const tsRoot = path.join(prefix, 'node_modules', 'typescript');
 const tsPackage = path.join(tsRoot, 'package.json');
 

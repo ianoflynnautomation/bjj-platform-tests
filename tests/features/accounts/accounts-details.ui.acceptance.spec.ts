@@ -2,7 +2,6 @@
 // seed: tests/agents/seed.spec.ts
 import { test, accountsTestConfig } from './fixtures';
 import { waitUntilApiAcceptsSignIn } from './sign-in-again';
-import { SEEDED_DIRECTORY_GYM_NAME, SEEDED_DIRECTORY_GYM_PARTIAL_NAME } from './seeded';
 import { featureSwitchedOnGiven } from '@api/support';
 import { squash } from '@squash/annotations';
 
@@ -24,7 +23,7 @@ test.describe('Accounts Details UI acceptance', { tag: ['@accounts', '@ui', '@de
     test(
       'visitor should be asked only for a name when creating an account',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
         annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ account, accountsPage, accountSignInPage, accountDetailsPage }) => {
@@ -52,7 +51,7 @@ test.describe('Accounts Details UI acceptance', { tag: ['@accounts', '@ui', '@de
     test(
       'visitor should have their account saved with their name and be told competitor details come later when creating it',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
         annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ account, accountsPage, accountSignInPage, accountDetailsPage }) => {
@@ -93,7 +92,7 @@ test.describe('Accounts Details UI acceptance', { tag: ['@accounts', '@ui', '@de
     test(
       'account holder should see the details they changed, with an academy typed by hand, after signing back in',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
         annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ account, accountsPage, accountSignInPage, accountDetailsPage }) => {
@@ -140,58 +139,13 @@ test.describe('Accounts Details UI acceptance', { tag: ['@accounts', '@ui', '@de
       },
     );
 
-    test(
-      'account holder should be saved with a gym from the directory as their academy',
-      {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
-        annotation: squash({
-          weight: 'medium',
-          status: 'work in progress',
-          nature: 'functional',
-          type: 'regression',
-        }),
-      },
-      async ({ account, accountsPage, accountSignInPage, accountDetailsPage }) => {
-        await test.step('Given BJJ Éire competitions are switched on', () => {
-          givenCompetitionsSwitchedOn();
-        });
-
-        await test.step('And an account holder signed in with a fresh account that has competitor details and no academy', async () => {
-          await accountSignInPage.startSignedIn(account.session);
-          await accountsPage.navigate();
-          await accountDetailsPage.waitUntilDetailsShown();
-        });
-
-        await test.step('When the account holder says their academy is in the gym directory', async () => {
-          await accountDetailsPage.chooseAcademyDirectory();
-        });
-
-        await test.step("And the account holder searches for part of a seeded gym's name and picks it", async () => {
-          await accountDetailsPage.searchAndPickGym(SEEDED_DIRECTORY_GYM_PARTIAL_NAME, SEEDED_DIRECTORY_GYM_NAME);
-        });
-
-        await test.step('And the account holder saves their details', async () => {
-          await accountDetailsPage.save();
-        });
-
-        // The saved gym is read back from the API: "Selected: ..." straight after picking is only the form's state.
-        await test.step('And the account holder reloads Details', async () => {
-          await accountDetailsPage.reload();
-        });
-
-        await test.step('Then the details show that gym as their academy', async () => {
-          await accountDetailsPage.expectDirectoryAcademy(SEEDED_DIRECTORY_GYM_NAME);
-        });
-      },
-    );
-
     test.describe('whose account also has an academy typed by hand', () => {
       test.use({ accountProfile: { ...ACCOUNT_WITH_DETAILS, academy: DELETED_ACADEMY } });
 
       test(
         'account holder should be able to create an account again with the same email after deleting their account',
         {
-          tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+          tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
           annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
         },
         async ({ playwright, account, accountsPage, accountSignInPage, accountDetailsPage }) => {
@@ -251,7 +205,7 @@ test.describe('Accounts Details UI acceptance', { tag: ['@accounts', '@ui', '@de
     test(
       'account holder should see no medals and no competitions entered before any results',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',

@@ -2,6 +2,8 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { escapeRegExp, goBackToPreviousPage, gotoAppShell } from '@ui/support';
 import {
   ABOUT,
+  UNAVAILABLE,
+  UNAVAILABLE_TEST_IDS,
   COMPETITIONS,
   DIRECTORY_CLOSED,
   DIRECTORY_CLOSED_TEST_IDS,
@@ -13,6 +15,7 @@ import {
   PLATFORM_PROFILE_TEST_IDS,
   SHOP,
   PLATFORM_SIGN_UP_TEST_IDS,
+  PLATFORM_NAME,
   PLATFORM_TEST_IDS,
 } from './platform.constants';
 import { expectNoError } from '../common/error.page';
@@ -23,6 +26,23 @@ export class PlatformPage {
 
   private get headerLinks(): Locator {
     return this.page.getByTestId(PLATFORM_TEST_IDS.desktopLinks).getByRole('link');
+  }
+
+  private get mobileMenuLinks(): Locator {
+    return this.page.getByTestId(PLATFORM_TEST_IDS.mobilePanel).getByTestId(PLATFORM_TEST_IDS.mobilePageLink);
+  }
+
+  /**
+   * The header's page links as the viewport shows them: the desktop links, or on a phone the menu's links once the
+   * menu is opened (the `@smoke` journeys run on the phone projects too).
+   */
+  private async visibleHeaderLinks(): Promise<Locator> {
+    const toggle = this.page.getByTestId(PLATFORM_TEST_IDS.mobileToggle);
+    await expect(this.headerLinks.first().or(toggle).first()).toBeVisible();
+    if (!(await toggle.isVisible())) return this.headerLinks;
+    if (!(await this.mobileMenuLinks.first().isVisible())) await toggle.click();
+    await expect(this.mobileMenuLinks.first()).toBeVisible();
+    return this.mobileMenuLinks;
   }
 
   private get footer(): Locator {
@@ -36,14 +56,14 @@ export class PlatformPage {
 
   /** The header's page links are exactly `names`, in order. */
   async expectHeaderLinks(names: readonly string[]): Promise<void> {
-    await expect(this.headerLinks).toHaveText([...names]);
+    await expect(await this.visibleHeaderLinks()).toHaveText([...names]);
   }
 
   /** The header offers no link named any of `names`. Waits for the header's links first, so an unrendered header fails. */
   async expectHeaderWithoutLinks(names: readonly string[]): Promise<void> {
-    await expect(this.headerLinks.first()).toBeVisible();
+    const links = await this.visibleHeaderLinks();
     for (const name of names) {
-      await expect(this.headerLinks.filter({ hasText: new RegExp(`^${name}$`) })).toHaveCount(0);
+      await expect(links.filter({ hasText: new RegExp(`^${name}$`) })).toHaveCount(0);
     }
   }
 
@@ -59,7 +79,7 @@ export class PlatformPage {
 
   /** The header links to no directory address. Waits for the header's links first. */
   async expectHeaderWithoutDirectoryLinks(): Promise<void> {
-    await expect(this.headerLinks.first()).toBeVisible();
+    await this.visibleHeaderLinks();
     await this.expectNoDirectoryLinksIn(this.page.getByTestId(PLATFORM_TEST_IDS.navigation));
   }
 
@@ -89,6 +109,19 @@ export class PlatformPage {
     await expect(this.main.getByRole('link').first()).toBeVisible();
     await expect(this.main.locator('a[href^="http"], a[href^="//"]'), 'links to another site').toHaveCount(0);
     await this.expectNoDirectoryLinksIn(this.main);
+  }
+
+  /** Opens Competitions and waits for its header only: no competition data or API flag is needed. */
+  async openCompetitionsPage(): Promise<void> {
+    await gotoAppShell(this.page, COMPETITIONS.route);
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.competitionsHeader)).toBeVisible();
+  }
+
+  /** The navigation offers no link named `name`. Waits for the logo link, which every page's header has. */
+  async expectNavigationWithoutLink(name: string): Promise<void> {
+    const navigation = this.page.getByTestId(PLATFORM_TEST_IDS.navigation);
+    await expect(navigation.getByTestId(PLATFORM_TEST_IDS.logoLink)).toBeVisible();
+    await expect(navigation.getByRole('link', { name, exact: true })).toHaveCount(0);
   }
 
   /** Opens Competitions and waits for the BJJ Éire competitions section, the page's only list. */
@@ -194,10 +227,55 @@ export class PlatformPage {
     await expect(this.page.getByTestId(DIRECTORY_CLOSED_TEST_IDS.page)).toBeVisible();
   }
 
-  /** Opens About and waits for its main heading. */
+  /** Opens About's old address, waiting only for the app shell: it is an unknown address now (`#9163`). */
   async openAbout(): Promise<void> {
     await gotoAppShell(this.page, ABOUT.route);
+  }
+
+  /** No About page: no main heading or tab title reads "About". */
+  async expectNoAboutPage(): Promise<void> {
     await expect(this.page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(this.page.getByRole('heading', { level: 1, name: ABOUT.heading, exact: true })).toHaveCount(0);
+    await expect(this.page).not.toHaveTitle(new RegExp(`^${ABOUT.heading}\\b`));
+  }
+
+  /** The unavailable page: its heading, its one line, and nothing else in the main area. */
+  async expectUnavailablePage(): Promise<void> {
+    const page = this.page.getByTestId(UNAVAILABLE_TEST_IDS.page);
+    await expect(page.getByTestId(UNAVAILABLE_TEST_IDS.heading)).toHaveText(UNAVAILABLE.heading);
+    await expect(page).toContainText(UNAVAILABLE.message);
+    await expect(this.page).toHaveTitle(UNAVAILABLE.title);
+  }
+
+  /** The main area tells no organisation story: just the heading and the one line, no further paragraphs or links. */
+  async expectNoOrganisationStory(): Promise<void> {
+    await expect(this.main.getByRole('paragraph')).toHaveCount(1);
+    await expect(this.main.getByRole('link')).toHaveCount(0);
+  }
+
+  /** Opens a competition's page by its address name and waits for its registration window. */
+  async openCompetitionPage(slug: string): Promise<void> {
+    await gotoAppShell(this.page, `${COMPETITIONS.route}/${slug}`);
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.registrationWindow)).toBeVisible();
+  }
+
+  /** The registration window reads `<opens> to <closes> (<zone label>)`. */
+  async expectRegistrationWindow(opens: string, closes: string, zoneLabel: string): Promise<void> {
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.registrationWindow)).toHaveText(
+      `${opens} ${PLATFORM_COMPETITION_COPY.windowSeparator} ${closes} (${zoneLabel})`,
+    );
+  }
+
+  /** The registration window does not say Irish time. */
+  async expectRegistrationWindowNotIrishTime(): Promise<void> {
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.registrationWindow)).not.toContainText(
+      PLATFORM_COMPETITION_COPY.irishTime,
+    );
+  }
+
+  /** The header's logo link shows only the name: no logo image. */
+  async expectHeaderWithoutLogoImage(): Promise<void> {
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.logoLink).locator('img')).toHaveCount(0);
   }
 
   /** The closure page links to Competitions and to Shop. */
@@ -259,6 +337,29 @@ export class PlatformPage {
   /** Steps back one history entry, waiting only for the document. */
   async goBack(): Promise<void> {
     await goBackToPreviousPage(this.page);
+  }
+
+  /** The header's logo link reads the organisation's name. */
+  async expectHeaderOrganisationName(name: string): Promise<void> {
+    await expect(this.page.getByTestId(PLATFORM_TEST_IDS.logoLink)).toHaveAccessibleName(name);
+  }
+
+  /** The footer offers `email` as a mailto link. */
+  async expectFooterContactEmail(email: string): Promise<void> {
+    const contact = this.footer.getByTestId(PLATFORM_TEST_IDS.footerContact);
+    await expect(contact).toHaveAttribute('href', `mailto:${email}`);
+    await expect(contact).toContainText(email);
+  }
+
+  /** The document title contains `text`. */
+  async expectTitleContains(text: string): Promise<void> {
+    await expect(this.page).toHaveTitle(new RegExp(escapeRegExp(text)));
+  }
+
+  /** No visible text on the page names the platform. Waits for the main area first, so an unrendered page fails. */
+  async expectNoVisiblePlatformName(): Promise<void> {
+    await expect(this.main).toBeVisible();
+    await expect(this.page.getByText(PLATFORM_NAME).filter({ visible: true })).toHaveCount(0);
   }
 
   async expectNoErrorPage(): Promise<void> {

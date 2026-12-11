@@ -1,0 +1,94 @@
+import type { APIRequestContext, APIResponse } from '@playwright/test';
+import { z } from 'zod';
+import { API_ROUTES, expectSchema, resourcePath } from '@api/support';
+
+// The organiser's competition routes (bearer = the local organiser token). The shapes are the fields a test reads.
+
+type Headers = Readonly<Record<string, string>>;
+
+const divisionSchema = z.looseObject({
+  discipline: z.string(),
+  gender: z.string(),
+  ageCategory: z.string(),
+  belt: z.string(),
+  weightClass: z.string(),
+});
+export type NewDivision = z.infer<typeof divisionSchema>;
+
+export type NewCompetition = Readonly<{
+  slug: string;
+  locationId: string;
+  name: string;
+  description: string;
+  date: string;
+  venue: Readonly<{ venue: string; address: string }>;
+  entryFeeCents: number;
+  registrationOpensAt: string;
+  registrationClosesAt: string;
+  divisions: readonly NewDivision[];
+}>;
+
+const adminCompetitionSchema = z.looseObject({
+  id: z.string(),
+  slug: z.string(),
+  locationId: z.string(),
+  currency: z.string(),
+  timeZone: z.string(),
+  status: z.string(),
+  version: z.number(),
+});
+export type AdminCompetition = z.infer<typeof adminCompetitionSchema>;
+
+async function expectOk(action: string, response: APIResponse): Promise<unknown> {
+  if (!response.ok()) throw new Error(`${action} → ${response.status()}\n${await response.text()}`);
+  return response.json();
+}
+
+/** `POST /competition`: a draft. */
+export async function createCompetition(
+  request: APIRequestContext,
+  headers: Headers,
+  competition: NewCompetition,
+): Promise<AdminCompetition> {
+  const response = await request.post(API_ROUTES.competition, { headers, data: competition });
+  return expectSchema(adminCompetitionSchema, await expectOk('POST competition', response));
+}
+
+/** `GET /competition/admin/{id}`: the organiser's view, drafts included. */
+export async function getAdminCompetition(
+  request: APIRequestContext,
+  headers: Headers,
+  id: string,
+): Promise<AdminCompetition> {
+  const response = await request.get(resourcePath(`${API_ROUTES.competition}/admin`, id), { headers });
+  return expectSchema(adminCompetitionSchema, await expectOk('GET admin competition', response));
+}
+
+/** `POST /competition/{id}/publish`. */
+export async function publishCompetition(request: APIRequestContext, headers: Headers, id: string): Promise<void> {
+  await expectOk(
+    'POST publish',
+    await request.post(`${resourcePath(API_ROUTES.competition, id)}/publish`, { headers }),
+  );
+}
+
+/** `POST /competition/{id}/cancel`: takes a test's competition off the site again (there is no delete). */
+export async function cancelCompetition(request: APIRequestContext, headers: Headers, id: string): Promise<void> {
+  await expectOk('POST cancel', await request.post(`${resourcePath(API_ROUTES.competition, id)}/cancel`, { headers }));
+}
+
+/** One row of the organiser's list: it carries no version. */
+const adminCompetitionSummarySchema = z.looseObject({ id: z.string(), slug: z.string(), locationId: z.string() });
+export type AdminCompetitionSummary = z.infer<typeof adminCompetitionSummarySchema>;
+
+/** `GET /competition/admin`: every competition the organiser has, one page of up to 100. */
+export async function listAdminCompetitions(
+  request: APIRequestContext,
+  headers: Headers,
+): Promise<readonly AdminCompetitionSummary[]> {
+  const response = await request.get(`${API_ROUTES.competition}/admin`, { headers, params: { pageSize: 100 } });
+  return expectSchema(
+    z.looseObject({ data: z.array(adminCompetitionSummarySchema) }),
+    await expectOk('GET admin competitions', response),
+  ).data;
+}

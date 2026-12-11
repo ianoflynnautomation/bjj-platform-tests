@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 import { HEADER_TEST_IDS } from '../sections/header.constants';
 import {
-  BJJEIRE_COMPETITION_TEST_IDS,
+  COMPETITION_TEST_IDS,
   COMPETITOR_PAGE_LOADED_TEST_IDS,
   COMPETITOR_PAGES,
   FEATURED_TEST_IDS,
@@ -49,11 +49,8 @@ export class CompetitionCopyPage {
   readCompetitionPage(): Promise<PageCopy[]> {
     return this.read(
       'Competition page',
-      this.page.getByTestId(BJJEIRE_COMPETITION_TEST_IDS.root),
-      this.anyOf([
-        BJJEIRE_COMPETITION_TEST_IDS.leaderboardEmpty,
-        BJJEIRE_COMPETITION_TEST_IDS.leaderboardAcademyRanking,
-      ]),
+      this.page.getByTestId(COMPETITION_TEST_IDS.root),
+      this.anyOf([COMPETITION_TEST_IDS.leaderboardEmpty, COMPETITION_TEST_IDS.leaderboardAcademyRanking]),
     );
   }
 

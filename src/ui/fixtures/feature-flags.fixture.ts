@@ -5,26 +5,19 @@ const TEST_FLAG_OVERRIDES_GLOBAL = '__BJJEIRE_TEST_FLAG_OVERRIDES__';
 // Flag names are the backend's wire contract (`/api/v1/featureflag`) and the
 // app's `FeatureFlagName` union; renaming them here would stop them matching.
 export type FeatureFlagOverrides = {
-  BjjEvents: boolean;
-  Gyms: boolean;
   Competitions: boolean;
-  Stores: boolean;
-  GymsMap?: boolean;
-  EventsMap?: boolean;
-  Merch?: boolean;
+  Merch: boolean;
 };
 
+/**
+ * Both features on: the only state in which the site has its navigation, Competitions and Shop. With both off every
+ * address lands on `/unavailable` (app spec 007, platform `#9140`); a spec that needs a flag off sets it in its own
+ * `featureFlagOverrides`. The browser pin does not switch the API: `@competitions-on` and `@merch-on` specs still need
+ * the environment's flags on. The directory's flags (`Gyms`, `BjjEvents`, `Stores`) are retired (app spec 006).
+ */
 export const ALL_FEATURES_ENABLED: FeatureFlagOverrides = {
-  BjjEvents: true,
-  Gyms: true,
-  // The wire name `Competitions` is the competitions module (spec 007). Pinned off so shared chrome
-  // (no featured section, no account entry) is the same on every environment. Competitions specs set it on.
-  // The SPA drops unknown keys, so a leftover `BjjEireCompetitions` key would not turn the module on.
-  Competitions: false,
-  Stores: true,
-  // Pinned off for the same reason: only merch specs turn it on (`merchTestConfig`), so Shop stays off
-  // on every environment, whatever the backend's `Merch` flag says.
-  Merch: false,
+  Competitions: true,
+  Merch: true,
 };
 
 export async function stubFeatureFlags(page: Page, flags: FeatureFlagOverrides = ALL_FEATURES_ENABLED): Promise<void> {

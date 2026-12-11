@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 export const SUPPORT_MODAL_COPY = {
-  title: 'Support BJJ Eire',
+  title: 'Support BJJ Éire',
 } as const;
 
 const TEST_IDS = {

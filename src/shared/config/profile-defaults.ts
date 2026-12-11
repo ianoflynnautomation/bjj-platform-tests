@@ -2,20 +2,29 @@ import type { Profile } from './profile';
 
 export type FlagState = 'on' | 'off';
 
+/**
+ * The organisation an environment serves, as its gitops overlay (dev, staging) or compose file (local, Docker) sets it
+ * (`BJJPLATFORM_ORGANISATION_NAME`, `BJJPLATFORM_ORGANISATION_CONTACTEMAIL`). Written out here, not read from the app's
+ * `/config.json`, so a platform rename that wrongly rewrites the organisation's values is caught (spec 009, `#9186`).
+ */
+export type Organisation = Readonly<{ name: string; contactEmail: string }>;
+
+const SERVED_ORGANISATION: Organisation = { name: 'BJJ Éire', contactEmail: 'info@bjjeire.com' };
+
 export type ProfileDefaults = Readonly<{
   baseUrl: string;
   apiUrl: string;
   /**
    * Whether the environment's API serves competitions (`FEATURE_COMPETITIONS`, flag
    * `Competitions`). `undefined` = unknown, so a run selects neither flag-dependent set until
-   * `BJJEIRE_COMPETITIONS_FLAG` says. Local and Docker: on, because the acceptance stacks run with the flag on (a
-   * stack started with the compose default, off, needs BJJEIRE_COMPETITIONS_FLAG=off). Dev and staging: the gitops
+   * `COMPETITIONS_FLAG` says. Local and Docker: on, because the acceptance stacks run with the flag on (a
+   * stack started with the compose default, off, needs COMPETITIONS_FLAG=off). Dev and staging: the gitops
    * values never set it, so the API default (off) applies.
    */
-  bjjEireCompetitions: FlagState | undefined;
+  competitions: FlagState | undefined;
   /**
    * Whether the API issues a competitor token to any email through its local sign-in route
-   * (`bjjeire.local-sign-in.enabled`, local profile only). On for local and Docker stacks, off for dev and staging.
+   * (`bjj-platform.local-sign-in.enabled`, local profile only). On for local and Docker stacks, off for dev and staging.
    */
   localSignIn: FlagState;
   /**
@@ -25,25 +34,43 @@ export type ProfileDefaults = Readonly<{
    * launches.
    */
   merch: FlagState | undefined;
+  /** The organisation the environment serves. */
+  organisation: Organisation;
 }>;
 
 export const PROFILE_DEFAULTS: Readonly<Record<Profile, ProfileDefaults>> = {
   local: {
     baseUrl: 'http://localhost:3000',
     apiUrl: 'http://localhost:5000',
-    bjjEireCompetitions: 'on',
+    competitions: 'on',
     localSignIn: 'on',
     merch: 'on',
+    organisation: SERVED_ORGANISATION,
   },
   docker: {
     baseUrl: 'http://localhost:3000',
     apiUrl: 'http://localhost:5003',
-    bjjEireCompetitions: 'on',
+    competitions: 'on',
     localSignIn: 'on',
     merch: 'on',
+    organisation: SERVED_ORGANISATION,
   },
-  dev: { baseUrl: '', apiUrl: '', bjjEireCompetitions: 'off', localSignIn: 'off', merch: 'off' },
-  staging: { baseUrl: '', apiUrl: '', bjjEireCompetitions: 'off', localSignIn: 'off', merch: 'off' },
+  dev: {
+    baseUrl: '',
+    apiUrl: '',
+    competitions: 'off',
+    localSignIn: 'off',
+    merch: 'off',
+    organisation: SERVED_ORGANISATION,
+  },
+  staging: {
+    baseUrl: '',
+    apiUrl: '',
+    competitions: 'off',
+    localSignIn: 'off',
+    merch: 'off',
+    organisation: SERVED_ORGANISATION,
+  },
 };
 
 const REMOTE_PROFILES: readonly Profile[] = ['dev', 'staging'];

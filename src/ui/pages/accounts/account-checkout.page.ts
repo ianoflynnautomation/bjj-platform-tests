@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 import {
   ACCOUNT_CHECKOUT_COPY as COPY,
+  ACCOUNT_CHECKOUT_DELIVERY as DELIVERY,
   ACCOUNT_CHECKOUT_ROUTE,
   ACCOUNT_CHECKOUT_TEST_IDS as CHECKOUT,
   ACCOUNT_PRODUCT_ROUTE,
@@ -34,6 +35,15 @@ export class AccountCheckoutPage {
 
   async goTo(): Promise<void> {
     await gotoRoute(this.page, ACCOUNT_CHECKOUT_ROUTE, this.checkout);
+  }
+
+  /** Types the delivery address, accepts the terms and presses pay: the page then leaves for Stripe's payment page. */
+  async payForDelivery(): Promise<void> {
+    await this.checkout.getByRole('textbox', { name: COPY.line1 }).fill(DELIVERY.line1);
+    await this.checkout.getByRole('textbox', { name: COPY.town }).fill(DELIVERY.town);
+    await this.checkout.getByRole('textbox', { name: COPY.county }).fill(DELIVERY.county);
+    await this.checkout.getByRole('checkbox', { name: COPY.terms }).check();
+    await this.checkout.getByTestId(CHECKOUT.submit).click();
   }
 
   async expectName(name: string): Promise<void> {

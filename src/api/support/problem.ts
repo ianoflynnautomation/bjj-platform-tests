@@ -2,7 +2,7 @@ import { expect, type APIResponse } from '@playwright/test';
 import { z } from 'zod';
 import { expectSchema } from './schemas';
 
-/** Problem `type` URIs (`bjjeire-java` `ProblemTypes`). Clients match on `type`, so specs assert it with the status. */
+/** Problem `type` URIs (`bjj-platform` `ProblemTypes`). Clients match on `type`, so specs assert it with the status. */
 export const ProblemType = {
   BadRequest: 'urn:bjjeire:bad-request',
   Unauthorized: 'urn:bjjeire:unauthorized',

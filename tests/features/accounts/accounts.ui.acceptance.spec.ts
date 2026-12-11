@@ -61,7 +61,7 @@ test.describe('Accounts UI acceptance', { tag: ['@accounts', '@ui', '@desktop', 
     test(
       'visitor should be offered to sign in or create an account when opening their account',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@competitions-on'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',
@@ -101,7 +101,7 @@ test.describe('Accounts sections UI acceptance', { tag: ['@accounts', '@ui', '@d
   test(
     'account holder should see Details, Sign-ups and Orders when both features are on',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@merch-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@merch-on', '@local-sign-in'],
       annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ namedAccount, accountsPage, accountSignInPage, accountDetailsPage }) => {

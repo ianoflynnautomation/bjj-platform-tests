@@ -2,7 +2,6 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import {
   ACCOUNT_ENTRY_PATTERN,
   ADMIN_NAV_LINK,
-  ALWAYS_NAV_LINK,
   HEADER_BUTTON_NAMES,
   HEADER_TEST_IDS,
   RETIRED_NAME_ENTRY_PATTERN,
@@ -12,6 +11,11 @@ import {
 
 export class HeaderSection {
   constructor(private readonly page: Page) {}
+
+  /** The page links in the desktop navigation; there is always at least one while a feature is on. */
+  private get pageLinks(): Locator {
+    return this.page.getByTestId(HEADER_TEST_IDS.desktopLinks).getByRole('link');
+  }
 
   private get navigation(): Locator {
     return this.page.getByTestId(HEADER_TEST_IDS.navigation);
@@ -46,17 +50,17 @@ export class HeaderSection {
 
   /**
    * Whether the shown navigation offers the Admin link, read once for a later assertion. Asserts nothing: it waits
-   * for the About link, which is always there, so an absent Admin link means the header has rendered without it, not
-   * that it has not rendered yet.
+   * for the first page link, so an absent Admin link means the header has rendered without it, not that it has not
+   * rendered yet.
    */
   async hasAdminLink(): Promise<boolean> {
-    await this.navigation.getByRole('link', { name: ALWAYS_NAV_LINK.name, exact: true }).waitFor();
+    await this.pageLinks.first().waitFor();
     return (await this.navigation.getByRole('link', { name: ADMIN_NAV_LINK.name, exact: true }).count()) > 0;
   }
 
-  /** The navigation shows no Admin link. Waits for the About link first, so a header that has not rendered cannot pass. */
+  /** The navigation shows no Admin link. Waits for a page link first, so a header that has not rendered cannot pass. */
   async expectNoAdminLink(): Promise<void> {
-    await expect(this.navigation.getByRole('link', { name: ALWAYS_NAV_LINK.name, exact: true })).toBeVisible();
+    await expect(this.pageLinks.first()).toBeVisible();
     await expect(this.navigation.getByRole('link', { name: ADMIN_NAV_LINK.name, exact: true })).toHaveCount(0);
   }
 

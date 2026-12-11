@@ -2,15 +2,11 @@
 // seed: tests/agents/seed.spec.ts
 import { test, expect } from '@api/fixtures';
 import {
-  bjjEireCompetitionSchema,
-  bjjEireDivisionCompetitorsSchema,
-  bjjEireLeaderboardSchema,
-} from '@api/features/competitions/bjjeire-competitions.schemas';
-import {
-  getBjjEireCompetitionBySlug,
-  getBjjEireCompetitors,
-  getBjjEireLeaderboard,
-} from '@api/features/competitions/bjjeire-competitions.service';
+  competitionSchema,
+  divisionCompetitorsSchema,
+  leaderboardSchema,
+} from '@api/features/competitions/competition.schemas';
+import { getCompetitionBySlug, getCompetitors, getLeaderboard } from '@api/features/competitions/competition.service';
 import { API_ROUTES, expectProblem, ProblemType, resourcePath, ValidationErrorCode } from '@api/support';
 import { INVALID_OBJECT_ID_VALUES, UNPUBLISHED_OBJECT_ID } from '../common/testdata/invalid-values';
 import {
@@ -41,7 +37,7 @@ const UNKNOWN_ADDRESS_NAMES = [
 
 test.describe(
   'BJJ Éire competition detail API acceptance',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@api', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@api', '@squash'] },
   () => {
     test(
       'client should receive a competition by its address name with its details and divisions',
@@ -52,7 +48,7 @@ test.describe(
       async ({ request }) => {
         const competition =
           await test.step('When a client requests the competition with the address name "acceptance-finished"', () =>
-            getBjjEireCompetitionBySlug(request, bjjEireCompetitionSchema, SEEDED_DETAILS.slug));
+            getCompetitionBySlug(request, competitionSchema, SEEDED_DETAILS.slug));
 
         await test.step('Then it is returned with its name, day, venue, fee, limit and places taken', () => {
           expect(competition).toMatchObject({
@@ -89,7 +85,7 @@ test.describe(
       async ({ request }) => {
         const divisions =
           await test.step('When a client requests the competitors of the competition "Acceptance Finished"', () =>
-            getBjjEireCompetitors(request, bjjEireDivisionCompetitorsSchema, SEEDED_DETAILS.id));
+            getCompetitors(request, divisionCompetitorsSchema, SEEDED_DETAILS.id));
 
         await test.step("Then the divisions are listed in the competition's order", () => {
           // Compared as returned, not sorted: the page lists the divisions in this order.
@@ -136,7 +132,7 @@ test.describe(
       async ({ request }) => {
         const divisions =
           await test.step('When a client requests the competitors of the competition "Acceptance Open"', () =>
-            getBjjEireCompetitors(request, bjjEireDivisionCompetitorsSchema, SEEDED_OPEN_COMPETITION_ID));
+            getCompetitors(request, divisionCompetitorsSchema, SEEDED_OPEN_COMPETITION_ID));
 
         await test.step("Then each of its five divisions is listed in the competition's order", () => {
           expect(divisions.map(division => division.divisionId)).toEqual([...SEEDED_OPEN_DIVISION_IDS]);
@@ -159,7 +155,7 @@ test.describe(
       async ({ request }) => {
         const leaderboard =
           await test.step('When a client requests the leaderboard of the competition "Acceptance Finished"', () =>
-            getBjjEireLeaderboard(request, bjjEireLeaderboardSchema, SEEDED_DETAILS.id));
+            getLeaderboard(request, leaderboardSchema, SEEDED_DETAILS.id));
 
         await test.step('Then the academies are ranked 1 to 4 with those points and medal counts', () => {
           expect(leaderboard.academyRanking).toStrictEqual([...SEEDED_FINISHED_LEADERBOARD.academyRanking]);
@@ -193,7 +189,7 @@ test.describe(
       async ({ request }) => {
         const leaderboard =
           await test.step('When a client requests the leaderboard of the competition "Acceptance Open"', () =>
-            getBjjEireLeaderboard(request, bjjEireLeaderboardSchema, SEEDED_OPEN_COMPETITION_ID));
+            getLeaderboard(request, leaderboardSchema, SEEDED_OPEN_COMPETITION_ID));
 
         await test.step('Then it has no podiums and no rankings', () => {
           expect(leaderboard.podiums).toStrictEqual([]);
@@ -223,7 +219,7 @@ test.describe(
         async ({ request }) => {
           const response =
             await test.step(`When a client requests the competition with an address name that is ${description}`, () =>
-              request.get(resourcePath(API_ROUTES.bjjEireCompetitions, value)));
+              request.get(resourcePath(API_ROUTES.competition, value)));
 
           await test.step('Then the answer is not found as a problem document', async () => {
             await expectProblem(response, 404, ProblemType.NotFound);
@@ -241,7 +237,7 @@ test.describe(
       async ({ request }) => {
         const response =
           await test.step('When a client requests the leaderboard of a competition that does not exist', () =>
-            request.get(`${resourcePath(API_ROUTES.bjjEireCompetitions, UNPUBLISHED_OBJECT_ID)}/leaderboard`));
+            request.get(`${resourcePath(API_ROUTES.competition, UNPUBLISHED_OBJECT_ID)}/leaderboard`));
 
         await test.step('Then the answer is not found as a problem document', async () => {
           await expectProblem(response, 404, ProblemType.NotFound);
@@ -264,7 +260,7 @@ test.describe(
         async ({ request }) => {
           const response =
             await test.step(`When a client requests the leaderboard of the competition at ${description}`, () =>
-              request.get(`${resourcePath(API_ROUTES.bjjEireCompetitions, value)}/leaderboard`));
+              request.get(`${resourcePath(API_ROUTES.competition, value)}/leaderboard`));
 
           await test.step('Then the answer is a bad request problem document that names the malformed id', async () => {
             const problem = await expectProblem(response, 400, ProblemType.Validation);

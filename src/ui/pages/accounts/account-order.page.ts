@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 import {
+  ACCOUNT_ORDER_BUYER_LABEL,
   ACCOUNT_ORDER_NOT_FOUND_COPY as NOT_FOUND_COPY,
   ACCOUNT_ORDER_RESUME_LABEL,
   ACCOUNT_ORDER_TEST_IDS as IDS,
@@ -120,6 +121,11 @@ export class AccountOrderPage {
 
   async expectNotInThisAccount(): Promise<void> {
     await expect(this.notFound).toContainText(NOT_FOUND_COPY.message);
+  }
+
+  /** The paid order names the email it was placed with as the one its receipt went to. */
+  async expectBuyer(email: string): Promise<void> {
+    await expect(this.root.getByText(`${ACCOUNT_ORDER_BUYER_LABEL}: ${email}`)).toBeVisible();
   }
 
   async expectNamesEmail(email: string): Promise<void> {

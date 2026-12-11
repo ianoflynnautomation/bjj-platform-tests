@@ -18,7 +18,7 @@ export type Theme = (typeof Theme)[keyof typeof Theme];
 
 /**
  * The theme toggle cycles light → dark → competition → light and is labelled
- * with the theme it switches to (`bjjeire-app` `uiContent.navigation.switchTo*`).
+ * with the theme it switches to (`src/bjjeire-app` `uiContent.navigation.switchTo*`).
  */
 export const THEME_SWITCH_LABELS = {
   [Theme.Light]: 'Switch to light mode',
@@ -32,16 +32,11 @@ export const SHOP_NAV_LINK = { name: 'Shop', path: '/shop' } as const;
 /** The organiser's Admin entry, shown in the navigation only while the organiser is signed in (`#8002`). */
 export const ADMIN_NAV_LINK = { name: 'Admin', path: '/admin' } as const;
 
-/** A navigation link that is shown whatever the flags or the session: the anchor for "the header has rendered". */
-export const ALWAYS_NAV_LINK = { name: 'About', path: '/about' } as const;
+/** Competitions in the navigation, shown while the `Competitions` flag is on. */
+export const COMPETITIONS_NAV_LINK = { name: 'Competitions', path: '/competitions' } as const;
 
-export const HEADER_NAV_LINKS = [
-  { name: 'Events', path: '/events' },
-  { name: 'Gyms', path: '/gyms' },
-  { name: 'Competitions', path: '/competitions' },
-  SHOP_NAV_LINK,
-  { name: 'About', path: '/about' },
-] as const;
+/** The navigation with both features on: Competitions and Shop, nothing else (the directory and About are retired). */
+export const HEADER_NAV_LINKS = [COMPETITIONS_NAV_LINK, SHOP_NAV_LINK] as const;
 
 /**
  * The retired name of BJJ Éire competitions (ADR-0015). No header entry may carry it, whatever the flags

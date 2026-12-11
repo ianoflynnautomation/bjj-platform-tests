@@ -17,7 +17,7 @@ test.describe('Accounts accessibility acceptance', { tag: ['@accounts', '@a11y',
     test(
       'account holder should find no accessibility violations on their details',
       {
-        tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',
@@ -67,7 +67,7 @@ test.describe(
         }),
       },
       async ({ page, shopperSession, accountSignInPage, accountOrdersPage }) => {
-        await test.step('Given an account holder signed in as `shopper@acceptance.bjjeire.test`', async () => {
+        await test.step('Given an account holder signed in as `shopper@acceptance.bjj-platform.test`', async () => {
           givenMerchSwitchedOn();
           await accountSignInPage.startSignedIn(shopperSession);
         });
@@ -96,7 +96,7 @@ test.describe(
         }),
       },
       async ({ page, shopperSession, accountSignInPage, accountOrderPage }) => {
-        await test.step('Given an account holder signed in as `shopper@acceptance.bjjeire.test`', async () => {
+        await test.step('Given an account holder signed in as `shopper@acceptance.bjj-platform.test`', async () => {
           givenMerchSwitchedOn();
           await accountSignInPage.startSignedIn(shopperSession);
         });

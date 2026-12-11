@@ -58,7 +58,7 @@ test.describe('Admin UI acceptance: on a phone', { tag: ['@admin', '@ui', '@mobi
   test(
     'organiser should see the admin overview and its tabs fit a phone screen',
     {
-      tag: ['@acceptance', '@local-sign-in', '@bjjeire-competitions-on', '@merch-on'],
+      tag: ['@acceptance', '@local-sign-in', '@competitions-on', '@merch-on'],
       annotation: squash({
         weight: 'medium',
         status: 'work in progress',

@@ -1,9 +1,3 @@
-export type StoreCard = Readonly<{
-  name: string;
-  description: string | null;
-  websiteUrl: string | null;
-}>;
-
 /** What the organiser's order list shows for one order: its status badge, refund and tracking notes, and whether it offers "Mark dispatched". */
 export type AdminOrderRow = Readonly<{
   status: string;

@@ -4,8 +4,8 @@ import { test, expect } from '@api/fixtures';
 import { getAppPage } from '@api/features/platform/platform.service';
 import { getSitemapPaths } from '@api/support';
 
-const LIVE_PAGES = ['/', '/competitions', '/shop', '/about'];
-const RETIRED_ADDRESS_PREFIXES = ['/gyms', '/events', '/stores', '/directory-closed'];
+const LIVE_PAGES = ['/', '/competitions', '/shop'];
+const UNLISTED_ADDRESS_PREFIXES = ['/about', '/unavailable', '/gyms', '/events', '/stores', '/directory-closed'];
 
 test.describe('Platform API acceptance', { tag: ['@platform', '@api'] }, () => {
   test(
@@ -18,13 +18,13 @@ test.describe('Platform API acceptance', { tag: ['@platform', '@api'] }, () => {
         await test.step('And requests `/directory-closed` and `/gyms` from the app host', () =>
           Promise.all([getAppPage(request, '/directory-closed'), getAppPage(request, '/gyms')]));
 
-      await test.step('Then the site map lists exactly the home page, Competitions, Shop and About', () => {
+      await test.step('Then the site map lists exactly the home page, Competitions and Shop', () => {
         expect([...paths].sort()).toEqual([...LIVE_PAGES].sort());
       });
 
-      await test.step('And it lists no `/gyms`, `/events`, `/stores` or `/directory-closed` address', () => {
+      await test.step('And it lists no `/about`, `/unavailable`, `/gyms`, `/events`, `/stores` or `/directory-closed` address', () => {
         const retired = paths.filter(path =>
-          RETIRED_ADDRESS_PREFIXES.some(prefix => path === prefix || path.startsWith(`${prefix}/`)),
+          UNLISTED_ADDRESS_PREFIXES.some(prefix => path === prefix || path.startsWith(`${prefix}/`)),
         );
         expect(retired).toEqual([]);
       });

@@ -95,18 +95,18 @@ printf '  %-14s %s\n' "grok"       "$(grok --version 2>/dev/null | head -1)"
 cat <<'EOF'
 
 ============================================================================
- BjjEire acceptance-test dev container is ready.
+ BJJ Platform acceptance-test dev container is ready.
 
  The compose stack runs on your Mac. localhost in here is the relay, which
  forwards 8080/3000/5000/5003/4318 to the host.
 
  Sign in once: grok login
- The login is kept on the bjjeire-tests-grok volume. Headless runs can use
+ The login is kept on the bjj-platform-tests-grok volume. Headless runs can use
  XAI_API_KEY from the host environment instead.
 
- Minikube is started in the bjjeire-deploy dev container. From that container:
+ Minikube is started in the bjj-platform-deploy dev container. From that container:
 
-   kubectl port-forward -n bjjeire-app service/bjj-frontend 8080:80
+   kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80
 
  Port 8080 is forwarded to the Mac, and this relay picks it up. kubectl and
  kubelogin are also on PATH here when this container has a kubeconfig.

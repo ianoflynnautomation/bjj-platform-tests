@@ -13,8 +13,8 @@ test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@deskt
       annotation: squash({ weight: 'medium', status: 'approved', nature: 'functional', type: 'regression' }),
     },
     async ({ page, headerSection }) => {
-      await test.step('When a visitor opens the About page', async () => {
-        await gotoAppShell(page, '/about');
+      await test.step('When a visitor opens Competitions', async () => {
+        await gotoAppShell(page, '/competitions');
       });
 
       await test.step('Then the site is in dark mode', async () => {
@@ -31,7 +31,7 @@ test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@deskt
     },
     async ({ page, headerSection }) => {
       await test.step('Given a visitor has switched to competition mode', async () => {
-        await gotoAppShell(page, '/about');
+        await gotoAppShell(page, '/competitions');
         await headerSection.switchTheme(Theme.Competition);
       });
 
@@ -53,7 +53,7 @@ test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@deskt
     },
     async ({ page, headerSection }) => {
       await test.step('Given a visitor has switched to light mode', async () => {
-        await gotoAppShell(page, '/about');
+        await gotoAppShell(page, '/competitions');
         await headerSection.switchTheme(Theme.Competition);
         await headerSection.switchTheme(Theme.Light);
       });
@@ -75,8 +75,8 @@ test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@deskt
       annotation: squash({ weight: 'medium', status: 'approved', nature: 'functional', type: 'regression' }),
     },
     async ({ page, headerSection }) => {
-      await test.step('When a visitor opens the About page', async () => {
-        await gotoAppShell(page, '/about');
+      await test.step('When a visitor opens Competitions', async () => {
+        await gotoAppShell(page, '/competitions');
       });
 
       await test.step('And the visitor switches through competition, light and dark mode', async () => {

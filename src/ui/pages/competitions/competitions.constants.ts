@@ -30,11 +30,11 @@ export const NO_SEARCH_RESULTS_COPY = {
 
 export const NO_DATA_COPY = {
   title: 'No Competitions Found',
-  line1: 'No competitions are available right now.',
+  line1: 'No BJJ Éire competitions are coming up right now.',
   line2: 'Check back later.',
 } as const;
 
-/** The app's `bjjEireCompetitionDataTestIds`: the featured section, its list and one card. */
+/** The app's `competitionDataTestIds`: the featured section, its list and one card. */
 export const FEATURED_TEST_IDS = {
   section: 'bjjeire-competitions-featured',
   list: 'bjjeire-competitions-featured-list',
@@ -42,12 +42,18 @@ export const FEATURED_TEST_IDS = {
   cardImage: 'bjjeire-competition-card-image',
 } as const;
 
+/** What Competitions shows when its competitions cannot be loaded; the Retry button sits under it. */
+export const LOAD_ERROR_COPY = {
+  line1: 'Failed to load competitions. Please try again.',
+  retry: 'Retry',
+} as const;
+
 export const FEATURED_COPY = {
   heading: 'BJJ Éire competitions',
   intro: 'Competitions run by BJJ Éire. Sign up online.',
 } as const;
 
-export const BJJEIRE_COMPETITION_COPY = {
+export const COMPETITION_COPY = {
   notFoundTitle: 'Competition not found',
   notFoundBackLink: 'See all competitions',
   feeNote: 'per division',
@@ -63,12 +69,12 @@ export const BJJEIRE_COMPETITION_COPY = {
 export const REGISTRATION_WINDOW_PATTERN =
   /^\d{1,2} \p{L}+ \d{4}, \d{2}:\d{2} to \d{1,2} \p{L}+ \d{4}, \d{2}:\d{2} \(Irish time\)$/u;
 
-export const bjjEireCompetitionPath = (slug: string): string => `/competitions/${slug}`;
+export const competitionPath = (slug: string): string => `/competitions/${slug}`;
 
 /** Where a BJJ Éire competition's sign-up control leads, relative to the site. */
-export const bjjEireCompetitionSignUpPath = (slug: string): string => `${bjjEireCompetitionPath(slug)}/signup`;
+export const competitionSignUpPath = (slug: string): string => `${competitionPath(slug)}/signup`;
 
-export const BJJEIRE_COMPETITION_TEST_IDS = {
+export const COMPETITION_TEST_IDS = {
   root: 'bjjeire-competition-page',
   name: 'bjjeire-competition-page-name',
   date: 'bjjeire-competition-page-date',
@@ -98,23 +104,22 @@ export const BJJEIRE_COMPETITION_TEST_IDS = {
 
 /**
  * The competitions list: `/api/v1/competition` with or without a query, never `/competition/<slug>`.
- * Spec 007 moved the featured call here. `COMPETITIONS_ROUTE` in the directory mocks matches the same
- * list URL; Playwright uses the route registered last.
+ * Spec 007 moved the featured call here.
  */
-export const BJJEIRE_COMPETITIONS_API_ROUTE = /\/api\/v1\/competition(?:\?|$)/i;
+export const COMPETITIONS_API_ROUTE = /\/api\/v1\/competition(?:\?|$)/i;
 
-/** The Events page's header, the app's default page: where a retired address lands. */
-export const DEFAULT_PAGE_HEADER_TEST_ID = 'events-page-header';
+/** The Competitions page's header, the app's default page: where a retired address lands. */
+export const DEFAULT_PAGE_HEADER_TEST_ID = 'competitions-page-header';
 
 /** The organiser's management screen (`/admin/competitions`), behind the organiser sign-in gate. */
-export const BJJEIRE_COMPETITION_ADMIN_TEST_IDS = {
+export const COMPETITION_ADMIN_TEST_IDS = {
   signIn: 'bjjeire-competition-admin-sign-in',
   signInButton: 'bjjeire-competition-admin-sign-in-button',
   list: 'bjjeire-competition-admin-list',
   listItem: 'bjjeire-competition-admin-list-item',
 } as const;
 
-export const BJJEIRE_COMPETITION_ADMIN_COPY = {
+export const COMPETITION_ADMIN_COPY = {
   route: '/admin/competitions',
   signInHeading: 'Organiser sign-in',
   signInButton: 'Sign in',

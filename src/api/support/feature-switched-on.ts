@@ -15,9 +15,9 @@ type FeatureSet = Readonly<{ tag: string; envVar: string; state: () => string | 
 /** Which tag and environment variable selects the set that needs each flag, for the failure message. */
 const FEATURE_SETS: Readonly<Record<SwitchableFeature, FeatureSet>> = {
   Competitions: {
-    tag: '@bjjeire-competitions-on',
-    envVar: 'BJJEIRE_COMPETITIONS_FLAG',
-    state: () => env.bjjEireCompetitionsFlag,
+    tag: '@competitions-on',
+    envVar: 'COMPETITIONS_FLAG',
+    state: () => env.competitionsFlag,
   },
   Merch: { tag: '@merch-on', envVar: 'MERCH_FLAG', state: () => env.merchFlag },
 };
@@ -58,7 +58,7 @@ function readFlagsOnce(features: readonly SwitchableFeature[]): Map<SwitchableFe
  * Call inside a describe whose tests need the environment's API to serve `features`. Reads the environment's own flags
  * once per worker, from that describe's `beforeAll`, with the environment's own auth (only the calls under test are
  * anonymous), and returns the Given step. The step fails, naming the environment variable and the flag, for every flag
- * the endpoint reports off: `BJJEIRE_COMPETITIONS_FLAG` or `MERCH_FLAG` selects the tagged set, so a mismatch with the
+ * the endpoint reports off: `COMPETITIONS_FLAG` or `MERCH_FLAG` selects the tagged set, so a mismatch with the
  * real flag is a misconfiguration, not a result.
  *
  * Works for API and UI specs alike: the flag endpoint is addressed by the absolute API URL, because a UI project's

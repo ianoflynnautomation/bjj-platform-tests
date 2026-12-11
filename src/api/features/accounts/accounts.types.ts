@@ -1,4 +1,4 @@
-// Mirrors the app's `AccountDto` and `CompetitorDetailsDto` (bjjeire-api `account/`). The published contract in
+// Mirrors the app's `AccountDto` and `CompetitorDetailsDto` (`src/bjjeire-api` `account/`). The published contract in
 // `src/api/generated/` predates the app's accounts slice 1, so these are hand-written until `npm run contract:pull`
 // and `npm run gen:api-schemas` bring the account schemas in; then `accounts.schemas.ts` re-exports them.
 

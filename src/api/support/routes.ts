@@ -2,12 +2,8 @@ export const API_VERSION = 'v1';
 export const API_BASE_PATH = `/api/${API_VERSION}`;
 
 export const API_ROUTES = {
-  gyms: `${API_BASE_PATH}/gym`,
-  bjjEvents: `${API_BASE_PATH}/bjjevent`,
-  competitions: `${API_BASE_PATH}/competition`,
-  // Same address as `competitions` from spec 007. The directory client keeps its own key.
-  bjjEireCompetitions: `${API_BASE_PATH}/competition`,
-  stores: `${API_BASE_PATH}/store`,
+  competition: `${API_BASE_PATH}/competition`,
+  organisation: `${API_BASE_PATH}/organisation`,
   products: `${API_BASE_PATH}/product`,
   order: `${API_BASE_PATH}/order`,
   productPhotos: `${API_BASE_PATH}/product/photo`,

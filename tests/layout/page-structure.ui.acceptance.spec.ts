@@ -15,10 +15,10 @@ const SCREEN_WIDTHS = {
 } as const;
 
 const ROUTES = [
-  { name: 'Events', path: '/events', readyTestId: 'events-list-item' },
-  { name: 'Gyms', path: '/gyms', readyTestId: 'gyms-list-item' },
-  { name: 'Competitions', path: '/competitions', readyTestId: 'competitions-list-item' },
-  { name: 'Shop', path: '/shop', readyTestId: 'stores-list-item' },
+  // Each page's own header: the featured competitions and the merch depend on the environment's data and flags, and
+  // their own specs own them (competitions, shop).
+  { name: 'Competitions', path: '/competitions', readyTestId: 'competitions-page-header' },
+  { name: 'Shop', path: '/shop', readyTestId: 'stores-page-header' },
 ] as const;
 
 test.describe('Page structure UI acceptance', { tag: ['@layout', '@ui', '@desktop', '@squash'] }, () => {
@@ -88,7 +88,7 @@ test.describe('Page structure UI acceptance', { tag: ['@layout', '@ui', '@deskto
     async ({ page, headerSection }) => {
       await test.step('When a visitor opens Shop', async () => {
         await gotoAppShell(page, '/shop');
-        await expect(page.getByTestId('stores-list-item').first()).toBeVisible();
+        await expect(page.getByTestId('stores-page-header')).toBeVisible();
       });
 
       for (const width of Object.values(SCREEN_WIDTHS)) {

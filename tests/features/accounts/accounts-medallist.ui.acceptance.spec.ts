@@ -1,7 +1,14 @@
 // spec: specs/features/accounts.md
 // seed: tests/agents/seed.spec.ts
-import { test, accountsTestConfig } from './fixtures';
-import { SEEDED_ACCOUNT_MEDALLIST, SEEDED_ACCOUNT_MEDALLIST_SHOWN, SEEDED_MEDALLIST_HISTORY } from './seeded';
+import { test, expect, accountsTestConfig } from './fixtures';
+import {
+  SEEDED_ACCOUNT_MEDALLIST,
+  SEEDED_ACCOUNT_MEDALLIST_SHOWN,
+  SEEDED_MEDALLIST_EXPORT_MEDALS,
+  SEEDED_MEDALLIST_HISTORY,
+} from './seeded';
+import { ACCOUNT_DATA_FILE_NAME } from '@ui/pages/accounts/accounts.constants';
+import type { DownloadedAccountData } from '@ui/pages/accounts/account-details.page';
 import { squash } from '@squash/annotations';
 
 test.use(accountsTestConfig);
@@ -12,7 +19,7 @@ test.describe('Accounts Medallist UI acceptance', { tag: ['@accounts', '@ui', '@
   test(
     'account holder should see their saved competitor details and no incomplete notice on Details',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ medallistSession, accountsPage, accountSignInPage, accountDetailsPage }) => {
@@ -21,7 +28,7 @@ test.describe('Accounts Medallist UI acceptance', { tag: ['@accounts', '@ui', '@
         throw new Error('SEEDED_ACCOUNT_MEDALLIST must have names and competitor details');
       }
 
-      await test.step('Given an account holder signed in as `medallist@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `medallist@acceptance.bjj-platform.test`', async () => {
         await accountSignInPage.startSignedIn(medallistSession);
       });
 
@@ -47,11 +54,11 @@ test.describe('Accounts Medallist UI acceptance', { tag: ['@accounts', '@ui', '@
   test(
     'account holder should see their medals once results are recorded',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
       annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ medallistSession, accountsPage, accountSignInPage, accountDetailsPage }) => {
-      await test.step('Given an account holder signed in as `medallist@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `medallist@acceptance.bjj-platform.test`', async () => {
         await accountSignInPage.startSignedIn(medallistSession);
       });
 
@@ -70,4 +77,58 @@ test.describe('Accounts Medallist UI acceptance', { tag: ['@accounts', '@ui', '@
       });
     },
   );
+
+  // The app allows 5 exports per hour per account, so a retry that downloads again would spend the budget.
+  test.describe('Download my data', () => {
+    test.describe.configure({ retries: 0 });
+
+    test(
+      'account holder should download a file with their details and medals when choosing Download my data',
+      {
+        tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
+        annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      },
+      async ({ medallistSession, accountsPage, accountSignInPage, accountDetailsPage }) => {
+        const { email, firstName, lastName, competitorDetails } = SEEDED_ACCOUNT_MEDALLIST;
+        if (!competitorDetails) throw new Error('SEEDED_ACCOUNT_MEDALLIST must have competitor details');
+        let saved: DownloadedAccountData | undefined;
+        const file = (): DownloadedAccountData => {
+          if (!saved) throw new Error('no file was saved');
+          return saved;
+        };
+
+        await test.step('Given an account holder signed in as `medallist@acceptance.bjj-platform.test`', async () => {
+          await accountSignInPage.startSignedIn(medallistSession);
+        });
+
+        await test.step('When the account holder opens Details in their account', async () => {
+          await accountsPage.navigate();
+          await accountDetailsPage.waitUntilDetailsShown();
+        });
+
+        await test.step('And the account holder chooses "Download my data"', async () => {
+          saved = await accountDetailsPage.downloadMyData();
+        });
+
+        await test.step('Then a file named `bjjeire-account-data.json` is saved', () => {
+          expect(file().fileName).toBe(ACCOUNT_DATA_FILE_NAME);
+        });
+
+        await test.step('And it holds the email `medallist@acceptance.bjj-platform.test` and the name Aoife Ní Bhriain', () => {
+          expect(file().data.account).toEqual({ email, firstName, lastName });
+        });
+
+        await test.step('And it holds the competitor details with the Blue belt', () => {
+          expect(file().data.competitorDetails?.belt).toBe(competitorDetails.belt);
+        });
+
+        await test.step('And it holds the two sign-ups of Acceptance Finished, one with the gold medal and one with the silver', () => {
+          const medals = file()
+            .data.competitionSignUps.filter(s => s.competitionName === SEEDED_MEDALLIST_HISTORY.competition.name)
+            .map(s => s.medal);
+          expect(medals.sort()).toEqual([...SEEDED_MEDALLIST_EXPORT_MEDALS]);
+        });
+      },
+    );
+  });
 });

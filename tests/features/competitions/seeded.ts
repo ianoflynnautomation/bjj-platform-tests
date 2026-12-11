@@ -1,95 +1,16 @@
-import type { CompetitionDto } from '@api/features/competitions/competitions.types';
 import type { FeaturedCompetitionExpectation } from '@ui/pages/competitions/competitions.types';
 import type {
-  BjjEireCompetition,
-  BjjEireCompetitionsPage,
-  BjjEireLeaderboard,
-} from '@api/features/competitions/bjjeire-competitions.schemas';
+  Competition,
+  CompetitionSummariesPage,
+  Leaderboard,
+} from '@api/features/competitions/competition.schemas';
 import type { CompetitionId } from '@shared/types';
-import { partialNameOf } from '../common/testdata/seeded/partial-name';
 import { registrationOpensSentence, type RegistrationWindow } from './seed-facts';
 
 const competitionId = (id: string): CompetitionId => id as CompetitionId;
 
-export const SEEDED_COMPETITION_ATHLONE_INVITATIONAL: CompetitionDto = {
-  id: competitionId('acce77000000000000000001'),
-  slug: 'athlone-grappling-invitational',
-  name: 'Athlone Grappling Invitational',
-  description: 'Midlands gi and no-gi invitational held in Athlone.',
-  organisation: 'Athlone Grappling',
-  country: 'Ireland',
-  websiteUrl: 'https://athlone-grappling.example.ie/invitational',
-  registrationUrl: 'https://athlone-grappling.example.ie/invitational/register',
-  tags: ['gi', 'no-gi', 'invitational'],
-  isActive: true,
-};
-
-export const SEEDED_COMPETITION_WICKLOW_NO_GI: CompetitionDto = {
-  id: competitionId('acce77000000000000000002'),
-  slug: 'wicklow-no-gi-open',
-  name: 'Wicklow No-Gi Open',
-  description: 'One-day no-gi submission-only open in Wicklow.',
-  organisation: 'Wicklow BJJ',
-  country: 'Ireland',
-  websiteUrl: 'https://wicklowbjj.example.ie/no-gi-open',
-  registrationUrl: 'https://wicklowbjj.example.ie/no-gi-open/register',
-  tags: ['no-gi', 'submission-only', 'open'],
-  isActive: true,
-};
-
-export const SEEDED_COMPETITION_SHANNONSIDE_CHAMPIONSHIP: CompetitionDto = {
-  id: competitionId('acce77000000000000000003'),
-  slug: 'shannonside-bjj-championship',
-  name: 'Shannonside BJJ Championship',
-  description: 'Regional gi championship along the Shannon.',
-  organisation: 'Shannonside Grappling',
-  country: 'Ireland',
-  websiteUrl: 'https://shannonside-grappling.example.ie/championship',
-  registrationUrl: 'https://shannonside-grappling.example.ie/championship/register',
-  tags: ['gi', 'championship'],
-  isActive: true,
-};
-
-export const SEEDED_COMPETITION_DONEGAL_GI_CLASSIC: CompetitionDto = {
-  id: competitionId('acce77000000000000000004'),
-  slug: 'donegal-winter-gi-classic',
-  name: 'Donegal Winter Gi Classic',
-  description: 'North-west winter gi competition in Letterkenny.',
-  organisation: 'Donegal BJJ',
-  country: 'Ireland',
-  websiteUrl: 'https://donegalbjj.example.ie/winter-gi-classic',
-  registrationUrl: 'https://donegalbjj.example.ie/winter-gi-classic/register',
-  tags: ['gi', 'winter'],
-  isActive: true,
-};
-
-export const SEEDED_COMPETITION_DONEGAL_GI_CLASSIC_PARTIAL_NAME = partialNameOf(
-  SEEDED_COMPETITION_DONEGAL_GI_CLASSIC,
-  'Donegal Winter',
-);
-
-export const SEEDED_COMPETITION_FINISHED_KERRY_COAST: CompetitionDto = {
-  id: competitionId('acce77000000000000000005'),
-  slug: 'kerry-coast-open-mat',
-  name: 'Kerry Coast Open Mat',
-  description:
-    'Casual coastal open-mat gathering — already finished, used to prove past competitions are excluded from the published listing.',
-  organisation: 'Kerry Coast BJJ',
-  country: 'Ireland',
-  websiteUrl: 'https://kerrycoastbjj.example.ie/open-mat',
-  tags: ['open-mat', 'social'],
-  isActive: true,
-};
-
-export const SEEDED_COMPETITIONS_BY_START_DATE: readonly CompetitionDto[] = [
-  SEEDED_COMPETITION_ATHLONE_INVITATIONAL,
-  SEEDED_COMPETITION_WICKLOW_NO_GI,
-  SEEDED_COMPETITION_SHANNONSIDE_CHAMPIONSHIP,
-  SEEDED_COMPETITION_DONEGAL_GI_CLASSIC,
-];
-
 /**
- * Seeded acceptance BJJ Éire competitions (bjjeire-java seeder data-test), earliest day first.
+ * Seeded acceptance BJJ Éire competitions (bjj-platform seeder data-test), earliest day first.
  * Only `acceptance-open` (opens 7 days before the seed run, closes 30 days after it, so "Open" for about 30 days after
  * a seed) and `acceptance-closed` (closed the day before the seed run, so "Closed" from then on) are seed-relative.
  * `acceptance-opens-later` has a fixed window in 2035 (1 to 25 May), so its "Not open yet" badge does not roll.
@@ -167,7 +88,7 @@ export const SEEDED_FINISHED_COMPETITION = {
 } as const;
 
 /**
- * The recorded podium of the Gi female adult blue -64 kg division, written out from the bjjeire-java seeder
+ * The recorded podium of the Gi female adult blue -64 kg division, written out from the bjj-platform seeder
  * (gold, silver, bronze order), with each medallist's academy and affiliation.
  */
 export const SEEDED_FINISHED_PODIUM = [
@@ -206,13 +127,13 @@ export const SEEDED_ONE_COMPETITOR_PODIUM = {
   note: 'Only one competitor took part, so this division adds no team points.',
 } as const;
 
-type SeededUpcomingBjjEireCompetition = Pick<
-  BjjEireCompetitionsPage['data'][number],
+type SeededUpcomingCompetition = Pick<
+  CompetitionSummariesPage['data'][number],
   'slug' | 'name' | 'date' | 'entryFeeCents' | 'currency' | 'registrationState' | 'divisionCount'
 > & { venue: string; registrationStateRolls: boolean };
 
 /**
- * The three upcoming acceptance BJJ Éire competitions, written from the bjjeire-java seeder
+ * The three upcoming acceptance BJJ Éire competitions, written from the bjj-platform seeder
  * (`seeder/data-test/bjjeire-competitions/`): slug, day, venue, fee in euro cents, currency, division count and
  * registration state. Days are the seed's fixed ISO dates. Only `acceptance-open`'s window is relative to the seed run
  * (opens 7 days before it, closes 30 days after it), so its state is `registrationStateRolls`: checked against the enum
@@ -220,7 +141,7 @@ type SeededUpcomingBjjEireCompetition = Pick<
  * in 2035 (NOT_OPEN until 1 May 2035) and `acceptance-closed` closed the day before the seed run (CLOSED from then on),
  * so both are asserted exactly. It has its own day, venue and fee, so a card showing another competition's values is caught.
  */
-export const SEEDED_BJJEIRE_OPEN = {
+export const SEEDED_COMPETITION_OPEN = {
   slug: 'acceptance-open',
   date: '2035-06-02',
   registrationState: 'OPEN',
@@ -230,9 +151,9 @@ export const SEEDED_BJJEIRE_OPEN = {
   entryFeeCents: 2500,
   currency: 'EUR',
   divisionCount: 5,
-} as const satisfies SeededUpcomingBjjEireCompetition;
+} as const satisfies SeededUpcomingCompetition;
 
-export const SEEDED_BJJEIRE_OPENS_LATER = {
+export const SEEDED_COMPETITION_OPENS_LATER = {
   slug: 'acceptance-opens-later',
   date: '2035-06-02',
   registrationState: 'NOT_OPEN',
@@ -242,9 +163,9 @@ export const SEEDED_BJJEIRE_OPENS_LATER = {
   entryFeeCents: 2500,
   currency: 'EUR',
   divisionCount: 5,
-} as const satisfies SeededUpcomingBjjEireCompetition;
+} as const satisfies SeededUpcomingCompetition;
 
-export const SEEDED_BJJEIRE_CLOSED = {
+export const SEEDED_COMPETITION_CLOSED = {
   slug: 'acceptance-closed',
   date: '2035-07-14',
   registrationState: 'CLOSED',
@@ -254,17 +175,17 @@ export const SEEDED_BJJEIRE_CLOSED = {
   entryFeeCents: 3000,
   currency: 'EUR',
   divisionCount: 5,
-} as const satisfies SeededUpcomingBjjEireCompetition;
+} as const satisfies SeededUpcomingCompetition;
 
 /** The API oracle for the upcoming listing: the three above, earliest day then name. */
-export const SEEDED_UPCOMING_BJJEIRE_COMPETITIONS = [
-  SEEDED_BJJEIRE_OPEN,
-  SEEDED_BJJEIRE_OPENS_LATER,
-  SEEDED_BJJEIRE_CLOSED,
+export const SEEDED_UPCOMING_COMPETITIONS = [
+  SEEDED_COMPETITION_OPEN,
+  SEEDED_COMPETITION_OPENS_LATER,
+  SEEDED_COMPETITION_CLOSED,
 ] as const;
 
 /** `acceptance-open`'s five divisions by discipline and gender, as its page groups them, from the seed file. */
-export const SEEDED_BJJEIRE_OPEN_DIVISION_GROUPS = [
+export const SEEDED_COMPETITION_OPEN_DIVISION_GROUPS = [
   { label: 'Gi · Male', rows: 2 },
   { label: 'Gi · Female', rows: 1 },
   { label: 'No-Gi · Male', rows: 1 },
@@ -275,13 +196,13 @@ export const SEEDED_BJJEIRE_OPEN_DIVISION_GROUPS = [
  * The one `acceptance-open` division a white-belt adult man may enter, as the sign-up page words it
  * (`<discipline> · <gender> · <age> · <belt> · <weight>`), from the seed file.
  */
-export const SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS = ['Gi · Male · Adult · White · -76 kg'] as const;
+export const SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS = ['Gi · Male · Adult · White · -76 kg'] as const;
 
 /** `acceptance-open`'s one division for a blue-belt adult man, in the sign-up page's wording. */
-export const SEEDED_BJJEIRE_OPEN_BLUE_BELT_MALE_DIVISIONS = ['Gi · Male · Adult · Blue · -82.3 kg'] as const;
+export const SEEDED_COMPETITION_OPEN_BLUE_BELT_MALE_DIVISIONS = ['Gi · Male · Adult · Blue · -82.3 kg'] as const;
 
 /** `acceptance-open`'s other four divisions: another gender, belt or age category than a blue-belt adult man. */
-export const SEEDED_BJJEIRE_OPEN_OTHER_DIVISIONS = [
+export const SEEDED_COMPETITION_OPEN_OTHER_DIVISIONS = [
   'Gi · Male · Adult · White · -76 kg',
   'Gi · Female · Adult · White · -64 kg',
   'No-Gi · Male · Master 1 · Purple · -85.5 kg',
@@ -361,15 +282,12 @@ export const SEEDED_FINISHED_COMPETITION_DETAIL = {
       weightClass: '-94.3 kg',
     },
   ],
-} as const satisfies Omit<
-  BjjEireCompetition,
-  'venue' | 'description' | 'registrationOpensAt' | 'registrationClosesAt'
-> & {
+} as const satisfies Omit<Competition, 'venue' | 'description' | 'registrationOpensAt' | 'registrationClosesAt'> & {
   venue: string;
 };
 
 /**
- * The API oracle for the competitors endpoint, from the bjjeire-java seeder (`acceptance-finished` registrations,
+ * The API oracle for the competitors endpoint, from the bjj-platform seeder (`acceptance-finished` registrations,
  * CONFIRMED only: the cancelled Fionn Daly is not listed). Keyed by division id, listed by display name. A missing
  * academy or affiliation is a key the entry does not carry.
  */
@@ -423,6 +341,6 @@ export const SEEDED_FINISHED_LEADERBOARD = {
     ['acce99000000000000000404', true],
     ['acce99000000000000000405', false],
   ],
-} as const satisfies Pick<BjjEireLeaderboard, 'academyRanking' | 'affiliationRanking' | 'winners'> & {
+} as const satisfies Pick<Leaderboard, 'academyRanking' | 'affiliationRanking' | 'winners'> & {
   pointsAwardedByDivision: readonly (readonly [string, boolean])[];
 };

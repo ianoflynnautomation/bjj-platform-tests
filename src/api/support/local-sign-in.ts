@@ -5,7 +5,7 @@ import { env } from '@shared/config';
 import { API_ROUTES } from './routes';
 import { expectSchema } from './schemas';
 
-// Local sign-in for the local stack (`bjjeire.local-sign-in.enabled`, `@local-sign-in` specs). Two routes, hidden from the
+// Local sign-in for the local stack (`bjj-platform.local-sign-in.enabled`, `@local-sign-in` specs). Two routes, hidden from the
 // published OpenAPI document, so these shapes are hand-written from the app's `LocalSignInController` and the
 // `account/` package (`AccountDto`, `SaveAccountCommand`, `SaveCompetitorDetailsCommand`; accounts slice 1, ADR-0019):
 //   POST /api/v1/local-sign-in/account  body `{email}`: an account token; the same email is always the same account

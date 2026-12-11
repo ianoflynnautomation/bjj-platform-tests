@@ -1,4 +1,4 @@
-# Repository overlay — gh-aw (bjjeire-tests)
+# Repository overlay — gh-aw (bjj-platform-tests)
 
 Loaded by `spec-review` and `playwright-fix` after the constitution. Overrides
 upstream defaults where they conflict.
@@ -17,7 +17,7 @@ upstream defaults where they conflict.
 ## Playwright CI is not this workflow
 
 `CI` in this repo is lint + typecheck. Acceptance shards run from
-`bjjeire-java` via `bjj-platform-ci-templates`. Do not trigger `playwright-fix`
+`bjj-platform` via `bjj-platform-ci-templates`. Do not trigger `playwright-fix`
 on `workflow_run` of local `CI` — that is not a Playwright failure.
 
 Healing inputs, in order:

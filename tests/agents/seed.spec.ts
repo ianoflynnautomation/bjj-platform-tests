@@ -8,6 +8,6 @@ import { gotoAppShell } from '@ui/support';
  * Only the `agent-seed` project runs it, and only when `PW_AGENT_SEED` is set.
  */
 test('seed', async ({ page, headerSection }) => {
-  await gotoAppShell(page, '/about');
+  await gotoAppShell(page, '/competitions');
   await headerSection.expectVisible();
 });

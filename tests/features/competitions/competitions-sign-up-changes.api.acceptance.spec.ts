@@ -10,14 +10,14 @@ import {
   featureSwitchedOnGiven,
 } from '@api/support';
 import {
-  getBjjEireCompetitionBySlug,
+  getCompetitionBySlug,
   requestAsCompetitor,
   requestAsCompetitorWithBody,
-} from '@api/features/competitions/bjjeire-competitions.service';
-import { bjjEireCompetitionSchema } from '@api/features/competitions/bjjeire-competitions.schemas';
+} from '@api/features/competitions/competition.service';
+import { competitionSchema } from '@api/features/competitions/competition.schemas';
 import { squash } from '@squash/annotations';
 import { INVALID_OBJECT_ID_VALUES, UNPUBLISHED_OBJECT_ID } from '../common/testdata/invalid-values';
-import { SEEDED_BJJEIRE_CLOSED } from './seeded';
+import { SEEDED_COMPETITION_CLOSED } from './seeded';
 
 // Cancelling and moving a sign-up. Every request names an id that exists nowhere or is malformed, so nothing is
 // cancelled or moved even if a refusal regressed; a real sign-up is never touched. The competitor has no profile.
@@ -86,7 +86,7 @@ const SQUASH = squash({ weight: 'medium', status: 'work in progress', nature: 'f
 
 test.describe(
   'BJJ Éire competitions sign-up changes API acceptance (switched on)',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@api', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@api', '@squash'] },
   () => {
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions');
 
@@ -127,8 +127,8 @@ test.describe(
             await test.step('Given the environment has BJJ Éire competitions switched on', async () => {
               givenSwitchedOn();
               return (
-                (await getBjjEireCompetitionBySlug(request, bjjEireCompetitionSchema, SEEDED_BJJEIRE_CLOSED.slug))
-                  .divisions[0]?.id ?? ''
+                (await getCompetitionBySlug(request, competitionSchema, SEEDED_COMPETITION_CLOSED.slug)).divisions[0]
+                  ?.id ?? ''
               );
             });
 

@@ -70,7 +70,7 @@ test.describe('Admin UI acceptance', { tag: ['@admin', '@ui', '@desktop', '@squa
     test(
       'organiser should see what needs doing, each count linking to the list it counts',
       {
-        tag: ['@acceptance', '@local-sign-in', '@bjjeire-competitions-on', '@merch-on'],
+        tag: ['@acceptance', '@local-sign-in', '@competitions-on', '@merch-on'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',
@@ -129,7 +129,7 @@ test.describe('Admin UI acceptance', { tag: ['@admin', '@ui', '@desktop', '@squa
     test(
       'organiser should land on competitions open for sign-up when following that count',
       {
-        tag: ['@acceptance', '@local-sign-in', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@local-sign-in', '@competitions-on'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',

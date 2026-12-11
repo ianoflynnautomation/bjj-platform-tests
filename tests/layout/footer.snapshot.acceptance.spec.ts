@@ -11,7 +11,7 @@ test.describe('Footer snapshot acceptance', { tag: ['@layout', '@footer', '@snap
       annotation: squash({ weight: 'high', status: 'approved', nature: 'non functional', type: 'regression' }),
     },
     async ({ page }) => {
-      await page.goto('/about');
+      await page.goto('/competitions');
 
       await expect(page.getByRole('contentinfo')).toBeVisible();
       await expect(page.getByRole('contentinfo')).toMatchAriaSnapshot({ name: 'quick-links.aria.yml' });
@@ -25,7 +25,7 @@ test.describe('Footer snapshot acceptance', { tag: ['@layout', '@footer', '@snap
       annotation: squash({ weight: 'medium', status: 'approved', nature: 'non functional', type: 'regression' }),
     },
     async ({ page }) => {
-      await page.goto('/about');
+      await page.goto('/competitions');
 
       await expect(page.getByTestId('footer-copyright')).toBeVisible();
       await expect(page.getByTestId('footer-copyright')).toMatchAriaSnapshot({ name: 'copyright.aria.yml' });

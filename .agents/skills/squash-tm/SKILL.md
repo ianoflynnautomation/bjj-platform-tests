@@ -151,7 +151,7 @@ SQUASH_TM_RELEASE=true npm run squash:run -- --squash-mode=publish --squash-proj
   --squash-campaign="Releases/2.4" --squash-iteration="2.4.0"
 
 # Run only a Squash folder's tests, or a QA-curated test suite
-npm run squash:run -- --squash-mode=publish --squash-filter-folder=BjjEire/Features/Gyms …
+npm run squash:run -- --squash-mode=publish --squash-filter-folder=BjjPlatform/Features/Gyms …
 npm run squash:run -- --squash-mode=publish --squash-test-suite-id=3
 
 # Retire sync-created cases in old folders (preview; add --yes to delete, only with the user's go-ahead)

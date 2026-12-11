@@ -2,10 +2,10 @@
 // seed: tests/agents/seed.spec.ts
 import { test, expect, competitionsTestConfig } from './fixtures';
 import {
-  SEEDED_BJJEIRE_OPEN,
-  SEEDED_BJJEIRE_OPEN_BLUE_BELT_MALE_DIVISIONS,
-  SEEDED_BJJEIRE_OPEN_OTHER_DIVISIONS,
-  SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS,
+  SEEDED_COMPETITION_OPEN,
+  SEEDED_COMPETITION_OPEN_BLUE_BELT_MALE_DIVISIONS,
+  SEEDED_COMPETITION_OPEN_OTHER_DIVISIONS,
+  SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS,
   SEEDED_FEATURED_COMPETITIONS,
 } from './seeded';
 import type { PageCopy } from '@ui/pages/competitions/competition-copy.page';
@@ -15,7 +15,7 @@ import { featureSwitchedOnGiven } from '@api/support';
 
 test.use(competitionsTestConfig);
 
-const openCompetition = SEEDED_BJJEIRE_OPEN;
+const openCompetition = SEEDED_COMPETITION_OPEN;
 const [openCard] = SEEDED_FEATURED_COMPETITIONS;
 const COMPETITION_DAY_AGE = 35;
 /** Born on 1 January, so the competitor is `COMPETITION_DAY_AGE` on the seeded day (under Master 2 at 36), never a fixed date. */
@@ -41,7 +41,7 @@ function dateOfBirthSeventeenOn(day: string): string {
 // form: a sign-up on a seeded competition can never be given back.
 test.describe(
   'BJJ Éire competition sign-up UI acceptance',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@ui', '@desktop', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@ui', '@desktop', '@squash'] },
   () => {
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions');
 
@@ -62,7 +62,7 @@ test.describe(
             type: 'regression',
           }),
         },
-        async ({ competitor, bjjEireCompetitionPage, competitorSignInPage, signUpPage }) => {
+        async ({ competitor, competitionPage, competitorSignInPage, signUpPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenSwitchedOn();
           });
@@ -72,8 +72,8 @@ test.describe(
           });
 
           await test.step('When the competitor opens the sign-up for the "Acceptance Open" competition from its page', async () => {
-            await bjjEireCompetitionPage.goTo(openCompetition.slug);
-            await bjjEireCompetitionPage.chooseSignUp();
+            await competitionPage.goTo(openCompetition.slug);
+            await competitionPage.chooseSignUp();
           });
 
           // Nothing on the sign-up page is submitted: a sign-up takes a seeded place for good.
@@ -104,7 +104,7 @@ test.describe(
             type: 'regression',
           }),
         },
-        async ({ competitor, bjjEireCompetitionPage, competitorSignInPage, signUpPage }) => {
+        async ({ competitor, competitionPage, competitorSignInPage, signUpPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenSwitchedOn();
           });
@@ -114,13 +114,13 @@ test.describe(
           });
 
           await test.step('When the competitor opens the sign-up for the "Acceptance Open" competition from its page', async () => {
-            await bjjEireCompetitionPage.goTo(openCompetition.slug);
-            await bjjEireCompetitionPage.chooseSignUp();
+            await competitionPage.goTo(openCompetition.slug);
+            await competitionPage.chooseSignUp();
           });
 
           // Nothing on the sign-up page is submitted: a sign-up takes a seeded place for good.
           await test.step('Then the adult division is offered', async () => {
-            await signUpPage.expectDivisionsOffered(SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS);
+            await signUpPage.expectDivisionsOffered(SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS);
           });
 
           await test.step('And the competitor is not told they must be 18 or over on the competition day', async () => {
@@ -139,7 +139,7 @@ test.describe(
           tag: ['@acceptance', '@local-sign-in'],
           annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
         },
-        async ({ competitor, bjjEireCompetitionPage, competitorSignInPage, signUpPage }) => {
+        async ({ competitor, competitionPage, competitorSignInPage, signUpPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenSwitchedOn();
           });
@@ -150,17 +150,17 @@ test.describe(
           });
 
           await test.step('When the competitor opens the sign-up for the "Acceptance Open" competition from its page', async () => {
-            await bjjEireCompetitionPage.goTo(openCompetition.slug);
-            await bjjEireCompetitionPage.chooseSignUp();
+            await competitionPage.goTo(openCompetition.slug);
+            await competitionPage.chooseSignUp();
           });
 
           // Nothing on the sign-up page is submitted: a sign-up takes a seeded place for good.
           await test.step('Then only the blue-belt male adult division is offered', async () => {
-            await signUpPage.expectDivisionsOffered(SEEDED_BJJEIRE_OPEN_BLUE_BELT_MALE_DIVISIONS);
+            await signUpPage.expectDivisionsOffered(SEEDED_COMPETITION_OPEN_BLUE_BELT_MALE_DIVISIONS);
           });
 
           await test.step('And no division for another gender or belt is offered', async () => {
-            await signUpPage.expectDivisionsNotOffered(SEEDED_BJJEIRE_OPEN_OTHER_DIVISIONS);
+            await signUpPage.expectDivisionsNotOffered(SEEDED_COMPETITION_OPEN_OTHER_DIVISIONS);
           });
 
           await test.step('And the entry fee €25.00 is shown before paying', async () => {
@@ -181,18 +181,18 @@ test.describe(
           tag: ['@acceptance', '@local-sign-in'],
           annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
         },
-        async ({ competitor, bjjEireCompetitionPage, competitorSignInPage, signUpPage }) => {
+        async ({ competitor, competitionPage, competitorSignInPage, signUpPage }) => {
           await test.step('Given BJJ Éire competitions are switched on', () => {
             givenSwitchedOn();
           });
 
           // The fixture signs the competitor in over the API only, so the browser holds no session.
           await test.step('And a visitor is not signed in', async () => {
-            await bjjEireCompetitionPage.goTo(openCompetition.slug);
+            await competitionPage.goTo(openCompetition.slug);
           });
 
           await test.step('When the visitor chooses Sign up on a competition whose registration is open', async () => {
-            await bjjEireCompetitionPage.chooseSignUp();
+            await competitionPage.chooseSignUp();
             await competitorSignInPage.expectAskedToSignIn();
           });
 
@@ -206,7 +206,7 @@ test.describe(
           });
 
           await test.step('And the divisions they may enter are offered', async () => {
-            await signUpPage.expectDivisionsOffered(SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS);
+            await signUpPage.expectDivisionsOffered(SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS);
           });
         },
       );
@@ -228,7 +228,7 @@ test.describe(
             type: 'regression',
           }),
         },
-        async ({ competitor, competitionCopyPage, competitionsPage, bjjEireCompetitionPage, competitorSignInPage }) => {
+        async ({ competitor, competitionCopyPage, competitionsPage, competitionPage, competitorSignInPage }) => {
           const seen: PageCopy[] = [];
 
           await test.step('Given a competitor signed in with an account that has competitor details', async () => {
@@ -242,7 +242,7 @@ test.describe(
             seen.push(...(await competitionCopyPage.readCompetitions()));
             await competitionsPage.openFeaturedCompetition(openCard.name);
             seen.push(...(await competitionCopyPage.readCompetitionPage()));
-            await bjjEireCompetitionPage.chooseSignUp();
+            await competitionPage.chooseSignUp();
             seen.push(...(await competitionCopyPage.readSignUpPage()));
             seen.push(...(await competitionCopyPage.readMySignUps()));
             seen.push(...(await competitionCopyPage.readProfile()));

@@ -51,7 +51,7 @@ npm run squash:run -- --squash-mode=publish --squash-iteration-id=15
 # Only the tests whose Squash cases sit in a folder (and below it).
 npm run squash:run -- --squash-mode=publish --squash-project-id=1 \
   --squash-campaign="Releases/2.4" --squash-iteration="Nightly" \
-  --squash-filter-folder=BjjEire/Features/Gyms
+  --squash-filter-folder=BjjPlatform/Features/Gyms
 
 # A QA test suite picks the tests and receives the results. No campaign, iteration, or folder with it.
 npm run squash:run -- --squash-mode=publish --squash-test-suite-id=3
@@ -168,7 +168,7 @@ every team:
 ```json
 {
   "tag": "@squash",
-  "testCaseFolder": "BjjEire",
+  "testCaseFolder": "BjjPlatform",
   "projects": {
     "12": { "testCaseFolder": "Gyms/Playwright", "folderRules": [{ "tag": "@api", "folder": "Gyms/API" }] },
     "15": { "testCaseFolder": "Events/Playwright" }
@@ -197,8 +197,8 @@ id the pipeline passes.
 
 The client is the published package
 [`@playwright-squash/playwright-squash`](https://github.com/ianoflynnautomation/playwright-squash).
-This repository keeps `squash-config.json`, which is BjjEire's folder layout. A copy
-of that file places another team's cases in `BjjEire/...` and the sync reports success.
+This repository keeps `squash-config.json`, which is this suite's folder layout. A copy
+of that file places another team's cases in `BjjPlatform/...` and the sync reports success.
 The package owns its config errors, env reading, and run id. Connection
 settings stay in the environment (`SQUASH_TM_URL`, `SQUASH_TM_TOKEN`, `SQUASH_TM_PROJECT_ID`). The
 token is never in the package, the config file, or a flag.

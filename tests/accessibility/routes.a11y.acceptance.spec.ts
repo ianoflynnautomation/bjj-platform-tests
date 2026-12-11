@@ -6,12 +6,10 @@ import { expectNoWcagViolations, gotoRoute } from '@ui/support';
 import { squash } from '@squash/annotations';
 
 const ROUTES = [
-  { name: 'Events', path: '/events', readyTestId: 'events-list-item' },
-  { name: 'Gyms', path: '/gyms', readyTestId: 'gyms-list-item' },
-  // The flags pin Competitions off here; competitions "visitor should see upcoming BJJ Éire competitions featured above the competition list" owns the featured section (and "…find no accessibility violations on the featured BJJ Éire competitions" its a11y scan).
-  { name: 'Competitions', path: '/competitions', readyTestId: 'competitions-list-item' },
-  { name: 'Shop', path: '/shop', readyTestId: 'stores-list-item' },
-  { name: 'About', path: '/about', readyTestId: 'about-page' },
+  // Each page's own header. The featured competitions and the merch have their own scans: competitions "visitor should
+  // find no accessibility violations on the featured BJJ Éire competitions" and shop's merch scans.
+  { name: 'Competitions', path: '/competitions', readyTestId: 'competitions-page-header' },
+  { name: 'Shop', path: '/shop', readyTestId: 'stores-page-header' },
 ] as const;
 
 test.describe('Accessibility acceptance', { tag: ['@a11y', '@desktop', '@squash'] }, () => {

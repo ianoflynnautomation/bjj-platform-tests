@@ -39,3 +39,10 @@ export class MissingProfileUrlError extends ConfigError {
     this.name = 'MissingProfileUrlError';
   }
 }
+
+export class RenamedEnvVarError extends ConfigError {
+  constructor(oldName: string, newName: string) {
+    super(`Env var ${oldName} was renamed to ${newName} (spec 009). Set ${newName} instead and remove ${oldName}.`);
+    this.name = 'RenamedEnvVarError';
+  }
+}

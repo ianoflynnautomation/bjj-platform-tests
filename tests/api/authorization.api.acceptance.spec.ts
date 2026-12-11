@@ -18,8 +18,8 @@ test.describe('API authorization acceptance', { tag: ['@auth', '@api', '@squash'
         test.skip(!env.apiAuth.required, 'this environment does not enforce API authorization');
       });
 
-      const response = await test.step('When a client requests the gym directory without a bearer token', () =>
-        request.get(API_ROUTES.gyms, { params: { page: 1, pageSize: 1 } }));
+      const response = await test.step('When a client requests the competition listing without a bearer token', () =>
+        request.get(API_ROUTES.competition, { params: { page: 1, pageSize: 1 } }));
 
       await test.step('Then the request is rejected as unauthorized', async () => {
         await expectProblem(response, 401, ProblemType.Unauthorized);
