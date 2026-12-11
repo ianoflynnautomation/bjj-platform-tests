@@ -1,4 +1,4 @@
-import { mockProductsServerError, mockStores, STORES_ROUTE } from './mocks';
+import { mockProductsServerError } from './mocks';
 import { withPublishedProduct, type PublishedProduct } from './published-product';
 import { useShopPayment, type ShopPayment } from './shop-payment';
 import { BasketPage } from '@ui/pages/stores/basket.page';
@@ -8,11 +8,10 @@ import { ShopAdminPage } from '@ui/pages/stores/shop-admin.page';
 import { StoresPage } from '@ui/pages/stores/stores.page';
 import { test as core } from '@ui/fixtures';
 import { ALL_FEATURES_ENABLED } from '@ui/fixtures/feature-flags.fixture';
-import { failureMockFixtures, type FailureMocks } from '@ui/fixtures/failure.fixture';
 import { mockFixture } from '@ui/fixtures/mock-fixture';
 import { pageFixture } from '@ui/fixtures/page-fixture';
 
-export type StoresUiFixtures = FailureMocks & {
+export type StoresUiFixtures = {
   storesPage: StoresPage;
   shopAdminPage: ShopAdminPage;
   productPage: ProductPage;
@@ -28,7 +27,6 @@ export type StoresUiFixtures = FailureMocks & {
    * expires each one at Stripe in teardown so no unpaid order keeps holding stock. Needs the Stripe test keys.
    */
   shopPayment: ShopPayment;
-  mockStores: (body: unknown) => Promise<void>;
   mockProductsServerError: () => Promise<void>;
 };
 
@@ -40,9 +38,7 @@ export const test = core.extend<StoresUiFixtures>({
   checkoutPage: pageFixture(CheckoutPage),
   publishedProduct: ({ playwright }, use) => withPublishedProduct(playwright, use),
   shopPayment: ({ page, playwright }, use) => useShopPayment(page, playwright, use),
-  mockStores: mockFixture(mockStores),
   mockProductsServerError: mockFixture(mockProductsServerError),
-  ...failureMockFixtures(STORES_ROUTE),
 });
 
 /**

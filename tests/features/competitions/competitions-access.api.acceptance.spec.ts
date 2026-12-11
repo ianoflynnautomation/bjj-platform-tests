@@ -1,9 +1,6 @@
 // spec: specs/features/competitions.md
 import { test, expect } from '@api/fixtures';
-import {
-  requestBjjEireCompetitors,
-  requestStripeWebhook,
-} from '@api/features/competitions/bjjeire-competitions.service';
+import { requestCompetitors, requestStripeWebhook } from '@api/features/competitions/competition.service';
 import {
   API_ROUTES,
   expectProblem,
@@ -16,7 +13,7 @@ import { squash } from '@squash/annotations';
 import { UNPUBLISHED_OBJECT_ID } from '../common/testdata/invalid-values';
 
 // Access rules of the BJJ Éire competition, competitor and registration routes for a caller with no token.
-// This file needs the API to serve BJJ Éire competitions (@bjjeire-competitions-on, BJJEIRE_COMPETITIONS_FLAG).
+// This file needs the API to serve BJJ Éire competitions (@competitions-on, COMPETITIONS_FLAG).
 // Flag-off behaviour is owned by the app's API integration tests, not this suite.
 test.use({
   requestAuth: 'none',
@@ -46,7 +43,7 @@ const SIGN_UP_ROUTES = [
   {
     route: 'the eligible divisions',
     method: 'GET',
-    path: `${resourcePath(API_ROUTES.bjjEireCompetitions, UNPUBLISHED_OBJECT_ID)}/eligible-division`,
+    path: `${resourcePath(API_ROUTES.competition, UNPUBLISHED_OBJECT_ID)}/eligible-division`,
   },
   { route: 'a new sign-up', method: 'POST', path: API_ROUTES.registrations },
   {
@@ -62,18 +59,18 @@ const UNMAPPED_WEBHOOK_METHODS = ['GET', 'PUT', 'DELETE'] as const;
 // Organiser routes. The id is well formed and exists nowhere; no body is sent, so a refusal can only be
 // about the missing token and never about the content.
 const ORGANISER_ROUTES = [
-  { route: 'the organiser list', method: 'GET', path: resourcePath(API_ROUTES.bjjEireCompetitions, 'admin') },
+  { route: 'the organiser list', method: 'GET', path: resourcePath(API_ROUTES.competition, 'admin') },
   {
     route: 'an organiser read',
     method: 'GET',
-    path: resourcePath(resourcePath(API_ROUTES.bjjEireCompetitions, 'admin'), UNPUBLISHED_OBJECT_ID),
+    path: resourcePath(resourcePath(API_ROUTES.competition, 'admin'), UNPUBLISHED_OBJECT_ID),
   },
-  { route: 'a new competition', method: 'POST', path: API_ROUTES.bjjEireCompetitions },
-  { route: 'an update', method: 'PUT', path: resourcePath(API_ROUTES.bjjEireCompetitions, UNPUBLISHED_OBJECT_ID) },
+  { route: 'a new competition', method: 'POST', path: API_ROUTES.competition },
+  { route: 'an update', method: 'PUT', path: resourcePath(API_ROUTES.competition, UNPUBLISHED_OBJECT_ID) },
   {
     route: 'a publish',
     method: 'POST',
-    path: `${resourcePath(API_ROUTES.bjjEireCompetitions, UNPUBLISHED_OBJECT_ID)}/publish`,
+    path: `${resourcePath(API_ROUTES.competition, UNPUBLISHED_OBJECT_ID)}/publish`,
   },
 ] as const;
 
@@ -85,7 +82,7 @@ const REGISTRATION_ROUTES = [
 
 test.describe(
   'BJJ Éire competitions access API acceptance (switched on)',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@api', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@api', '@squash'] },
   () => {
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions');
 
@@ -106,7 +103,7 @@ test.describe(
 
           const response =
             await test.step(`When a client with no token requests the competitors of a competition at ${label}`, () =>
-              requestBjjEireCompetitors(request, address));
+              requestCompetitors(request, address));
 
           await test.step('Then the response is a problem document of the matching type', async () => {
             const body = await expectProblem(response, status, problem);

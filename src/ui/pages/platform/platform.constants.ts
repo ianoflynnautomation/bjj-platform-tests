@@ -1,10 +1,10 @@
 import { HEADER_TEST_IDS } from '../sections/header.constants';
 
 /** The header's page links on a stack with BJJ Éire competitions and merch on, in order (platform spec FR-001). */
-export const PLATFORM_NAV_LINK_NAMES = ['Competitions', 'Shop', 'About'] as const;
+export const PLATFORM_NAV_LINK_NAMES = ['Competitions', 'Shop'] as const;
 
-/** The directory's entries, retired from the header and the footer (platform spec User Story 1). */
-export const RETIRED_DIRECTORY_LINK_NAMES = ['Gyms', 'Events'] as const;
+/** The directory's entries and About, retired from the header and the footer (platform spec User Story 1, `#9163`). */
+export const RETIRED_LINK_NAMES = ['Gyms', 'Events', 'About'] as const;
 
 /** The directory's address prefixes: no link in the header, footer or a page's main area starts with one. */
 export const RETIRED_DIRECTORY_PATHS = ['/gyms', '/events', '/stores'] as const;
@@ -17,8 +17,16 @@ export const PLATFORM_TEST_IDS = {
   competitionsSearch: 'competitions-page-search',
   featuredCard: 'bjjeire-competitions-featured-card',
   featuredSection: 'bjjeire-competitions-featured',
+  competitionsHeader: 'competitions-page-header',
+  registrationWindow: 'bjjeire-competition-page-registration-window',
   desktopLinks: HEADER_TEST_IDS.desktopLinks,
   navigation: HEADER_TEST_IDS.navigation,
+  logoLink: HEADER_TEST_IDS.logoLink,
+  mobileToggle: HEADER_TEST_IDS.mobileToggle,
+  mobilePanel: HEADER_TEST_IDS.mobilePanel,
+  /** A page link in the phone menu (the basket link beside them has its own id). */
+  mobilePageLink: 'navigation-mobile-link',
+  footerContact: 'footer-contact',
   merchSection: 'merch-featured',
   merchCardName: 'merch-card-name',
   storeCard: 'stores-list-item',
@@ -34,6 +42,8 @@ export const PLATFORM_COMPETITION_COPY = {
   viewLinkPrefix: 'View competition: ',
   signUp: 'Sign up',
   signUpHeadingPrefix: 'Sign up for',
+  windowSeparator: 'to',
+  irishTime: 'Irish time',
 } as const;
 
 export const PLATFORM_SIGN_UP_TEST_IDS = {
@@ -66,8 +76,18 @@ export const DIRECTORY_CLOSED_TEST_IDS = {
   shopLink: 'directory-closed-shop-link',
 } as const;
 
-/** About's address, a page that stays live without the directory. */
-export const ABOUT = { route: '/about' } as const;
+/** About's old address: an unknown address since `#9163`, so it lands where any unknown address does. */
+export const ABOUT = { route: '/about', heading: 'About' } as const;
+
+/** The page every address lands on while competitions and merch are both off (`#9163`). */
+export const UNAVAILABLE = {
+  route: '/unavailable',
+  heading: 'This site is unavailable',
+  message: 'There is nothing to show here at the moment.',
+  title: 'This site is unavailable',
+} as const;
+
+export const UNAVAILABLE_TEST_IDS = { page: 'unavailable-page', heading: 'unavailable-heading' } as const;
 
 /** The profile (`/account/profile`) and its academy field: the app's copy (`config/content/account.ts`) and test ids. */
 export const PLATFORM_PROFILE = { route: '/account/profile' } as const;
@@ -88,3 +108,6 @@ export const PLATFORM_PROFILE_TEST_IDS = {
   formNotice: 'competitor-profile-form-notice',
   academyOption: 'competitor-profile-academy-option',
 } as const;
+
+/** The platform's own name in prose (spec 009). A visitor never sees it: the site presents the organisation (`#9186`). */
+export const PLATFORM_NAME = 'BJJ Platform';

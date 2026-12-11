@@ -20,37 +20,42 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 
 ### UI
 
-1. visitor should see the store list when opening Shop (`@smoke`) · `#4001`
-2. visitor should see an empty state when no store matches the search · `#4002`
-3. visitor should find only the store searched for by name · `#4002`
-4. visitor should find a store by part of its name · `#4002`
-5. visitor should not find a store by a word only in its description · `#4002`
-6. visitor should see the no-data message when there are no stores to show · `#4003`
-7. visitor should see a network error message when stores cannot be loaded because the connection fails · `#4003`
-8. visitor should see a server error message when stores cannot be loaded because of a server problem · `#4003`
-9. visitor should see a long unbroken description stay inside its card on a phone · none (exploration 2026-10-31, F2)
-10. visitor should see Shop in the navigation instead of Stores · `#4005`
-11. visitor should land on the Shop page when choosing Shop in the navigation · `#4005`, `#4006`
-12. visitor should land on the Shop page when following an old Stores link <label> · `#4007`
-13. visitor should return to the page before the old Stores link when going back · `#4007`
-14. visitor should find a store when searching in a different letter case · `#4002`
-15. visitor should see the full list again when clearing the search · `#4002`
-16. visitor should see the search applied when opening a Shop link that carries a search term · `#4002`
-17. visitor should see the store list on a phone · `#4001`
-18. visitor should see a store with no description or logo as a card with its name and website link · `#4001`, `#4006`
-19. visitor should see no match when searching for an unpublished store by its exact name · `#4001`
+- 1 withdrawn 2026-12-11: "visitor should see the store list when opening Shop" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 2 withdrawn 2026-12-11: "visitor should see an empty state when no store matches the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 3 withdrawn 2026-12-11: "visitor should find only the store searched for by name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 4 withdrawn 2026-12-11: "visitor should find a store by part of its name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 5 withdrawn 2026-12-11: "visitor should not find a store by a word only in its description" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 6 withdrawn 2026-12-11: "visitor should see the no-data message when there are no stores to show" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 7 withdrawn 2026-12-11: "visitor should see a network error message when stores cannot be loaded because the connection fails" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 8 withdrawn 2026-12-11: "visitor should see a server error message when stores cannot be loaded because of a server problem" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 9 withdrawn 2026-12-11: "visitor should see a long unbroken description stay inside its card on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 10 withdrawn 2026-12-11: "visitor should see Shop in the navigation instead of Stores" (Shop in the header and footer: layout UI 1 and 2, platform UI 1).
+- 11 withdrawn 2026-12-11: "visitor should land on the Shop page when choosing Shop in the navigation" (choosing Shop: layout UI 1; Shop's heading and merch: platform UI 5).
+- 12 withdrawn 2026-12-11: "visitor should land on the Shop page when following an old Stores link <label>" (old `/stores` addresses lead to the closure page: platform UI 6).
+- 13 withdrawn 2026-12-11: "visitor should return to the page before the old Stores link when going back" (going back past an old directory link: platform UI 8).
+- 14 withdrawn 2026-12-11: "visitor should find a store when searching in a different letter case" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 15 withdrawn 2026-12-11: "visitor should see the full list again when clearing the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 16 withdrawn 2026-12-11: "visitor should see the search applied when opening a Shop link that carries a search term" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 17 withdrawn 2026-12-11: "visitor should see the store list on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 18 withdrawn 2026-12-11: "visitor should see a store with no description or logo as a card with its name and website link" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 19 withdrawn 2026-12-11: "visitor should see no match when searching for an unpublished store by its exact name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+
 20. visitor should see the organiser sign-in when opening the shop admin without signing in · `#6017`
-21. visitor should still see the store directory when the merch cannot be loaded · none
+
+- 21 withdrawn 2026-12-11: "visitor should still see the store directory when the merch cannot be loaded" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+
 22. visitor should see the merch section fit a phone · `#6001`
 23. visitor should see a product page fit a phone · `#6002`
 24. visitor should still have their basket after reloading the page · `#6005`
 25. visitor should see an empty basket with a way back to Shop when nothing has been added · `#6005`
 26. visitor should find no accessibility violations on the merch section when opening Shop with merch on · `#6001`
 27. visitor should find no accessibility violations on the seeded rashguard's product page · `#6002`
-28. visitor should see BJJ Éire merch above the store directory when opening Shop · `#6001`
+28. visitor should see BJJ Éire merch when opening Shop · `#6001`
 29. visitor should see a product's photos, description, price and sizes with sold-out sizes marked · `#6002`
-30. visitor should see a store's logo on its card when the store has one · `#4001`
-31. visitor should see the store list after retrying when stores failed to load · `#4003`
+
+- 30 withdrawn 2026-12-11: "visitor should see a store's logo on its card when the store has one" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 31 withdrawn 2026-12-11: "visitor should see the store list after retrying when stores failed to load" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+
 32. visitor should see a product marked "Out of stock" on Shop when none of its sizes can be bought · `#6001`
 33. visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket · `#6002`
 34. visitor should see each of a product's photos on its page · `#6002`
@@ -58,26 +63,31 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 36. organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list · `#6018`
 37. organiser should see a refund Stripe could not complete as "refund pending" and a late payment as "Paid late" · `#6021`
 38. organiser should see seeded stock either side of the low-stock line, including hidden and draft products · `#6024`
-39. visitor should find the store that sorts last on the last page of the directory · `#4003`
-40. visitor should stay on the same page of stores after reloading · `#4003`
-41. visitor should keep seeing the merch while paging the store directory · `#6004`
+
+- 39 withdrawn 2026-12-11: "visitor should find the store that sorts last on the last page of the directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 40 withdrawn 2026-12-11: "visitor should stay on the same page of stores after reloading" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- 41 withdrawn 2026-12-11: "visitor should keep seeing the merch while paging the store directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+
 42. visitor should return to the same payment page from the basket while the order is held · `#6008`
 43. visitor should be told a price changed before paying and see the basket updated · `#6010`
 44. visitor should see checkout fit a phone · `#6006`
 
-All in `stores.ui.acceptance.spec.ts` except 18, 19, 30, 31, 39 and 40, which are in `stores-seed-cases.ui.acceptance.spec.ts`, and 20, 21, 24, 25, 28, 29, 32, 33, 34 and 35, which are in `stores-merch.ui.acceptance.spec.ts`, and 41, which is in `stores-merch-paging.ui.acceptance.spec.ts`, and 36, 37 and 38, which are in `stores-merch-admin.ui.acceptance.spec.ts`, and 22, 23 and 44, which are in `stores-merch-phone.ui.acceptance.spec.ts`, and 26 and 27, which are in `stores-merch.a11y.acceptance.spec.ts`, and 42 and 43, which are in `stores-merch-checkout.ui.acceptance.spec.ts`; 6–8 are mocked; 12 is data-driven over two old links; 9 runs in its own `describe` at a
-360px viewport on the desktop project; 17 runs in its own `@mobile` describe on the mobile projects only.
+Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
+spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
+`stores-merch-admin.ui.acceptance.spec.ts`; 22, 23 and 44 in `stores-merch-phone.ui.acceptance.spec.ts`; 26 and 27 in
+`stores-merch.a11y.acceptance.spec.ts`; 42 and 43 in `stores-merch-checkout.ui.acceptance.spec.ts`.
 
 ### API
 
-1. client should receive each published store with its details (`@smoke`) · `#4001`
-2. client should receive stores ordered by name · `#4001`
-3. client should page through the directory in distinct slices with correct links · `#4003`
-4. client should get a bad request for <param> "<value>" · `#4004`
-5. client should get a validation error on <param> when <param> <value> is out of range · `#4004`
-6. client should find the Shop address and no Stores address in the site map · `#4007`
-7. client should receive an empty page when asking past the last page of the directory · `#4003`
-8. client should not receive an unpublished store in the directory · `#4001`
+- 1 withdrawn 2026-12-11: "client should receive each published store with its details" (the store directory API is retired, app spec 006).
+- 2 withdrawn 2026-12-11: "client should receive stores ordered by name" (the store directory API is retired, app spec 006).
+- 3 withdrawn 2026-12-11: "client should page through the directory in distinct slices with correct links" (the store directory API is retired, app spec 006).
+- 4 withdrawn 2026-12-11: "client should get a bad request for <param> "<value>"" (the store directory API is retired, app spec 006).
+- 5 withdrawn 2026-12-11: "client should get a validation error on <param> when <param> <value> is out of range" (the store directory API is retired, app spec 006).
+- 6 withdrawn 2026-12-11: "client should find the Shop address and no Stores address in the site map" (the site map: platform API 15).
+- 7 withdrawn 2026-12-11: "client should receive an empty page when asking past the last page of the directory" (the store directory API is retired, app spec 006).
+- 8 withdrawn 2026-12-11: "client should not receive an unpublished store in the directory" (the store directory API is retired, app spec 006).
+
 9. client should receive the merch catalogue ordered by kind and then name · `#6001`
 10. client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue · `#6001`
 11. client should get not found for <resource> that does not exist · `#6002`
@@ -87,11 +97,10 @@ All in `stores.ui.acceptance.spec.ts` except 18, 19, 30, 31, 39 and 40, which ar
 15. client should receive a product photo as a long-lived image · `#6002`
 16. client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
 
-Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; the others are in `stores.api.acceptance.spec.ts` and `stores-merch.api.acceptance.spec.ts`.
-
-Scenarios 4 and 5 are data-driven over `tests/features/common/testdata/invalid-values.ts`
-(non-numeric paging values; the paging bounds). Scenario 6 reads `/sitemap.xml` from the app host (`BASE_URL`), not the API, and compares the path of each `<loc>` entry. Errors are asserted as RFC 9457 problem
-documents (`expectProblem`): status, `type`, and `field` + `errorCode`.
+Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
+site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 in
+`stores-merch.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
+`type`, and `field` + `errorCode`.
 
 ## Constraints
 
@@ -304,7 +313,7 @@ product is wholly sold out, so the card's "Out of stock" mark is owned at T4 by 
 `shop-page-merch.integration.test.tsx`. Test ids: `merch-featured*`, `merch-card-*`, `product-page-*`
 (`src/constants/merchDataTestIds.ts`). Blocks marked in `Scenarios` are claimed by tests in `tests/features/stores/`; the rest are still unclaimed.
 
-#### visitor should see BJJ Éire merch above the store directory when opening Shop
+#### visitor should see BJJ Éire merch when opening Shop
 
 - Covers: `#6001`
 - Oracle: the app's product test seed (names, kinds, prices). Not a calculation shared with the app.
@@ -312,14 +321,13 @@ product is wholly sold out, so the card's "Out of stock" mark is owned at T4 by 
   1. Given the merch shop is switched on
   2. When a visitor opens Shop
 - Expected results:
-  - Then a "BJJ Éire merch" section is shown above the directory search
+  - Then a "BJJ Éire merch" section is shown
   - And it lists the seeded rashguard, shorts and t-shirt, in that order
   - And the seeded rashguard's card shows its photo, its name, "Rashguard" and "€45.00"
   - And the seeded rashguard's card has no "Out of stock" mark
-  - And the store directory still lists stores below
 - Why: the merch is the reason for the feature; placing it at the top of Shop was the owner's request, and a wrong price, kind or photo on the card is what a shopper would notice first.
 
-Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` when the real flag disagrees. The environment may hold more products than the seed: assert the seeded three are present and in kind order relative to each other, never that the section holds exactly three. The photo is checked as loaded (`naturalWidth > 0`). Planned again 2026-11-28 from the mutation audit `specs/mutation/2026-11-28-stores.md` (G1 to G4): this one desktop journey is the home for all four gaps, so no further merch-card block is added. The page object exposes per-field readers for the card: `expectMerchCardPhotoLoaded`, `expectMerchCardName`, `expectMerchCardKind`, `expectMerchCardPrice` and `expectMerchCardNotOutOfStock`; the spec calls them, one per assertion, and `SEEDED_RASHGUARD` carries `kind: 'Rashguard'`. The no-stock-mark check asserts both the stock mark test id's absence and no "Out of stock" text on the card. "Below" is proved by the first directory card's top being below the merch section's bottom; no named seeded store is assumed on page 1 of the unfiltered directory. "Out of stock" means no size can be bought: `specs/stc/shop/spec.md` § `#6001` and the app spec (`#6001`) say the card shows it "when no size can be bought". The seeded rashguard has XL at `stock: 0` but S, M and L in stock, so its card must show no mark, which also proves a single sold-out size does not mark the card. No seeded product is wholly sold out, so the positive mark stays at T4 (see the note under this section's intro). Photo identity (G4) moved to the product-page block "visitor should see a product's photos, description, price and sizes with sold-out sizes marked", because it needs the visitor to open the product; this block only checks the photo loaded. Keep the phone block for layout, and let it keep its content check.
+Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` when the real flag disagrees. The environment may hold more products than the seed: assert the seeded three are present and in kind order relative to each other, never that the section holds exactly three. The photo is checked as loaded (`naturalWidth > 0`). Planned again 2026-11-28 from the mutation audit `specs/mutation/2026-11-28-stores.md` (G1 to G4): this one desktop journey is the home for all four gaps, so no further merch-card block is added. The page object exposes per-field readers for the card: `expectMerchCardPhotoLoaded`, `expectMerchCardName`, `expectMerchCardKind`, `expectMerchCardPrice` and `expectMerchCardNotOutOfStock`; the spec calls them, one per assertion, and `SEEDED_RASHGUARD` carries `kind: 'Rashguard'`. The no-stock-mark check asserts both the stock mark test id's absence and no "Out of stock" text on the card. Changed 2026-12-11: the placement above the directory search and the directory below it were dropped with the store directory (app spec 006). "Out of stock" means no size can be bought: `specs/stc/shop/spec.md` § `#6001` and the app spec (`#6001`) say the card shows it "when no size can be bought". The seeded rashguard has XL at `stock: 0` but S, M and L in stock, so its card must show no mark, which also proves a single sold-out size does not mark the card. No seeded product is wholly sold out, so the positive mark stays at T4 (see the note under this section's intro). Photo identity (G4) moved to the product-page block "visitor should see a product's photos, description, price and sizes with sold-out sizes marked", because it needs the visitor to open the product; this block only checks the photo loaded. Keep the phone block for layout, and let it keep its content check.
 
 #### visitor should see a product's photos, description, price and sizes with sold-out sizes marked
 
@@ -1531,7 +1539,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own prod
 
 ### Checkout, payment hand-off and price changes (`#6006`, `#6008`, `#6010`, `#6012`, planned 2026-12-09)
 
-Planned against the app's `specs/stc/shop/spec.md`, where `#6006`, `#6008`, `#6010` and `#6012` name `bjjeire-tests`
+Planned against the app's `specs/stc/shop/spec.md`, where `#6006`, `#6008`, `#6010` and `#6012` name `bjj-platform-tests`
 as T6 and no block here claimed their payment-side halves. Stripe test mode is live on the local stack, so these start
 a real checkout and stop at the `checkout.stripe.com` navigation (`competitions.md` Constraints § "Paying in a test").
 The planner's browser seed pins `Merch` off, so the merch screens could not be opened during planning: the copy below
@@ -1635,11 +1643,11 @@ tiers own them: the app's `OrderAdminIT`, `OrderRefundWebhookIT` and `admin-shop
 - `visitor should see stores ordered by name` · Why not: API scenario 2 owns ordering;
   the UI renders API order.
 
-Recommendations for `bjjeire-java` (not T6; planned 2026-11-28):
+Recommendations for `bjj-platform` (not T6; planned 2026-11-28):
 
 - `#6014` publish refused without a photo · T1 `ProductRulesTest` / T2 `ProductAdminIT.shouldRefuseToPublishWithoutAPhoto` / T4 `admin-shop-products.integration.test.tsx` · Why not T6: every assertion is owned below (the rule, the 409 `product-not-publishable` with the anonymous 404, and the explanation shown), and the SPA showing a problem `detail` is shared by every organiser refusal. #6014's real T6 journey is the existing block "organiser should publish a product so visitors see it, and hide it so they no longer do", which has no test yet.
 - `#6015` (price change applies to new checkouts, and an order keeps its price) · T2 `ProductAdminIT`, `OrderIT` · Why not T6: the app's Acceptance Coverage lists it as lower tiers only ("a service rule"); the public read after a price edit is one API call, and the order half needs a paid order the suite cannot create.
-- `#6024` stock-status threshold · T3 dashboard stock-status unit test in bjjeire-java · Why not T6: a threshold rule; only the extra point-by-point checks (XS 1 and any further boundary points) belong below T6, while XL 6 "In stock" and XXL 5 "Low" in scenario 38 prove the marks once at T6.
+- `#6024` stock-status threshold · T3 dashboard stock-status unit test in bjj-platform · Why not T6: a threshold rule; only the extra point-by-point checks (XS 1 and any further boundary points) belong below T6, while XL 6 "In stock" and XXL 5 "Low" in scenario 38 prove the marks once at T6.
 - `#6013` field rules (name up to 80 characters, address name 3 to 60 characters and not `admin` or `photo`, price between €1 and €1,000, description up to 2,000, photos JPEG/PNG/WebP up to 5 MB and six per product) · T1 `ProductRulesTest`, T3 `product-form.unit.test.ts`, T2 `ProductAdminIT`, `ProductPhotoUploadIT` · Why not T6: every boundary and every refused value is a validation rule, not a journey; the T6 block saves one valid draft.
 - `#6016` stock guards (`stock-below-held`, `size-has-holds`, a write from a stale version) · T2 `ProductAdminIT` · Why not T6: they need unpaid holds and concurrent edits; the T6 block proves only that zero stock reads as sold out.
 - `#6009` simultaneous last-item purchases and `#6021` refund failure · T2 `OrderConcurrencyIT`, `StockLedgerIT`, `OrderRefundWebhookIT` · Why not T6: a concurrency rule and a stubbed payment provider; the app's own list marks both lower tiers only.
@@ -1650,7 +1658,7 @@ Recommendations for `bjjeire-java` (not T6; planned 2026-11-28):
   - A store's description on its card, and reaching a store's website from its card · none · none · Already asserted by UI 1 and the phone block (name, description, website link) and by the Burren Mats block (link target); a further block would repeat them.
 - Basket caps of 20 lines and of 10 per line · T3 `basket.unit.test.ts`, T2 `OrderIT` · Why not T6: arithmetic at a boundary; the T6 blocks prove the available-stock cap once and the server refusal once.
 
-Recommendations for `bjjeire-java` (not T6; planned 2026-12-09):
+Recommendations for `bjj-platform` (not T6; planned 2026-12-09):
 
 - Limit of 3 unpaid orders per email and per client address, exact under concurrency (`#6012`) · T2 `OrderIT` (unique indexes, `too-many-unpaid`), `OrderConcurrencyIT` · Why not T6: the limit is shared by every checkout the suite starts from one address, so a test that fills it blocks every other checkout block for the hold's 30 minutes, and the data policy forbids leaving that behind. The rule and its concurrency are service rules.
 - Delivery fee range (between €0 and €50) and a settings save from an old copy being refused (`#6018` Settings tab) · T2 `OrderAdminIT`, T4 `admin-shop-orders.integration.test.tsx` · Why not T6: a validation bound and a version check; the T6 block "visitor should pay the delivery fee the organiser set" proves the fee reaches checkout once.

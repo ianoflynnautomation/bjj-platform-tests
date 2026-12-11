@@ -1,8 +1,8 @@
 // spec: specs/features/competitions.md
 // seed: tests/agents/seed.spec.ts
 import { test, expect } from '@api/fixtures';
-import { bjjEireCompetitionsPageSchema } from '@api/features/competitions/bjjeire-competitions.schemas';
-import { getBjjEireCompetitions } from '@api/features/competitions/bjjeire-competitions.service';
+import { competitionSummariesPageSchema } from '@api/features/competitions/competition.schemas';
+import { getCompetitionSummaries } from '@api/features/competitions/competition.service';
 import {
   API_ROUTES,
   expectListingPage,
@@ -13,7 +13,7 @@ import {
   ValidationErrorCode,
 } from '@api/support';
 import { INVALID_INTEGER_QUERY_VALUES, OUT_OF_RANGE_PAGING_VALUES } from '../common/testdata/invalid-values';
-import { SEEDED_FINISHED_COMPETITION, SEEDED_UPCOMING_BJJEIRE_COMPETITIONS } from './seeded';
+import { SEEDED_FINISHED_COMPETITION, SEEDED_UPCOMING_COMPETITIONS } from './seeded';
 import { squash } from '@squash/annotations';
 
 const FULL_PAGE_SIZE = 100;
@@ -21,7 +21,7 @@ const SLICE_PAGE_SIZE = 2;
 
 test.describe(
   'BJJ Éire competitions API acceptance',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@api', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@api', '@squash'] },
   () => {
     test(
       'client should receive upcoming BJJ Éire competitions, earliest day first, and not the finished one',
@@ -31,7 +31,7 @@ test.describe(
       },
       async ({ request }) => {
         const listing = await test.step('When a client requests the BJJ Éire competitions listing', () =>
-          getBjjEireCompetitions(request, bjjEireCompetitionsPageSchema, { page: 1, pageSize: FULL_PAGE_SIZE }));
+          getCompetitionSummaries(request, competitionSummariesPageSchema, { page: 1, pageSize: FULL_PAGE_SIZE }));
 
         const { data } = listing;
 
@@ -39,12 +39,12 @@ test.describe(
           expectRelativeOrder(
             data,
             competition => competition.slug,
-            SEEDED_UPCOMING_BJJEIRE_COMPETITIONS.map(seeded => seeded.slug),
+            SEEDED_UPCOMING_COMPETITIONS.map(seeded => seeded.slug),
           );
         });
 
         await test.step('And each carries its day, venue, fee in euro cents, registration state and division count', () => {
-          for (const seeded of SEEDED_UPCOMING_BJJEIRE_COMPETITIONS) {
+          for (const seeded of SEEDED_UPCOMING_COMPETITIONS) {
             const listed = data.find(competition => competition.slug === seeded.slug);
             expect(listed, `${seeded.name} is listed`).toMatchObject({
               name: seeded.name,
@@ -81,11 +81,11 @@ test.describe(
       async ({ request }) => {
         const { firstPage, secondPage } =
           await test.step('When a client requests the first and second page of the BJJ Éire competitions listing with a page size of two', async () => ({
-            firstPage: await getBjjEireCompetitions(request, bjjEireCompetitionsPageSchema, {
+            firstPage: await getCompetitionSummaries(request, competitionSummariesPageSchema, {
               page: 1,
               pageSize: SLICE_PAGE_SIZE,
             }),
-            secondPage: await getBjjEireCompetitions(request, bjjEireCompetitionsPageSchema, {
+            secondPage: await getCompetitionSummaries(request, competitionSummariesPageSchema, {
               page: 2,
               pageSize: SLICE_PAGE_SIZE,
             }),
@@ -93,8 +93,11 @@ test.describe(
 
         const { firstSingle, secondSingle } =
           await test.step('And the client requests the first and second page with a page size of one', async () => ({
-            firstSingle: await getBjjEireCompetitions(request, bjjEireCompetitionsPageSchema, { page: 1, pageSize: 1 }),
-            secondSingle: await getBjjEireCompetitions(request, bjjEireCompetitionsPageSchema, {
+            firstSingle: await getCompetitionSummaries(request, competitionSummariesPageSchema, {
+              page: 1,
+              pageSize: 1,
+            }),
+            secondSingle: await getCompetitionSummaries(request, competitionSummariesPageSchema, {
               page: 2,
               pageSize: 1,
             }),
@@ -142,7 +145,7 @@ test.describe(
         async ({ request }) => {
           const response =
             await test.step(`When a client requests the BJJ Éire competitions listing with ${param} set to "${value}"`, () =>
-              request.get(API_ROUTES.bjjEireCompetitions, { params: { [param]: value } }));
+              request.get(API_ROUTES.competition, { params: { [param]: value } }));
 
           await test.step('Then the answer is a bad request problem', async () => {
             await expectProblem(response, 400, ProblemType.BadRequest);
@@ -166,7 +169,7 @@ test.describe(
         async ({ request }) => {
           const response =
             await test.step(`When a client requests the BJJ Éire competitions listing with ${param} set to "${value}"`, () =>
-              request.get(API_ROUTES.bjjEireCompetitions, { params: { [param]: value } }));
+              request.get(API_ROUTES.competition, { params: { [param]: value } }));
 
           await test.step('Then the answer is a bad request problem that names the field', async () => {
             const problem = await expectProblem(response, 400, ProblemType.Validation);

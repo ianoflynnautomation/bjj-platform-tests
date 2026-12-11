@@ -25,7 +25,7 @@ The whole loop is drawn in [docs/spec-guide.md](spec-guide.md#end-to-end).
 
 1. **A running app.** The agents run tests and open a browser against it. Either:
    - Docker: the app's compose stack on `http://localhost:3000` (API on `:5003`), or
-   - minikube: in the bjjeire-deploy dev container, `kubectl port-forward -n bjjeire-app service/bjj-frontend 8080:80`.
+   - minikube: in the bjj-platform-deploy dev container, `kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80`.
 
    Never point an agent at production. Staging only as an explicit task.
 
@@ -89,7 +89,7 @@ The healer and the explorer drive `npx playwright cli` from the repo root. They 
 
 It reads the existing spec file and tests, explores the page in a browser, and adds
 `####` blocks under `## Planned` for T6 acceptance only. A rule below T6 is a
-recommendation under `## Rejected` for `bjjeire-java`, not a block. It does not add a numbered title. The generator adds
+recommendation under `## Rejected` for `bjj-platform`, not a block. It does not add a numbered title. The generator adds
 that title in the same change as the test, so `spec:check` stays green. The block
 shape is `specs/templates/feature-spec.md`. It edits nothing outside `specs/`. Read
 the plan before generating: delete scenarios you don't want.
@@ -118,7 +118,7 @@ contract finding; it never loosens the generated schema.
 ### Heal a failing test
 
 ```text
-@agent-playwright-test-healer tests/features/gyms/gyms.ui.acceptance.spec.ts:126 fails on chromium-desktop
+@agent-playwright-test-healer tests/features/competitions/competitions-featured.ui.acceptance.spec.ts:33 fails on chromium-desktop
 @agent-playwright-test-healer heal the failures in test-results/
 ```
 
@@ -131,7 +131,7 @@ leaves the test alone. It never adds `test.fixme`, `test.skip` or `@quarantine`.
 ### Hunt a flaky test
 
 ```text
-@agent-playwright-flake-hunter the events retry test is flaky on webkit
+@agent-playwright-flake-hunter the competitions load-error test is flaky on webkit
 ```
 
 It runs the test 20 times on one worker and on four, compares passing and failing
@@ -141,8 +141,8 @@ quarantine with the evidence. Adding `@quarantine` stays your decision.
 ### Hunt for bugs (exploratory)
 
 ```text
-@agent-playwright-exploratory-tester explore Events filtering with back/forward and refresh to discover state-sync bugs
-@agent-playwright-exploratory-tester bug-hunt the gyms page at 360px
+@agent-playwright-exploratory-tester explore the basket and checkout with back/forward and refresh to discover state-sync bugs
+@agent-playwright-exploratory-tester bug-hunt the Shop page at 360px
 @agent-playwright-exploratory-tester run a session            # it picks the top unexplored risk
 ```
 
@@ -171,7 +171,7 @@ npx playwright cli -s=<session> --raw run-code --filename=.agents/skills/explora
 ### Audit test strength (mutation)
 
 ```text
-@agent-playwright-mutation-auditor mutation audit the events specs
+@agent-playwright-mutation-auditor mutation audit the competitions specs
 ```
 
 It runs `npm run mutation:audit -- --feature <f>`. That command takes a green baseline,
@@ -181,20 +181,20 @@ between items or mangled). A mutant that every test survives is behaviour nobody
 The agent looks at the rendered card to classify each survivor: **gap** (shown but not
 asserted, with the exact reader or mapper change), **owned by API**, **equivalent**
 (never shown) or **out of contract**. It then writes `specs/mutation/<date>-<feature>.md`.
-It changes no tests. An Events audit (52 mutants) takes about 4 minutes on Docker.
+It changes no tests. An audit of one feature takes a few minutes on Docker (the retired Events audit, 52 mutants, took about 4).
 
 Run the audit yourself and view a mutant live:
 
 ```sh
-APP_ENV=docker npm run mutation:audit -- --feature gyms --only 'rotate'
-PW_MUTANT=bjjevent:mangle:location.address npx playwright test -c playwright.ui.config.ts tests/features/events --project=chromium-desktop
+APP_ENV=docker npm run mutation:audit -- --feature competitions --only 'rotate'
+PW_MUTANT=competition:mangle:venue.address npx playwright test -c playwright.ui.config.ts tests/features/competitions --project=chromium-desktop
 ```
 
 ### Review before committing
 
 ```text
 @agent-playwright-test-reviewer review my changes
-@agent-playwright-test-reviewer review tests/features/events
+@agent-playwright-test-reviewer review tests/features/competitions
 ```
 
 Read-only. It reviews the uncommitted diff by default and returns findings ranked by
@@ -216,7 +216,7 @@ comments on that issue. Evidence without a reproduction stays in the run output.
 
 ```sh
 gh workflow run playwright-fix.lock.yml \
-  -f run_id=<failed bjjeire-java run id> \
+  -f run_id=<failed bjj-platform run id> \
   -f artifact_name=<artifact with results.json> \
   -f reproduce=true -f app_ref=main
 ```
@@ -259,7 +259,7 @@ test, edit it yourself. The hooks do not apply to a shell that writes a file, or
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Planner or generator says it has no `mcp__playwright-test__` tools | The server isn't connected. In Claude Code run `/mcp` and enable `playwright-test`. In Grok the parent session must already have it; the agent calls `playwright-test__*` through `search_tool` and `use_tool` |
 | Seed test fails or the page is empty                               | App not reachable or `.env` points at the wrong URL. `curl -I $BASE_URL` and run the seed check above                                                                                                          |
-| Every feature page redirects to `/about`                           | The feature-flag fetch is being rate limited (429). Raise or disable the limit (`suite-environments` skill)                                                                                                    |
+| Every page shows "This site is unavailable" (`/unavailable`)       | The feature-flag fetch is being rate limited (429). Raise or disable the limit (`suite-environments` skill)                                                                                                    |
 | `project "agent-seed" not found`                                   | `PW_AGENT_SEED` isn't set. Only the MCP server sets it; set it yourself for manual seed runs                                                                                                                   |
 | Healer CLI: `The browser 'default' is not open`                    | After `attach`, every command needs the session: `npx playwright cli -s=tw-XXXX …`                                                                                                                             |
 | Healer CLI: `pause-at` runs straight to the end                    | That line has no Playwright call (a `test.step` or page-object call). Pause on the `click`/`expect` line inside `src/ui/pages/**`                                                                              |

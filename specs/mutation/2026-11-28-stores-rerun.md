@@ -54,7 +54,7 @@ Side effect: `product:drop-last` and `product:reverse` are now killed by the UI 
 
 **G5. `store:rotate:logoUrl` and `store:mangle:logoUrl`** (unchanged from the first report). `stores.constants.ts` has `TEST_IDS.logo` and `logoFallback`, and `expectCardLogoFallback` covers only a store with no logo (Burren Mats). `seeded.ts` still has no store with a logo (its only logo mention is the no-logo comment, and `SEEDED_PRODUCT_LOGO_T_SHIRT` is a product). With `mangle:logoUrl` every card falls back to the placeholder tile and the visitor loses the logos of Wolfhound Fightwear, Jusports, Ground Game and FightStore Dublin, but no test fails.
 
-- Prerequisite: a seeded store with a logo (an app-repo seed change, `bjjeire-java`), then add it to `seeded.ts`.
+- Prerequisite: a seeded store with a logo (an app-repo seed change, `bjj-platform`), then add it to `seeded.ts`.
 - Scenario for `stores-seed-cases.ui.acceptance.spec.ts`: `visitor should see a store's logo on its card when the store has one`.
 - Page object: add `expectCardLogo(name, logoUrl)` to `src/ui/pages/stores/stores.page.ts`, asserting `TEST_IDS.logo` `src` (and no fallback tile).
 - Mobile and wide projects add nothing here.
@@ -79,7 +79,7 @@ None found this time. The earlier finding is fixed: the price check moved out of
 
 One note: scenario 28's step "the card shows its photo" proves only that an image loads. The card-to-product photo match lives in scenario 29, so the card-photo claim is proven by the pair, not by A alone.
 
-## Lower-tier recommendations (for `bjjeire-java`)
+## Lower-tier recommendations (for `bjj-platform`)
 
 - Seed one store with a `logoUrl` (unblocks G5).
 - A component or page integration test (T3/T4) that a merch card renders stock mark, kind and price from the DTO would own the field mapping cheaply; T6 now covers it for the single seeded in-stock rashguard only.

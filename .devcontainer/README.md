@@ -1,6 +1,6 @@
 # Dev container
 
-A ready-to-run environment for the BjjEire acceptance suite: Node, TypeScript,
+A ready-to-run environment for the BJJ Platform acceptance suite: Node, TypeScript,
 Playwright and all three browsers, ESLint/Prettier, and the VS Code Playwright
 test explorer. Open the repo in VS Code and pick **Reopen in Container**, or from
 a terminal:
@@ -12,14 +12,14 @@ devcontainer exec --workspace-folder . npm run test:smoke
 
 ## What it is built on
 
-| Piece          | Choice                                                                 |
-| -------------- | ---------------------------------------------------------------------- |
-| Base image     | `mcr.microsoft.com/playwright:v1.65.1-noble` — the image CI runs in    |
-| User           | `vscode` (uid 1000, passwordless sudo), never root                     |
-| Browsers       | Pre-baked at `/ms-playwright`; nothing to download on first start      |
-| Features       | common-utils (zsh), github-cli, kubectl, docker-in-docker, claude-code |
-| Grok           | Installed on create into `~/.grok`; login kept on `bjjeire-tests-grok` |
-| `node_modules` | Named volume — the host tree holds darwin-arm64 binaries               |
+| Piece          | Choice                                                                      |
+| -------------- | --------------------------------------------------------------------------- |
+| Base image     | `mcr.microsoft.com/playwright:v1.65.1-noble` — the image CI runs in         |
+| User           | `vscode` (uid 1000, passwordless sudo), never root                          |
+| Browsers       | Pre-baked at `/ms-playwright`; nothing to download on first start           |
+| Features       | common-utils (zsh), github-cli, kubectl, docker-in-docker, claude-code      |
+| Grok           | Installed on create into `~/.grok`; login kept on `bjj-platform-tests-grok` |
+| `node_modules` | Named volume — the host tree holds darwin-arm64 binaries                    |
 
 Using the CI image as the dev base is deliberate. Screenshot baselines are
 per-platform and CI compares the `-linux.png` set, so a Linux container that
@@ -34,11 +34,11 @@ workflow default image, so all four move in one PR.
 ## Reaching the app under test
 
 The compose stack runs on your **Mac**. Minikube is started in the
-bjjeire-deploy dev container, which has minikube, kubectl, and Helm. From
+bjj-platform-deploy dev container, which has minikube, kubectl, and Helm. From
 that container:
 
 ```sh
-kubectl port-forward -n bjjeire-app service/bjj-frontend 8080:80
+kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80
 ```
 
 That container forwards port 8080 to the Mac. `kubectl` and `kubelogin` are
@@ -75,7 +75,7 @@ and that directory is on `PATH` for the zsh terminal. Sign in once:
 grok login
 ```
 
-The `bjjeire-tests-grok` volume keeps that login across rebuilds. A headless
+The `bjj-platform-tests-grok` volume keeps that login across rebuilds. A headless
 session can use `XAI_API_KEY` from the host environment instead.
 
 ## App source
@@ -116,17 +116,17 @@ little faster.
 
 ## Rebuilding
 
-`npm ci` runs once, at create time, into the `bjjeire-tests-node-modules` volume.
+`npm ci` runs once, at create time, into the `bjj-platform-tests-node-modules` volume.
 After a `package-lock.json` change, run `npm ci` yourself or rebuild the
 container. To start completely clean:
 
 ```sh
-docker volume rm bjjeire-tests-node-modules bjjeire-tests-npm-cache
+docker volume rm bjj-platform-tests-node-modules bjj-platform-tests-npm-cache
 ```
 
-Leave `bjjeire-tests-grok` in place if you want to keep the Grok login. Remove
+Leave `bjj-platform-tests-grok` in place if you want to keep the Grok login. Remove
 it only when you want to sign in again:
 
 ```sh
-docker volume rm bjjeire-tests-grok
+docker volume rm bjj-platform-tests-grok
 ```

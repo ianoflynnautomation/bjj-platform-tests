@@ -30,4 +30,6 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run spec:check
+      # Spec 009 #9180: no old platform name outside scripts/check-platform-name.allow.
+      - run: npm run check:platform-name
       - run: npx prettier --check .

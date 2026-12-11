@@ -5,12 +5,6 @@
 /** Rejected by integer query params (`page`, `pageSize`) as `urn:bjjeire:bad-request`. */
 export const INVALID_INTEGER_QUERY_VALUES = ['abc', '1.5'] as const;
 
-/** Rejected by boolean query params (`includeInactive`) as `urn:bjjeire:bad-request`. */
-export const INVALID_BOOLEAN_QUERY_VALUES = ['maybe', '2'] as const;
-
-/** Rejected by enum query params (`county`, `types`) as `urn:bjjeire:bad-request`. */
-export const INVALID_ENUM_QUERY_VALUES = ['Atlantis', '123'] as const;
-
 /**
  * Path ids that break the 24-hex ObjectId pattern, rejected as `urn:bjjeire:validation-error`.
  * No `/` or `\`: Tomcat rejects those encoded before the API sees them.

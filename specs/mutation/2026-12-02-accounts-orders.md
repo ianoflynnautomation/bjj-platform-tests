@@ -29,7 +29,7 @@ Triage of the 15: the order scenarios read the order's own lines (`productName`,
 
 None measurable. No T6 gap is claimed, and none is excluded, for scenarios 22-25.
 
-## Lower-tier recommendations (`bjjeire-java`, not scenarios here)
+## Lower-tier recommendations (`bjj-platform`, not scenarios here)
 
 - API test that an order's `total` equals items plus delivery, and that `lines[].quantity` and `unitPrice` roll up to the items total. The UI only renders these values (scenario 24 asserts €45.00 + €6.50 = €51.50 against seeded numbers).
 - API test that `GET /account/orders/{id}` for another account's order returns the not-in-account problem, with no order body (what scenario 25 relies on).

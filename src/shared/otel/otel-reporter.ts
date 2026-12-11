@@ -7,8 +7,8 @@ import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { resolveRunId } from '@shared/config/run-id';
 import { testTraceContext } from './trace-context';
 
-const TRACER_NAME = 'bjjeire-tests';
-const DEFAULT_SERVICE_NAME = 'bjjeire-acceptance-tests';
+const TRACER_NAME = 'bjj-platform-tests';
+const DEFAULT_SERVICE_NAME = 'bjj-platform-acceptance-tests';
 const ERROR_MESSAGE_MAX_LENGTH = 500;
 
 /**

@@ -5,8 +5,8 @@
 
 ## What this repo is
 
-Playwright acceptance suite (API, UI, snapshot, a11y, mobile) for BjjEire.
-It is checked out by `bjj-platform-ci-templates` from `bjjeire-java` CI. Local
+Playwright acceptance suite (API, UI, snapshot, a11y, mobile) for the BJJ Platform app.
+It is checked out by `bjj-platform-ci-templates` from `bjj-platform` CI. Local
 `CI` here is lint + typecheck only.
 
 ## How a scenario becomes a test
@@ -22,7 +22,7 @@ The same path, including the red run and the way evidence comes back, is drawn i
 ## Attachment to the app
 
 ```
-bjjeire-java CI
+bjj-platform CI
   → bjj-platform-ci-templates (SHA-pinned)
       → this repo @ main (or PR pin)
           → Playwright projects (api, chromium-desktop, …)
@@ -46,7 +46,7 @@ smoke + a11y only.
 - Seeded DTOs: `tests/features/<feature>/seeded.ts` (shared helpers in `tests/features/common/testdata/seeded/`)
 - Page objects and `data-testid` usage (IDs themselves are defined in the SPA)
 
-A Zod change without a matching `bjjeire-java` OpenAPI/DTO change is schema
+A Zod change without a matching `bjj-platform` OpenAPI/DTO change is schema
 drift — report it, do not "fix" the app from this repo.
 
 ## Environments

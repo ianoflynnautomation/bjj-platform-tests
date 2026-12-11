@@ -1,3 +1,4 @@
+import { AccountAdminPage } from '@ui/pages/accounts/account-admin.page';
 import { AccountCheckoutCompletePage } from '@ui/pages/accounts/account-checkout-complete.page';
 import { AccountCheckoutPage } from '@ui/pages/accounts/account-checkout.page';
 import { AccountOrderPage } from '@ui/pages/accounts/account-order.page';
@@ -13,8 +14,19 @@ import {
   signInLocalAccount,
   type LocalAccount,
   type LocalSession,
+  withLocalAccount,
 } from '@api/support/local-sign-in';
+import { requireStripeTestKeys } from '@shared/config';
+import { checkoutSessionIdOf, completeCheckoutPayment, releaseCheckoutHold } from '@api/support/stripe-test-mode';
 import { SEEDED_ACCOUNT_BUYER, SEEDED_ACCOUNT_MEDALLIST, SEEDED_ACCOUNT_SHOPPER } from './seeded';
+import {
+  endUnpaidOrderHold,
+  listAccountOrderNumbers,
+  withOwnProduct,
+  withUnpaidAccountOrder,
+  type OwnProduct,
+  type UnpaidOrder,
+} from '@api/support/unpaid-order';
 import type { Page } from '@playwright/test';
 import { test as core, expect } from '@ui/fixtures';
 import { abortSubmitPosts, ORDER_SUBMIT_ROUTE } from '@ui/fixtures/local-sign-in.fixture';
@@ -61,8 +73,48 @@ async function guardSeededWrites(page: Page, email: string): Promise<() => void>
   };
 }
 
+const STRIPE_CHECKOUT_ORIGIN = 'https://checkout.stripe.com';
+
+/** Runs the action and resolves with the address of the navigation to Stripe's payment page it causes, which is stopped (never loaded). */
+export type StripePayment = { addressAfter: (action: () => Promise<void>) => Promise<string> };
+
+/** The order a signed-in test pays for through the page, and Stripe's confirmation of it. */
+export type OrderPayment = {
+  /** Runs the action that leaves for Stripe's payment page (the order's `POST` goes through) and remembers the session. */
+  startPayment: (action: () => Promise<void>) => Promise<void>;
+  /** Stripe confirms the started order's payment: the signed event is sent and the shop has answered 2xx. */
+  confirmPayment: () => Promise<void>;
+  /** The Stripe session id the page left for, which is also what Stripe's return address carries. */
+  sessionId: () => string;
+};
+
 export type AccountsUiFixtures = {
+  /**
+   * For `@stripe-paid` specs that place an order through the page: lets the page's order `POST` through (the `account`
+   * fixture aborts it), stops the navigation to Stripe, and in teardown ends the order's hold (a confirmed order is left as it is).
+   */
+  orderPayment: OrderPayment;
+  /** The test's own product, published as the organiser (one size, stock 5) and hidden again afterwards. */
+  ownProduct: OwnProduct;
+  /**
+   * A second fresh, saved account that is deleted afterwards. Resolves to what `GET /api/v1/account/orders` lists for it,
+   * as order numbers, read when called.
+   */
+  otherAccountOrderNumbers: () => Promise<string[]>;
+  /**
+   * For `@stripe-paid` specs: answers every navigation to `checkout.stripe.com` with a 204, so the tab stays on its page
+   * (Stripe's bot protection blocks automated tests there) and the address it was sent to can be read.
+   */
+  stripePayment: StripePayment;
+  /**
+   * For `@stripe-paid` specs: an order the saved `namedAccount` started with its own token for the test's own product and left
+   * unpaid. Its Stripe session is expired in teardown and the product hidden, before the account is deleted.
+   */
+  unpaidOrder: UnpaidOrder;
+  /** For `@stripe-paid` specs: ends `unpaidOrder`'s hold at Stripe, as it would lapse (teardown ends it again harmlessly). */
+  endHold: () => Promise<void>;
   accountsPage: AccountsPage;
+  accountAdminPage: AccountAdminPage;
   accountSignInPage: AccountSignInPage;
   accountDetailsPage: AccountDetailsPage;
   accountSignUpsPage: AccountSignUpsPage;
@@ -88,6 +140,7 @@ export type AccountsUiFixtures = {
 
 export const test = core.extend<AccountsUiFixtures>({
   accountsPage: pageFixture(AccountsPage),
+  accountAdminPage: pageFixture(AccountAdminPage),
   accountSignInPage: pageFixture(AccountSignInPage),
   accountDetailsPage: pageFixture(AccountDetailsPage),
   accountSignUpsPage: pageFixture(AccountSignUpsPage),
@@ -96,6 +149,91 @@ export const test = core.extend<AccountsUiFixtures>({
   accountCheckoutCompletePage: pageFixture(AccountCheckoutCompletePage),
   accountOrdersPage: pageFixture(AccountOrdersPage),
   accountOrderPage: pageFixture(AccountOrderPage),
+  stripePayment: async ({ page }, use) => {
+    await page.route(`${STRIPE_CHECKOUT_ORIGIN}/**`, route => route.fulfill({ status: 204 }));
+    await use({
+      addressAfter: async action => {
+        const [request] = await Promise.all([
+          page.waitForRequest(request => request.url().startsWith(`${STRIPE_CHECKOUT_ORIGIN}/`)),
+          action(),
+        ]);
+        return request.url();
+      },
+    });
+  },
+  ownProduct: async ({ playwright }, use) => {
+    await withOwnProduct(playwright, use);
+  },
+  otherAccountOrderNumbers: async ({ playwright }, use) => {
+    await withLocalAccount(playwright, undefined, async other => {
+      const context = await newLocalApiContext(playwright);
+      try {
+        await saveAccount(context, other);
+        await use(() => listAccountOrderNumbers(context, other.token));
+      } finally {
+        await context.dispose();
+      }
+    });
+  },
+  orderPayment: async ({ page, playwright, namedAccount, stripePayment }, use) => {
+    void stripePayment; // its route keeps the tab off Stripe's page
+    // `namedAccount` is listed so its guard (which aborts an order `POST`) is registered first; this later route wins.
+    void namedAccount;
+    await page.route(ORDER_SUBMIT_ROUTE, route =>
+      route.request().method() === 'POST' ? route.continue() : route.fallback(),
+    );
+    const keys = requireStripeTestKeys();
+    let started: string | undefined;
+    const sessionId = (): string => {
+      if (started === undefined) throw new Error('The page has not left for Stripe.');
+      return started;
+    };
+    const api = await newLocalApiContext(playwright);
+    try {
+      await use({
+        sessionId,
+        startPayment: async action => {
+          // The order's answer is awaited with the click: a failed start reads as a clear error, not a timeout.
+          const stripeAddress = page
+            .waitForRequest(request => request.url().startsWith(`${STRIPE_CHECKOUT_ORIGIN}/`))
+            .then(request => request.url());
+          stripeAddress.catch(() => undefined);
+          const [answer] = await Promise.all([
+            page.waitForResponse(
+              response => ORDER_SUBMIT_ROUTE.test(response.url()) && response.request().method() === 'POST',
+            ),
+            action(),
+          ]);
+          if (!answer.ok())
+            throw new Error(
+              `Order POST → ${answer.status()}: Stripe session creation failed (environment), not a test defect`,
+            );
+          started = checkoutSessionIdOf(await stripeAddress);
+        },
+        confirmPayment: async () => {
+          await completeCheckoutPayment(api, keys, sessionId());
+        },
+      });
+    } finally {
+      try {
+        // Always: the expired event leaves a confirmed order as it is (the shop only expires an order awaiting payment).
+        if (started !== undefined) await releaseCheckoutHold(api, keys, started);
+      } finally {
+        await api.dispose();
+      }
+    }
+  },
+  endHold: async ({ unpaidOrder, playwright }, use) => {
+    await use(() => endUnpaidOrderHold(playwright, unpaidOrder));
+  },
+  unpaidOrder: async ({ namedAccount, playwright }, use) => {
+    // The account is saved first: an order placed by an account that is not saved has no account id to link to.
+    await withUnpaidAccountOrder(
+      playwright,
+      { email: namedAccount.email, accessToken: namedAccount.session.accessToken },
+      use,
+    );
+  },
   namedAccount: async ({ account, playwright }, use) => {
     const context = await newLocalApiContext(playwright);
     try {

@@ -1,4 +1,4 @@
-name: bjjeire-tests
+name: bjj-platform-tests
 
 services:
   playwright:

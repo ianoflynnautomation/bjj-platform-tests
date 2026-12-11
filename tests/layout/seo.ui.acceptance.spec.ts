@@ -4,15 +4,11 @@ import { test, expect } from '@ui/fixtures';
 import { expectDocumentMeta, gotoAppShell } from '@ui/support';
 import { squash } from '@squash/annotations';
 
-const SITE_DESCRIPTION =
-  'Discover Brazilian Jiu-Jitsu tournaments, seminars, open mats, and gyms across Ireland. The community-first directory for BJJ in Ireland.';
+const SITE_DESCRIPTION = 'Brazilian Jiu-Jitsu competitions and merch.';
 
 const ROUTE_TITLES = {
-  '/events': 'BJJ Events in Ireland | BJJ Éire',
-  '/gyms': 'BJJ Gyms in Ireland | BJJ Éire',
   '/competitions': 'BJJ Competitions | BJJ Éire',
   '/shop': 'Shop | BJJ Éire',
-  '/about': 'About | BJJ Éire',
 } as const;
 
 test.describe('SEO UI acceptance', { tag: ['@layout', '@seo', '@ui', '@desktop', '@squash'] }, () => {
@@ -47,8 +43,8 @@ test.describe('SEO UI acceptance', { tag: ['@layout', '@seo', '@ui', '@desktop',
       }),
     },
     async ({ page, headerSection }) => {
-      await test.step('When a visitor opens Gyms', async () => {
-        await gotoAppShell(page, '/gyms');
+      await test.step('When a visitor opens Competitions', async () => {
+        await gotoAppShell(page, '/competitions');
       });
 
       await test.step('And the visitor moves to Shop from the navigation', async () => {

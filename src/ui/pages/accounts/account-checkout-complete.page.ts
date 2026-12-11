@@ -19,6 +19,26 @@ export class AccountCheckoutCompletePage {
     await gotoRoute(this.page, ACCOUNT_CHECKOUT_COMPLETE_ROUTE(session), this.page.getByRole('main'));
   }
 
+  /** Opens the address Stripe returns the shopper to once paid and returns the order number the page gives, once it says the payment is confirmed. */
+  async returnFromStripe(session: string): Promise<string> {
+    await this.goToSession(session);
+    await this.waitUntilConfirmed();
+    return this.orderNumber();
+  }
+
+  /** Readiness only, asserts nothing: returns once the page says the payment is confirmed. */
+  async waitUntilConfirmed(): Promise<void> {
+    await this.page.getByTestId(IDS.state).filter({ hasText: COPY.confirmed }).waitFor();
+  }
+
+  /** The order number the thank-you page shows (`Order BJE-…`), without its label. */
+  async orderNumber(): Promise<string> {
+    const text = (await this.page.getByTestId(IDS.number).innerText()).trim();
+    const number = /^Order\s+(BJE-\S+)$/.exec(text)?.[1];
+    if (number === undefined) throw new Error(`The thank-you page does not give an order number: "${text}"`);
+    return number;
+  }
+
   async expectCheckoutNotFound(): Promise<void> {
     await expect(this.notFound).toHaveText(new RegExp(COPY.notFound.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }

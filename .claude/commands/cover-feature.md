@@ -44,11 +44,11 @@ Stop at the first failed check. Say what failed. Do not start the planner.
    and the app repo's Acceptance Coverage, then adds `####` blocks under
    `## Planned` only for T6 acceptance (the pyramid rule in
    `.agents/skills/suite-conventions/SKILL.md`). A rule below T6 is a
-   recommendation for `bjjeire-java`, written under `## Rejected`. It does not
+   recommendation for `bjj-platform`, written under `## Rejected`. It does not
    add a numbered title, and it does not write a test. It does not edit
-   `bjjeire-java`.
+   `bjj-platform`.
 2. Stop and show the plan. List each new `####` title, every lower-tier
-   recommendation (tier, requirement, where in `bjjeire-java`, why it is not
+   recommendation (tier, requirement, where in `bjj-platform`, why it is not
    T6), anything else in Held or Rejected, and any contradiction with the
    product spec. A contradiction is a finding: leave it out of the plan. A
    recommendation is not a block: do not spawn a writer for it, and do not add
@@ -96,7 +96,7 @@ When the run stops, include each of these. If a writer did not report the
 repeat run, write "unverified". Do not invent a pass.
 
 - Scenarios added, by `####` title.
-- Lower-tier recommendations: tier, requirement, where in `bjjeire-java`, and
+- Lower-tier recommendations: tier, requirement, where in `bjj-platform`, and
   why it is not T6. These tests are not added in this repo.
 - Blocks held back, and why.
 - Test files changed.

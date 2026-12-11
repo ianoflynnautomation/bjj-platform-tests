@@ -48,8 +48,8 @@ proves the organiser's journey through the real stack.
 ## Constraints
 
 - **Either flag.** The admin area exists while `Competitions` or `Merch` is on. Each scenario reads
-  `/api/v1/featureflag` in its Given step. A tag (`@competitions-or-merch-on`, `@bjjeire-competitions-on` or `@merch-on`)
-  excludes the test through config, from env vars (`BJJEIRE_COMPETITIONS_FLAG`, `MERCH_FLAG`), where the flag is off.
+  `/api/v1/featureflag` in its Given step. A tag (`@competitions-or-merch-on`, `@competitions-on` or `@merch-on`)
+  excludes the test through config, from env vars (`COMPETITIONS_FLAG`, `MERCH_FLAG`), where the flag is off.
   The Given fails, naming those env vars, if the flag endpoint disagrees with them. Nothing skips at run time.
 - **Local organiser sign-in.** Every scenario that signs in as the organiser uses the stack's local organiser sign-in
   and carries `@local-sign-in`. The route is `POST /api/v1/local-sign-in` with no body (the account holder's is
@@ -124,7 +124,7 @@ Test design: UI · @acceptance @local-sign-in @mobile · no data · not mocked �
   - And the competitions open for sign-up count is at least one, because `acceptance-open` is seeded open
 - Why: a count that disagrees with its list sends the organiser looking for work that is not there, or hides work that is.
 
-Test design: UI + API · @acceptance @local-sign-in @bjjeire-competitions-on @merch-on · no data · not mocked · default seed. Read each total just after the page shows its counts. Excluded by config, through the tags, where either flag is off; the Given fails, naming `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
+Test design: UI + API · @acceptance @local-sign-in @competitions-on @merch-on · no data · not mocked · default seed. Read each total just after the page shows its counts. Excluded by config, through the tags, where either flag is off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
 #### organiser should land on competitions open for sign-up when following that count
 
@@ -141,7 +141,7 @@ Test design: UI + API · @acceptance @local-sign-in @bjjeire-competitions-on @me
   - And no listed competition is a draft
 - Why: a count that leads to the unfiltered list leaves the organiser searching by hand.
 
-Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · no data · not mocked · default seed. `acceptance-open` is open only for about 30 days after the seed run, so a stale seed fails this block and the overview block's "at least one": reseed, do not loosen the assertion.
+Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. `acceptance-open` is open only for about 30 days after the seed run, so a stale seed fails this block and the overview block's "at least one": reseed, do not loosen the assertion.
 
 #### organiser should open the Shop tab from the overview without signing in again
 
@@ -175,7 +175,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
   - And the organiser sign-in is not shown
 - Why: the Competitions tab is a different screen with its own admin data, and it must not ask again.
 
-Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Screen `ADMIN_TAB_SCREENS.Competitions`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. Click the tab, not the address. The block "land on competitions open for sign-up" ends on this tab through a count link and does not check the marked tab or the gate, so this is not a repeat.
+Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Screen `ADMIN_TAB_SCREENS.Competitions`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. Click the tab, not the address. The block "land on competitions open for sign-up" ends on this tab through a count link and does not check the marked tab or the gate, so this is not a repeat.
 
 #### organiser should return to the overview from a tab without signing in again
 
@@ -192,7 +192,7 @@ Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · no dat
   - And the organiser sign-in is not shown
 - Why: the way back to the counts is the organiser's most frequent move, and a lost session there sends them to sign in mid-task.
 
-Test design: UI · @acceptance @local-sign-in · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`; `adminTestConfig` pins both flags on. Pick the tab from the flag endpoint (Shop `ADMIN_TAB_SCREENS.Shop` if merch is on, else Competitions). The final screen is `ADMIN_TAB_SCREENS.Overview`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. The tag `@competitions-or-merch-on` excludes the test through config where both flags are off; the Given fails, naming `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
+Test design: UI · @acceptance @local-sign-in · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`; `adminTestConfig` pins both flags on. Pick the tab from the flag endpoint (Shop `ADMIN_TAB_SCREENS.Shop` if merch is on, else Competitions). The final screen is `ADMIN_TAB_SCREENS.Overview`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. The tag `@competitions-or-merch-on` excludes the test through config where both flags are off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
 #### organiser should stay signed in when opening a tab by its address and reloading
 
@@ -225,7 +225,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
   - And the navigation no longer shows the Admin link
 - Why: an organiser who signs out on a shared computer must not leave the counts open.
 
-Test design: UI · @acceptance @local-sign-in @competitions-or-merch-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then visit with `gotoRoute` in the same page that signed out: the session is in that page's `sessionStorage`, so a fresh page would show the gate anyway. The red run is skipping the sign-out click. Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then: gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Overview` absent; no Admin link in the navigation. Each Then can fail on its own. The tag excludes the test through config where both flags are off; the Given fails, naming `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
+Test design: UI · @acceptance @local-sign-in @competitions-or-merch-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then visit with `gotoRoute` in the same page that signed out: the session is in that page's `sessionStorage`, so a fresh page would show the gate anyway. The red run is skipping the sign-out click. Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then: gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Overview` absent; no Admin link in the navigation. Each Then can fail on its own. The tag excludes the test through config where both flags are off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
 #### organiser should be asked to sign in again on the Shop tab after signing out
 
@@ -255,7 +255,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
   - Then only the organiser sign-in is shown, with no competitions content
 - Why: an organiser who signs out on a shared computer must not leave sign-ups and entrants' details open in another tab.
 
-Test design: UI · @acceptance @local-sign-in @bjjeire-competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then `gotoRoute` to `ADMIN_ROUTES.competitions` in the same page that signed out (the red run is skipping the sign-out click). Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then. Gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Competitions` absent. Each Then can fail on its own.
+Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then `gotoRoute` to `ADMIN_ROUTES.competitions` in the same page that signed out (the red run is skipping the sign-out click). Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then. Gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Competitions` absent. Each Then can fail on its own.
 
 #### account holder should see only the organiser sign-in when opening the admin area
 
@@ -286,7 +286,7 @@ Test design: UI · @acceptance @local-sign-in · fresh `pw-<token>@example.test`
   - And no count or tab is shown
 - Why: the overview's counts are the organiser's business data.
 
-Test design: UI · @acceptance · no data · not mocked · default seed. Needs no sign-in, but the admin area exists only while a flag is on: the tag `@competitions-or-merch-on` excludes the test through config where both are off, as dev and staging are today, and the Given fails, naming `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees. Open `/admin` with `gotoRoute` anchored on a neutral mount (`main` or the route mounted), not on the sign-in prompt, so the gate check lives only in the Then. The shop and competitions slices already prove the gate on their own addresses; assert here that no tab bar or count appears.
+Test design: UI · @acceptance · no data · not mocked · default seed. Needs no sign-in, but the admin area exists only while a flag is on: the tag `@competitions-or-merch-on` excludes the test through config where both are off, as dev and staging are today, and the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees. Open `/admin` with `gotoRoute` anchored on a neutral mount (`main` or the route mounted), not on the sign-in prompt, so the gate check lives only in the Then. The shop and competitions slices already prove the gate on their own addresses; assert here that no tab bar or count appears.
 
 #### organiser should see the admin overview and its tabs fit a phone screen
 
@@ -302,7 +302,7 @@ Test design: UI · @acceptance · no data · not mocked · default seed. Needs n
   - And every count's name and figure is visible
 - Why: the header link once made every page scroll sideways at phone width, and the admin frame adds a tab bar and sign-out button to the same narrow screen.
 
-Test design: UI · @acceptance @local-sign-in @mobile @bjjeire-competitions-on @merch-on · no data · not mocked · default seed. Describe tags `@admin @ui @mobile`. Reuse `expectNoSidewaysScroll` for the sideways scroll. "Fit" means inside the viewport: also assert `toBeInViewport` for each of the three tab links and for each count's name and figure. Do not assert a count value.
+Test design: UI · @acceptance @local-sign-in @mobile @competitions-on @merch-on · no data · not mocked · default seed. Describe tags `@admin @ui @mobile`. Reuse `expectNoSidewaysScroll` for the sideways scroll. "Fit" means inside the viewport: also assert `toBeInViewport` for each of the three tab links and for each count's name and figure. Do not assert a count value.
 
 #### organiser should find no accessibility violations on the admin overview
 
@@ -316,7 +316,7 @@ Test design: UI · @acceptance @local-sign-in @mobile @bjjeire-competitions-on @
   - Then the overview shows no accessibility violations
 - Why: the overview is a new screen of links, figures and a tab bar that no route sweep reaches, because it needs the organiser sign-in.
 
-Test design: A11y · @acceptance @local-sign-in @bjjeire-competitions-on @merch-on · no data · not mocked · default seed · in `tests/features/admin/admin.a11y.acceptance.spec.ts`, describe tags `@admin @a11y @desktop`. Scan with `expectNoWcagViolations` after every count's figure is visible (the loading placeholder is not the final state). Dark mode, the suite default.
+Test design: A11y · @acceptance @local-sign-in @competitions-on @merch-on · no data · not mocked · default seed · in `tests/features/admin/admin.a11y.acceptance.spec.ts`, describe tags `@admin @a11y @desktop`. Scan with `expectNoWcagViolations` after every count's figure is visible (the loading placeholder is not the final state). Dark mode, the suite default.
 
 ## Held for a product decision
 
@@ -327,7 +327,7 @@ None.
 - Each count's link lands on exactly the filtered list for orders awaiting dispatch, unsettled refunds and sign-ups awaiting payment · T4 + T2 · `#8003` · overview integration test (each filter's exact result set) and the order and competition admin list ITs (the filters) · Why not T6: the overview block proves each count equals its list's total and one link landing; the shop slice owns the orders-by-status filter
 - A count that fails to load says so, leaves the other counts showing, and Retry recovers · T4 · `#8003` · admin overview `*.integration.test.tsx` (the app's STC lists "a failed count" there) · Why not T6: a mocked summary 500 re-proves component state the MSW test already drives; revisit if a visitor-level failure appears
 - A count of zero still shows, with "nothing to do" · T4 · `#8003` · admin overview `*.integration.test.tsx` · Why not T6: zero cannot be seeded on a shared stack, and a mocked body only tests the mock
-- Summary routes refuse anonymous, account and reader callers · T2 · `#8006` · `OrderAdminSummaryIT` and `BjjEireCompetitionAdminSummaryIT` (suggested names, per the app's STC) · Why not T6: the shop and competitions slices already hold the 401 and competitor-token refusals for their admin routes; the visitor and account-holder UI blocks here prove the screen
+- Summary routes refuse anonymous, account and reader callers · T2 · `#8006` · `OrderAdminSummaryIT` and `CompetitionAdminSummaryIT` (suggested names, per the app's STC) · Why not T6: the shop and competitions slices already hold the 401 and competitor-token refusals for their admin routes; the visitor and account-holder UI blocks here prove the screen
 - Each count against its seeded state, and each list filter (`refundStatus`, `openForSignUp`, sign-ups awaiting payment) · T2 · `#8003` · the summary and list `*IT`s · Why not T6: counts move on a shared stack; T6 compares a count with its list in one test
 - Admin area and its tabs land on the default page, with nothing requested, while both flags are off · T4 · `#8001` · admin route `*.integration.test.tsx` · Why not T6: one stack runs one flag set (Coverage `#8005`); the real stack has both on
 - Each tab shows only while its feature flag is on, every combination · T4 · `#8005` · `admin-tabs` integration test · Why not T6: one stack runs one flag set

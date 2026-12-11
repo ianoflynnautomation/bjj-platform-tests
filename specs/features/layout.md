@@ -32,15 +32,15 @@ throughout and the risk is named instead.
 13. <Route> page should have one main heading · none (one test per route)
 14. visitor should not need to scroll <Route> sideways on the narrowest phone · none (one test per route, 320px)
 15. visitor should not need to scroll sideways at common screen widths · none
-16. visitor should land on an enabled feature when opening the disabled stores page · none (flag fail-closed)
-17. visitor should not be offered stores in the header when the feature is disabled · none
+16. visitor should land on Competitions when opening Shop while merch is switched off · none (flag fail-closed)
+17. visitor should not be offered Shop in the header while merch is switched off · none
 18. header logo link should keep its accessible structure (`@smoke`) · none (aria baseline)
 19. footer quick links should keep their accessible structure (`@smoke`) · none (aria baseline)
 20. footer copyright should keep its accessible structure · none (aria baseline)
 
 Files: 1 `header.ui`, 2 `footer.ui`, 3–4 `mobile-nav.ui`, 5–6 `routing.ui`, 7–8 `seo.ui`,
 9–12 `theme.ui`, 13–15 `page-structure.ui`, 16–17 `feature-flags.ui` (file-scoped
-`featureFlagOverrides` with `Stores: false`), 18 `header.snapshot`, 19–20 `footer.snapshot`,
+`featureFlagOverrides` with `Merch: false`; the directory's `Stores` flag is retired), 18 `header.snapshot`, 19–20 `footer.snapshot`,
 all `*.acceptance.spec.ts` under `tests/layout/`.
 
 ## Constraints
@@ -61,5 +61,5 @@ Scenarios 1–20 predate the Planned convention. New scenarios get a block here 
 
 ## Rejected
 
-- `visitor should see the About page when opening it` here · Why not: owned by
-  `specs/features/about.md`; the shell spec does not list feature pages.
+- `visitor should see the About page when opening it` here · Why not: About is retired (platform `#9163`,
+  `specs/retired/about.md`); `/about` is an unknown address, platform UI 17.

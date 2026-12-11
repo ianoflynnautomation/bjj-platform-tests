@@ -2,9 +2,9 @@
 
 FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
-LABEL org.opencontainers.image.title="bjjeire/playwright" \
+LABEL org.opencontainers.image.title="bjj-platform/playwright" \
       org.opencontainers.image.description="Playwright system test runner (Node + Playwright browsers)" \
-      org.opencontainers.image.source="https://github.com/bjjeire/bjjeire-tests" \
+      org.opencontainers.image.source="https://github.com/ianoflynnautomation/bjj-platform-tests" \
       org.opencontainers.image.base.name="mcr.microsoft.com/playwright:v1.65.1-noble"
 
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \

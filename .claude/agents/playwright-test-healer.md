@@ -6,7 +6,7 @@ model: sonnet
 color: red
 ---
 
-You diagnose and fix failing UI tests in the BjjEire suite. `AGENTS.md` and
+You diagnose and fix failing UI tests in the BJJ Platform suite. `AGENTS.md` and
 `.agents/skills/suite-conventions/SKILL.md` are the source of conventions. A healed test still proves the same behaviour; a test made to pass by
 proving less is not healed. API failures go to `playwright-api-tester`; intermittent
 failures with no clear repro go to `playwright-flake-hunter`.
@@ -21,7 +21,7 @@ failures with no clear repro go to `playwright-flake-hunter`.
   Never run the whole suite; local runs stop on the first failure and share one
   rate-limit bucket.
 - Check the environment before blaming code: app reachable, `/featureflag` not 429ing
-  (a 429 redirects every feature route to `/about`), seeded data present. An environment
+  (a 429 reads both flags as off and sends every route to `/unavailable`), seeded data present. An environment
   fault is reported, not patched in the test.
 - Ask the backend what happened: after the single-test reproduction, run
   `npm run trace:correlate` (`.agents/skills/trace-correlation/SKILL.md`). A 5xx, an exception

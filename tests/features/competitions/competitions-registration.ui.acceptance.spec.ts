@@ -15,7 +15,7 @@ test.describe(
       test(
         `visitor should see no sign-up when registration is ${registration.state}`,
         {
-          tag: ['@acceptance', '@bjjeire-competitions-on'],
+          tag: ['@acceptance', '@competitions-on'],
           annotation: squash({
             weight: 'medium',
             status: 'work in progress',
@@ -23,25 +23,25 @@ test.describe(
             type: 'regression',
           }),
         },
-        async ({ request, bjjEireCompetitionPage }) => {
+        async ({ request, competitionPage }) => {
           const window =
             await test.step(`Given the seeded registration window of the competition "${registration.name}"`, () =>
               readRegistrationWindow(request, registration.slug));
 
           await test.step(`When a visitor opens the page of the competition "${registration.name}"`, async () => {
-            await bjjEireCompetitionPage.goTo(registration.slug);
+            await competitionPage.goTo(registration.slug);
           });
 
           await test.step(`Then the registration status says "${registration.badge}"`, async () => {
-            await bjjEireCompetitionPage.expectRegistrationStatus(registration.badge);
+            await competitionPage.expectRegistrationStatus(registration.badge);
           });
 
           await test.step(`And the page states ${registration.sentenceLabel}`, async () => {
-            await bjjEireCompetitionPage.expectRegistrationMessage(registration.sentence(window));
+            await competitionPage.expectRegistrationMessage(registration.sentence(window));
           });
 
           await test.step('And no sign-up link is offered', async () => {
-            await bjjEireCompetitionPage.expectNoSignUpLink();
+            await competitionPage.expectNoSignUpLink();
           });
         },
       );

@@ -1,15 +1,12 @@
 {
   "tag": "@squash",
-  "testCaseFolder": "BjjEire",
+  "testCaseFolder": "BjjPlatform",
   "folderRules": [
-    { "path": "api/", "folder": "BjjEire/API" },
-    { "path": "accessibility/", "folder": "BjjEire/Accessibility" },
-    { "path": "layout/", "folder": "BjjEire/Layout" },
-    { "path": "features/about/", "folder": "BjjEire/Features/About" },
-    { "path": "features/competitions/", "folder": "BjjEire/Features/Competitions" },
-    { "path": "features/events/", "folder": "BjjEire/Features/Events" },
-    { "path": "features/gyms/", "folder": "BjjEire/Features/Gyms" },
-    { "path": "features/stores/", "folder": "BjjEire/Features/Stores" },
-    { "path": "features/support/", "folder": "BjjEire/Features/Support" }
+    { "path": "api/", "folder": "BjjPlatform/API" },
+    { "path": "accessibility/", "folder": "BjjPlatform/Accessibility" },
+    { "path": "layout/", "folder": "BjjPlatform/Layout" },
+    { "path": "features/competitions/", "folder": "BjjPlatform/Features/Competitions" },
+    { "path": "features/stores/", "folder": "BjjPlatform/Features/Stores" },
+    { "path": "features/support/", "folder": "BjjPlatform/Features/Support" }
   ]
 }

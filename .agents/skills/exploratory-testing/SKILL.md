@@ -1,6 +1,6 @@
 ---
 name: exploratory-testing
-description: Charter-based exploratory testing of the BjjEire app in a live browser. Covers writing a charter, session-based test management (time-boxed sessions, session sheet), test heuristics (SFDPOT, tours, interrupts, state and URL sync), oracles (automatic probe script, HICCUPPS), BjjEire risk areas, how to confirm and minimise a finding, severity, and the findings report. Use when asked to explore, bug-hunt, "try to break" a page, or find what the scripted suite misses. Do not use for planning scenarios from a spec (playwright-test-planner) or writing spec code.
+description: Charter-based exploratory testing of the BJJ Platform app in a live browser. Covers writing a charter, session-based test management (time-boxed sessions, session sheet), test heuristics (SFDPOT, tours, interrupts, state and URL sync), oracles (automatic probe script, HICCUPPS), BJJ Platform risk areas, how to confirm and minimise a finding, severity, and the findings report. Use when asked to explore, bug-hunt, "try to break" a page, or find what the scripted suite misses. Do not use for planning scenarios from a spec (playwright-test-planner) or writing spec code.
 metadata:
   author: Ian O Flynn
 ---
@@ -16,9 +16,9 @@ clicking, and its output is evidence, not test code.
 One sentence: **Explore** _target_ **with** _resources / techniques_ **to discover**
 _information_. Examples:
 
-- Explore Events filtering with rapid filter, search and back/forward changes to discover state-sync bugs.
+- Explore the basket and checkout with rapid changes, reloads and back/forward to discover state-sync bugs.
 - Explore every list page at 360px with long seeded names to discover layout and truncation defects.
-- Explore Gyms with a failing and a slow API (mocked) to discover error-handling and retry gaps.
+- Explore Competitions with a failing and a slow API (mocked) to discover error-handling and retry gaps.
 - Explore deep links with malformed query parameters to discover crashes and silent wrong results.
 
 A charter names one target and one risk. "Test the app" is not a charter. If you were
@@ -39,7 +39,7 @@ given none, pick the highest-ranked unexplored row in §5 and state it at the to
 
 **SFDPOT** (one row = one direction to push):
 
-| Letter     | Ask                     | BjjEire examples                                                 |
+| Letter     | Ask                     | BJJ Platform examples                                            |
 | ---------- | ----------------------- | ---------------------------------------------------------------- |
 | Structure  | What is it made of?     | Lazy route chunks, cards, header total, filters, footer links    |
 | Function   | What does it do?        | Search, county/type filters, reset, retry, theme toggle          |
@@ -77,10 +77,10 @@ ids, failed/slow/repeated API calls, and the list-page invariant (stated total v
 vs empty state). `[]` means pass. Probe results are suspicions: confirm each one (§6).
 
 **Judgement (HICCUPPS).** A behaviour is suspect when it is inconsistent with:
-**H**istory (what it did before or in another feature), **I**mage (BjjEire's look and tone),
-**C**omparable products (other directory sites), **C**laims (`specs/features/<f>.md`,
-`bjjeire-java/specs/features/`), **U**ser expectations, the **P**roduct itself (Gyms
-behaves unlike Events), **P**urpose (finding a class or event in Ireland), **S**tatutes
+**H**istory (what it did before or in another feature), **I**mage (the BJJ Platform app's look and tone),
+**C**omparable products (other event-entry and shop sites), **C**laims (`specs/features/<f>.md`,
+`bjjeire-java/specs/features/`), **U**ser expectations, the **P**roduct itself (Shop
+behaves unlike Competitions), **P**urpose (entering a competition or buying merch), **S**tatutes
 (WCAG, GDPR on external links and tracking).
 
 The strongest oracle is the product being inconsistent with itself. If the four list
@@ -130,7 +130,7 @@ Write `specs/exploration/<YYYY-MM-DD>-<charter-slug>.md` using
 [`references/report-template.md`](references/report-template.md). Findings carry repro
 steps, expected (with the claim it comes from), actual, severity and evidence paths.
 **Candidate scenarios** are T6 proposals in `<actor> should <outcome> [when <context>]`
-form, each with the layer (UI or API) and why a visitor would notice it on the running app. A check at T0–T5 is a recommendation for `bjjeire-java` (tier and suggested test), not a candidate. The pyramid rule in `suite-conventions` is the gate. The
+form, each with the layer (UI or API) and why a visitor would notice it on the running app. A check at T0–T5 is a recommendation for `bjj-platform` (tier and suggested test), not a candidate. The pyramid rule in `suite-conventions` is the gate. The
 `playwright-test-planner` decides whether a candidate enters `specs/features/`. Exploration
 never writes spec code.
 

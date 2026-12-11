@@ -21,11 +21,11 @@ export function registrationWindowFrom(body: unknown): RegistrationWindow {
 
 /**
  * Reads a seeded competition's registration window for a UI test's oracle. A UI spec's `request` has the site as its
- * base URL, so the API address is absolute; the feature client (`getBjjEireCompetitionBySlug`) is relative to the API
+ * base URL, so the API address is absolute; the feature client (`getCompetitionBySlug`) is relative to the API
  * project's base URL, which is why this small read lives here rather than in the client.
  */
 export async function readRegistrationWindow(request: APIRequestContext, slug: string): Promise<RegistrationWindow> {
-  const response = await request.get(`${env.apiUrl}${resourcePath(API_ROUTES.bjjEireCompetitions, slug)}`, {
+  const response = await request.get(`${env.apiUrl}${resourcePath(API_ROUTES.competition, slug)}`, {
     headers: await apiAuthHeaders(),
   });
   expect(response.ok(), `${response.url()} status ${response.status()}`).toBe(true);

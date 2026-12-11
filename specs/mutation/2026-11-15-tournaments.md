@@ -54,7 +54,7 @@ None found. Title claims match what is asserted (name, venue, fee, state, divisi
 
 ## Owned by API
 
-- `tournament:reverse` (survived in both specs; all UI assertions go through a name search so order never matters). List order is an API rule. Note: `tournaments-switched-on.api.acceptance.spec.ts` has "client should get consecutive tournaments on consecutive pages when paging one at a time" but nothing asserts a defined order. Proposed API scenario: `client should get tournaments in ascending date order when listing tournaments` (needs the order rule from the API spec in bjjeire-java; with all three seeded days equal it needs a tie-break stated, so it may need a seed with distinct days first). No UI check proposed: the UI does not reorder.
+- `tournament:reverse` (survived in both specs; all UI assertions go through a name search so order never matters). List order is an API rule. Note: `tournaments-switched-on.api.acceptance.spec.ts` has "client should get consecutive tournaments on consecutive pages when paging one at a time" but nothing asserts a defined order. Proposed API scenario: `client should get tournaments in ascending date order when listing tournaments` (needs the order rule from the API spec in bjj-platform; with all three seeded days equal it needs a tie-break stated, so it may need a seed with distinct days first). No UI check proposed: the UI does not reorder.
 
 ## Equivalent (list card and list payload)
 

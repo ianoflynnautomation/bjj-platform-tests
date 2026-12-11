@@ -1,6 +1,6 @@
 ---
 name: suite-conventions
-description: Detailed test conventions for this suite. Covers the pyramid (this suite adds only T6 acceptance; lower tiers are recommended for bjjeire-java), file naming and titles, the feature slice layout, the data policy (seeded data first, when to mock), assertions, navigation with gotoRoute, API spec shape, negative inputs, page objects, fixtures, pinned feature flags, the mutation fixture and snapshot baselines. Use when writing, healing or reviewing a spec, page object, fixture or mock, or when deciding whether a scenario belongs in this suite. For environments, projects and CI use suite-environments.
+description: Detailed test conventions for this suite. Covers the pyramid (this suite adds only T6 acceptance; lower tiers are recommended for bjj-platform), file naming and titles, the feature slice layout, the data policy (seeded data first, when to mock), assertions, navigation with gotoRoute, API spec shape, negative inputs, page objects, fixtures, pinned feature flags, the mutation fixture and snapshot baselines. Use when writing, healing or reviewing a spec, page object, fixture or mock, or when deciding whether a scenario belongs in this suite. For environments, projects and CI use suite-environments.
 ---
 
 # Suite conventions
@@ -19,9 +19,9 @@ Add a scenario here when a visitor or an API client would notice the failure on 
 - Axe on that journey, and a snapshot of a critical view.
 - One representative client-visible rejection (one bad query, one unknown id) when no T6 test owns that problem type yet.
 
-Anything else is a recommendation for `bjjeire-java`. Write the line. Do not write the test, and do not edit that repo.
+Anything else is a recommendation for `bjj-platform`. Write the line. Do not write the test, and do not edit that repo.
 
-| The check                                                                    | Tier | Where in `bjjeire-java`                |
+| The check                                                                    | Tier | Where in `bjj-platform`                |
 | ---------------------------------------------------------------------------- | ---- | -------------------------------------- |
 | Pure function, mapper, validator, MockMvc status, every invalid value        | T1   | `src/bjjeire-api` `*Test`              |
 | Mongo query, index, full HTTP + Mongo, flag-off, unpublished rows            | T2   | `*IT` extending `MongoIntegrationTest` |
@@ -130,7 +130,7 @@ See `tests/features/_template/README.md`; scaffold with `/add-feature`.
   then the business assertions check the returned values. The page schema is the
   Zod schema generated from the published OpenAPI contract
   (`src/api/generated/zod.gen.ts`). The contract is the OCI artifact
-  `ghcr.io/ianoflynnautomation/bjj-platform-openapi-contract` (published by `bjjeire-java` CI
+  `ghcr.io/ianoflynnautomation/bjj-platform-openapi-contract` (published by `bjj-platform` CI
   on main). Run `npm run contract:pull [tag|sha]` to write it to
   `./contracts/openapi-v1.json` (gitignored), then `npm run gen:api-schemas`. The generator
   wipes `src/api/generated/`, so the DTO-typed adapters (`openApiPageSchema`,

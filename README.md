@@ -1,12 +1,12 @@
-# bjjeire-tests
+# bjj-platform-tests
 
 [![CI](https://github.com/ianoflynnautomation/bjj-platform-tests/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ianoflynnautomation/bjj-platform-tests/actions/workflows/ci.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-26-339933?logo=nodedotjs&logoColor=white)
 
-Acceptance test suite for **[BjjEire](https://github.com/ianoflynnautomation/BjjEire)** — a
-directory of BJJ gyms, events, competitions, and stores across Ireland.
+Acceptance test suite for **[BJJ Platform](https://github.com/ianoflynnautomation/bjj-platform)** — the
+competitions, merch shop and accounts an organisation runs on the platform (BJJ Éire on the test stacks).
 
 Playwright + TypeScript, covering **API**, **UI** (Chromium / Firefox / WebKit), **visual +
 aria snapshots**, **accessibility** (axe, WCAG 2.1 AA), and **mobile** (iPhone 16, Galaxy
@@ -14,7 +14,7 @@ S24) — against real seeded data in local, Docker, and remote (dev / staging) e
 
 ## Quick start
 
-**Prerequisites:** Node 26, npm, and a running BjjEire instance (local
+**Prerequisites:** Node 26, npm, and a running BJJ Platform instance (local
 [minikube](https://github.com/ianoflynnautomation/bjj-platform-deploy), Docker Compose, or a
 remote environment URL).
 
@@ -57,8 +57,8 @@ failure by design; CI runs the whole suite.
 Handy filters (any Playwright flag works):
 
 ```sh
-npx playwright test tests/features/gyms/                    # one feature
-npx playwright test --grep "@gyms" -c playwright.ui.config.ts
+npx playwright test tests/features/competitions/            # one feature
+npx playwright test --grep "@competitions" -c playwright.ui.config.ts
 npx playwright test --project=chromium-desktop --headed     # watch it run
 npx playwright test --ui                                    # Playwright UI mode
 ```
@@ -86,7 +86,7 @@ in CI) — regenerate both; see `.claude/commands/update-snapshots.md` for the p
 The suite ships an opt-in OpenTelemetry reporter (one trace per run, a span per
 test). It activates only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set — unset means
 the module is never loaded. Against the local minikube observability stack
-(`bjjeire-deploy/…/observability/install.sh full`):
+(`bjj-platform-deploy/…/observability/install.sh full`):
 
 ```sh
 npm run otel:forward     # port-forward the collector (4318) — keep running
@@ -97,7 +97,7 @@ npm run otel:grafana     # Grafana at http://localhost:3000 → Explore → Temp
 Every test is the root of its own **distributed trace**: fixtures inject the
 test's `traceparent` into all browser/API requests, so the app spans a test
 caused (frontend proxy → API → Mongo) appear as its children in Tempo. Search
-`service.name = bjjeire-acceptance-tests`; shards of one CI run share a
+`service.name = bjj-platform-acceptance-tests`; shards of one CI run share a
 `test.run.id` resource attribute. Each test's trace id lands in the HTML report
 annotations — set `GRAFANA_URL=http://localhost:3000` to make it a clickable
 Grafana link. In CI the endpoint/headers arrive as optional secrets
@@ -130,10 +130,10 @@ jobs:
 ```
 
 All inputs, secrets, and outputs are documented inline in the workflow files.
-Provisioned AKS environments are owned by Flux in `bjjeire-gitops`
-(`bjj-eire-preview`). Callers use
+Provisioned AKS environments are owned by Flux in `bjj-platform-gitops`
+(`bjj-platform-preview`). Callers use
 `bjj-platform-ci-templates` `acceptance-gate.yml` (SHA / existing)
-and `bjjeire-java` `pr-env-validation.yml` (PR previews).
+and `bjj-platform` `pr-env-validation.yml` (PR previews).
 
 ## Project structure
 

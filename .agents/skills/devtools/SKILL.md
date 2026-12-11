@@ -1,6 +1,6 @@
 ---
 name: devtools
-description: Chrome DevTools-level diagnosis of the BjjEire app through the pinned Playwright CLI and CDP. Covers boot-path performance (document → feature flags → route chunk → list API), Web Vitals (LCP, CLS, TBT), network and CPU throttling, JS weight, runtime metrics, memory and listener leaks across client-side navigation, and request, console and coverage inspection. Use when a test is slow or times out on a cold or throttled environment, a charter is about performance or mobile networks, someone asks why a page is slow or janky, or a heal hinges on what the page did over time. Chromium only. Do not use for locators (selectors skill) or backend spans (trace-correlation skill).
+description: Chrome DevTools-level diagnosis of the BJJ Platform app through the pinned Playwright CLI and CDP. Covers boot-path performance (document → feature flags → route chunk → list API), Web Vitals (LCP, CLS, TBT), network and CPU throttling, JS weight, runtime metrics, memory and listener leaks across client-side navigation, and request, console and coverage inspection. Use when a test is slow or times out on a cold or throttled environment, a charter is about performance or mobile networks, someone asks why a page is slow or janky, or a heal hinges on what the page did over time. Chromium only. Do not use for locators (selectors skill) or backend spans (trace-correlation skill).
 metadata:
   author: Ian O Flynn
 ---

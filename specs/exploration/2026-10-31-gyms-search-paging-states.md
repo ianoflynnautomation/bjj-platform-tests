@@ -1,6 +1,6 @@
 # Exploration: Gyms search, county filter, paging and failure states
 
-- **Date**: 2026-10-31 · **Environment**: `APP_ENV=docker` / `http://localhost:3000` · **App ref**: local rebuild of the `bjjeire-java` working tree, 62 gyms
+- **Date**: 2026-10-31 · **Environment**: `APP_ENV=docker` / `http://localhost:3000` · **App ref**: local rebuild of the `bjj-platform` working tree, 62 gyms
 - **Charter**: Explore Gyms search, the county filter and paging, with hostile inputs and failing or slow responses, to discover state bugs and wrong results
 - **Budget**: over the 60-action default if each scripted step counts as one (about 110 steps) · about 15 min
 - **Effort**: design and execution 70% · bug investigation 20% · setup 10%

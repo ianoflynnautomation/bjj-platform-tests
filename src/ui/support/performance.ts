@@ -43,7 +43,9 @@ export const BOOT_BUDGETS = {
   slow4g: { shellMs: 6_000, contentMs: 8_000, lcpMs: 4_000, cls: 0.1 },
 } as const satisfies Record<NetworkProfileName, BootBudget>;
 
-const CONTENT_SELECTOR = '[data-testid$="-list-item"], [data-testid="no-data-state"], [data-testid="about-page"]';
+/** First content: a featured competition or merch card, or the page's empty or error state. */
+const CONTENT_SELECTOR =
+  '[data-testid="bjjeire-competitions-featured-card"], [data-testid="merch-featured-card"], [data-testid="no-data-state"], [data-testid="error-state"]';
 const VITALS_QUIET_MS = 2_000;
 
 export async function measureBoot(page: Page, path: string, profile: NetworkProfile): Promise<BootMetrics> {

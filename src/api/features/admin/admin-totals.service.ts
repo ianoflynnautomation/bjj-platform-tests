@@ -1,7 +1,7 @@
 import type { APIRequestContext } from '@playwright/test';
 import { z } from 'zod';
 import { API_BASE_PATH, expectSchema } from '@api/support';
-import { zPagedResponseAdminRegistrationDto, zPagedResponseBjjEireCompetitionSummaryDto } from '@api/generated/zod.gen';
+import { zPagedResponseAdminRegistrationDto, zPagedResponseCompetitionSummaryDto } from '@api/generated/zod.gen';
 
 /**
  * The generated contract has page schemas for the two competition lists but none for the order admin list, so that
@@ -24,7 +24,7 @@ const LIST_READS = {
   openForSignUp: {
     path: `${API_BASE_PATH}/competition/admin?openForSignUp=true`,
     total: (body: unknown) =>
-      expectSchema(totalOf, expectSchema(zPagedResponseBjjEireCompetitionSummaryDto, body).pagination?.totalItems),
+      expectSchema(totalOf, expectSchema(zPagedResponseCompetitionSummaryDto, body).pagination?.totalItems),
   },
   awaitingPayment: {
     path: `${API_BASE_PATH}/competition/admin/registration?status=AWAITING_PAYMENT`,

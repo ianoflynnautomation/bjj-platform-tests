@@ -12,7 +12,7 @@ test.describe('Header snapshot acceptance', { tag: ['@layout', '@header', '@snap
       annotation: squash({ weight: 'high', status: 'approved', nature: 'non functional', type: 'regression' }),
     },
     async ({ page }) => {
-      await page.goto('/about');
+      await page.goto('/competitions');
 
       await expect(page.getByTestId(HEADER_TEST_IDS.navigation)).toBeVisible();
       await expect(page.getByTestId(HEADER_TEST_IDS.logoLink)).toMatchAriaSnapshot({ name: 'logo-link.aria.yml' });

@@ -1,6 +1,6 @@
 ---
 name: trace-correlation
-description: Join a Playwright test attempt to what the BjjEire backend did while it ran. Every attempt has a deterministic trace id (run id + test id + retry) sent as traceparent on all its browser and API requests. npm run trace:correlate reads test-results/results.json and pulls that trace from Tempo (minikube observability stack) or the API container's log lines in the attempt's time window (Docker). Use when healing or de-flaking a test and the question is whether the backend was slow, erroring or returned something unexpected, or when separating an app bug from a test bug. Do not use for front-end timing (devtools skill).
+description: Join a Playwright test attempt to what the BJJ Platform backend did while it ran. Every attempt has a deterministic trace id (run id + test id + retry) sent as traceparent on all its browser and API requests. npm run trace:correlate reads test-results/results.json and pulls that trace from Tempo (minikube observability stack) or the API container's log lines in the attempt's time window (Docker). Use when healing or de-flaking a test and the question is whether the backend was slow, erroring or returned something unexpected, or when separating an app bug from a test bug. Do not use for front-end timing (devtools skill).
 metadata:
   author: Ian O Flynn
 ---
@@ -37,7 +37,7 @@ Per attempt it prints the title, project, retry, status, error and trace id, and
 | Minikube with observability | Tempo by id. Start the stack, then run the test with OTel on (below)               |
 | Neither reachable           | The trace id and timings only; say that the backend could not be checked           |
 
-Tempo on minikube (`bjjeire-deploy/.../observability/install.sh full`):
+Tempo on minikube (`bjj-platform-deploy/.../observability/install.sh full`):
 
 ```sh
 npm run otel:forward                                              # collector 4318, keep running

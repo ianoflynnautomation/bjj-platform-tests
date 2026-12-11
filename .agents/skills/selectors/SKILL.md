@@ -10,8 +10,8 @@ author: Ian O Flynn
 
 - Explore with `npx playwright cli` from the repo root before writing a new locator. The skill is `.agents/skills/playwright-cli/SKILL.md`. The shell is blank until the feature-flag fetch and route chunk settle, so snapshot again before choosing a selector.
 - Scope first. A locator that is unique on the page stays on `page`. A locator that repeats is scoped to the card, the filter bar, or the dialog.
-- Inside that scope, use `getByRole` when the accessible name is unique. Use `getByTestId` when the app publishes a `data-testid` for a repeated widget, or for a landmark that shares its role with another landmark. The ids are in `bjjeire-app` `src/constants/*DataTestIds.ts` and `src/constants/commonDataTestIds.ts`. The suite copies the ones it uses into `src/ui/pages/<feature>/<feature>.constants.ts`, or into `src/ui/pages/sections/header.constants.ts` for the header.
-- Do not use an unscoped `getByRole('navigation')`. On `/gyms` the header `<nav data-testid="navigation">` and the pagination `<nav aria-label="Pagination navigation">` are both navigation landmarks.
+- Inside that scope, use `getByRole` when the accessible name is unique. Use `getByTestId` when the app publishes a `data-testid` for a repeated widget, or for a landmark that shares its role with another landmark. The ids are in `src/bjjeire-app` `src/constants/*DataTestIds.ts` and `src/constants/commonDataTestIds.ts`. The suite copies the ones it uses into `src/ui/pages/<feature>/<feature>.constants.ts`, or into `src/ui/pages/sections/header.constants.ts` for the header.
+- Do not use an unscoped `getByRole('navigation')`. The header `<nav data-testid="navigation">` is not the only navigation landmark: the admin tabs and any pager are too.
 - No XPath. No CSS class or id as the strategy. The Entra page in `src/ui/pages/microsoft/microsoft.login.page.ts` is the exception: role and label first, then `input[name]` or an id, because that page does not keep a stable accessible name.
 - Repeated visible strings come from the feature constants (`NO_DATA_COPY`, `NO_SEARCH_RESULTS_COPY`, `HEADER_NAV_LINKS`, `EMPTY_LINE2`). See the `enums` skill. A string used once stays inline.
 - List pages already assert the empty state and the error alert. A write screen gets locators when the living spec names that screen. Do not add a success toast for a write the spec does not perform.
@@ -28,11 +28,11 @@ npx playwright cli open http://localhost:3000/ --browser=chromium
 npx playwright cli snapshot
 ```
 
-The public directory pages do not show a login form when `PW_UI_ENTRA_AUTH` is off. A blank shell means the feature-flag fetch or route chunk has not finished. Snapshot again. If the page stays blank or returns an error, stop and tell the human the URL and the status. Wait for a reachable app before writing locators.
+The public pages (Competitions, Shop) do not show a login form when `PW_UI_ENTRA_AUTH` is off. A blank shell means the feature-flag fetch or route chunk has not finished. Snapshot again. If the page stays blank or returns an error, stop and tell the human the URL and the status. Wait for a reachable app before writing locators.
 
 ### Phase 2: Explore like a user
 
-Walk `/gyms`, `/events`, `/competitions`, `/stores`, and `/about`. On each page read the search label, the county select, the header links, and the footer links. Search for a term that matches nothing and read the empty state. On events, read the type buttons. Open Support and read the dialog. On a list with more than one page, count the navigation landmarks.
+Walk `/competitions`, `/shop`, a competition's page and a product's page. On each page read the header links, the footer links and the cards. Open Support and read the dialog. Sign in as the organiser and count the navigation landmarks on `/admin`. (The directory pages and About are retired.)
 
 ```bash
 npx playwright cli snapshot
@@ -44,7 +44,7 @@ Capture the exact rendered text. It goes into the feature constants through the 
 
 Event type buttons read `All Types`, `Open Mat`, `Seminar`, `Camp`, `Other`. The card badge is those words with CSS `uppercase`, so `innerText` on the badge is `OPEN MAT`. A button locator uses the button label. A badge assertion uses the uppercased text.
 
-The support dialog title is `Support BJJ Eire`. The close button's accessible name is `Close support modal`. The logo text is `BJJ Éire`.
+The support dialog title is `Support BJJ Éire`. The close button's accessible name is `Close support modal`. The logo text is `BJJ Éire`.
 
 ### Phase 3: Plan test coverage
 
@@ -55,7 +55,7 @@ Coverage is the acceptance specs under `tests/features/<feature>/` and `tests/la
 Inside the chosen scope, use the first locator that stays unique:
 
 1. **`getByRole()`** — the accessible name is unique in that scope (footer link, event-type button, dialog close button, Entra controls).
-2. **`getByLabel()`** — a single form control whose label is unique on the page (`Select County`, `Search gyms`).
+2. **`getByLabel()`** — a single form control whose label is unique on the page (`Time zone`, `Academy name`).
 3. **`getByPlaceholder()`** — an input that has no label. These search inputs have a label and a placeholder, so the placeholder is not the locator.
 4. **`getByText()`** — a one-off message that has no test id.
 5. **`getByTestId()`** — the app's published id. Scope it so a repeated id matches one element.
@@ -63,24 +63,22 @@ Inside the chosen scope, use the first locator that stays unique:
 ## Correct Examples
 
 ```typescript
-// Header. Pagination is a second navigation landmark on /gyms.
-page.getByTestId('navigation').getByRole('link', { name: 'Gyms', exact: true });
+// Header. The admin tabs are a second navigation landmark, so the header is scoped by its test id.
+page.getByTestId('navigation').getByRole('link', { name: 'Competitions', exact: true });
 
 // Footer. The same labels also sit in the header, so the link is scoped to contentinfo.
-page.getByRole('contentinfo').getByRole('link', { name: 'Events', exact: true });
+page.getByRole('contentinfo').getByRole('link', { name: 'Shop', exact: true });
 
-// Search. The accessible name is "Search gyms" and the placeholder is "Search gyms...".
-// The input test id is shared by every list, so the page wrapper scopes it.
-page.getByTestId('gyms-page-search').getByTestId('search-input');
+// A featured competition card, found by its heading; the card's test id is shared by every card.
+page
+  .getByTestId('bjjeire-competitions-featured-card')
+  .filter({ has: page.getByRole('heading', { level: 3, name: 'Acceptance Open', exact: true }) });
 
-// County select. The label is "Select County". Events also scopes it under the filter bar.
-page.getByTestId('events-page-filters').getByTestId('select-filter-select');
+// One field on one merch card.
+card.getByTestId('merch-card-price');
 
-// Event type button. The name is the label, not the uppercased badge.
-page.getByTestId('events-page-filters').getByRole('button', { name: 'Seminar', exact: true });
-
-// One field on one card.
-card.getByTestId('gym-card-name');
+// A form control whose label is unique in its form.
+page.getByTestId('admin-location-form').getByLabel('Time zone', { exact: true });
 
 // Empty state (role="status") and error alert (role="alert").
 page.getByTestId('no-data-state-title');
@@ -98,14 +96,14 @@ page.locator('#submit-button');
 page.getByRole('navigation');
 ```
 
-`getByRole('navigation')` matches the header and, on a multi-page list, the pagination nav. The header locator is `getByTestId('navigation')` (`HEADER_TEST_IDS.navigation`). Pagination is `getByTestId('pagination')`, and its accessible name is `Pagination navigation`.
+`getByRole('navigation')` matches the header and any other nav (the admin tabs, a pager). The header locator is `getByTestId('navigation')` (`HEADER_TEST_IDS.navigation`). Pagination is `getByTestId('pagination')`, and its accessible name is `Pagination navigation`.
 
 ## Choosing Between Similar Locators
 
-- A header link uses the header test id, then `getByRole('link', { name, exact: true })`. `exact: true` keeps a short label from matching a longer one. The logo name is `BJJ Éire`, so it does not match `Events`.
+- A header link uses the header test id, then `getByRole('link', { name, exact: true })`. `exact: true` keeps a short label from matching a longer one. The logo's name is the organisation's (`BJJ Éire` on this stack), so it does not match a page link.
 - A footer link uses `getByRole('contentinfo')`, then the link role. Header and footer render the same labels.
-- Several cards share `gym-card-name`. Scope the test id to the card (`cardByName` in `src/ui/pages/common/card.page.ts`).
-- The county `<select>` can be `getByLabel('Select County')`. The suite uses `select-filter-select` because that id is the widget contract in `SelectFilterTestIds`, and events scopes it under `events-page-filters`.
+- Several cards share `merch-card-name`. Scope the test id to the card (`cardByName` in `src/ui/pages/common/card.page.ts`).
+- A `<select>` such as the hosting location uses its published test id (`competition-hosting-location`) and `selectOption({ label })`.
 - The support control is a `<dialog>` (accessible role `dialog`, test id `support-modal-overlay`). The suite asserts `support-modal-title`, `support-modal-qr-code`, and `support-modal-warning`.
 
 ## Feedback & Validation Message Selectors

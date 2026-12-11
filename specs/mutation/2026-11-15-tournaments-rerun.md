@@ -34,7 +34,7 @@ None.
 
 ## Survivors (21)
 
-- **Owned by API (1):** `tournament:reverse`. Order is an API rule and still has no API test (`tournaments-switched-on.api.acceptance.spec.ts` only checks consecutive paging). The seeds now have distinct days (2035-06-02 and 2035-07-14), so the proposed API scenario `client should get tournaments in ascending date order when listing tournaments` is now feasible, provided the API's ordering rule is confirmed in bjjeire-java. The UI does not reorder, so no UI check.
+- **Owned by API (1):** `tournament:reverse`. Order is an API rule and still has no API test (`tournaments-switched-on.api.acceptance.spec.ts` only checks consecutive paging). The seeds now have distinct days (2035-06-02 and 2035-07-14), so the proposed API scenario `client should get tournaments in ascending date order when listing tournaments` is now feasible, provided the API's ordering rule is confirmed in bjj-platform. The UI does not reorder, so no UI check.
 - **Out of contract (1):** `tournament:mangle:status` (enum mangled to a forbidden value). See product question 1 in the first report: no seeded CANCELLED or FINISHED tournament exists.
 - **Equivalent (19), list card does not render these** (evidence: app `tournament-card.tsx` renders name, badge, date, venue name, fee, division count, link only):
   - `rotate:competitorLimit`, `mangle:competitorLimit`, `mangle:placesTaken`

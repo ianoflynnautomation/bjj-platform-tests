@@ -16,7 +16,7 @@ test.describe('Accounts Sign-ups UI acceptance', { tag: ['@accounts', '@ui', '@d
   test(
     'account holder should see no sign-ups before signing up for a competition',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
       annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ namedAccount, accountsPage, accountSignInPage, accountSignUpsPage }) => {
@@ -46,7 +46,7 @@ test.describe('Accounts Sign-ups UI acceptance', { tag: ['@accounts', '@ui', '@d
   test(
     'account holder should be asked for competitor details before choosing a division at their first sign-up',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ namedAccount, accountSignInPage, accountSignUpStepPage }) => {
@@ -73,7 +73,7 @@ test.describe('Accounts Sign-ups UI acceptance', { tag: ['@accounts', '@ui', '@d
   test(
     'account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up',
     {
-      tag: ['@acceptance', '@bjjeire-competitions-on', '@local-sign-in'],
+      tag: ['@acceptance', '@competitions-on', '@local-sign-in'],
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ namedAccount, accountSignInPage, accountSignUpStepPage }) => {

@@ -8,7 +8,7 @@ description: How this suite runs. Covers local targets, the API rate limit, the 
 ## Local runs
 
 Local runs need the app reachable: minikube via
-`kubectl port-forward -n bjjeire-app service/bjj-frontend 8080:80`, then
+`kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80`, then
 `APP_ENV=local BASE_URL=http://127.0.0.1:8080 API_URL=http://127.0.0.1:8080 npm run <script>`
 (or rely on the gitignored `.env`). Local runs abort on first failure (`maxFailures: 1`).
 
@@ -16,18 +16,18 @@ Local runs need the app reachable: minikube via
 every worker shares one per-IP bucket, so a low limit 429s the suite: API specs
 fail outright, and because the app's flags are fail-closed a 429 on
 `/featureflag` silently redirects every feature route to `/about`.
-`bjjeire-deploy`'s `values-local.yaml` already sets `RATE_LIMIT_ENABLED: "false"`,
+`bjj-platform-deploy`'s `values-local.yaml` already sets `RATE_LIMIT_ENABLED: "false"`,
 so a cluster deployed per that repo's `LOCAL_DEVELOPMENT.md` is fine. A minikube
 deployed with dev/ephemeral values instead runs `RATE_LIMIT_PERMIT_LIMIT: 30`,
 which is far too low. Verify and patch the live release:
 
 ```sh
-kubectl get cm -n bjjeire-app bjj-api \
+kubectl get cm -n bjj-platform-app bjj-api \
   -o jsonpath='{.data.RATE_LIMIT_ENABLED}/{.data.RATE_LIMIT_PERMIT_LIMIT}{"\n"}'
 # if rate-limited, raise it (reverts on the next `helm upgrade`):
-kubectl patch cm -n bjjeire-app bjj-api --type merge \
+kubectl patch cm -n bjj-platform-app bjj-api --type merge \
   -p '{"data":{"RATE_LIMIT_PERMIT_LIMIT":"500"}}'
-kubectl rollout restart deploy/bjj-api -n bjjeire-app
+kubectl rollout restart deploy/bjj-api -n bjj-platform-app
 ```
 
 ## Dev container
@@ -53,7 +53,7 @@ Details in `.devcontainer/README.md`.
 
 `npm run test:dev` and `npm run test:dev:api` set `APP_ENV=dev` and call the long-lived cluster. Set origins only: `BASE_URL=https://dev.bjjeire.com`, `API_URL=https://api-dev.bjjeire.com`. Specs add the path. A path already on `BASE_URL` is appended twice.
 
-`scripts/refresh-env.sh dev` writes gitignored `.env.dev.local` (mode 0600) from Terraform outputs. Load order is `.env.dev.local`, `.env.dev`, `.env.local`, `.env`, and the first definition of a variable wins. Staging uses `scripts/refresh-env.sh staging` and the same rules, and only as an explicit task. Do not point the suite at production. Ephemeral and PR preview jobs live in `bjjeire-java` and `bjj-platform-ci-templates`.
+`scripts/refresh-env.sh dev` writes gitignored `.env.dev.local` (mode 0600) from Terraform outputs. Load order is `.env.dev.local`, `.env.dev`, `.env.local`, `.env`, and the first definition of a variable wins. Staging uses `scripts/refresh-env.sh staging` and the same rules, and only as an explicit task. Do not point the suite at production. Ephemeral and PR preview jobs live in `bjj-platform` and `bjj-platform-ci-templates`.
 
 Cloudflare Access sits in front of both hosts. When `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` are set, every request sends `CF-Access-Client-Id` and `CF-Access-Client-Secret`. Without that pair the edge redirects to `bjjeire.cloudflareaccess.com`.
 
@@ -140,7 +140,7 @@ GitHub Agentic Workflows (sources under `.github/workflows-aw/`, compiled to
 
 Healing evidence can also come from the `atest` repo, published as `@aplaytest/*`.
 See that repo's `docs/11-adoption-bjjeire.md` and `docs/14-bjjeire-ci-integration.md`.
-Do not run `aplaytest ci generate` here. This suite is invoked from `bjjeire-java`
+Do not run `aplaytest ci generate` here. This suite is invoked from `bjj-platform`
 via `bjj-platform-ci-templates`. Phase-1 ingest reads the uploaded Playwright JSON.
 
 Engine is Claude Code (`engine: claude`); the jobs need repository secret
@@ -154,31 +154,31 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   `.env` (gitignored) supplies `BASE_URL`/`API_URL` for local and docker. Dev and
   staging use `.env.<profile>.local` from `scripts/refresh-env.sh` (Live AKS dev).
 - `ci.yml`: lint + typecheck on every push/PR.
-- **Flag-dependent specs.** Specs that need the API's `BjjEireCompetitions` flag (BJJ Éire competitions, competitor
-  accounts and registration) on carry `@bjjeire-competitions-on`; there is no `-off` set (the app's API integration
-  tests own flag-off behaviour). `BJJEIRE_COMPETITIONS_FLAG=on|off` says which state the environment is in;
+- **Flag-dependent specs.** Specs that need the API's `Competitions` flag (BJJ Éire competitions, competitor
+  accounts and registration) on carry `@competitions-on`; there is no `-off` set (the app's API integration
+  tests own flag-off behaviour). `COMPETITIONS_FLAG=on|off` says which state the environment is in;
   `COMMON_GREP_INVERT` (`src/shared/config/playwright.ts`, next to `QUARANTINE_TAG`) excludes the tag for every
-  project, UI and API, unless the value is `on`. Defaults live in `PROFILE_DEFAULTS.bjjEireCompetitions`: on for local
-  and docker (the acceptance stacks run with `FEATURE_BJJEIRE_COMPETITIONS=true`), off for dev and staging (gitops never
-  sets it). A stack started with the compose default (off) needs `BJJEIRE_COMPETITIONS_FLAG=off`. Off or unset, the
+  project, UI and API, unless the value is `on`. Defaults live in `PROFILE_DEFAULTS.competitions`: on for local
+  and docker (the acceptance stacks run with `FEATURE_COMPETITIONS=true`), off for dev and staging (gitops never
+  sets it). A stack started with the compose default (off) needs `COMPETITIONS_FLAG=off`. Off or unset, the
   runner prints that it skips the tag. Each tagged spec still checks the flag endpoint in its Given step, so a wrong setting
-  fails naming `BJJEIRE_COMPETITIONS_FLAG`. A project's own `grepInvert` replaces the config's: use
+  fails naming `COMPETITIONS_FLAG`. A project's own `grepInvert` replaces the config's: use
   `COMMON_GREP_INVERT` (the UI config's `excluding()` does). In the browser the flag is pinned, not read:
-  `ALL_FEATURES_ENABLED` pins `BjjEireCompetitions: false` and `competitionsTestConfig` pins it on.
-- **Merch shop.** Specs that need the API's `Merch` flag on carry `@merch-on`. It works like `@bjjeire-competitions-on`:
+  `ALL_FEATURES_ENABLED` pins `Competitions: false` and `competitionsTestConfig` pins it on.
+- **Merch shop.** Specs that need the API's `Merch` flag on carry `@merch-on`. It works like `@competitions-on`:
   `MERCH_FLAG=on|off` says which state the environment is in, `PROFILE_DEFAULTS.merch` is on for local and docker (both
   compose files default `FEATURE_MERCH` to true) and off for dev and staging, and `COMMON_GREP_INVERT` excludes the tag
   unless the value is `on`. Each tagged spec calls `merchSwitchedOnGiven` (`tests/features/stores/merch-switched-on.ts`
   for API, `merch-switched-on-ui.ts` for UI) in its Given step, so a wrong setting fails naming `MERCH_FLAG`. In the
   browser `ALL_FEATURES_ENABLED` pins `Merch: false`; `merchTestConfig` pins it on.
   Competitions and accounts specs, API and UI, use one shared helper instead: `featureSwitchedOnGiven(...flags)`, each
-  `'BjjEireCompetitions'` or `'Merch'`, from `@api/support` (`src/api/support/feature-switched-on.ts`). Call it in the
+  `'Competitions'` or `'Merch'`, from `@api/support` (`src/api/support/feature-switched-on.ts`). Call it in the
   describe whose tests need those flags (its `beforeAll` reads `/api/v1/featureflag`), and call the returned function in the Given step; it fails
-  naming `BJJEIRE_COMPETITIONS_FLAG` or `MERCH_FLAG` for each flag the endpoint reports off.
-- **Either flag (admin).** The admin area exists while `BjjEireCompetitions` or `Merch` is on, so its specs carry
+  naming `COMPETITIONS_FLAG` or `MERCH_FLAG` for each flag the endpoint reports off.
+- **Either flag (admin).** The admin area exists while `Competitions` or `Merch` is on, so its specs carry
   `@competitions-or-merch-on` instead of both flag tags. `competitionsOrMerchFlagExclusions` (`COMMON_GREP_INVERT`) excludes
-  the tag only when `BJJEIRE_COMPETITIONS_FLAG` and `MERCH_FLAG` are both not `on`, and the runner prints both values. The Given
-  step is `featureSwitchedOnGiven.any('BjjEireCompetitions', 'Merch')` (`@api/support`): it passes when the flag endpoint
+  the tag only when `COMPETITIONS_FLAG` and `MERCH_FLAG` are both not `on`, and the runner prints both values. The Given
+  step is `featureSwitchedOnGiven.any('Competitions', 'Merch')` (`@api/support`): it passes when the flag endpoint
   reports at least one on, and fails naming both environment variables and each flag's state otherwise.
 - **Local account sign-in.** Specs that need an account token carry `@local-sign-in`. The API's
   `POST /api/v1/local-sign-in/account` (`LocalSignInController`, local profile only, hidden from the OpenAPI document)
@@ -201,11 +201,11 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   or Flux ephemeral AKS). The app repo pins those workflows by commit SHA; the SHA pins
   the **workflow logic only** — test code is always checked out from this repo's `main`.
   Bump the pin only when the workflow files themselves change.
-- Provisioned AKS environments live in `bjjeire-gitops` (`bjj-eire-preview`).
+- Provisioned AKS environments live in `bjj-platform-gitops` (`bjj-platform-preview`).
   Ephemeral values (`controller/values-ephemeral.yaml`) run two API/frontend replicas
   and a raised rate limit so sharded Playwright does not 429 the SUT.
   Callers use `bjj-platform-ci-templates` `acceptance-gate.yml` and
-  `bjjeire-java` `pr-env-validation.yml`.
+  `bjj-platform` `pr-env-validation.yml`.
 - `lint-reusable.yml` gates workflow changes with actionlint + yamllint + zizmor
   (policy in `.github/zizmor.yml`: `actions/*` may float on tags, everything else
   SHA-pinned). Renovate (`renovate.json`) bumps `@playwright/test`, the Dockerfile

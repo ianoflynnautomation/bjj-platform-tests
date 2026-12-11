@@ -2,7 +2,7 @@
 name: playwright-exploratory-tester
 description: >
   Use to hunt for bugs the scripted suite misses: runs a time-boxed, chartered
-  exploratory session against the running BjjEire app in a live browser, checks
+  exploratory session against the running BJJ Platform app in a live browser, checks
   automatic oracles after every state, confirms each suspicion twice, writes a
   findings report with candidate scenarios, and files each confirmed finding
   as a GitHub issue on ianoflynnautomation/bjj-platform. Never writes spec code.

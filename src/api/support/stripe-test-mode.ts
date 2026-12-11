@@ -78,16 +78,17 @@ export function stripeSignatureHeader(
   return `t=${atSeconds},v1=${signature}`;
 }
 
-/** Sends a signed `checkout.session.expired` for `session` to the shop's webhook, so the order's hold ends at once. */
-export async function sendSessionExpiredEvent(
+/** Posts a signed event of `type` carrying `session` to the shop's webhook and waits for its 2xx: the order has changed by then. */
+async function sendSessionEvent(
   request: APIRequestContext,
   keys: StripeTestKeys,
+  type: string,
   session: StripeSession,
 ): Promise<void> {
   const payload = JSON.stringify({
     id: `evt_pw_${randomUUID().replaceAll('-', '')}`,
     object: 'event',
-    type: 'checkout.session.expired',
+    type,
     data: { object: session },
   });
   const response = await request.post(`${env.apiUrl}${API_ROUTES.order}/stripe-webhook`, {
@@ -98,6 +99,40 @@ export async function sendSessionExpiredEvent(
     data: payload,
   });
   if (!response.ok()) throw new Error(`POST ${API_ROUTES.order}/stripe-webhook → ${response.status()}`);
+}
+
+/** Sends a signed `checkout.session.expired` for `session` to the shop's webhook, so the order's hold ends at once. */
+export function sendSessionExpiredEvent(
+  request: APIRequestContext,
+  keys: StripeTestKeys,
+  session: StripeSession,
+): Promise<void> {
+  return sendSessionEvent(request, keys, 'checkout.session.expired', session);
+}
+
+/**
+ * Confirms an order's payment as Stripe would once the shopper had paid: sends the signed `checkout.session.completed`
+ * for the order's Checkout session to the shop's webhook and returns when it answers 2xx, so the order is confirmed
+ * before the caller's next step (no polling). The shop trusts the signed event and never calls Stripe back, and it reads
+ * only the session's `id`, `metadata` (`bjjeireKind`, `orderId`), `client_reference_id`, `payment_status` and
+ * `payment_intent`. The session is therefore Stripe's own record of the open session (so the order's metadata is real),
+ * marked complete and paid, with a made-up `payment_intent` id. Stripe's hosted page is never driven. The same
+ * session or event may be sent twice: the shop ignores a payment it already handled.
+ */
+export async function completeCheckoutPayment(
+  request: APIRequestContext,
+  keys: StripeTestKeys,
+  sessionId: string,
+): Promise<void> {
+  const current = await stripeFetch(keys, `/checkout/sessions/${sessionId}`, 'GET');
+  if (!current.ok) throw await failure('Stripe get session', current);
+  const session = sessionSchema.parse(await current.json());
+  await sendSessionEvent(request, keys, 'checkout.session.completed', {
+    ...session,
+    status: 'complete',
+    payment_status: 'paid',
+    payment_intent: `pi_pw_${randomUUID().replaceAll('-', '')}`,
+  });
 }
 
 /** Ends an unpaid order's hold: expires its session at Stripe, then tells the app, as Stripe would. */

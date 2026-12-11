@@ -109,7 +109,7 @@ Skip a new block when the spec already says the thing:
 
 - A typo in a step title is an edit to that line.
 - A behaviour that is already a numbered scenario needs no second block.
-- A rule the Coverage table marks `App repo`, or that sits below T6, is not re-proved here. Recommend the tier and the test to add in `bjjeire-java` (the pyramid rule in the `suite-conventions` skill). `/cover-feature` stops on that recommendation and does not generate a Playwright test.
+- A rule the Coverage table marks `App repo`, or that sits below T6, is not re-proved here. Recommend the tier and the test to add in `bjj-platform` (the pyramid rule in the `suite-conventions` skill). `/cover-feature` stops on that recommendation and does not generate a Playwright test.
 
 | Temptation                                                           | What to do                                                                                     |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -173,9 +173,9 @@ are easy to get wrong while typing:
 
 ```sh
 npm run spec:check                      # every spec against its slice
-npm run spec:check -- --feature gyms    # one feature
-/cover-feature gyms                     # plan → generate → review with the agents
-npm run mutation:audit -- --feature gyms
+npm run spec:check -- --feature competitions    # one feature
+/cover-feature competitions             # plan → generate → review with the agents
+npm run mutation:audit -- --feature competitions
 ```
 
 Related: [`AGENTS.md`](../AGENTS.md) (conventions), [`docs/agents.md`](agents.md)

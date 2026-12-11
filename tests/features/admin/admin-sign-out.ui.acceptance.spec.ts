@@ -100,7 +100,7 @@ test.describe('Admin UI acceptance: signing out', { tag: ['@admin', '@ui', '@des
     test(
       'organiser should be asked to sign in again on the Competitions tab after signing out',
       {
-        tag: ['@acceptance', '@local-sign-in', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@local-sign-in', '@competitions-on'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',

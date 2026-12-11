@@ -1,34 +1,25 @@
-import {
-  mockBjjEireCompetitions,
-  mockBjjEireCompetitionsServerError,
-  mockCompetitions,
-  mockCompetitionsPages,
-  COMPETITIONS_ROUTE,
-} from './mocks';
+import { mockCompetitionSummaries, mockCompetitionSummariesServerError } from './mocks';
 import type { LocalAccount } from '@api/support';
 import { CompetitionCopyPage } from '@ui/pages/competitions/competition-copy.page';
-import { BjjEireCompetitionAdminPage } from '@ui/pages/competitions/bjjeire-competition-admin.page';
-import { BjjEireCompetitionPage } from '@ui/pages/competitions/bjjeire-competition.page';
+import { CompetitionAdminPage } from '@ui/pages/competitions/competition-admin.page';
+import { CompetitionPage } from '@ui/pages/competitions/competition.page';
 import { CompetitionsPage } from '@ui/pages/competitions/competitions.page';
 import { CompetitorSignInPage } from '@ui/pages/competitions/competitor-sign-in.page';
 import { SignUpPage } from '@ui/pages/competitions/sign-up.page';
 import { test as core } from '@ui/fixtures';
-import { failureMockFixtures, type FailureMocks } from '@ui/fixtures/failure.fixture';
 import { ALL_FEATURES_ENABLED } from '@ui/fixtures/feature-flags.fixture';
 import { mockFixture } from '@ui/fixtures/mock-fixture';
 import { pageFixture } from '@ui/fixtures/page-fixture';
 
-export type CompetitionsUiFixtures = FailureMocks & {
-  bjjEireCompetitionPage: BjjEireCompetitionPage;
-  bjjEireCompetitionAdminPage: BjjEireCompetitionAdminPage;
+export type CompetitionsUiFixtures = {
+  competitionPage: CompetitionPage;
+  competitionAdminPage: CompetitionAdminPage;
   competitionCopyPage: CompetitionCopyPage;
   competitionsPage: CompetitionsPage;
   competitorSignInPage: CompetitorSignInPage;
   signUpPage: SignUpPage;
-  mockBjjEireCompetitions: (body: unknown) => Promise<void>;
-  mockBjjEireCompetitionsServerError: () => Promise<void>;
-  mockCompetitions: (body: unknown) => Promise<void>;
-  mockCompetitionsPages: (bodiesByPage: Readonly<Record<number, unknown>>) => Promise<void>;
+  mockCompetitionSummaries: (body: unknown) => Promise<void>;
+  mockCompetitionSummariesServerError: () => Promise<void>;
   /**
    * Thin alias of the shared `account` fixture (`@ui/fixtures`), so the competitions specs keep their wording: the
    * competitor is the account the test owns, signed in, with `accountProfile` saved, deleted afterwards.
@@ -38,17 +29,14 @@ export type CompetitionsUiFixtures = FailureMocks & {
 
 export const test = core.extend<CompetitionsUiFixtures>({
   competitor: ({ account }, use) => use(account),
-  bjjEireCompetitionPage: pageFixture(BjjEireCompetitionPage),
-  bjjEireCompetitionAdminPage: pageFixture(BjjEireCompetitionAdminPage),
+  competitionPage: pageFixture(CompetitionPage),
+  competitionAdminPage: pageFixture(CompetitionAdminPage),
   competitionCopyPage: pageFixture(CompetitionCopyPage),
   competitionsPage: pageFixture(CompetitionsPage),
   competitorSignInPage: pageFixture(CompetitorSignInPage),
   signUpPage: pageFixture(SignUpPage),
-  mockBjjEireCompetitions: mockFixture(mockBjjEireCompetitions),
-  mockBjjEireCompetitionsServerError: mockFixture(mockBjjEireCompetitionsServerError),
-  mockCompetitions: mockFixture(mockCompetitions),
-  mockCompetitionsPages: mockFixture(mockCompetitionsPages),
-  ...failureMockFixtures(COMPETITIONS_ROUTE),
+  mockCompetitionSummaries: mockFixture(mockCompetitionSummaries),
+  mockCompetitionSummariesServerError: mockFixture(mockCompetitionSummariesServerError),
 });
 
 /**

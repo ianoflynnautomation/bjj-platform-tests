@@ -1,5 +1,7 @@
 import type { AccountDto } from '@api/features/accounts/accounts.types';
+import { readFile } from 'node:fs/promises';
 import { expect, type Locator, type Page } from '@playwright/test';
+import { z } from 'zod';
 import {
   ACCOUNT_DETAILS_COPY as COPY,
   ACCOUNT_DETAILS_FORM_TEST_IDS as IDS,
@@ -7,6 +9,18 @@ import {
   ACCOUNT_DETAILS_TEST_IDS,
   OWN_ACCOUNT_API_ROUTE,
 } from './accounts.constants';
+
+/** The parts of `bjjeire-account-data.json` a scenario reads (`AccountDataExportDto` in the API). */
+const accountDataFileSchema = z.object({
+  account: z.object({ email: z.string(), firstName: z.string().nullable(), lastName: z.string().nullable() }),
+  competitorDetails: z.object({ belt: z.string() }).nullable(),
+  competitionSignUps: z.array(z.object({ competitionName: z.string().nullable(), medal: z.string().nullable() })),
+});
+
+export type AccountDataFile = z.infer<typeof accountDataFileSchema>;
+
+/** What "Download my data" saved: the file's suggested name and its parsed content. */
+export type DownloadedAccountData = Readonly<{ fileName: string; data: AccountDataFile }>;
 
 type CompetitorDetails = NonNullable<AccountDto['competitorDetails']>;
 
@@ -75,7 +89,7 @@ export class AccountDetailsPage {
    */
   async expectNoCompetitorDetailsAsked(): Promise<void> {
     await this.expectNoDateBeltGenderOrNationalityAsked();
-    for (const label of [COPY.academyDirectory, COPY.academyTyped, COPY.academyNone]) {
+    for (const label of [COPY.academyTyped, COPY.academyNone]) {
       await expect(this.root.getByLabel(label)).toHaveCount(0);
     }
     await expect(this.root.getByRole('heading', { name: COPY.competitorHeading })).toHaveCount(0);
@@ -137,11 +151,12 @@ export class AccountDetailsPage {
    */
   async deleteAccount(): Promise<void> {
     await this.root.getByTestId(IDS.delete).click();
-    const deleted = this.page.waitForResponse(
-      response => response.request().method() === 'DELETE' && OWN_ACCOUNT_API_ROUTE.test(response.url()),
-    );
-    await this.root.getByTestId(IDS.deleteConfirm).click();
-    const response = await deleted;
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        response => response.request().method() === 'DELETE' && OWN_ACCOUNT_API_ROUTE.test(response.url()),
+      ),
+      this.root.getByTestId(IDS.deleteConfirm).click(),
+    ]);
     if (!response.ok()) throw new Error(`${response.url()} refused the deletion with status ${response.status()}`);
   }
 
@@ -149,21 +164,10 @@ export class AccountDetailsPage {
     await this.field(COPY.belt).selectOption({ label: belt });
   }
 
-  /** Says the academy is not listed and types its name. */
+  /** Says they train at an academy (a typed name) and types its name. */
   async typeAcademy(name: string): Promise<void> {
     await this.root.getByLabel(COPY.academyTyped).check();
     await this.field(COPY.academyName).fill(name);
-  }
-
-  /** Says the academy is in the gym directory. */
-  async chooseAcademyDirectory(): Promise<void> {
-    await this.root.getByLabel(COPY.academyDirectory).check();
-  }
-
-  /** Searches the directory by part of a name and picks the result with exactly this name. */
-  async searchAndPickGym(searchTerm: string, gymName: string): Promise<void> {
-    await this.field(COPY.academySearch).fill(searchTerm);
-    await this.root.getByTestId(IDS.academyOption).getByText(gymName, { exact: true }).click();
   }
 
   /**
@@ -179,6 +183,26 @@ export class AccountDetailsPage {
   async reload(): Promise<void> {
     await this.page.reload();
     await this.root.getByRole('heading', { name: COPY.heading }).waitFor();
+  }
+
+  /** Chooses "Download my data", waits for the saved file, reads it from disk and parses it. Downloads once. */
+  async downloadMyData(): Promise<DownloadedAccountData> {
+    const downloaded = this.page.waitForEvent('download');
+    // A refused export never downloads, so the response is checked first and the unused wait is dropped.
+    downloaded.catch(() => undefined);
+    const [exported] = await Promise.all([
+      this.page.waitForResponse(r => r.url().includes('/api/v1/account/me/export')),
+      this.root.getByTestId(IDS.exportData).click(),
+    ]);
+    if (!exported.ok()) {
+      throw new Error(
+        `The export answered ${exported.status()}; the app allows 5 exports per hour per account, so the seeded account's budget may be spent`,
+      );
+    }
+    const download = await downloaded;
+    const path = await download.path();
+    const data = accountDataFileSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+    return { fileName: download.suggestedFilename(), data };
   }
 
   async signOut(): Promise<void> {
@@ -197,11 +221,6 @@ export class AccountDetailsPage {
   async expectTypedAcademy(name: string): Promise<void> {
     await expect(this.root.getByLabel(COPY.academyTyped)).toBeChecked();
     await expect(this.field(COPY.academyName)).toHaveValue(name);
-  }
-
-  async expectDirectoryAcademy(gymName: string): Promise<void> {
-    await expect(this.root.getByLabel(COPY.academyDirectory)).toBeChecked();
-    await expect(this.root.getByTestId(IDS.academySelected)).toHaveText(`${COPY.academySelected}: ${gymName}`);
   }
 
   async expectEmail(email: string): Promise<void> {

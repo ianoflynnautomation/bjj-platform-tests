@@ -1,12 +1,11 @@
 import type { AccountDto } from '@api/features/accounts/accounts.types';
-import { partialNameOf } from '../common/testdata/seeded/partial-name';
 
 // Seeded accounts and orders from the app repo's test dataset (`bjjeire-java/seeder/data-test/accounts/` and
 // `orders/acceptance-orders.json`). Shared by every run: assert them, never change them.
 
 /** `acceptance-medallist.json`: an account with complete competitor details. */
 export const SEEDED_ACCOUNT_MEDALLIST: AccountDto = {
-  email: 'medallist@acceptance.bjjeire.test',
+  email: 'medallist@acceptance.bjj-platform.test',
   firstName: 'Aoife',
   lastName: 'Ní Bhriain',
   competitorDetails: {
@@ -28,7 +27,7 @@ export const SEEDED_ACCOUNT_MEDALLIST: AccountDto = {
  * `SEEDED_ACCOUNT_MEDALLIST`'s competitor details as the Details form displays them, written from the app's source and
  * not read from the page: the nationality is the label of the option the select shows, `Intl.DisplayNames(['en'], {
  * type: 'region' }).of('IE')` in `profile-form.tsx`; the gender and belt are `genders` and `belts` in
- * `config/content/bjjeire-competitions.ts`; the date of birth is the value of the form's date control (`type="date"`),
+ * `config/content/competition.ts`; the date of birth is the value of the form's date control (`type="date"`),
  * ISO, because the browser draws that control in its own locale format and the DOM does not expose the drawn text.
  */
 export const SEEDED_ACCOUNT_MEDALLIST_SHOWN = {
@@ -49,9 +48,19 @@ export const SEEDED_MEDALLIST_HISTORY = {
   competition: { name: 'Acceptance Finished', gold: 1, silver: 1, bronze: 0 },
 } as const;
 
+/**
+ * What the medallist's data file holds for `SEEDED_MEDALLIST_HISTORY.competition` (`Medal` enum of the API): the two
+ * sign-ups' medals, from the same seed registrations.
+ */
+export const SEEDED_MEDALLIST_EXPORT_MEDALS: readonly string[] = Object.entries({
+  GOLD: SEEDED_MEDALLIST_HISTORY.competition.gold,
+  SILVER: SEEDED_MEDALLIST_HISTORY.competition.silver,
+  BRONZE: SEEDED_MEDALLIST_HISTORY.competition.bronze,
+}).flatMap(([medal, count]) => Array<string>(count).fill(medal));
+
 /** `acceptance-shopper.json`: an account with a name and no competitor details. It owns `SEEDED_ORDER_SHOPPER`. */
 export const SEEDED_ACCOUNT_SHOPPER: AccountDto = {
-  email: 'shopper@acceptance.bjjeire.test',
+  email: 'shopper@acceptance.bjj-platform.test',
   firstName: 'Seán',
   lastName: 'Ó Briain',
   competitorDetails: null,
@@ -98,9 +107,25 @@ export const SEEDED_ORDER_SHOPPER = {
   },
 } as const;
 
+/**
+ * `acceptance-orders.json`: the guest order placed with the shopper's email on 10 January 2026, ten days before the
+ * shopper's account was created (20 January). It has no `accountId`; the app links it to the account by email.
+ */
+export const SEEDED_ORDER_GUEST = {
+  id: 'acce77000000000000000002',
+  number: 'BJE-20260110-GUEST1',
+  status: 'CONFIRMED',
+  lines: [{ productName: 'Harp Rashguard', sizeId: 'M', quantity: 2, unitPriceCents: 4500 }],
+  totalCents: 9650,
+  /** `totalCents` 9650 as euros, the way the page writes a price. */
+  totalText: '€96.50',
+  /** The seed's address is the shopper's own, so the order page prints the same lines as `SEEDED_ORDER_SHOPPER`. */
+  addressLines: ['Seán Ó Briain', '1 Shop Street', 'Galway, Galway', 'H91 E2K3', 'Republic of Ireland'],
+} as const;
+
 /** `acceptance-buyer.json`: a second shopper with basic details only. It owns the dispatched, refunded and paid orders of `acceptance-order-states.json`. */
 export const SEEDED_ACCOUNT_BUYER: AccountDto = {
-  email: 'buyer@acceptance.bjjeire.test',
+  email: 'buyer@acceptance.bjj-platform.test',
   firstName: 'Niamh',
   lastName: 'Ní Dhónaill',
   competitorDetails: null,
@@ -135,17 +160,17 @@ export const SEEDED_ORDER_REFUNDED = {
   totalText: '€51.50',
 } as const;
 
-/**
- * A gym from the gym directory, for the Details academy picker. Recorded here, not imported, because a feature never
- * imports another feature: it is `SEEDED_GYM_BLACKWATER_VALLEY` in `tests/features/gyms/seeded.ts`, from the app's test
- * dataset (`bjjeire-java/seeder/data-test/gyms/blackwater-valley-bjj.json`). Update both when the seed changes.
- */
-export const SEEDED_DIRECTORY_GYM_NAME = 'Blackwater Valley BJJ';
-export const SEEDED_DIRECTORY_GYM_PARTIAL_NAME = partialNameOf({ name: SEEDED_DIRECTORY_GYM_NAME }, 'Blackwater');
+/** `acceptance-order-states.json`: the buyer's refunded order placed as a guest (no `accountId`), refund `FAILED` and so not completed. */
+export const SEEDED_ORDER_REFUND_FAILED = {
+  number: 'BJE-20261201-RFFAIL',
+  status: 'REFUNDED',
+  /** The seed's Belfast address, the way the order page prints it: country code GB renders as "Northern Ireland" (`checkout.countries.GB` in the app's `merch.ts`). */
+  addressLines: ['Niamh Ní Dhónaill', '4 Botanic Avenue', 'Flat 2', 'Belfast, Antrim', 'BT7 1JQ', 'Northern Ireland'],
+} as const;
 
 /**
  * The seeded open competition, for the first sign-up step. Recorded here, not imported, because a feature never imports
- * another feature: it is `SEEDED_BJJEIRE_OPEN` in `tests/features/competitions/seeded.ts`, from the app's test dataset
+ * another feature: it is `SEEDED_COMPETITION_OPEN` in `tests/features/competitions/seeded.ts`, from the app's test dataset
  * (`bjjeire-java/seeder/data-test/bjjeire-competitions/acceptance-open.json`, registration open from 7 days before a seed
  * run to 30 days after it). Update both when the seed changes.
  */
@@ -175,7 +200,7 @@ export const FIRST_SIGN_UP_DETAILS = {
  * a division (`divisionLabel` in the app's `features/registrations/utils/registration-format.ts`: discipline, gender, age category, belt and weight class, joined by " · ").
  * Update when the seed's divisions change; the eligibility rule's boundaries stay with the app's `EligibilityTest`.
  */
-// Records the same division as competitions' `SEEDED_BJJEIRE_OPEN_BLUE_BELT_MALE_DIVISIONS` (a feature never imports
+// Records the same division as competitions' `SEEDED_COMPETITION_OPEN_BLUE_BELT_MALE_DIVISIONS` (a feature never imports
 // another): both must change together when the seed changes.
 export const SEEDED_OPEN_COMPETITION_ELIGIBLE_DIVISIONS = [
   { id: 'acce99000000000000000102', label: 'Gi · Male · Adult · Blue · -82.3 kg' },

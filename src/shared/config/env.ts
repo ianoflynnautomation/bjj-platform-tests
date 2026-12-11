@@ -1,5 +1,11 @@
-import { InvalidEnvVarError, MissingProfileUrlError, ProductionTargetError } from './config-errors';
-import { isProductionUrl, isRemoteProfile, PROFILE_DEFAULTS, type FlagState } from './profile-defaults';
+import { InvalidEnvVarError, MissingProfileUrlError, ProductionTargetError, RenamedEnvVarError } from './config-errors';
+import {
+  isProductionUrl,
+  isRemoteProfile,
+  PROFILE_DEFAULTS,
+  type FlagState,
+  type Organisation,
+} from './profile-defaults';
 import { loadEnvForProfile, resolveProfile, type Profile } from './profile';
 import { readEnv, readEnvFlag, readRequiredEnv } from './process-env';
 
@@ -50,12 +56,14 @@ export type Env = Readonly<{
   profile: Profile;
   baseUrl: string;
   apiUrl: string;
-  /** Does the environment's API serve BJJ Éire competitions? `undefined` = unknown, see `BJJEIRE_COMPETITIONS_FLAG`. */
-  bjjEireCompetitionsFlag: FlagState | undefined;
+  /** Does the environment's API serve BJJ Éire competitions? `undefined` = unknown, see `COMPETITIONS_FLAG`. */
+  competitionsFlag: FlagState | undefined;
   /** Does the API issue a competitor token to any email? See `LOCAL_SIGN_IN`. */
   localSignIn: FlagState;
   /** Does the environment's API serve the merch shop? `undefined` = unknown, see `MERCH_FLAG`. */
   merchFlag: FlagState | undefined;
+  /** The organisation the environment serves, from its profile (spec 009, `#9186`). */
+  organisation: Organisation;
   isCI: boolean;
   acceptInvalidCerts: boolean;
   context: RuntimeContext;
@@ -85,6 +93,13 @@ function readFlagState(name: string, fallback: FlagState | undefined): FlagState
   if (raw === undefined) return fallback;
   if (raw === 'on' || raw === 'off') return raw;
   throw new InvalidEnvVarError(name, raw, 'on or off');
+}
+
+// The flag setting's retired name (spec 009 FR-013). Read only to refuse it: left in place, the run would fall back to the
+// profile default and skip every @competitions-on spec without saying why.
+const RETIRED_COMPETITIONS_FLAG = 'BJJEIRE_COMPETITIONS_FLAG';
+if (readEnv(RETIRED_COMPETITIONS_FLAG) !== undefined) {
+  throw new RenamedEnvVarError(RETIRED_COMPETITIONS_FLAG, 'COMPETITIONS_FLAG');
 }
 
 if (isProductionUrl(baseUrl)) throw new ProductionTargetError('BASE_URL', baseUrl);
@@ -139,16 +154,17 @@ export const env: Env = Object.freeze({
   profile: PROFILE,
   baseUrl,
   apiUrl,
-  bjjEireCompetitionsFlag: readFlagState('BJJEIRE_COMPETITIONS_FLAG', defaults.bjjEireCompetitions),
+  competitionsFlag: readFlagState('COMPETITIONS_FLAG', defaults.competitions),
   localSignIn: readFlagState('LOCAL_SIGN_IN', defaults.localSignIn) ?? defaults.localSignIn,
   merchFlag: readFlagState('MERCH_FLAG', defaults.merch),
+  organisation: defaults.organisation,
   isCI,
   acceptInvalidCerts: readEnvFlag('ACCEPT_INVALID_CERTS', PROFILE === 'local' || PROFILE === 'docker'),
   context: runtimeContext,
   apiAuth: Object.freeze({
     required: readEnvFlag('API_AUTH_REQUIRED', requireProtectedPipelineCredentials),
   }),
-  // bjjeire-tests app registration (main.app-registrations.tf):
+  // bjj-platform-tests app registration (main.app-registrations.tf):
   // AZURE_TESTS_CLIENT_ID, AZURE_TESTS_CLIENT_SECRET, AZURE_TENANT_ID, AZURE_API_SCOPE.
   azure: Object.freeze({
     tenantId: readEnv('AZURE_TENANT_ID'),
@@ -170,7 +186,7 @@ export const env: Env = Object.freeze({
   }),
 });
 
-/** Client-credentials config for the bjjeire-tests app registration. */
+/** Client-credentials config for the bjj-platform-tests app registration. */
 export function requireAzureConfig(): AzureConfig {
   const tenantId = readRequiredEnv('AZURE_TENANT_ID');
   return {

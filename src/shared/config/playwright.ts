@@ -25,17 +25,17 @@ export const QUARANTINE_TAG = /@quarantine/;
 
 // Specs that need the environment's API to serve competitions (`Competitions` flag on, `FEATURE_COMPETITIONS`) carry this tag.
 // Where the flag is off, or unknown, they are excluded, so a run there is not red by construction.
-export const BJJEIRE_COMPETITIONS_ON_TAG = /@bjjeire-competitions-on/;
+export const COMPETITIONS_ON_TAG = /@competitions-on/;
 
-/** `@bjjeire-competitions-on` unless the environment's flag is known to be on. The runner says why. */
-export function bjjEireCompetitionsFlagExclusions(flag: FlagState | undefined = env.bjjEireCompetitionsFlag): RegExp[] {
+/** `@competitions-on` unless the environment's flag is known to be on. The runner says why. */
+export function competitionsFlagExclusions(flag: FlagState | undefined = env.competitionsFlag): RegExp[] {
   if (flag === 'on') return [];
   // Workers load this config too; only the runner explains.
   if (process.env['TEST_WORKER_INDEX'] === undefined)
     process.stderr.write(
-      `BJJEIRE_COMPETITIONS_FLAG is ${flag ?? `not set and APP_ENV=${env.profile} has no default`}: skipping @bjjeire-competitions-on specs. Set BJJEIRE_COMPETITIONS_FLAG=on when the environment runs with FEATURE_COMPETITIONS=true.\n`,
+      `COMPETITIONS_FLAG is ${flag ?? `not set and APP_ENV=${env.profile} has no default`}: skipping @competitions-on specs. Set COMPETITIONS_FLAG=on when the environment runs with FEATURE_COMPETITIONS=true.\n`,
     );
-  return [BJJEIRE_COMPETITIONS_ON_TAG];
+  return [COMPETITIONS_ON_TAG];
 }
 
 // Specs that need the stack's local competitor sign-in (a token for any email) carry this tag. It is excluded
@@ -47,7 +47,7 @@ export function localSignInExclusions(flag: FlagState = env.localSignIn): RegExp
   if (flag === 'on') return [];
   if (process.env['TEST_WORKER_INDEX'] === undefined)
     process.stderr.write(
-      `LOCAL_SIGN_IN is off for APP_ENV=${env.profile}: skipping @local-sign-in specs. Set LOCAL_SIGN_IN=on when the stack runs the local profile with bjjeire.local-sign-in.enabled.\n`,
+      `LOCAL_SIGN_IN is off for APP_ENV=${env.profile}: skipping @local-sign-in specs. Set LOCAL_SIGN_IN=on when the stack runs the local profile with bjj-platform.local-sign-in.enabled.\n`,
     );
   return [LOCAL_SIGN_IN_TAG];
 }
@@ -73,14 +73,14 @@ export const COMPETITIONS_OR_MERCH_ON_TAG = /@competitions-or-merch-on/;
 
 /** `@competitions-or-merch-on` unless at least one of the two environment flags is known to be on. The runner says why. */
 export function competitionsOrMerchFlagExclusions(
-  competitions: FlagState | undefined = env.bjjEireCompetitionsFlag,
+  competitions: FlagState | undefined = env.competitionsFlag,
   merch: FlagState | undefined = env.merchFlag,
 ): RegExp[] {
   if (competitions === 'on' || merch === 'on') return [];
   // Workers load this config too; only the runner explains.
   if (process.env['TEST_WORKER_INDEX'] === undefined)
     process.stderr.write(
-      `BJJEIRE_COMPETITIONS_FLAG is ${competitions ?? `not set and APP_ENV=${env.profile} has no default`} and MERCH_FLAG is ${merch ?? `not set and APP_ENV=${env.profile} has no default`}: skipping @competitions-or-merch-on specs. Set BJJEIRE_COMPETITIONS_FLAG=on or MERCH_FLAG=on when the environment runs with FEATURE_COMPETITIONS=true or FEATURE_MERCH=true.\n`,
+      `COMPETITIONS_FLAG is ${competitions ?? `not set and APP_ENV=${env.profile} has no default`} and MERCH_FLAG is ${merch ?? `not set and APP_ENV=${env.profile} has no default`}: skipping @competitions-or-merch-on specs. Set COMPETITIONS_FLAG=on or MERCH_FLAG=on when the environment runs with FEATURE_COMPETITIONS=true or FEATURE_MERCH=true.\n`,
     );
   return [COMPETITIONS_OR_MERCH_ON_TAG];
 }
@@ -107,7 +107,7 @@ export function stripePaidExclusions(
 /** Every exclusion that applies to every project. A project's own `grepInvert` replaces the config's, so it restates this. */
 export const COMMON_GREP_INVERT: RegExp[] = [
   QUARANTINE_TAG,
-  ...bjjEireCompetitionsFlagExclusions(),
+  ...competitionsFlagExclusions(),
   ...localSignInExclusions(),
   ...merchFlagExclusions(),
   ...competitionsOrMerchFlagExclusions(),

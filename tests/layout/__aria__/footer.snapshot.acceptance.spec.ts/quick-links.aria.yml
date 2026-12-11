@@ -2,18 +2,12 @@
   - heading "Quick Links" [level=3]
   - list:
     - listitem:
-      - link "Events":
-        - /url: /events
-    - listitem:
-      - link "Gyms":
-        - /url: /gyms
-    - listitem:
       - link "Competitions":
         - /url: /competitions
     - listitem:
       - link "Shop":
         - /url: /shop
-    - listitem:
-      - link "About":
-        - /url: /about
+  - paragraph:
+    - link "Contact info@bjjeire.com":
+      - /url: mailto:info@bjjeire.com
   - paragraph: /© \d+ BJJ Éire\. All rights reserved\./

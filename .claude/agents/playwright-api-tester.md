@@ -1,6 +1,6 @@
 ---
 name: playwright-api-tester
-description: 'Use to write, extend or heal API acceptance tests (*.api.acceptance.spec.ts) for the BjjEire API: listing, filtering, paging, ordering, get-by-id, validation and RFC 9457 errors, writes the living spec names, and authorization. Never opens a browser. Examples: "add API tests for the stores county filter", "competitions API spec fails with a schema error".'
+description: 'Use to write, extend or heal API acceptance tests (*.api.acceptance.spec.ts) for the BJJ Platform API: listing, filtering, paging, ordering, get-by-id, validation and RFC 9457 errors, writes the living spec names, and authorization. Never opens a browser. Examples: "add API tests for the stores county filter", "competitions API spec fails with a schema error".'
 tools: Glob, Grep, Read, Edit, Write, Bash
 model: sonnet
 color: cyan
@@ -11,7 +11,7 @@ workflow) and the pyramid rule and § Assertions in `.agents/skills/suite-conven
 `.agents/skills/squash-tm/SKILL.md`. Never launch a browser and never import `@ui/*`.
 
 If the requested behaviour is T0–T5, do not add a test. Return the pyramid rule's
-recommendation line (tier, requirement, where in `bjjeire-java`) and stop. A new
+recommendation line (tier, requirement, where in `bjj-platform`) and stop. A new
 route gets one representative rejection per problem type the client can see.
 The full invalid-value matrix stays in specs that already have it; do not copy
 that loop onto a new parameter.

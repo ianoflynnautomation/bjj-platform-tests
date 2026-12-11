@@ -14,8 +14,8 @@ test.describe('Header UI acceptance', { tag: ['@layout', '@header', '@ui', '@des
         annotation: squash({ weight: 'medium', status: 'approved', nature: 'functional', type: 'regression' }),
       },
       async ({ page }) => {
-        await test.step('When a visitor opens the About page', async () => {
-          await gotoAppShell(page, '/about');
+        await test.step('When a visitor opens Competitions', async () => {
+          await gotoAppShell(page, '/competitions');
         });
 
         const navigation = page.getByTestId(HEADER_TEST_IDS.navigation);

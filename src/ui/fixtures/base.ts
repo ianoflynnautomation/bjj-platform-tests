@@ -25,7 +25,7 @@ export type CoreUiFixtures = LocalSignInUiFixtures &
     /**
      * Which feature flags the app boots with. An *option*, not a plain fixture, so
      * a spec can narrow it for its own file:
-     *   test.use({ featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Stores: false } });
+     *   test.use({ featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Merch: false } });
      * Everything else keeps the pinned-on default.
      */
     featureFlagOverrides: FeatureFlagOverrides;

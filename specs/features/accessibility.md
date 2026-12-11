@@ -10,7 +10,7 @@ One axe sweep per route in each theme the a11y projects run (dark by default; li
 a separate project). Feature-specific sweeps
 that need setup (an open map popup, a chosen theme) live in the feature slice instead,
 named `<feature>-<area>.a11y.acceptance.spec.ts`, and are listed in that feature's spec
-(for example gyms scenario 27). The app's browser tests own focus indicators and
+(for example competitions scenarios 44 to 46). The app's browser tests own focus indicators and
 contrast over map tiles, which axe cannot judge.
 
 ## Scenarios (must match test titles)
@@ -21,15 +21,14 @@ contrast over map tiles, which axe cannot judge.
 
 ## Constraints
 
-- Scan only after the route's content has loaded: filters are disabled until data
-  arrives and disabled elements are exempt from colour contrast, so an early scan passes
-  for the wrong reason. The test waits on each route's ready test id.
+- Routes: Competitions and Shop (the directory and About are retired, app spec 006 and platform `#9163`). Each scan
+  waits on the page's own header; the featured competitions and the merch have their own scans in their slices,
+  because their content depends on the environment's data and flags.
 - No rule is disabled in the suite. A violation the product accepts is recorded in the
   app repo, not silenced here.
 - Oracle: axe's rule set at the pinned `@axe-core/playwright` version.
 
 ## Planned
 
-Scenario 1 predates the Planned convention. Candidates: keyboard operation of filters
-and search (see `specs/features/events.md`, planned "using only the keyboard"), which a
-static sweep cannot prove.
+Scenario 1 predates the Planned convention. No candidate is open: the keyboard journey planned for the directory's
+filters went with the directory (`specs/retired/events.md`).

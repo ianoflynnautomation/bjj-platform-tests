@@ -1,7 +1,7 @@
-# BjjEire Tests Constitution
+# BJJ Platform Tests Constitution
 
 Principles for every acceptance spec, page object, and agent run in this
-repository. Product architecture and database contracts live in `bjjeire-java`;
+repository. Product architecture and database contracts live in `bjj-platform`;
 this constitution governs how those contracts are proven from the outside.
 
 ## Core Principles
@@ -10,7 +10,7 @@ this constitution governs how those contracts are proven from the outside.
 
 This suite proves observable product behaviour against a running app. That is
 T6, the top of the pyramid in `bjjeire-java/docs/testing-strategy.md`. Unit,
-integration, Pact, and OpenAPI tests (T0–T5) live in `bjjeire-java`. When a
+integration, Pact, and OpenAPI tests (T0–T5) live in `bjj-platform`. When a
 rule belongs there, recommend the tier and the test to add. Do not add it
 here. Do not assert DTO field names, CSS selectors, or HTTP status
 integers as the story — assert the business outcome. Each rule has one owning
@@ -59,7 +59,7 @@ and every mocked body is parsed with the feature Zod page schema.
 
 The `playwright-fix` agentic workflow and the atest heal engine may propose
 locator, wait, and assertion repairs in this repository. They must not open
-PRs against `bjjeire-java`. If evidence says the app is wrong, file a finding
+PRs against `bjj-platform`. If evidence says the app is wrong, file a finding
 and stop. Flake analysis is advisory (ADR-0005 in the app repo) — do not
 gate delivery on an atest score.
 
@@ -95,7 +95,7 @@ PR as the convention change, and `AGENTS.md` is updated in that PR.
 
 **Version**: 1.2.2 | **Ratified**: 2026-09-18 | **Last Amended**: 2026-11-28
 
-Amendment 1.2.2 (2026-11-28): I names T6 as the only tier this suite adds. A rule at T0–T5 is a recommendation for `bjjeire-java`, not a Playwright test.
+Amendment 1.2.2 (2026-11-28): I names T6 as the only tier this suite adds. A rule at T0–T5 is a recommendation for `bjj-platform`, not a Playwright test.
 
 Amendment 1.2.1 (2026-11-11): II names the GitLab requirement issue as `Covers`. The epic stays on the spec's Requirements line. Requirement ids in the living specs are placeholders until the GitLab issues exist.
 

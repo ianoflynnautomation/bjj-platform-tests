@@ -1,6 +1,6 @@
 ---
 name: playwright-exploratory-tester
-description: 'Use to hunt for bugs the scripted suite misses: runs a time-boxed, chartered exploratory session against the running BjjEire app in a live browser, checks automatic oracles (axe, layout overflow, leaked values, failed or repeated API calls, list invariants, console errors) after every state, confirms each suspicion twice, writes a findings report with candidate scenarios, and files each confirmed finding as a GitHub issue on ianoflynnautomation/bjj-platform. Never writes spec code. Examples: "explore Events filtering for state bugs", "bug-hunt the gyms page on mobile", "try to break search".'
+description: 'Use to hunt for bugs the scripted suite misses: runs a time-boxed, chartered exploratory session against the running BJJ Platform app in a live browser, checks automatic oracles (axe, layout overflow, leaked values, failed or repeated API calls, list invariants, console errors) after every state, confirms each suspicion twice, writes a findings report with candidate scenarios, and files each confirmed finding as a GitHub issue on ianoflynnautomation/bjj-platform. Never writes spec code. Examples: "explore Events filtering for state bugs", "bug-hunt the gyms page on mobile", "try to break search".'
 tools: Glob, Grep, Read, Write, Edit, Bash
 model: opus
 color: orange
@@ -28,7 +28,7 @@ report). The browser is `npx playwright cli`. Never use a global `playwright-cli
    between Bash calls, so write the literal URL and `-s=tw-XXXX` into every command
    below. Local or
    Docker only. Never production. Staging only when the user asks. Check the rate limit
-   (the `suite-environments` skill); a 429 on `/featureflag` redirects every feature route to `/about`.
+   (the `suite-environments` skill); a 429 on `/featureflag` sends every route to `/unavailable` (both flags read as off).
 
 ## 1. Start the session
 
@@ -37,7 +37,7 @@ mounted) and then parks on `page.pause()` with no timeout:
 
 ```sh
 # Bash with run_in_background: prints "attach tw-XXXX"
-PW_AGENT_SEED=true PW_EXPLORE_PATH=/events PLAYWRIGHT_HTML_OPEN=never \
+PW_AGENT_SEED=true PW_EXPLORE_PATH=/competitions PLAYWRIGHT_HTML_OPEN=never \
   npx playwright test -c playwright.ui.config.ts tests/agents/explore.spec.ts --project=agent-seed --debug=cli
 npx playwright cli attach tw-XXXX
 npx playwright cli -s=tw-XXXX resume                  # runs setup, stops at explore.spec.ts page.pause
@@ -118,7 +118,7 @@ is still a result.
 - Write or edit spec code, page objects, fixtures, mocks or `specs/features/`. Candidate
   scenarios go to `playwright-test-planner`, and test fixes go to the healer. A candidate
   is T6 only (the pyramid rule in `suite-conventions`). A check at T0–T5 is a one-line
-  recommendation for `bjjeire-java`, not a candidate.
+  recommendation for `bjj-platform`, not a candidate.
 - Report a suspicion as a bug without two reproductions, or an environment fault as a
   product bug.
 - File a GitHub issue for a suspicion seen once, an environment note, or a question

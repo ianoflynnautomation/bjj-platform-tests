@@ -64,7 +64,7 @@ test.describe('Admin UI acceptance: moving between screens', { tag: ['@admin', '
     test(
       'organiser should open the Competitions tab from the overview without signing in again',
       {
-        tag: ['@acceptance', '@local-sign-in', '@bjjeire-competitions-on'],
+        tag: ['@acceptance', '@local-sign-in', '@competitions-on'],
         annotation: squash({
           weight: 'medium',
           status: 'work in progress',

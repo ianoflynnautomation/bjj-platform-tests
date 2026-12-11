@@ -38,15 +38,16 @@ export const ACCOUNT_DETAILS_FORM_TEST_IDS = {
   submit: 'competitor-profile-submit',
   formNotice: 'competitor-profile-form-notice',
   signOut: 'competitor-sign-out',
-  academySearch: 'competitor-profile-academy-search',
-  academyOption: 'competitor-profile-academy-option',
-  academySelected: 'competitor-profile-academy-selected',
   form: 'competitor-profile-form',
   competitorDetailsLater: 'account-competitor-details-later',
   incomplete: 'competitor-profile-incomplete',
   delete: 'competitor-delete-account',
   deleteConfirm: 'competitor-delete-account-confirm',
+  exportData: 'account-export-data',
 } as const;
+
+/** The file "Download my data" saves (`ACCOUNT_DATA_FILE_NAME` in the app's `account-api.ts`). */
+export const ACCOUNT_DATA_FILE_NAME = 'bjjeire-account-data.json';
 
 /** The account's own record call (`/api/v1/account/me`), with or without a query. */
 export const OWN_ACCOUNT_API_ROUTE = /\/api\/v[12]\/account\/me(?:\?|$)/i;
@@ -59,12 +60,9 @@ export const ACCOUNT_DETAILS_COPY = {
   lastName: 'Last name',
   saved: 'Saved.',
   emailLabel: 'Signed in as',
-  academyTyped: 'My academy is not listed',
+  academyTyped: 'I train at an academy',
   academyName: 'Academy name',
   academyNone: 'No academy',
-  academyDirectory: 'My academy is in the BJJ Éire gym directory',
-  academySearch: 'Search the gym directory',
-  academySelected: 'Selected',
   belt: 'Belt',
   dateOfBirth: 'Date of birth',
   gender: 'Gender',
@@ -127,19 +125,31 @@ export const ACCOUNT_PRODUCT_TEST_IDS = {
 /** The checkout page (`/shop/checkout`) a signed-in account holder reaches with a basket. */
 export const ACCOUNT_CHECKOUT_ROUTE = '/shop/checkout';
 
-export const ACCOUNT_CHECKOUT_TEST_IDS = { root: 'checkout-page', signedIn: 'checkout-signed-in' } as const;
+export const ACCOUNT_CHECKOUT_TEST_IDS = {
+  root: 'checkout-page',
+  signedIn: 'checkout-signed-in',
+  submit: 'checkout-submit',
+} as const;
 
 /** The app's checkout copy (`config/content/merch.ts`, `merch.checkout`). */
 export const ACCOUNT_CHECKOUT_COPY = {
   name: 'Full name',
   email: 'Email',
   keptInAccount: 'You are signed in, so this order will be kept in your account.',
+  line1: 'Address line 1',
+  town: 'Town or city',
+  county: 'County',
+  terms: 'I accept the terms of sale, including the right to cancel within 14 days.',
 } as const;
+
+/** The delivery address a test types at checkout (Republic of Ireland is the form's default country). */
+export const ACCOUNT_CHECKOUT_DELIVERY = { line1: '1 Main Street', town: 'Dublin', county: 'Dublin' } as const;
 
 /** The orders list (`AccountOrdersTestIds` in the app's `accountDataTestIds.ts`). */
 export const ACCOUNT_ORDERS_TEST_IDS = {
   root: 'account-orders-page',
   row: 'account-orders-row',
+  empty: 'account-orders-empty',
   status: 'account-orders-row-status',
   resume: 'account-orders-row-resume',
 } as const;
@@ -165,6 +175,9 @@ export const ACCOUNT_ORDER_NOT_FOUND_COPY = {
   otherEmail: 'Sign in with another email',
 } as const;
 
+/** The line on a paid order's page that names the email the order was placed with (`merch.order.emailLabel`). */
+export const ACCOUNT_ORDER_BUYER_LABEL = 'Receipt sent to';
+
 /** The app's copy on the orders list (`config/content/merch.ts`, `merch.order`). */
 export const ACCOUNT_ORDER_RESUME_LABEL = 'Return to payment';
 
@@ -176,11 +189,14 @@ export const ACCOUNT_CHECKOUT_COMPLETE_ROUTE = (session: string): string =>
 
 export const ACCOUNT_CHECKOUT_COMPLETE_TEST_IDS = {
   notFound: 'checkout-complete-not-found',
+  number: 'checkout-complete-number',
+  state: 'checkout-complete-state',
 } as const;
 
 /** The return page's not-found copy (`config/content/merch.ts`, `merch.checkoutComplete`). */
 export const ACCOUNT_CHECKOUT_COMPLETE_COPY = {
   notFound: 'We could not find this checkout. If you paid, a receipt is on its way to your email.',
+  confirmed: 'Your payment is confirmed and a receipt is on its way to your email.',
 } as const;
 
 /**
@@ -189,3 +205,32 @@ export const ACCOUNT_CHECKOUT_COMPLETE_COPY = {
  */
 export const ACCOUNT_ORDER_DETAILS_PATTERN =
   /\bOrder\b|BJE-\d|€\s?\d|\d\s?€|\bEircode\b|\bD\d{2}\s?[A-Z0-9]{4}\b|Size\s+\w+\s*×|×\s*\d/;
+
+/** The organiser's account tools, the admin area's Accounts tab (accounts User Story 7). */
+export const ACCOUNT_ADMIN_ROUTE = '/admin/accounts';
+
+/** The admin area's overview and its Accounts tab (`adminDataTestIds.ts`); the tab is how the organiser reaches the tools. */
+export const ACCOUNT_ADMIN_OVERVIEW_ROUTE = '/admin';
+export const ACCOUNT_ADMIN_TAB_IDS = { tabs: 'admin-tabs', accountsTab: 'admin-tab-accounts' } as const;
+
+/** Test ids of the organiser's account tools (`bjjeire-app/src/constants/accountDataTestIds.ts`). */
+export const ACCOUNT_ADMIN_TEST_IDS = {
+  root: 'account-admin-page',
+  search: 'account-admin-search',
+  searchSubmit: 'account-admin-search-submit',
+  notFound: 'account-admin-not-found',
+  account: 'account-admin-account',
+  orderRow: 'account-admin-order-row',
+  delete: 'account-admin-delete',
+  deleted: 'account-admin-deleted',
+} as const;
+
+/** The app's copy for the organiser's account tools (`config/content/account-admin.ts`). */
+export const ACCOUNT_ADMIN_COPY = {
+  searchLabel: 'Email address',
+  notFound: 'No account has this email address. Check the whole address: a part of one finds nothing.',
+  deleted: 'The account is deleted. Its orders are kept for accounting.',
+  confirmDelete: 'Delete the account',
+  deleteButton: 'Delete account',
+  noCompetitorDetails: 'No competitor details given.',
+} as const;

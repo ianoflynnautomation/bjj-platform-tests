@@ -2,9 +2,9 @@
 // seed: tests/agents/seed.spec.ts
 import { test, competitionsTestConfig } from './fixtures';
 import {
-  SEEDED_BJJEIRE_CLOSED,
-  SEEDED_BJJEIRE_OPEN,
-  SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS,
+  SEEDED_COMPETITION_CLOSED,
+  SEEDED_COMPETITION_OPEN,
+  SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS,
   SEEDED_FEATURED_COMPETITIONS,
 } from './seeded';
 import { expectNoWcagViolations } from '@ui/support';
@@ -13,15 +13,15 @@ import { featureSwitchedOnGiven } from '@api/support';
 
 test.use(competitionsTestConfig);
 
-const closedCompetition = SEEDED_BJJEIRE_CLOSED;
-const openCompetition = SEEDED_BJJEIRE_OPEN;
+const closedCompetition = SEEDED_COMPETITION_CLOSED;
+const openCompetition = SEEDED_COMPETITION_OPEN;
 const COMPETITION_DAY_AGE = 35;
 /** Born on 1 January, so the competitor is `COMPETITION_DAY_AGE` on the seeded day: a white-belt adult man, never a fixed date. */
 const dateOfBirthAgedOnSeededDay = `${Number(openCompetition.date.split('-')[0]) - COMPETITION_DAY_AGE}-01-01`;
 
 test.describe(
   'BJJ Éire competitions accessibility acceptance',
-  { tag: ['@competitions', '@bjjeire-competitions-on', '@a11y', '@desktop', '@squash'] },
+  { tag: ['@competitions', '@competitions-on', '@a11y', '@desktop', '@squash'] },
   () => {
     const givenSwitchedOn = featureSwitchedOnGiven('Competitions');
 
@@ -47,7 +47,6 @@ test.describe(
           for (const featured of SEEDED_FEATURED_COMPETITIONS) {
             await competitionsPage.expectFeaturedStatus(featured.name, featured.status);
           }
-          await competitionsPage.expectListNotEmpty();
         });
 
         await test.step('Then Competitions and its featured section have no accessibility violations', async () => {
@@ -67,14 +66,14 @@ test.describe(
           type: 'regression',
         }),
       },
-      async ({ page, bjjEireCompetitionPage }) => {
+      async ({ page, competitionPage }) => {
         await test.step('Given BJJ Éire competitions are switched on', () => {
           givenSwitchedOn();
         });
 
         await test.step('When a visitor opens the page of the competition "Acceptance Closed"', async () => {
-          await bjjEireCompetitionPage.goTo(closedCompetition.slug);
-          await bjjEireCompetitionPage.expectName(closedCompetition.name);
+          await competitionPage.goTo(closedCompetition.slug);
+          await competitionPage.expectName(closedCompetition.name);
         });
 
         await test.step("Then the competition's page has no accessibility violations", async () => {
@@ -100,7 +99,7 @@ test.describe(
               type: 'regression',
             }),
           },
-          async ({ page, competitor, bjjEireCompetitionPage, competitorSignInPage, signUpPage }) => {
+          async ({ page, competitor, competitionPage, competitorSignInPage, signUpPage }) => {
             await test.step('Given BJJ Éire competitions are switched on', () => {
               givenSwitchedOn();
             });
@@ -110,10 +109,10 @@ test.describe(
             });
 
             await test.step('When the competitor opens the sign-up for the "Acceptance Open" competition from its page', async () => {
-              await bjjEireCompetitionPage.goTo(openCompetition.slug);
-              await bjjEireCompetitionPage.chooseSignUp();
+              await competitionPage.goTo(openCompetition.slug);
+              await competitionPage.chooseSignUp();
               // The offered division means the form has loaded, so the scan sees the form and not the loading state.
-              await signUpPage.expectDivisionsOffered(SEEDED_BJJEIRE_OPEN_WHITE_BELT_MALE_DIVISIONS);
+              await signUpPage.expectDivisionsOffered(SEEDED_COMPETITION_OPEN_WHITE_BELT_MALE_DIVISIONS);
             });
 
             await test.step('Then the sign-up page has no accessibility violations', async () => {

@@ -50,7 +50,7 @@ This suite does not use the TypeScript `enum` keyword. A wire enum is an `as con
 | Playwright project tuning                                                           | `src/shared/config/playwright.ts` and the api/ui project files                                                                          |
 | String used in one spec or one function                                             | Inline                                                                                                                                  |
 
-County names come from `County` in `src/api/support/types.ts`. That const is the gyms and events select: the 26 counties in `bjjeire-app` `constants/counties.ts`, in that order. `CountyFilter` adds `'all'`, the "All Counties" option. The OpenAPI enum also lists `None`, `Antrim`, `Armagh`, `Derry`, `Down`, `Fermanagh`, and `Tyrone`. The select does not offer them, so they are not members. Seeded fixtures and county filters use `County.Cork`, not a bare `'Cork'`.
+County names come from `County` in `src/api/support/types.ts`. That const is the gyms and events select: the 26 counties in `src/bjjeire-app` `constants/counties.ts`, in that order. `CountyFilter` adds `'all'`, the "All Counties" option. The OpenAPI enum also lists `None`, `Antrim`, `Armagh`, `Derry`, `Down`, `Fermanagh`, and `Tyrone`. The select does not offer them, so they are not members. Seeded fixtures and county filters use `County.Cork`, not a bare `'Cork'`.
 
 If the value fits none of these rows, stop and ask.
 

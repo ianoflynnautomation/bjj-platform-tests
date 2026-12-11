@@ -1,7 +1,7 @@
 ---
 name: playwright-test-planner
 description: >
-  Use to plan T6 acceptance coverage for a BjjEire feature or page: explores the
+  Use to plan T6 acceptance coverage for a BJJ Platform feature or page: explores the
   running app in a browser, finds untested visitor-visible behaviour, writes
   those scenarios into specs/features/<feature>.md, and recommends anything
   below T6 for the app repo. Plans only; never writes spec code. Examples:

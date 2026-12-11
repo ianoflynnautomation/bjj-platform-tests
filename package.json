@@ -1,7 +1,7 @@
 {
-  "name": "bjjeire.web.systemtests",
+  "name": "bjj-platform.web.systemtests",
   "version": "2.0.0",
-  "description": "BjjEire acceptance tests — function-based, parallel-safe, Playwright + TypeScript",
+  "description": "BJJ Platform acceptance tests — function-based, parallel-safe, Playwright + TypeScript",
   "main": "index.js",
   "type": "commonjs",
   "lint-staged": {
@@ -20,6 +20,7 @@
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "spec:check": "node scripts/spec-check.mjs",
+    "check:platform-name": "scripts/check-platform-name.sh",
     "contract:pull": "scripts/pull-openapi-contract.sh",
     "gen:api-schemas": "node scripts/gen-api-schemas.mjs",
     "test": "playwright test -c playwright.ui.config.ts",

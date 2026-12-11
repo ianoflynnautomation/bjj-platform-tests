@@ -19,8 +19,8 @@
 # ---------------------------------------------------------------------------
 FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
-LABEL org.opencontainers.image.title="bjjeire/playwright-devcontainer" \
-      org.opencontainers.image.description="Dev container for the BjjEire Playwright acceptance suite" \
+LABEL org.opencontainers.image.title="bjj-platform/playwright-devcontainer" \
+      org.opencontainers.image.description="Dev container for the BJJ Platform Playwright acceptance suite" \
       org.opencontainers.image.source="https://github.com/ianoflynnautomation/bjj-platform-tests" \
       org.opencontainers.image.base.name="mcr.microsoft.com/playwright:v1.65.1-noble"
 

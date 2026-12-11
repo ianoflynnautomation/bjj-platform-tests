@@ -26,7 +26,7 @@ test.describe('Accounts Orders UI acceptance', { tag: ['@accounts', '@ui', '@des
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ shopperSession, accountSignInPage, accountCheckoutPage }) => {
-      await test.step('Given an account holder signed in as `shopper@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `shopper@acceptance.bjj-platform.test`', async () => {
         givenMerchSwitchedOn();
         await accountSignInPage.startSignedIn(shopperSession);
       });
@@ -62,7 +62,7 @@ test.describe('Accounts Orders UI acceptance', { tag: ['@accounts', '@ui', '@des
     async ({ shopperSession, accountSignInPage, accountOrdersPage }) => {
       const [line] = SEEDED_ORDER_SHOPPER.lines;
 
-      await test.step('Given an account holder signed in as `shopper@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `shopper@acceptance.bjj-platform.test`', async () => {
         givenMerchSwitchedOn();
         await accountSignInPage.startSignedIn(shopperSession);
       });
@@ -100,7 +100,7 @@ test.describe('Accounts Orders UI acceptance', { tag: ['@accounts', '@ui', '@des
     async ({ shopperSession, accountSignInPage, accountOrdersPage, accountOrderPage }) => {
       const [line] = SEEDED_ORDER_SHOPPER.lines;
 
-      await test.step('Given an account holder signed in as `shopper@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `shopper@acceptance.bjj-platform.test`', async () => {
         givenMerchSwitchedOn();
         await accountSignInPage.startSignedIn(shopperSession);
       });
@@ -221,7 +221,7 @@ test.describe('Accounts Orders UI acceptance', { tag: ['@accounts', '@ui', '@des
           await accountOrderPage.goToSignedOut(SEEDED_ORDER_SHOPPER.id);
         });
 
-        await test.step('And they sign in as `shopper@acceptance.bjjeire.test` from that page', async () => {
+        await test.step('And they sign in as `shopper@acceptance.bjj-platform.test` from that page', async () => {
           await accountSignInPage.signInWithEmail(guardedShopper);
           await accountSignInPage.waitUntilSignedIn();
         });
@@ -302,7 +302,7 @@ test.describe('Accounts Orders UI acceptance', { tag: ['@accounts', '@ui', '@des
       annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ buyerSession, accountSignInPage, accountOrdersPage, accountOrderPage }) => {
-      await test.step('Given an account holder signed in as `buyer@acceptance.bjjeire.test`', async () => {
+      await test.step('Given an account holder signed in as `buyer@acceptance.bjj-platform.test`', async () => {
         givenMerchSwitchedOn();
         await accountSignInPage.startSignedIn(buyerSession);
       });

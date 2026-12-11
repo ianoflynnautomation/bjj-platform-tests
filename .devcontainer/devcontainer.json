@@ -1,6 +1,6 @@
 // Reference: https://containers.dev/implementors/json_reference/
 {
-  "name": "BjjEire Acceptance Tests",
+  "name": "BJJ Platform Acceptance Tests",
   // Built from the pinned Playwright CI image; see .devcontainer/Dockerfile for
   // why that beats devcontainers/typescript-node here.
   "build": {
@@ -12,11 +12,7 @@
   // out of shared memory (same setting as docker-compose.yml);
   // --add-host makes host.docker.internal resolve on Linux hosts too, which the
   // host-relay depends on.
-  "runArgs": [
-    "--init",
-    "--ipc=host",
-    "--add-host=host.docker.internal:host-gateway"
-  ],
+  "runArgs": ["--init", "--ipc=host", "--add-host=host.docker.internal:host-gateway"],
   "hostRequirements": {
     "cpus": 4,
     "memory": "8gb",
@@ -39,7 +35,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {
       "version": "latest"
     },
-    // kubectl only. Helm and minikube live in the bjjeire-deploy container.
+    // kubectl only. Helm and minikube live in the bjj-platform-deploy container.
     // A static binary: it does not apt-upgrade the image, so screenshot baselines stay put.
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
       "version": "latest",
@@ -78,11 +74,11 @@
     // darwin-arm64 native bindings (fsevents, @unrs/resolver-binding-*). A
     // named volume gives the container its own Linux tree — and dodges the
     // bind-mount I/O penalty on macOS.
-    "source=bjjeire-tests-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
-    "source=bjjeire-tests-npm-cache,target=/home/vscode/.npm,type=volume",
+    "source=bjj-platform-tests-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=bjj-platform-tests-npm-cache,target=/home/vscode/.npm,type=volume",
     // Keeps the Claude Code and Grok logins across rebuilds.
-    "source=bjjeire-tests-claude,target=/home/vscode/.claude,type=volume",
-    "source=bjjeire-tests-grok,target=/home/vscode/.grok,type=volume",
+    "source=bjj-platform-tests-claude,target=/home/vscode/.claude,type=volume",
+    "source=bjj-platform-tests-grok,target=/home/vscode/.grok,type=volume",
     // The app and product specs, for test work that needs the app source. The
     // host folder must exist or the container will not start.
     "source=${localEnv:HOME}/Sources/bjjeire-java,target=/workspaces/bjjeire-java,type=bind"
@@ -95,9 +91,7 @@
   "remoteEnv": {
     "PATH": "/home/vscode/.local/bin:/home/vscode/.grok/bin:${containerEnv:PATH}"
   },
-  "forwardPorts": [
-    9323
-  ],
+  "forwardPorts": [9323],
   "portsAttributes": {
     "9323": {
       "label": "Playwright HTML report",
@@ -192,9 +186,7 @@
         },
         // ── Misc ────────────────────────────────────────────────────────────
         "files.eol": "\n",
-        "editor.rulers": [
-          120
-        ],
+        "editor.rulers": [120],
         "redhat.telemetry.enabled": false,
         "cSpell.words": [
           "ADCC",
