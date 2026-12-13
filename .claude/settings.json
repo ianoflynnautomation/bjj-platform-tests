@@ -6,21 +6,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|run_terminal_command|Shell|Read|read_file|view_file",
+        "matcher": "Bash|run_terminal_command|Shell|Read|read_file|view_file|Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-command.mjs",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace|Bash|run_terminal_command|Shell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/agent-scope.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-tool-guard.mjs\"",
             "timeout": 10
           }
         ]
@@ -30,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-edit.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-edit.mjs\"",
             "timeout": 10
           }
         ]
@@ -42,19 +32,43 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/lint-edited.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-after-write.mjs\"",
             "timeout": 90
           }
         ]
       }
     ],
-    "Stop": [
+    "SubagentStop": [
+      {
+        "matcher": "playwright-api-tester|playwright-exploratory-tester|playwright-flake-hunter|playwright-mutation-auditor|playwright-test-generator|playwright-test-healer|playwright-test-planner|playwright-test-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-stop.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-check.mjs",
-            "timeout": 120
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-tool-use-failure.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/precompact-workflow.mjs\"",
+            "timeout": 5
           }
         ]
       }

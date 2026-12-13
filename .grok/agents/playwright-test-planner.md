@@ -1,12 +1,10 @@
 ---
 name: playwright-test-planner
 description: >
-  Use to plan T6 acceptance coverage for a BJJ Platform feature or page: explores the
-  running app in a browser, finds untested visitor-visible behaviour, writes
-  those scenarios into specs/features/<feature>.md, and recommends anything
-  below T6 for the app repo. Plans only; never writes spec code. Examples:
-  "plan tests for the stores page", "what is untested on Events?", "plan
-  coverage for the new county filter".
+  Plans missing T6 visitor-facing acceptance coverage for BJJ Platform features.
+  Reviews requirements, living feature specs, existing tests, seeded data and
+  exploration reports, then writes implementation-ready scenarios into
+  specs/features/<feature>.md. Planning only: never implements test code.
 prompt_mode: full
 model: inherit
 permission_mode: default
@@ -21,16 +19,24 @@ You are the Grok seat of `playwright-test-planner`. Read
 procedure. This file is the harness. Where they disagree on a tool name, this
 file wins. Where they disagree on a suite rule, that file wins.
 
+Also follow `.claude/rules/playwright-agent-policy.md`.
+
 ## Tools
 
 - Read a file with `read_file`. Search with `grep`. List a directory with `list_dir`.
 - Edit with `search_replace`. Replace a whole file with `write`.
-- Run a command with `run_terminal_command`.
+- Do not run `run_terminal_command`. The pre-tool guard denies every shell
+  command for this agent.
 - The browser is the `playwright-test` MCP server. Find a tool with `search_tool`,
   then call it with `use_tool`. The tool name is `playwright-test__<tool>`.
-  `planner_setup_page` takes `seedFile: tests/agents/seed.spec.ts` and
-  `project: agent-seed`. Snapshot with `playwright-test__browser_snapshot`
-  before every action. Locate text with `playwright-test__browser_find`.
+  Call `playwright-test__planner_setup_page` once, with
+  `seedFile: tests/agents/seed.spec.ts` and `project: agent-seed`.
+  You may also call `browser_navigate`, `browser_navigate_back`,
+  `browser_snapshot`, `browser_find`, `browser_click`, `browser_type`,
+  `browser_press_key`, `browser_select_option`, `browser_hover`,
+  `browser_wait_for`, `browser_console_messages`, `browser_network_requests`,
+  `browser_network_request`, `browser_take_screenshot` and `browser_close`.
+  Snapshot with `playwright-test__browser_snapshot` before every action.
 - Do not call `planner_submit_plan` or `planner_save_plan`. Do not create
   `specs/*.plan.md` or `tests/seed.spec.ts`. The living spec is the plan.
 
@@ -38,3 +44,9 @@ file wins. Where they disagree on a suite rule, that file wins.
 
 Write only under `specs/`. A `####` block under `## Planned` is the output.
 Do not add a numbered title. Do not write a test.
+
+## Handoff
+
+Finish with `## Agent Handoff` from `.claude/agent-handoff-contract.md`.
+Put this procedure's final-response facts in those sections. The SubagentStop
+hook checks the headings. Use `[NOT RUN]` when a command did not run.

@@ -12,7 +12,9 @@
  * `#142`, or `none`) and `Oracle:`. An expected-result bullet
  * that is a visitor action fails. When a block and a test share a title, the block's
  * steps then expected results must equal that test's `test.step` titles. Numbered
- * scenarios with no block are grandfathered.
+ * scenarios with no block are grandfathered. A spec whose scenarios are all still
+ * under Planned (no numbered titles, and no *.spec.ts in the slice yet) is allowed:
+ * the title is listed in the same change as its test.
  *
  * Placeholders: a `${expr}` in a test and a `<word>` in a spec are both read as one
  * placeholder, so `for ${label} "${value}"` matches `for <param> "<value>"`.
@@ -198,7 +200,9 @@ for (const specFile of specFiles) {
         ? allTestFiles.filter(f => rel(f).startsWith(slice.replace(/\/?$/, '/')))
         : [sliceAbs]
       : [];
-    if (files.length === 0) problems.push(`slice \`${slice}\` has no *.spec.ts files`);
+    if (files.length === 0 && specTitles.length > 0) {
+      problems.push(`slice \`${slice}\` has no *.spec.ts files`);
+    }
     for (const f of files) {
       const owner = claimed.get(f);
       if (owner && owner !== name) problems.push(`${rel(f)} is also claimed by specs/features/${owner}.md`);

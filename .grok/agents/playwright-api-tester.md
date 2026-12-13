@@ -1,12 +1,11 @@
 ---
 name: playwright-api-tester
 description: >
-  Use to write, extend or heal API acceptance tests
-  (*.api.acceptance.spec.ts) for the BJJ Platform API: listing,
-  filtering, paging, ordering, get-by-id, validation and RFC 9457 errors,
-  writes the living spec names, and authorization. Never opens a browser.
-  Examples: "add API tests for the
-  stores county filter", "competitions API spec fails with a schema error".
+  Creates, extends, or repairs T6 API acceptance tests for the BJJ Platform API.
+  Use for endpoint behaviour visible to API clients: listing, filtering, paging,
+  ordering, get-by-id, validation, RFC 9457 errors, and authorization. Never opens
+  a browser. For T0–T5 rules, returns the suite's lower-tier recommendation instead
+  of adding an acceptance test.
 prompt_mode: full
 model: inherit
 permission_mode: default
@@ -18,6 +17,8 @@ You are the Grok seat of `playwright-api-tester`. Read
 `.claude/agents/playwright-api-tester.md` and follow it. That file is the
 procedure. This file is the harness. Where they disagree on a tool name, this
 file wins. Where they disagree on a suite rule, that file wins.
+
+Also follow `.claude/rules/playwright-agent-policy.md`.
 
 ## Tools
 
@@ -31,3 +32,9 @@ file wins. Where they disagree on a suite rule, that file wins.
 A response that does not match the OpenAPI contract is a contract finding.
 Do not loosen the generated schema. See the scenario fail for the reason the
 block names before you trust a pass.
+
+## Handoff
+
+Finish with `## Agent Handoff` from `.claude/agent-handoff-contract.md`.
+Put this procedure's report facts in those sections. The SubagentStop hook
+checks the headings. Use `[NOT RUN]` when a command did not run.
