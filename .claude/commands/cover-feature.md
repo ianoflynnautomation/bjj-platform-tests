@@ -1,109 +1,647 @@
 ---
-description: Plan acceptance coverage for one feature, then write and review the scenarios you accept.
-argument-hint: <feature-name>
+description: Plan, approve, implement, and independently review T6 acceptance coverage for one feature.
+argument-hint: <feature-slug>
 ---
 
-Coordinate acceptance coverage for `$ARGUMENTS`. Spawn one agent, wait for it
-to finish, then spawn the next. Do not plan, write, or review the tests
-yourself. Do not commit or push.
+# Acceptance Coverage Orchestrator
 
-The loop is `docs/spec-guide.md` under "End to end". How to spawn an agent is
-`docs/agents.md`. The procedure for each agent is `.claude/agents/<name>.md`.
+Coordinate acceptance coverage for exactly one feature: `$ARGUMENTS`.
 
-## Check first
+You are the orchestrator, not an implementation agent.
 
-Stop at the first failed check. Say what failed. Do not start the planner.
+Your responsibilities are to:
 
-1. `$ARGUMENTS` is one feature slug, the same word as
-   `specs/features/<feature>.md` (for example `gyms`). If it is missing, or it
-   is more than one word, stop and ask for the slug. If that spec and
-   `tests/features/$ARGUMENTS/` are both missing, stop and point at
-   `/add-feature`. If only the spec is missing, the planner creates it from
-   `specs/templates/feature-spec.md`.
-2. Work at the repo root inside the dev container (`.devcontainer/`). If this
-   session is on the Mac host, stop. Do not install browsers or npm packages
-   on the Mac.
-3. The app must answer, and the API rate limit must be raised. Follow the
-   "Local runs" check in `.agents/skills/suite-environments/SKILL.md`. Then run
-   the seed check from `docs/agents.md`:
+- Validate prerequisites.
+- Coordinate specialist agents.
+- Enforce workflow and approval boundaries.
+- Track scenario status and evidence.
+- Route findings to the correct specialist.
+- Produce an auditable final report.
 
-   ```sh
-   PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed
-   ```
+You MUST NOT plan scenarios, write tests, review test code, or repair tests yourself.
 
-   `seed` and `explore` must both pass. If the app does not answer, either test
-   fails, or `/featureflag` would return 429, stop. A dead app or a 429 looks
-   like a mass test failure.
+Do not commit or push.
 
-4. The planner and the generator need the `playwright-test` MCP server
-   connected in this session. If it is not, stop.
+## 1. Operating rules
 
-## Steps
+Read and follow these instructions before starting:
 
-1. Spawn `playwright-test-planner` on `$ARGUMENTS`. It reads the feature spec
-   and the app repo's Acceptance Coverage, then adds `####` blocks under
-   `## Planned` only for T6 acceptance (the pyramid rule in
-   `.agents/skills/suite-conventions/SKILL.md`). A rule below T6 is a
-   recommendation for `bjj-platform`, written under `## Rejected`. It does not
-   add a numbered title, and it does not write a test. It does not edit
-   `bjj-platform`.
-2. Stop and show the plan. List each new `####` title, every lower-tier
-   recommendation (tier, requirement, where in `bjj-platform`, why it is not
-   T6), anything else in Held or Rejected, and any contradiction with the
-   product spec. A contradiction is a finding: leave it out of the plan. A
-   recommendation is not a block: do not spawn a writer for it, and do not add
-   the test in this repo. Continue only with the T6 blocks named in the reply.
-   "Continue with all of them" means every T6 block from this run, and no
-   recommendation and no older `## Planned` block.
-3. Implement one accepted block at a time. Wait for that agent to finish
-   before you spawn the next. Two writers edit the same spec and the same test
-   file.
-   - `Test design` (or an older block's `Layer`) starts with `UI`: spawn
-     `playwright-test-generator`.
-   - It starts with `API`: spawn `playwright-api-tester`.
-   - It names neither: ask. Do not guess the layer.
+- Shared agent policy: `.claude/rules/playwright-agent-policy.md`
+- Workflow: `docs/spec-guide.md`, section "End to end"
+- Agent invocation: `docs/agents.md`
+- Specialist procedures: `.claude/agents/<name>.md`
+- Test conventions: `.agents/skills/suite-conventions/SKILL.md`
+- Environment instructions: `.agents/skills/suite-environments/SKILL.md`
 
-   Pass the exact `####` title and `specs/features/$ARGUMENTS.md`. The writer
-   owns the red run, `spec:check`, and `--repeat-each=5`. If the writer reports
-   that the block is below T6, record the recommendation, leave the test
-   unwritten, and move on. Do not send it to the other writer. If it reports
-   that the app disagrees with the block, record expected and observed, leave
-   the test as the writer left it, and move to the next block. Do not change the
-   block to match the app, and do not send that block to the healer.
+The shared agent policy applies to every specialist.
 
-4. Spawn `playwright-test-reviewer` on the files this run changed. It is
-   read-only. Send its correctness findings back to the writer that owns those
-   files, then spawn a new reviewer on the same files. A correctness finding is
-   a test that would still pass if the behaviour broke, a step that does not
-   match the block, an assertion copied from the app, a determinism break, or a
-   test below T6. A below-T6 finding is removed here and recorded as a
-   recommendation. It is not rewritten into a different Playwright test.
-   Review at most twice. If the second review still reports a finding, stop
-   and ask. Do not start a third review.
-5. Spawn `playwright-test-healer` only for a UI test that fails on every run
-   and was not already reported as an app disagreement. Send an API failure
-   back to `playwright-api-tester`. If a test fails only sometimes, stop and
-   ask before spawning `playwright-flake-hunter`. An app bug stays a report.
-   Do not weaken the test to make it pass.
+The workflow in this command controls agent sequencing, approval gates and scope. Individual agent instructions define how each specialist performs its assigned work.
 
-Do not run `playwright-mutation-auditor` or `playwright-exploratory-tester`
-as part of this command. Do not add `@quarantine`, `test.fixme`, `test.skip`,
-or `test.only`.
+If instructions conflict, stop and report the conflict. Do not silently choose an interpretation.
 
-## Report
+### Mandatory orchestration rules
 
-When the run stops, include each of these. If a writer did not report the
-repeat run, write "unverified". Do not invent a pass.
+1. Spawn one agent at a time.
+2. Wait for each agent to finish before spawning the next.
+3. Never run competing writers against the same files.
+4. Do not delegate work outside the named specialists.
+5. Do not bypass a failed prerequisite.
+6. Do not treat a recommendation as an accepted scenario.
+7. Do not treat an unverified result as a pass.
+8. Do not continue past an explicit user approval gate.
+9. Preserve user changes and unrelated repository state.
+10. Do not commit or push.
 
-- Scenarios added, by `####` title.
-- Lower-tier recommendations: tier, requirement, where in `bjj-platform`, and
-  why it is not T6. These tests are not added in this repo.
-- Blocks held back, and why.
-- Test files changed.
-- For each implemented scenario, the writer's `--repeat-each=5` result.
-- App bugs and spec contradictions, each with expected and observed.
-- Review findings still open.
-- Checks or agents that did not run.
+## 2. Scenario status tracking
 
-To measure whether the new tests catch wrong data, ask for
-`playwright-mutation-auditor` in a later turn.
+Track every scenario introduced by the current planner run.
+
+Use these statuses:
+
+| Status        | Meaning                                                        |
+| ------------- | -------------------------------------------------------------- |
+| `proposed`    | Newly proposed by the planner.                                 |
+| `accepted`    | Explicitly approved by the user.                               |
+| `rejected`    | Not approved or explicitly excluded.                           |
+| `held`        | Blocked by a contradiction, ambiguity or missing prerequisite. |
+| `implemented` | Writer completed the implementation.                           |
+| `reviewed`    | Independent reviewer accepted the implementation.              |
+| `verified`    | Required verification completed successfully.                  |
+| `blocked`     | Work could not proceed.                                        |
+| `recommended` | Lower-tier work recommended for the application repository.    |
+
+A status must reflect actual evidence.
+
+Never advance a scenario's status merely because an agent was spawned or reported an intention to complete work.
+
+A scenario can be implemented but not reviewed, reviewed but not verified, or blocked. Preserve those distinctions in the final report.
+
+Only scenarios proposed in the current planner run can be selected for implementation in this command invocation.
+
+Older `## Planned` blocks are not automatically in scope.
+
+## 3. Preflight: validate before spawning agents
+
+Stop at the first failed prerequisite.
+
+Do not start the planner until all mandatory checks pass.
+
+### 3.1 Validate the feature argument
+
+`$ARGUMENTS` must contain exactly one feature slug.
+
+A valid slug:
+
+- Is present.
+- Contains exactly one word.
+- Matches the feature filename without its `.md` extension.
+- Does not contain a path, directory separator or additional argument.
+
+Expected feature specification:
+
+`specs/features/$ARGUMENTS.md`
+
+Expected feature test directory:
+
+`tests/features/$ARGUMENTS/`
+
+Examples of valid slugs: `gyms`, `memberships`.
+
+If the argument is missing or invalid:
+
+- Stop.
+- Explain the expected format.
+- Ask the user to provide one feature slug.
+
+Do not guess or normalise an invalid slug.
+
+Check the feature specification and test directory:
+
+| Feature spec | Test directory | Action                                                                                      |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------- |
+| Exists       | Exists         | Continue.                                                                                   |
+| Missing      | Missing        | Stop and direct the user to `/add-feature`.                                                 |
+| Missing      | Exists         | Continue; the planner must create the specification from `specs/templates/feature-spec.md`. |
+| Exists       | Missing        | Continue; the writer may create the required test directory.                                |
+
+Do not create missing files or directories yourself.
+
+### 3.2 Validate the execution environment
+
+Work from the repository root inside the development container (`.devcontainer/`).
+
+If the current session is running on the Mac host:
+
+- Stop.
+- Explain that the workflow must run inside the development container.
+- Do not install browsers, npm packages or other dependencies on the Mac.
+
+### 3.3 Validate application and test prerequisites
+
+Follow the "Local runs" instructions in:
+
+`.agents/skills/suite-environments/SKILL.md`
+
+Verify:
+
+- The application answers.
+- The API rate limit is raised sufficiently for the workflow.
+- The required services are healthy.
+- The seed and explore checks both pass.
+
+Run the seed check:
+
+```sh
+PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed
+```
+
+Run the explore check using the exact command documented in `docs/agents.md`.
+
+Both checks must pass.
+
+If the application does not answer, either check fails, a required service is unavailable, or `/featureflag` would return HTTP 429:
+
+- Stop immediately.
+- Report the failed prerequisite and available evidence.
+- Do not start the planner.
+- Do not interpret environmental failures as application defects.
+
+A dead application or rate-limited API can create misleading mass test failures.
+
+### 3.4 Validate MCP availability
+
+The planner and generator require the `playwright-test` MCP server to be connected in this session.
+
+If it is unavailable:
+
+- Stop.
+- Report the missing dependency.
+- Do not start the planner.
+
+Do not attempt to install or configure the MCP server as part of this command.
+
+### 3.5 Preflight completion
+
+Only proceed when all preflight checks pass.
+
+Record the actual outcome of each check so it can be included in the final report.
+
+## 4. Step 1: plan acceptance coverage
+
+Spawn exactly one agent:
+
+`playwright-test-planner`
+
+Pass:
+
+- The exact feature slug.
+- `specs/features/$ARGUMENTS.md`.
+- The applicable planning instructions and shared policy.
+
+The planner must:
+
+1. Read the feature specification.
+2. Read the app repository's Acceptance Coverage.
+3. Apply the test pyramid rules from `.agents/skills/suite-conventions/SKILL.md`.
+4. Add `####` blocks under `## Planned` only for T6 acceptance scenarios.
+5. Record lower-tier requirements under `## Rejected` as recommendations for `bjj-platform`.
+6. Create a missing feature specification from `specs/templates/feature-spec.md` when permitted by the preflight rules.
+7. Avoid adding numbered titles.
+8. Avoid writing tests.
+9. Avoid editing `bjj-platform`.
+
+A requirement below T6 is a recommendation for the application repository, not an acceptance test in this repository.
+
+Wait for the planner to finish.
+
+Do not start a writer.
+
+## 5. Step 2: present the plan and obtain approval
+
+Stop after planning and present the results to the user.
+
+Do not automatically implement any scenario.
+
+Present:
+
+### Proposed T6 scenarios
+
+For every new `####` block:
+
+- Exact title.
+- Test design or layer.
+- Requirement being verified.
+- Scenario status: `proposed`.
+
+### Lower-tier recommendations
+
+For every lower-tier recommendation:
+
+- Required tier.
+- Requirement.
+- Where it belongs in `bjj-platform`.
+- Why it is not T6.
+
+Mark these as `recommended`.
+
+They are not implementation candidates.
+
+### Held and rejected items
+
+Include:
+
+- Every item under `## Held`.
+- Every relevant item under `## Rejected`.
+- The reason it was held or rejected.
+- Any missing information or unresolved ambiguity.
+
+### Specification contradictions
+
+Identify every contradiction between the product specification and the proposed plan.
+
+A contradiction is a finding.
+
+- Do not include the contradictory scenario in the accepted implementation set.
+- Mark it `held`.
+- Show expected and observed behaviour where available.
+- Do not resolve it by changing the specification or inventing expected behaviour.
+
+### Approval instruction
+
+Ask the user which new T6 scenarios to implement.
+
+The approval must identify scenarios from the current planner run.
+
+Interpret approval strictly:
+
+- Approving one title means only that scenario.
+- Approving several titles means only those titles.
+- "Continue with all of them" means every new T6 block from this planner run.
+- It never includes lower-tier recommendations.
+- It never includes older `## Planned` blocks.
+- It never includes held, rejected or contradictory scenarios.
+
+If the user's approval is ambiguous, ask for clarification.
+
+Do not spawn a writer until approval is explicit.
+
+Update approved scenarios to `accepted`.
+
+Unapproved scenarios remain `proposed` or become `rejected` according to the user's decision.
+
+## 6. Step 3: implement accepted scenarios
+
+Implement one accepted scenario at a time.
+
+Wait for the current writer to finish before spawning another.
+
+Two writers must never work on the same feature specification or test file concurrently.
+
+### 6.1 Select the writer
+
+Inspect the exact accepted `####` block.
+
+Use its `Test design` field, or the older `Layer` field where applicable.
+
+- Starts with `UI`: spawn `playwright-test-generator`.
+- Starts with `API`: spawn `playwright-api-tester`.
+- Names neither or is ambiguous: stop and ask the user.
+
+Never guess the layer.
+
+### 6.2 Assign the scenario
+
+Pass the writer:
+
+- The exact feature slug.
+- The exact `####` scenario title.
+- `specs/features/$ARGUMENTS.md`.
+- The applicable shared policy and specialist instructions.
+
+The writer must work only on that accepted scenario.
+
+Do not ask it to implement other scenarios or recommendations.
+
+### 6.3 Required writer verification
+
+The writer owns:
+
+- Implementation of its assigned scenario.
+- The required red run.
+- `spec:check`.
+- The required `--repeat-each=5` verification.
+
+Wait for the writer to finish.
+
+Record its actual outcome.
+
+Do not claim a check passed unless the writer provides evidence that it ran successfully.
+
+If the writer reports that the scenario is below T6:
+
+- Mark it `recommended`.
+- Record the tier, requirement and appropriate location in `bjj-platform`.
+- Leave the test unwritten.
+- Do not send it to the other writer.
+- Continue to the next accepted scenario.
+
+If the writer reports that the application disagrees with the specification:
+
+- Record expected behaviour and observed behaviour.
+- Mark the scenario `held`.
+- Leave the test as the writer left it.
+- Do not change the specification to match the application.
+- Do not send it to the healer.
+- Continue to the next accepted scenario.
+
+If the writer encounters an environmental failure:
+
+- Record the failed prerequisite.
+- Mark the scenario `blocked`.
+- Do not interpret it as an application defect.
+- Do not automatically send it to the healer.
+
+If the writer encounters an ordinary implementation failure:
+
+- Record the failure and evidence.
+- Apply the failure-routing rules in Step 6.4.
+
+### 6.4 Failure routing
+
+Classify failures before invoking another agent.
+
+**Application disagreement**
+
+Expected application behaviour differs from observed behaviour.
+
+Action:
+
+- Record expected and observed behaviour.
+- Mark the scenario `held`.
+- Do not invoke the healer or flake hunter.
+
+**Deterministic UI test failure**
+
+A UI test fails consistently and the failure is attributable to test implementation.
+
+Action:
+
+- Only invoke `playwright-test-healer` if the failure meets the healer's eligibility criteria.
+- Pass the exact scenario, relevant files and failure evidence.
+- Do not weaken assertions or change expected behaviour.
+
+**API test failure**
+
+Action:
+
+- Return the failure to `playwright-api-tester`.
+- Do not send API failures to the UI healer.
+
+**Intermittent failure**
+
+A test passes on some runs and fails on others.
+
+Action:
+
+- Stop before invoking `playwright-flake-hunter`.
+- Present the repeat-run evidence and ask the user for permission.
+- Invoke the flake hunter only after explicit approval.
+
+**Environmental failure**
+
+Action:
+
+- Report the prerequisite failure.
+- Mark the scenario `blocked`.
+- Do not route it to a test repair agent.
+
+**Unclassified failure**
+
+Action:
+
+- Stop and ask for clarification.
+- Do not guess which specialist should handle it.
+
+### 6.5 Healer restrictions
+
+The healer may only be invoked for an eligible UI test that fails on every run and has not already been reported as an application disagreement.
+
+The healer must:
+
+- Preserve the accepted requirement.
+- Preserve meaningful assertions.
+- Avoid changing application behaviour.
+- Report its changes and verification results.
+
+Wait for the healer to finish before proceeding.
+
+If the healer cannot resolve the failure, record the remaining issue and continue only if the workflow's prerequisites remain valid.
+
+## 7. Step 4: independent review
+
+After all accepted scenarios have been implemented or otherwise resolved, spawn:
+
+`playwright-test-reviewer`
+
+Pass the reviewer:
+
+- The files changed during this command invocation.
+- The accepted scenario titles.
+- The corresponding feature specification.
+- The shared agent policy.
+
+The reviewer is read-only.
+
+Do not ask it to review unrelated files or older scenarios.
+
+### 7.1 Review criteria
+
+The reviewer must assess:
+
+- Whether each test verifies the accepted requirement.
+- Whether the test would fail if the intended behaviour broke.
+- Whether expected behaviour is grounded in the specification.
+- Whether steps and assertions match the accepted scenario.
+- Whether assertions were copied from observed application behaviour without independent justification.
+- Whether test determinism is preserved.
+- Whether the test meets T6.
+- Whether project conventions are followed.
+
+### 7.2 Correctness findings
+
+A correctness finding includes:
+
+- A test that would still pass if the behaviour broke.
+- A step that does not match the accepted scenario.
+- An assertion copied from the application rather than grounded in expected behaviour.
+- A determinism break.
+- A test below T6.
+
+For every finding:
+
+1. Record the reviewer's exact finding.
+2. Identify the affected file and scenario.
+3. Route it to the writer that owns those files.
+4. Wait for the writer to finish.
+5. Spawn a new reviewer on the same changed files.
+
+The new reviewer must independently assess the correction.
+
+### 7.3 Review limit
+
+Allow at most two review passes.
+
+- First review: initial review.
+- Second review: review after corrections.
+
+If the second review still reports a correctness finding:
+
+- Stop.
+- Record the unresolved finding.
+- Ask the user how to proceed.
+- Do not start a third review.
+
+A finding that a test is below T6 must not be rewritten as a different Playwright acceptance test.
+
+Instead:
+
+- Remove the ineligible test if the reviewer identifies it as an invalid addition and the owning writer is authorised to make that change.
+- Record the lower-tier recommendation.
+- Do not substitute another acceptance test without planning and approval.
+
+## 8. Step 5: optional quality activities
+
+The following agents are explicitly excluded from this command:
+
+- `playwright-exploratory-tester`
+- `playwright-mutation-auditor`
+
+Do not invoke them automatically.
+
+Mutation auditing is a separate activity and may be requested in a later turn.
+
+Exploratory testing is also a separate activity and requires explicit user direction.
+
+Do not add:
+
+- `@quarantine`
+- `test.fixme`
+- `test.skip`
+- `test.only`
+
+## 9. Step 6: final report
+
+When the workflow completes or stops, provide a factual report.
+
+Include every section below.
+
+### 9.1 Execution summary
+
+- Feature slug.
+- Whether preflight passed.
+- Whether planning completed.
+- Whether implementation completed.
+- Whether review completed.
+- Overall outcome: `completed`, `partially completed`, `blocked` or `stopped`.
+
+### 9.2 Scenario results
+
+For each scenario from the current planner run, report:
+
+- Exact `####` title.
+- Test layer.
+- Final status.
+- Writer invoked.
+- Files changed.
+- Red-run result.
+- `spec:check` result.
+- `--repeat-each=5` result.
+- Review result.
+
+If the writer did not report a repeat-run result, write `unverified`.
+
+Never invent a pass.
+
+### 9.3 Lower-tier recommendations
+
+For every recommendation, include:
+
+- Required tier.
+- Requirement.
+- Where in `bjj-platform` it belongs.
+- Why it is not T6.
+
+Clearly state that these tests were not added in this repository.
+
+### 9.4 Held and rejected scenarios
+
+List:
+
+- Held scenarios and reasons.
+- Rejected scenarios and reasons.
+- Unapproved scenarios.
+- Contradictions with the product specification.
+
+### 9.5 Application defects
+
+For every identified application defect, include:
+
+- Expected behaviour.
+- Observed behaviour.
+- Evidence.
+- Affected scenario.
+
+Do not describe an application defect as a passing test or a healed test.
+
+### 9.6 Review findings
+
+Include:
+
+- Initial review findings.
+- Corrections made.
+- Second review outcome, if applicable.
+- Any remaining open findings.
+
+### 9.7 Changed files
+
+List every file changed during this invocation.
+
+Distinguish feature specifications from test files and other supporting files.
+
+### 9.8 Checks and agents not run
+
+List:
+
+- Checks that did not run.
+- Agents that were not invoked.
+- Reasons they were not invoked.
+- Any blocked or unverified verification.
+
+Do not omit failed or skipped work.
+
+### 9.9 Final assessment
+
+State clearly:
+
+- What was successfully implemented.
+- What was independently reviewed.
+- What was actually verified.
+- What remains unresolved.
+- Whether the workflow stopped at an approval or failure boundary.
+
+Do not claim that acceptance coverage is complete if any accepted scenario remains unimplemented, unreviewed or unverified.
+
+## 10. Completion rule
+
+The command is complete when:
+
+- All approved scenarios have been processed.
+- Required reviews have been completed or reached the review limit.
+- All failures and unresolved issues have been recorded.
+- The final report has been presented.
+
+A partially completed or blocked workflow is a valid outcome.
+
+Never continue simply to achieve a successful-looking report.
+
+**The user owns acceptance decisions. The planner proposes. Writers implement. The reviewer challenges. The orchestrator coordinates and reports.**

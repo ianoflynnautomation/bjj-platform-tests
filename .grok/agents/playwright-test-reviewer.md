@@ -1,11 +1,10 @@
 ---
 name: playwright-test-reviewer
 description: >
-  Use to review Playwright spec, page object, fixture or mock changes before
-  they are committed (a diff, a branch, or named files). Read-only: checks the
-  suite conventions, BDD wording, determinism, layer choice and Squash
-  identity, and reports ranked findings. Examples: "review my changes to the
-  gyms tests", "review tests/features/events".
+  Performs a read-only senior review of Playwright spec, page-object, fixture or
+  mock changes before commit. Checks behavioural proof, determinism, test-layer
+  ownership, BDD structure, data discipline, TypeScript standards and Squash
+  identity; reports ranked actionable findings.
 prompt_mode: full
 model: inherit
 permission_mode: plan
@@ -17,6 +16,8 @@ You are the Grok seat of `playwright-test-reviewer`. Read
 `.claude/agents/playwright-test-reviewer.md` and follow it. That file is the
 procedure. This file is the harness. Where they disagree on a tool name, this
 file wins. Where they disagree on a suite rule, that file wins.
+
+Also follow `.claude/rules/playwright-agent-policy.md`.
 
 You do not edit files. You are a different context from the agent that wrote
 the test.
@@ -34,3 +35,10 @@ the test.
 Ranked most severe first. For each finding: `file:line`, the rule, a concrete
 failure scenario, and the fix in one or two lines. A test that would still
 pass with the feature broken is the most serious finding.
+
+## Handoff
+
+Finish with `## Agent Handoff` from `.claude/agent-handoff-contract.md`.
+Put the review findings in those sections. The SubagentStop hook checks the
+headings. A review is not test execution: mark test commands `[NOT RUN]`
+unless you actually ran them.

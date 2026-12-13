@@ -243,15 +243,41 @@ The healer gets the same state another way: it runs the failing test itself with
 
 ## Guardrail hooks
 
-The "Never" lists in the agent files are backed by hooks in
-[`.claude/settings.json`](../.claude/settings.json), so an agent cannot talk itself past
-them. Grok runs the same hooks when the folder is trusted. `guard-edit.mjs` denies the edit and tells the agent why. That covers generated
-files, baselines, compiled workflows, auth caches, and adding `@quarantine`, `.fixme(`,
-`.only(`, `waitForTimeout(`, `networkidle` or `force: true` to test code. The check
-compares counts before and after, so editing a line that already contains one is
-allowed. `lint-edited.mjs` runs `prettier --write` and `oxlint --fix` after each edit and feeds the
-remaining errors back, so lint failures are fixed as the agent goes. `stop-check.mjs` runs `npm run lint` before the turn ends when a linted file changed. To quarantine a
-test, edit it yourself. The hooks do not apply to a shell that writes a file, or to a person.
+The Claude Code hook scripts are registered in
+[`.claude/settings.json`](../.claude/settings.json). Keep the settings file as the
+source of truth for event registrations; this guide describes their intended roles.
+
+| Hook                        | Event                | Responsibility                                                                                            |
+| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
+| `pre-tool-guard.mjs`        | `PreToolUse`         | Applies shared command safety checks and the named-agent scope policies.                                  |
+| `guard-edit.mjs`            | `PreToolUse`         | Blocks edits to protected/generated paths and selected prohibited test patterns.                          |
+| `format-after-write.mjs`    | `PostToolUse`        | Runs Prettier on successfully changed supported files.                                                    |
+| `subagent-stop.mjs`         | `SubagentStop`       | Checks that the eight specialist agents return the required handoff sections and status/evidence markers. |
+| `post-tool-use-failure.mjs` | `PostToolUseFailure` | Records redacted failure diagnostics and provides triage guidance.                                        |
+| `precompact-workflow.mjs`   | `PreCompact`         | Adds workflow-preservation guidance and the current ledger to compaction context when available.          |
+
+The shared handoff format is defined in
+[`.claude/agent-handoff-contract.md`](../.claude/agent-handoff-contract.md). The
+orchestrator maintains `.claude/state/agentic-testing-state.md`; the
+[agentic-testing guide](agentic-testing/README.md) explains the workflow and file
+locations.
+
+These hooks are guardrails, not a security sandbox. The handoff hook validates
+structure, not truth: the orchestrator must independently check files, commands,
+reports and test results. The failure hook does not retry or repair a failed tool
+call, and log redaction is best-effort. The compaction hook cannot reconstruct state
+that the orchestrator has not written to the ledger.
+
+Grok loads these same registrations from `.claude/settings.json` when the folder
+is trusted (`grok inspect` lists them as enabled). Do not copy them into
+`.grok/hooks`: both copies would run. The scripts accept Claude tool names and
+Grok's (`search_replace`, `write`, `read_file`, `run_terminal_command`), and they
+read `subagentType` as well as `agent_type`. `.claude/rules/` is already a Grok
+project rule; do not copy it into `.grok/rules` or the policy is loaded twice.
+Grok agents stay in `.grok/agents/` and follow the procedure in `.claude/agents/`.
+Shell commands that write files may also bypass edit-tool protections. Use native
+permission rules and dev-container/OS isolation for stronger boundaries. To
+quarantine a test, obtain human approval and make the change explicitly.
 
 ## Troubleshooting
 

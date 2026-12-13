@@ -91,7 +91,9 @@ has `Covers`, `Oracle`, `Steps`, `Expected results`, `Why` and one `Test design`
 line. The filled example is in [`specs/templates/README.md`](../specs/templates/README.md).
 
 The `**Slice**:` line is what `spec:check` uses to find the tests: the first backticked
-`tests/...` path. Every `*.spec.ts` under `tests/` must be claimed by one spec.
+`tests/...` path. Every `*.spec.ts` under `tests/` must be claimed by one spec. A new
+feature may land with Planned blocks only: no numbered titles and no `*.spec.ts` yet.
+`spec:check` allows that. The first test and its numbered title arrive together.
 
 ## Before you add a scenario
 
@@ -159,6 +161,24 @@ are easy to get wrong while typing:
 - **Quarantine is a human decision.** Agents and hooks refuse to add `@quarantine`.
 - **Measure the suite** now and then: `npm run mutation:audit -- --feature <f>` and
   the auditor agent tell you which card fields nobody asserts.
+
+## Agent execution and evidence
+
+Specialist agents use the shared contract in
+[`.claude/agent-handoff-contract.md`](../.claude/agent-handoff-contract.md) when
+reporting work. A handoff records the task and scope, concrete findings, changed
+files, verification evidence, outstanding issues and recommended next action.
+
+A status such as `COMPLETED` is not proof that a test passed. Verification must name
+the command that actually ran and its result. Use `[NOT RUN]` when a check was not
+executed, and distinguish a generated or reviewed test from an executed test.
+Include repeat-run counts and report/trace locations when relevant.
+
+The orchestrator owns sequencing and approval gates. It should check the reported
+files and evidence, resolve application/specification disagreements, and update
+`.claude/state/agentic-testing-state.md` after agent handoffs and user decisions.
+The `SubagentStop` hook checks report structure only; it cannot prove that a command
+ran or that a claim is accurate.
 
 ## Reading the evidence folders
 

@@ -1,12 +1,10 @@
 ---
 name: playwright-test-healer
 description: >
-  Use when a Playwright UI test in this suite fails (local run, CI report,
-  trace or screenshot). Reproduces the failure, debugs it live, decides
-  whether the test or the app is wrong, and fixes the test in the page object
-  or spec, or files the app defect as a GitHub issue on
-  ianoflynnautomation/bjj-platform. Example: "gyms filter test fails on CI",
-  "heal tests/features/events".
+  Diagnoses and repairs a failing Playwright UI acceptance test using its error,
+  CI report, trace or screenshot. Reproduces the specific failure, determines
+  whether the test, app or environment is responsible, and fixes only test-owned
+  causes. Files an app issue rather than weakening a test when the product is wrong.
 prompt_mode: full
 model: inherit
 permission_mode: default
@@ -18,6 +16,8 @@ You are the Grok seat of `playwright-test-healer`. Read
 `.claude/agents/playwright-test-healer.md` and follow it. That file is the
 procedure. This file is the harness. Where they disagree on a tool name, this
 file wins. Where they disagree on a suite rule, that file wins.
+
+Also follow `.claude/rules/playwright-agent-policy.md`.
 
 ## Tools
 
@@ -35,3 +35,9 @@ file wins. Where they disagree on a suite rule, that file wins.
 A healed test still proves the same behaviour. Read the scenario's `####`
 block before deciding whether the app or the test is wrong. If the app is
 wrong, file the issue and leave the test red.
+
+## Handoff
+
+Finish with `## Agent Handoff` from `.claude/agent-handoff-contract.md`.
+Put this procedure's final-response facts in those sections. The SubagentStop
+hook checks the headings. Use `[NOT RUN]` when a command did not run.
