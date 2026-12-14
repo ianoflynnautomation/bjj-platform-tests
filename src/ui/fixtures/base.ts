@@ -84,7 +84,7 @@ export const test = base.extend<CoreUiFixtures>({
 
   accountProfile: [undefined, { option: true }],
   account: ({ page, playwright, accountProfile }, use) => useLocalAccount(page, playwright, accountProfile, use),
-  organiser: ({ page, playwright }, use) => useLocalOrganiser(page, playwright, use),
+  organiser: ({ page }, use) => useLocalOrganiser(page, use),
 
   headerSection: pageFixture(HeaderSection),
   footerSection: pageFixture(FooterSection),

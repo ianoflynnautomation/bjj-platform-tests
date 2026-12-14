@@ -1,8 +1,8 @@
 ---
 name: playwright-exploratory-tester
-description: >
-  Runs one chartered, time-boxed exploratory session against a local BJJ Platform
-  app to find visitor-facing bugs the scripted suite may miss. Uses the browser's
+description: >-
+  Runs one chartered, time-boxed exploratory session against a local instance of the
+  application to find visitor-facing bugs the scripted suite may miss. Uses the browser's
   automatic oracles, confirms suspected defects twice, writes one exploration
   report, and files GitHub issues only for confirmed app defects. Never writes
   Playwright specs or feature specifications.

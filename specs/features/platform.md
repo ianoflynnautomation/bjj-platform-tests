@@ -1,7 +1,7 @@
 # Acceptance spec: Platform
 
 **App spec**: `bjjeire-java/specs/features/platform.md` (overlay: `bjjeire-java/specs/stc/platform/spec.md`; design record: `bjjeire-java/specs/006-retire-irish-directory/spec.md`)
-**Requirements**: `bjjeire/requirements` · platform epic (`#9001`–`#9016`, and spec 007 slice 4 `#9110`, `#9111`, `#9113`, `#9130`, `#9050`, and spec 009 `#9180`–`#9188`. Provisional: the epic and issues do not exist in GitLab yet; replace these ids when they do)
+**Requirements**: `bjjeire/requirements` · platform epic (`#9001`–`#9016`, and spec 007 slice 4 `#9110`, `#9111`, `#9113`, `#9130`, `#9050`, and spec 009 `#9180`–`#9188`, and spec 010 features page `#9200`–`#9206`. Provisional: the epic and issues do not exist in GitLab yet; replace these ids when they do)
 **Slice**: `tests/features/platform/` · `src/ui/pages/platform/` (planned)
 **Seeded**: none of its own. Uses the BJJ Éire competition, account and product seed; the directory seed is gone
 **Agent seed**: `tests/agents/seed.spec.ts`
@@ -46,7 +46,14 @@ visitor's journeys through the real stack.
 | `#9182`, `#9187`                            | This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009)    |
 | `#9183`                                     | App repo's preview pipeline (`pr-env-validation`). No scenario here                                              |
 | `#9186`                                     | This suite: UI 14 (the organisation is still BJJ Éire after the rename)                                          |
+| `#9120`                                     | This suite: UI under Payments (the fee before anything is sold; onboarding leaves for Stripe)                    |
+| `#9124`                                     | This suite: UI under Payments (no figures for a coach); the manager's own-location figures are held below        |
+| `#9121`                                     | Held below (the suite cannot complete a payment); app T2 `ConnectedSignUpIT` owns the routing                    |
+| `#9122`, `#9123`, `#9125`                   | App repo (T2 `ConnectedSignUpIT`, `ConnectedOrderIT`, `PaymentSettingsIT`; T4 payments page). No scenario here   |
+| `#9051`                                     | `shop.md` (paid order, stock and the Dashboard tab). No scenario here                                            |
+| `#9160`                                     | `competitions.md` (existing journeys unchanged). No scenario here                                                |
 | `#9180`, `#9181`, `#9184`, `#9185`, `#9188` | Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here |
+| `#9200`–`#9206`                             | Planned below, including the features page while both switches are off (`#9200`)                                 |
 
 ## Scenarios (must match test titles)
 
@@ -396,6 +403,176 @@ Test design: API · @acceptance @local-sign-in · seeded competitions, sign-ups,
 
 Test design: API · @acceptance @merch-on · two products at two seeded locations · not mocked · default seed. The shop listing is the visitor's check; the refusal is the API's.
 
+### Staff logins (`#9101`–`#9104`, `#9107`, `#9131`, `#9132`; design record `bjjeire-java/specs/007-tenant-ready-app/spec.md` slice 5, ADR-0024)
+
+The test seed has one active login per role (`bjjeire-java/seeder/data-test/staff-logins/acceptance-staff.json`): `owner@bjjeire.test` (every location), `manager@bjjeire.test` and `front-desk@bjjeire.test` (location `bbbb…`), `coach@bjjeire.test` (location `cccc…`). On the local stack, `POST /api/v1/local-sign-in` with `{ "email" }` signs a login in without a passkey (ADR-0014); with no email it signs in the first active owner.
+
+#### owner should invite a staff member who signs in with the mailed link and registers a passkey
+
+- Covers: `#9101`
+- Oracle: the app spec `#9101` (the invitation link works once; redeeming it signs the person in; a passkey registered then signs them in). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And the owner is signed in
+  3. When they open Staff and invite a new email as a coach at the seeded Dublin location
+  4. And the invitee opens the link from the mail in Mailpit
+  5. And registers a passkey with Chromium's virtual authenticator
+  6. And signs out, then signs in with the passkey
+- Expected results:
+  - Then the invitee is signed in as a coach after each step
+  - And Staff lists the new login as active
+  - And opening the same mailed link again says it no longer works
+
+Test design: UI · @acceptance @competitions-on @local-sign-in · a unique invitee email per run · not mocked · default seed · CDP `WebAuthn.addVirtualAuthenticator` (ctap2, internal, resident keys, user verification). Remove the login afterwards.
+
+#### visitor should be answered the same way for any email when asking for a sign-in link
+
+- Covers: `#9101`
+- Oracle: the app spec `#9101` (a link request is always accepted; only an active login is mailed). Not a calculation shared with the app.
+- Steps:
+  1. Given the staff sign-in page
+  2. When a visitor asks for a sign-in link for `coach@bjjeire.test`, then for an unknown email
+- Expected results:
+  - Then both requests show the same "check your email" message
+  - And Mailpit holds a link for the coach only
+
+Test design: UI · @acceptance · seeded staff logins · not mocked · default seed
+
+#### manager should see only their own location's competitions and be refused another location's
+
+- Covers: `#9102`
+- Oracle: the app spec `#9102` (lists hold only the staff member's locations; a record elsewhere is refused with reason `location`). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And competitions exist at the manager's location and at another location
+  3. When `manager@bjjeire.test` opens the admin competitions list
+  4. And a client with the manager's token opens the other location's competition
+- Expected results:
+  - Then the list holds only competitions at the manager's location
+  - And the other competition is refused 403 `urn:bjjeire:forbidden` with `reason` `location`
+  - And Locations lists the manager's location with no add, edit or close control
+
+Test design: UI + API · @acceptance @competitions-on @local-sign-in · seeded locations, competitions created at two locations · not mocked · default seed
+
+#### coach should see sign-ups without athletes' contact details
+
+- Covers: `#9107`
+- Oracle: the app spec `#9107` (a coach sees no email, phone or date of birth). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And the seeded finished competition has sign-ups
+  3. When `coach@bjjeire.test` reads its sign-ups and their CSV
+- Expected results:
+  - Then each sign-up shows the athlete's name, division and academy
+  - And no email, phone or date of birth appears in the page or the CSV
+  - And the competition offers no edit form, cancel, move or refund, and the competitions list offers no create form
+
+Test design: UI · @acceptance @competitions-on @local-sign-in · seeded sign-ups (the coach's location must host the finished competition, or the test moves one there first) · not mocked · default seed
+
+#### front desk should see orders only, and be told the competitions area is not theirs
+
+- Covers: `#9103`
+- Oracle: the app spec `#9103` (a role is refused what FR-001a does not allow, and nothing changes). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions and merch are switched on
+  2. When `front-desk@bjjeire.test` signs in and opens the admin area
+  3. And opens the admin competitions address directly
+  4. And a client with the same token tries to edit a competition
+- Expected results:
+  - Then the tabs offer the shop's orders and no Competitions or Staff tab
+  - And a paid order offers dispatch and no "Cancel and refund"
+  - And the competitions address says the area is not theirs
+  - And the edit is refused 403 with `reason` `role`, and the competition is unchanged
+
+Test design: UI + API · @acceptance @competitions-on @merch-on @local-sign-in · seeded staff logins · not mocked · default seed
+
+#### owner should be refused removing the only owner
+
+- Covers: `#9104`
+- Oracle: the app spec `#9104` (the last active owner cannot be demoted or removed: 409 `urn:bjjeire:last-owner`). Not a calculation shared with the app.
+- Steps:
+  1. Given the seeded organisation has one active owner
+  2. When the owner opens Staff and tries to remove their own login, then to make it a manager
+- Expected results:
+  - Then each attempt shows that the organisation must keep an owner
+  - And the owner's login is still listed as an active owner
+
+Test design: UI · @acceptance @local-sign-in · seeded staff logins · not mocked · default seed. Precondition: no other active owner exists (a run that invited one removes it first).
+
+#### account holder should see the same profile and orders after the move
+
+- Covers: `#9131`
+- Oracle: the app spec `#9131` (the athlete sign-in and account are unchanged). Not a calculation shared with the app.
+- Steps:
+  1. Given the seeded medallist account
+  2. When they sign in with the athlete sign-in and open their profile, sign-ups and medals
+  3. And a client with their token calls `GET /api/v1/staff/me`
+- Expected results:
+  - Then the profile, sign-ups and medals are those seeded
+  - And the staff call is refused 403
+
+Test design: UI + API · @acceptance @local-sign-in · seeded accounts and sign-ups · not mocked · default seed
+
+#### organiser should sign in as the first owner and still run a competition
+
+- Covers: `#9132`
+- Oracle: the app spec `#9132` (the bootstrap owner signs in as owner and every admin task still works). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. When the organiser signs in as the first owner (local sign-in with no email)
+  3. And creates, publishes and then cancels a competition
+- Expected results:
+  - Then the admin area shows the owner's tabs, including Staff
+  - And each step succeeds
+
+Test design: UI · @acceptance @competitions-on @local-sign-in · a competition created and removed per run · not mocked · default seed. The once-only invitation at start is the app's T2 (`StaffManagementIT`).
+
+### Payments (`#9120`, `#9124`; design record `bjjeire-java/specs/007-tenant-ready-app/spec.md` slice 6, ADR-0025)
+
+The owner's **Payments** tab (`/admin/payments`) shows the platform fee, where takings are paid (one central account, or one per location) and each account's state: not connected, waiting for Stripe, connected. The test seed connects no account, so central payments are still taken on the platform's own account. Only an owner has the tab.
+
+#### owner should see the platform fee before anything is sold
+
+- Covers: `#9120`
+- Oracle: the app spec `#9120` and the clarification of 2026-12-04 (one fee rule for every organisation, 0% for now). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions are switched on
+  2. And the owner is signed in
+  3. When they open Payments
+- Expected results:
+  - Then the platform fee reads 0%
+  - And takings are paid into one central account
+  - And the central account is not connected, with the note that payments are taken as before until it is
+
+Test design: UI · @acceptance @competitions-on @local-sign-in · no data · not mocked · default seed. No Stripe call: reading the page asks Stripe nothing while no account is waiting. Run it before the onboarding scenario, or accept "waiting for Stripe" as the state once that scenario has run on the same database.
+
+#### owner should be taken to Stripe to connect the organisation's payment account
+
+- Covers: `#9120`
+- Oracle: Stripe Connect's onboarding origin (`connect.stripe.com`).
+- Steps:
+  1. Given competitions are switched on
+  2. And the owner is signed in
+  3. When they open Payments and choose to connect the central account
+- Expected results:
+  - Then the owner is taken to Stripe's account onboarding
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-test · creates one Stripe test connected account per database (the API reuses it on every later run, and the button then reads "Continue with Stripe") · not mocked · local and docker only, with Stripe test keys. Stop at the `connect.stripe.com` navigation; do not interact with Stripe's page. The connection completing is the app's T2 (`PaymentSettingsIT`, `ConnectEventIT`).
+
+#### coach should not be offered the sales figures or the payment settings
+
+- Covers: `#9124`
+- Oracle: the app spec `#9124` and the FR-001a role table (a coach has no money figures and no settings). Not a calculation shared with the app.
+- Steps:
+  1. Given competitions and merch are switched on
+  2. And `coach@bjjeire.test` is signed in
+  3. When they open the admin area, then the sales dashboard's address, then the payments address
+- Expected results:
+  - Then the admin area offers neither a Dashboard nor a Payments tab
+  - And each address says the page is not theirs
+
+Test design: UI · @acceptance @competitions-on @merch-on @local-sign-in · seeded staff logins · not mocked · default seed
+
 ### Platform rename (`#9182`, `#9186`, `#9187`; design record `bjjeire-java/specs/009-bjj-platform-rename/spec.md`)
 
 The platform's infrastructure is renamed to `bjj-platform`: clusters, namespace, databases, charts and settings. The
@@ -420,6 +597,123 @@ run against each environment after it moves. A move that loses a journey fails t
 
 Test design: UI · @smoke @acceptance · no flag tag: the header, footer and title render whatever the environment's API serves, so it runs on dev and staging · no data · not mocked · browser flags pinned by `platformTestConfig` · default seed. It guards an invariant, so it also passes before a move. The suite refuses production URLs, so production is checked by hand (spec 009 T063). Test: `platform-rename.ui.acceptance.spec.ts`. Read the expected values from the suite's environment profile, which mirrors the overlay, not from `/config.json`.
 
+### Features the gym uses (`#9200`–`#9206`; design record `bjjeire-java/specs/010-gym-management-insights/spec.md` slice S1, ADR-0032)
+
+The plan decides what the organisation may use. The owner switches Gym features per location and Insights features for the whole organisation. The features page is built. These blocks are not automated yet. The role matrix for every staff role is the app repo's.
+
+#### owner should see each feature and whether the plan includes it
+
+- Covers: `#9200`
+- Oracle: the app spec `#9200` (every Gym and Insights feature is listed with a one-line description, whether the plan includes it, whether it is on, and which features it needs). The list is that spec's feature set, not the page's own catalogue copy.
+- Steps:
+  1. Given an owner whose plan includes every feature
+  2. When they open the features page
+- Expected results:
+  - Then every Gym and Insights feature is listed
+  - And each row shows whether the plan includes it, whether it is on, and what it needs
+
+Test design: UI · @acceptance @local-sign-in · entitlements for every feature · not mocked · feature-settings seed from slice S1
+
+#### owner should see only the simple gym after applying Essentials
+
+- Covers: `#9201`
+- Oracle: the app spec `#9201` and FR-005 (Essentials is members, plans, timetable, attendance, belt tracking and the dashboard). Anything else in that list is absent.
+- Steps:
+  1. Given an owner whose plan includes every feature
+  2. When they apply Essentials and confirm the change list
+- Expected results:
+  - Then staff menus offer members, plans, the timetable, attendance, belts and the dashboard
+  - And booking, point of sale and the Insights features other than the dashboard are absent
+
+Test design: UI · @acceptance @local-sign-in · a second organisation or a setting this test applies and restores · not mocked · feature-settings seed from slice S1
+
+#### owner should be told a feature is not in the organisation's plan
+
+- Covers: `#9202`
+- Oracle: the entitlement for this scenario (the feature is not in the plan) and the app spec `#9202` (the owner is told the feature is not included in this organisation's plan, and the setting does not change). This slice has no named sellable plan.
+- Steps:
+  1. Given a plan that does not include Booking
+  2. When the owner tries to switch Booking on
+- Expected results:
+  - Then they are told Booking is not included in this organisation's plan
+  - And Booking stays off
+
+Test design: UI · @acceptance @local-sign-in · entitlement without Booking · not mocked · feature-settings seed from slice S1
+
+#### owner should be offered the feature a new one needs
+
+- Covers: `#9203`
+- Oracle: the app spec `#9203` and FR-004 (Revenue forecasting needs Billing). The offer names Billing.
+- Steps:
+  1. Given Billing is off and Revenue forecasting is entitled
+  2. When the owner switches Revenue forecasting on
+- Expected results:
+  - Then they are offered Billing as well
+  - And Revenue forecasting stays off until Billing is on
+
+Test design: UI · @acceptance @local-sign-in · both features entitled, Billing off · not mocked · feature-settings seed from slice S1
+
+#### owner should see what stops before switching a feature off
+
+- Covers: `#9204`
+- Oracle: the live obligation this scenario creates (a future booking) and the app spec `#9204` (the owner sees what stops and what is kept, and must confirm; the data is kept).
+- Steps:
+  1. Given Booking is on and a member has a future booking
+  2. When the owner switches Booking off
+- Expected results:
+  - Then they are shown that future bookings will stop and that the bookings are kept
+  - And Booking stays on until they confirm
+
+Test design: UI · @acceptance @local-sign-in · a future booking created in the test · not mocked · feature-settings seed from slice S1. The booking record itself arrives in slice S7; until then the impact is the one the feature contributes.
+
+#### coach should be refused the features page
+
+- Covers: `#9205`
+- Oracle: the app spec `#9205` (only owners switch features). A coach is refused. The same refusal for a manager and for front desk is the app repo's role test.
+- Steps:
+  1. Given a coach is signed in
+  2. When they open the features page
+- Expected results:
+  - Then the page is refused
+  - And the features menu entry is absent
+
+Test design: UI · @acceptance @local-sign-in · seeded coach login · not mocked · feature-settings seed from slice S1
+
+#### member should book only at a location where booking is on
+
+- Covers: `#9206`
+- Oracle: the owner setting for this scenario (Booking on at Dublin only) and the app spec `#9206` (Dublin classes can be booked; other locations are shown without booking).
+- Steps:
+  1. Given Booking is on only at the Dublin location
+  2. When a member opens the timetable
+- Expected results:
+  - Then Dublin classes can be booked
+  - And classes at the other location are shown with no booking
+
+Test design: UI · @acceptance · two locations and the Booking setting created in the test · not mocked · feature-settings seed from slice S1. Booking itself arrives in slice S7; this journey is written then.
+
+#### owner should open the features page when competitions and the shop are both off
+
+- Covers: `#9200`
+- Oracle: the app spec `#9200` (the features page is there while Competitions and Merch are off). The unavailable page is `#9163`. Not a calculation shared with the app.
+- Steps:
+  1. Given competitions and the shop are both switched off
+  2. And the owner is signed in
+  3. When the owner opens the features page
+- Expected results:
+  - Then the features page is shown
+  - And it does not say the site is unavailable
+- Why: an owner who is sent to the unavailable page cannot switch the gym on, and the catalogue scenario runs with both switches on.
+
+Test design: UI · @acceptance @local-sign-in · `SEEDED_OWNER_LOGIN` · not mocked · `featureFlagOverrides` with Competitions and Merch off, not the default pin. Open the features page by its address. Do not expect the header Admin link: it stays hidden while both are off. Do not change a feature.
+
+## Held for a product decision
+
+- A sign-up payment goes to the competition's location account less the fee (`#9121`) · Answered in part (app spec 007 slice 6, 2026-12-12): the owner tab is Payments; the `#9120` journeys above stop at Stripe's onboarding page. `#9121` still needs a payment the suite cannot complete (`competitions.md` F26) and a connected test account the seed cannot hold, so the app's T2 `ConnectedSignUpIT` owns it. Question left: is a T6 check wanted once the stack can hold a connected test account? · Asked: 2026-12-12 · Owner: Ian
+- Owner, manager and coach each open the sales figures (`#9124`) · Question: on 2026-12-12 the coach has no Dashboard tab (as the spec says), but `manager@bjjeire.test` (location `bbbb…`) sees the same Dashboard totals as the owner (2 paid orders, €63.00, same best sellers). Is the manager's scoping to their own location not yet built, or are all seeded orders at the manager's location? A block needs a seeded order at a second location, which the seed does not hold · Answered (app spec 007 slice 6, 2026-12-12): the scoping is built (slice 5's location filter; app T2 `StaffScopeIT`); every seeded order is at `bbbb…`, the manager's location, so equal totals are right. The coach half is the scenario above. Still held: the manager's own-location check needs a seeded paid order at `cccc…` in the app's test dataset · Asked: 2026-12-12 · Owner: Ian
+- `owner should be able to switch a feature the plan includes` · Question: on the local stack (2026-12-14) every Gym and Insights feature is on for every location, marked included in the plan, and also marked read-only until the plan includes it again. The API list agrees: included, and a read-only date about 30 days ahead. The app spec says BJJ Éire's plan includes every feature, nothing is on until the owner switches it, and the read-only window starts only when the plan drops a feature that is still on. The test seed `seeder/data-test/feature-settings/essentials.json` stores four features on and no window. Is the local database stale from a start when the plan was empty, or is this the behaviour? The planned write scenarios (`#9201` to `#9204`) stay as written; do not implement them until this is answered. · Asked: 2026-12-14 · Owner: Ian
+- Features page while competitions and the shop are both off, the Overview tab · Question: the features page is specified to open in that case, but the admin tab bar always offers Overview, and Overview is specified to become the unavailable page when both are off. Should Overview be absent there, or is leaving for the unavailable page acceptable? Not observed with the switches off (the planner's browser had them pinned on). · Asked: 2026-12-14 · Owner: Ian
+
 ## Rejected
 
 - Every retired path (`/gyms`, `/events/:id`, `/stores`, deeper paths) redirects to the closure page · T4 · `#9002` · `src/bjjeire-app` route test for `/gyms/*`, `/events/*`, `/stores/*` · Why not T6: one journey per retired area already proves the redirect through the real stack; the route table is mechanics
@@ -430,12 +724,23 @@ Test design: UI · @smoke @acceptance · no flag tag: the header, footer and tit
 - `GET /competition/academies?q=` limits to ten, names only, never a private-profile name, case and accent matching · T2 · `#9013` · academies suggestion IT · Why not T6: query rules; the UI scenario proves one suggestion
 - Directory gym id on a profile or organiser merge gets 400 `ACADEMY_GYM_RETIRED`; organiser typed target accepted · T1/T2 · `#9013`, `#9014` · account and organiser validators · Why not T6: invalid-value matrix
 - Team key ignores case, spacing and accents; migration of saved academies (including each medallist's academy on a finished leaderboard staying unchanged) · T2 · `#9012` · academy migration IT in bjj-platform · Why not T6: the seed already stores the migrated academy shape, so no seeded journey can prove the migration; the competitions leaderboard scenarios cover how academies render
-- Closure page in the competition theme, and each theme's contrast · T4 · `#9010` · `/directory-closed` page test · Why not T6: one axe scenario covers dark and light
+- Each theme's contrast on the closure page · T4 · `#9010` · `/directory-closed` page test · Why not T6: one axe scenario covers dark and light
 - Closing a location that still has a competition to come, or a paid order not yet sent · T2 · `#9112` · `LocationIT` · Why not T6: the refusal is a data rule with seeded edge states; the locations page proves an owner can add a location
+- A manager or front desk is refused Payments · T4 · `#9120` · `src/bjjeire-app` `pages/__tests__/admin-roles.integration.test.tsx` (the role's tabs) and T2 `staff/StaffRoleIT` · Why not T6: the coach journey already proves one role that is not the owner is refused the payment settings
+- Switching between a central account and one account per location · T2 · `#9125` · `organisation/PaymentSettingsIT` and `registration/ConnectedSignUpIT`; T4 the confirmation on the payments page · Why not T6: the owner's fee and connect journey is the visitor check; the switch is a data rule the app owns
+- Order and sign-up mails, and Stripe's return address, use the organisation · T2 · `#9140` · `OrganisationBrandingIT` · Why not T6: the header, title and footer are the visitor journey; this suite does not open a mail
+- A repeated location name, or a country, time zone or currency the location cannot use · T1 · `#9110` · location validators and `LocationIT` · Why not T6: the owner adding one valid location is the journey; the refusal matrix is the app's
+- A role change or removal applies within a minute, and an owner's support grant · T2 · `#9105`, `#9106` · `staff/StaffManagementIT` · Why not T6: they need a moving clock or an operator grant this suite does not hold
+- The features page's catalogue, Essentials preview and dependency offer while competitions and the shop are off · T4 · `#9200`, `#9201`, `#9203` · `pages/__tests__/admin-features-page.integration.test.tsx` (`renderAdminRoute` with both flags off) · Why not T6: that page test already opens the real routes with both off; the new journey only proves the running app does not send the owner to the unavailable page
 
 ## Constraints
 
 - **Flags.** Amended by app spec 007 slice 1: the competitions module follows `Competitions` (`FEATURE_COMPETITIONS`) and Shop follows `Merch`. The directory flags (`Gyms`, `BjjEvents`, `Stores`, `GymsMap`, `EventsMap`) no longer exist. The wire key `Competitions` names the module, so the fixtures keep it and pin it off for shared chrome. Remove the directory-only keys from the flag fixtures in the coordinated pull request.
+- **Staff sign-in (app spec 007 slice 5).** `POST /api/v1/local-sign-in` now returns a staff session `{ accessToken, expiresAt, staff }` and sets the `bjj_staff_refresh` cookie (path `/api/v1/staff/session`); with `{ "email" }` it signs in that staff login. The bearer still works for API specs. The SPA no longer reads an organiser session from `sessionStorage`: it keeps the token in memory and restores it through the refresh cookie, so UI specs sign in through the staff sign-in page (local email field) or carry the cookie in the browser context. Update `src/api/support/local-sign-in.ts` and the UI fixture in the same pull request that automates these scenarios.
 - **Zod.** The published contract drops the directory paths, `academy.gymId` and `targetGymId`, and adds
   `GET /api/v1/competition/academies`. Spec 007 slice 4 adds the organisation and location routes and requires
   `locationId` on competition and product writes. Regenerate the schemas from the new contract.
+
+## Findings
+
+- **F1 (open)**: the features page tells the owner that every Gym and Insights feature is included in the plan and, on the same row, that it is read-only until the plan includes it again. Every one of those features is on for every location. The app spec says the plan includes them, they stay off until the owner switches them on, and the read-only window starts only after the plan drops a feature that is still on. The test seed stores four features on and no window. Seen on the local stack on 2026-12-14, signed in as the seeded owner. The planned write scenarios stay as written.

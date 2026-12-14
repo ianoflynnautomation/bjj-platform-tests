@@ -50,3 +50,43 @@ export const SEEDED_COMPETITION_SLUGS = [
 
 /** Seeded order numbers (`seeder/data-test/orders/`) that must still be there after a start (`#9130`). */
 export const SEEDED_ORDER_NUMBERS = ['BJE-20261201-DSPTCH', 'BJE-20261201-RFNDED'] as const;
+
+/**
+ * The seeded staff logins (`seeder/data-test/staff-logins/acceptance-staff.json`, spec 007 slice 5). The owner is the
+ * only active owner on the default seed; the bootstrap owner `owner@bjjeire.local` is invited, not active.
+ */
+export const SEEDED_OWNER_LOGIN = { email: 'owner@bjjeire.test', displayName: 'Acceptance Owner' } as const;
+
+/** The seeded manager, at the bootstrap location only (`acceptance-staff.json`). */
+export const SEEDED_MANAGER_LOGIN = { email: 'manager@bjjeire.test' } as const;
+
+/** The seeded front desk, at the bootstrap location only (`acceptance-staff.json`). */
+export const SEEDED_FRONT_DESK_LOGIN = { email: 'front-desk@bjjeire.test' } as const;
+
+/**
+ * A seeded paid order that is not yet dispatched (`seeder/data-test/orders/acceptance-order-states.json`, status
+ * CONFIRMED, shown as "Paid, to send"). Read only: no platform test dispatches or refunds it.
+ */
+export const SEEDED_PAID_ORDER = { number: 'BJE-20261201-SENDAA', statusFilter: 'Paid, to send' } as const;
+
+/**
+ * The seeded medallist account (`seeder/data-test/accounts/`, spec 007 slice 5 `#9131`): the athlete sign-in and account
+ * must be the same after the move. Values as the Details form shows them (nationality and belt as option labels, the date
+ * of birth as the date control's ISO value), written from the seed and not read from the page. Read only.
+ */
+export const SEEDED_MEDALLIST = {
+  email: 'medallist@acceptance.bjj-platform.test',
+  firstName: 'Aoife',
+  lastName: 'Ní Bhriain',
+  nationality: 'Ireland',
+  dateOfBirth: '1994-08-21',
+  gender: 'Female',
+  belt: 'Blue',
+  academy: 'Liffey BJJ',
+  affiliation: 'Atlantic Alliance',
+  /** Gold in the Gi division and silver in the No-Gi one of `acceptance-finished`; no bronze. */
+  medals: { gold: 1, silver: 1, bronze: 0 },
+  competitionName: 'Acceptance Finished',
+  /** The two sign-ups' divisions, as the Sign-ups list writes them (discipline · gender · age · belt · weight). */
+  signUps: ['No-Gi · Female · Adult · Blue · -64 kg', 'Gi · Female · Adult · Blue · -64 kg'],
+} as const;

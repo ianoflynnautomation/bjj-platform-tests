@@ -2,12 +2,11 @@ import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
   withLocalAccount,
-  withLocalOrganiser,
+  signInLocalOrganiser,
   type AccountProfileOptions,
   type LocalAccount,
   type LocalOrganiser,
 } from '@api/support/local-sign-in';
-import { LOCAL_ORGANISER_SESSION_KEY, seedLocalSession } from '@ui/support/local-session';
 
 /** The two requests that take a place or open payment. No UI test may send them (data policy rule 5). */
 export const SIGN_UP_SUBMIT_ROUTES = /\/api\/v[12]\/registration(?:\/[^/?]+\/checkout)?(?:\?|$)/i;
@@ -43,8 +42,10 @@ export type LocalSignInUiFixtures = {
    */
   account: LocalAccount;
   /**
-   * An organiser signed in through the stack's local route. Its session is seeded into `sessionStorage` before the
-   * first navigation, so the admin screens open signed in. Owns no record.
+   * The earliest-created non-removed owner (`StaffSessionServiceImpl.localSignIn`), signed in through the stack's local
+   * route on the browser context: the staff refresh cookie is in the browser, so the admin screens open signed in. Owns
+   * no record. It shares the browser's one cookie jar with a feature's `manager`/`frontDesk` fixtures, so use only one of
+   * them in a test.
    */
   organiser: LocalOrganiser;
 };
@@ -76,14 +77,11 @@ export async function useLocalAccount(
   });
 }
 
-/** The `organiser` fixture body: signs in and seeds the session before the first navigation. */
-export async function useLocalOrganiser(
-  page: Page,
-  playwright: PlaywrightApi,
-  use: (organiser: LocalOrganiser) => Promise<void>,
-): Promise<void> {
-  await withLocalOrganiser(playwright, async organiser => {
-    await seedLocalSession(page, LOCAL_ORGANISER_SESSION_KEY, organiser.session);
-    await use(organiser);
-  });
+/**
+ * The `organiser` fixture body: signs in as the earliest-created non-removed owner on the browser context's own request context, so the
+ * `bjj_staff_refresh` cookie is already in the browser and the SPA restores the session from it on load. Nothing is
+ * seeded into storage.
+ */
+export async function useLocalOrganiser(page: Page, use: (organiser: LocalOrganiser) => Promise<void>): Promise<void> {
+  await use(await signInLocalOrganiser(page.context().request));
 }

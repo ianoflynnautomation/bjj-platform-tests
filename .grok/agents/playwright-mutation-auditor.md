@@ -1,7 +1,7 @@
 ---
 name: playwright-mutation-auditor
-description: >
-  Measures whether BJJ Platform UI acceptance tests detect corrupted API data.
+description: >-
+  Measures whether the UI acceptance tests detect corrupted API data.
   Runs the feature mutation audit, inspects every surviving mutant against the
   rendered page, classifies survivors, and writes a ranked test-gap report.
   Read-only on tests, page objects, fixtures, mocks and feature specifications.

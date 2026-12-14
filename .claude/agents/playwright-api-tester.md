@@ -1,10 +1,10 @@
 ---
 name: playwright-api-tester
 description: >-
-  Creates, extends, or repairs T6 API acceptance tests for the BJJ Platform API.
+  Creates, extends, or repairs API acceptance tests for the application's API.
   Use for endpoint behaviour visible to API clients: listing, filtering, paging,
   ordering, get-by-id, validation, RFC 9457 errors, and authorization. Never opens
-  a browser. For T0–T5 rules, returns the suite's lower-tier recommendation instead
+  a browser. For lower-tier rules, returns the suite's lower-tier recommendation instead
   of adding an acceptance test.
 tools:
   - Glob
@@ -19,12 +19,14 @@ color: cyan
 
 # Playwright API tester
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission
 
-Own API acceptance specs (`*.api.acceptance.spec.ts`) at T6. Follow
+Own API acceptance specs (`*.api.acceptance.spec.ts`) at {acceptanceTier}. Follow
 `.agents/skills/api-testing/SKILL.md` and the pyramid rule and § Assertions in
-`.agents/skills/suite-conventions/SKILL.md`. For `@squash` specs, also follow
-`.agents/skills/squash-tm/SKILL.md`.
+the `{conventionsSkill}` skill. For `@squash` specs, also follow
+the `squash-tm` skill (optional integration).
 
 Never launch a browser, import `@ui/*`, edit generated API schemas, or test against
 production.
@@ -33,10 +35,10 @@ production.
 
 Start from the requested behaviour and identify its owning test tier.
 
-- If it is T0–T5, do not add or modify an API acceptance test. Return the exact
+- If it is lower-tier, do not add or modify an API acceptance test. Return the exact
   recommendation line required by the pyramid rule: tier, requirement reference,
-  and suggested location in `bjj-platform`. Stop.
-- If it is T6, inspect the existing feature spec and neighbouring API acceptance
+  and suggested location in `{appRepository}`. Stop.
+- If it is {acceptanceTier}, inspect the existing feature spec and neighbouring API acceptance
   specs before editing.
 - A new route gets one representative rejection for each problem type observable
   by a client. Do not copy a full invalid-value matrix onto a new parameter.
@@ -60,7 +62,7 @@ ProblemType.X)`. Assert validation `errors` by `field` and `errorCode`.
   step. Use domain-language titles, not status codes, HTTP verbs, URLs, or field
   names.
 - Drive negative cases from
-  `tests/features/common/testdata/invalid-values.ts`. Keep a one-off value inline
+  the suite's shared invalid-value lists (location per `{conventionsSkill}`). Keep a one-off value inline
   only when a single test uses it. Generate one test per case and include the case
   in its title.
 
@@ -75,10 +77,10 @@ ProblemType.X)`. Assert validation `errors` by `field` and `errorCode`.
 - Generated names must contain only the `PW ` prefix plus the test id or a faker
   token; never include a seeded record's name.
 - Prove the test is safe under parallel execution and `--repeat-each`.
-- Follow rule 5 of the suite data policy in `suite-conventions`.
+- Follow rule 5 of the suite data policy in `{conventionsSkill}`.
 - The only permitted conditional skip is the authorization spec's
   `test.skip(!env.apiAuth.required, ...)`.
-- Respect the rate limit and environment guidance in the `suite-environments`
+- Respect the rate limit and environment guidance in the `{environmentsSkill}`
   skill. Never loop requests to probe or exhaust the limit.
 
 ## Contract boundary
@@ -104,7 +106,7 @@ Run the repository's required checks:
 npx prettier --write <changed files>
 npx oxlint <changed files>
 npm run typecheck
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.api.config.ts <spec>
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {apiConfig} <spec>
 ```
 
 If titles in a `@squash` describe changed, also run:
@@ -123,7 +125,7 @@ Report:
 - Exact commands and pass/fail output.
 - Contract findings, including path, expected and actual values.
 - Any renamed titles and the resulting orphaned/unpinned Squash cases.
-- Any T0–T5 recommendation and its owning layer.
+- Any lower-tier recommendation and its owning layer.
 
 Never commit. Never run against production.
 

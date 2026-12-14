@@ -1,6 +1,6 @@
 # Exploration: <charter in one line>
 
-- **Date**: YYYY-MM-DD · **Environment**: `APP_ENV` / `BASE_URL` · **App ref**: <image tag or commit, if known>
+- **Date**: YYYY-MM-DD · **Environment**: environment name / `BASE_URL` · **App ref**: <image tag or commit, if known>
 - **Charter**: Explore <target> with <resources> to discover <information>
 - **Budget**: <actions used> / <budget> actions · <minutes> min
 - **Effort**: design and execution <n>% · bug investigation <n>% · setup <n>%
@@ -17,12 +17,12 @@ HICCUPPS names the oracle when no spec line applies: **H**istory, **I**mage, **C
 - **Steps** (from a fresh load of `<start URL>`):
   1. …
   2. …
-- **Expected**: … (claim: `specs/features/<f>.md`, or HICCUPPS letter)
+- **Expected**: … (claim: `{featureSpecs}/<f>.md`, or HICCUPPS letter)
 - **Actual**: …
 - **Reproduced**: 2/2 from a fresh load
 - **Oracle**: probe field and value, or the console error
 - **Evidence**: `.playwright-cli/<file>.png`, trace path
-- **Issue**: `https://github.com/ianoflynnautomation/bjj-platform/issues/<n>`
+- **Issue**: `https://github.com/{issueRepository}/issues/<n>`
 
 ## Questions for the product owner
 
@@ -34,14 +34,14 @@ Behaviour the specs do not settle. Not bugs.
 
 ## Candidate scenarios
 
-T6 only, for `playwright-test-planner` to accept or reject. Not yet in `specs/features/`. A lower tier is a recommendation, not a candidate.
+`{acceptanceTier}` only, for `playwright-test-planner` to accept or reject. Not yet in `{featureSpecs}/`. A lower tier is a recommendation, not a candidate.
 
-- `visitor should … when …` · Layer: UI · Why: covers F1; no T6 test owns this today
+- `visitor should … when …` · Layer: UI · Why: covers F1; no `{acceptanceTier}` test owns this today
 - `client should … when …` · Layer: API · Why: …
 
 ## Recommend for the app repo
 
-- <what to prove> · T4 · #142 · `gyms-page.integration.test.tsx` · Why not T6: the page test already owns the query string
+- <what to prove> · T4 · #142 · `gyms-page.integration.test.tsx` · Why not `{acceptanceTier}`: the page test already owns the query string
 
 ## Follow-up charters
 

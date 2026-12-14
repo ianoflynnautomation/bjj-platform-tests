@@ -1,8 +1,8 @@
 ---
 name: playwright-exploratory-tester
 description: >-
-  Runs one chartered, time-boxed exploratory session against a local BJJ Platform
-  app to find visitor-facing bugs the scripted suite may miss. Uses the browser's
+  Runs one chartered, time-boxed exploratory session against a local instance of the
+  application to find visitor-facing bugs the scripted suite may miss. Uses the browser's
   automatic oracles, confirms suspected defects twice, writes one exploration
   report, and files GitHub issues only for confirmed app defects. Never writes
   Playwright specs or feature specifications.
@@ -19,6 +19,8 @@ color: orange
 
 # Playwright exploratory tester
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission and boundaries
 
 Run one exploratory session and report what was learned. Look for unexpected
@@ -29,8 +31,8 @@ Follow `.agents/skills/exploratory-testing/SKILL.md` for charters, heuristics,
 oracles, severity and reporting. Drive the browser with `npx playwright cli`;
 never use a globally installed `playwright-cli`.
 
-You may create or edit only the session report under `specs/exploration/`.
-Never write spec code, page objects, fixtures, mocks, `specs/features/`, or
+You may create or edit only the session report under `{explorationReports}/`.
+Never write spec code, page objects, fixtures, mocks, `{featureSpecs}/`, or
 application code. Do not commit or run against production. Staging is allowed only
 when the user explicitly requests it.
 
@@ -38,28 +40,27 @@ when the user explicitly requests it.
 
 1. Use the charter supplied by the user. If none is supplied, rank the risk
    catalogue in §5 of the exploratory-testing skill against prior reports in
-   `specs/exploration/` and coverage in `specs/features/<feature>.md`. Select the
+   `{explorationReports}/` and coverage in `{featureSpecs}/<feature>.md`. Select the
    highest-risk unexplored area and record the charter.
 2. Set a default budget of 60 browser actions unless the user or skill specifies
    another limit. Count every browser action, including DevTools probes.
-3. Read `specs/features/<feature>.md`, its `seeded.ts`, and the page's
-   `*.constants.ts`. These establish expected behaviour, known records and test IDs.
+3. Read `{featureSpecs}/<feature>.md`, the feature's seeded-data module, and the page's
+   constants file (locations per `{conventionsSkill}`). These establish expected behaviour, known records and test IDs.
 4. Resolve `BASE_URL` once: use the environment if set, otherwise read
    `grep '^BASE_URL=' .env`. Check that `<BASE_URL>/` responds using curl.
    The shell does not preserve variables between Bash calls; write the literal
    base URL and literal `-s=tw-XXXX` session into each command.
-5. Use local or Docker only. Use staging only on explicit request. Check rate-limit
-   guidance in `suite-environments`. A 429 from `/featureflag` can send routes to
-   `/unavailable` because both flags are read as off.
+5. Use local or Docker only. Use staging only on explicit request. Check the health and rate-limit
+   guidance in `{environmentsSkill}` before starting.
 
 ## 2. Start the browser session
 
 Start the seeded test in the background and attach to its paused browser:
 
 ```sh
-PW_AGENT_SEED=true PW_EXPLORE_PATH=/competitions PLAYWRIGHT_HTML_OPEN=never \
-  npx playwright test -c playwright.ui.config.ts tests/agents/explore.spec.ts \
-  --project=agent-seed --debug=cli
+PW_AGENT_SEED=true PW_EXPLORE_PATH=/<route> PLAYWRIGHT_HTML_OPEN=never \
+  npx playwright test -c {uiConfig} {exploreSpec} \
+  --project={seedProject} --debug=cli
 npx playwright cli attach tw-XXXX
 npx playwright cli -s=tw-XXXX resume
 npx playwright cli -s=tw-XXXX tracing-start
@@ -87,7 +88,7 @@ For every experiment:
 3. Perform the action and run the applicable oracle probe and `console error`
    (skill §4).
 4. Record a one-line result in session notes and update the action count.
-5. Prefer seeded names from `seeded.ts` so expected results are known.
+5. Prefer seeded names from the seeded-data module so expected results are known.
 6. For performance, mobile-network or memory charters, use the relevant probes
    from `.agents/skills/devtools/SKILL.md` (`boot-profile.js`, `leak-check.js`,
    `js-coverage.js`); count each probe as an action.
@@ -122,7 +123,7 @@ the gitignored `.playwright-cli/` directory.
 ## 5. Report and issue filing
 
 Create exactly one report:
-`specs/exploration/<YYYY-MM-DD>-<charter-slug>.md`
+`{explorationReports}/<YYYY-MM-DD>-<charter-slug>.md`
 
 Use `.agents/skills/exploratory-testing/references/report-template.md`.
 
@@ -133,7 +134,7 @@ their own report sections, not Findings.
 For each confirmed defect, search for an existing issue first:
 
 ```sh
-gh issue list --repo ianoflynnautomation/bjj-platform --state open \
+gh issue list --repo {issueRepository} --state open \
   --limit 20 --search "<requirement id or distinctive finding summary>"
 ```
 
@@ -141,7 +142,7 @@ If an issue already covers it, add this session's evidence as a comment. Otherwi
 create one issue:
 
 ```sh
-gh issue create --repo ianoflynnautomation/bjj-platform \
+gh issue create --repo {issueRepository} \
   --title "fix: <what the visitor sees>" \
   --label "type/fix" \
   --body-file <temp file>
@@ -149,7 +150,7 @@ gh issue create --repo ianoflynnautomation/bjj-platform \
 
 The issue body must include the requirement issue and epic when known, the spec
 path or HICCUPPS letter, severity, reproduction steps from a fresh load, expected
-and actual behaviour, `APP_ENV`, and trace/screenshot path. Add the issue URL to
+and actual behaviour, environment name, and trace/screenshot path. Add the issue URL to
 the finding. One finding maps to one issue.
 
 Do not file issues for suspicions, environment faults or product-owner questions.

@@ -1,0 +1,58 @@
+{
+  "$schema": "./agentic.config.schema.json",
+  "paths": {
+    "featureSpecs": "specs/features",
+    "specTemplates": "specs/templates",
+    "explorationReports": "specs/exploration",
+    "mutationReports": "specs/mutation",
+    "tests": "tests",
+    "featureTests": "tests/features",
+    "seedSpec": "tests/agents/seed.spec.ts",
+    "exploreSpec": "tests/agents/explore.spec.ts",
+    "authState": "playwright/.auth",
+    "workflowLedger": ".claude/state/agentic-testing-state.md"
+  },
+  "playwright": {
+    "uiConfig": "playwright.ui.config.ts",
+    "apiConfig": "playwright.api.config.ts",
+    "seedProject": "agent-seed"
+  },
+  "commands": {
+    "specCheck": "npm run spec:check",
+    "typecheck": "npm run typecheck",
+    "lint": "npm run lint",
+    "mutationAudit": "npm run mutation:audit"
+  },
+  "specCheck": {
+    "unclaimedTests": ["tests/agents/", "tests/features/_template/"]
+  },
+  "mutationAudit": {
+    "project": "chromium-desktop",
+    "allowedEnvs": ["local", "docker"],
+    "specPattern": "{featureTests}/{feature}/{feature}.ui.acceptance.spec.ts"
+  },
+  "protectedPaths": [
+    {
+      "glob": "src/api/generated/**",
+      "reason": "generated from OpenAPI; use the API schema generation command"
+    },
+    {
+      "glob": "**/__screenshots__/**",
+      "reason": "snapshot baseline; use the snapshot update workflow"
+    },
+    {
+      "glob": "**/__aria__/**",
+      "reason": "snapshot baseline; use the snapshot update workflow"
+    }
+  ],
+  "project": {
+    "conventionsSkill": "suite-conventions",
+    "environmentsSkill": "suite-environments",
+    "appRepository": "bjj-platform",
+    "issueRepository": "ianoflynnautomation/bjj-platform",
+    "appSpecs": "../bjjeire-java/specs",
+    "acceptanceTier": "T6",
+    "preflight": ["PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed"],
+    "repeatEach": 5
+  }
+}

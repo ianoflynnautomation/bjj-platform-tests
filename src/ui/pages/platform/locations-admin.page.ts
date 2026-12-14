@@ -9,6 +9,8 @@ export const LOCATIONS_ADMIN_TEST_IDS = {
   row: 'admin-location-row',
   form: 'admin-location-form',
   submit: 'admin-location-submit',
+  edit: 'admin-location-edit',
+  close: 'admin-location-close',
 } as const;
 
 export const LOCATION_FORM_LABELS = {
@@ -46,5 +48,19 @@ export class LocationsAdminPage {
   /** A row names the location. */
   async expectLocationListed(name: string): Promise<void> {
     await expect(this.page.getByTestId(LOCATIONS_ADMIN_TEST_IDS.row).filter({ hasText: name })).toHaveCount(1);
+  }
+
+  /** The list holds exactly this one location. */
+  async expectOnlyLocation(name: string): Promise<void> {
+    const rows = this.page.getByTestId(LOCATIONS_ADMIN_TEST_IDS.row);
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText(name);
+  }
+
+  /** The screen offers no add form and no edit or close control. */
+  async expectNoManageControls(): Promise<void> {
+    await expect(this.form).toHaveCount(0);
+    await expect(this.page.getByTestId(LOCATIONS_ADMIN_TEST_IDS.edit)).toHaveCount(0);
+    await expect(this.page.getByTestId(LOCATIONS_ADMIN_TEST_IDS.close)).toHaveCount(0);
   }
 }

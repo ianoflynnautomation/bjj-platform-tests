@@ -1,6 +1,6 @@
 ---
 name: playwright-flake-hunter
-description: >
+description: >-
   Diagnoses Playwright tests that pass and fail without a code change, including
   CI retries, parallel-only failures and browser-specific flakes. Measures the
   failure rate, correlates traces and backend evidence, fixes test-owned causes,

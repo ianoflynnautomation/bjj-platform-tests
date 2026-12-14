@@ -59,6 +59,115 @@ all `*.acceptance.spec.ts` under `tests/layout/`.
 
 Scenarios 1–20 predate the Planned convention. New scenarios get a block here first.
 
+### Light and dark themes (app platform User Story 14, ADR-0031)
+
+Competition mode is retired. When the app ships the change, scenario 10 is removed,
+scenario 12 becomes the toggle below, and `header.constants.ts` and
+`header.section.ts` drop `Theme.Competition` and the three-step cycle.
+
+#### visitor should switch between light and dark with the theme control
+
+- Covers: `#9190`, `#9196`
+- Oracle: the app spec `#9190` and `#9196`. Not a calculation shared with the app.
+- Steps:
+  1. Given a visitor on the default page in dark mode
+  2. When they select "Switch to light mode"
+  3. And then select "Switch to dark mode"
+- Expected results:
+  - Then the page is in light mode and the control reads "Switch to dark mode"
+  - And then the page is back in dark mode and the control reads "Switch to light mode"
+  - And no control offers competition mode
+
+Test design: UI · @acceptance · no data · not mocked · default seed. Assert on the
+`<html>` class and the control's name, not on a colour. Replaces scenario 12.
+
+#### visitor who chose competition mode should see dark mode after the change
+
+- Covers: `#9191`
+- Oracle: the app spec `#9191`. Not a calculation shared with the app.
+- Steps:
+  1. Given a browser whose saved theme is competition mode
+  2. When the visitor opens the site
+- Expected results:
+  - Then the page is in dark mode and no competition class is set
+  - And after a reload it is still dark mode
+
+Test design: UI · @acceptance · no data · not mocked · set the saved value before
+navigation with an init script. Replaces scenario 10.
+
+#### visitor who never chose a theme should keep following their device
+
+- Covers: `#9191`
+- Oracle: the app spec `#9191`: with no saved choice the site follows the device's light or dark setting. Not a calculation shared with the app.
+- Steps:
+  1. Given a visitor with no saved theme and a device set to dark
+  2. When they open the site, then set the device to light and open the site again
+- Expected results:
+  - Then the first visit is in dark mode
+  - And the second visit is in light mode
+
+Test design: UI · @acceptance · no data · not mocked · switch `colorScheme` with
+`page.emulateMedia` between the two loads; never touch the theme control. Found by QA
+on 2026-12-12: the site used to save the device setting on the first visit.
+
+#### visitor should keep their theme when moving between public, account and admin pages
+
+- Covers: `#9195`
+- Oracle: the app spec `#9195`. Not a calculation shared with the app.
+- Steps:
+  1. Given a visitor in light mode on the default page
+  2. When they open the account area and then the admin area
+- Expected results:
+  - Then each page is in light mode
+
+Test design: UI · @acceptance · signed in as the organiser · not mocked · default seed.
+
+#### visitor should get the site's fonts from the site itself
+
+- Covers: `#9193`
+- Oracle: the app spec `#9193`: fonts are served by the site, never by a third-party font host. Not a calculation shared with the app.
+- Steps:
+  1. Given a visitor with an empty cache
+  2. When they open the default page and the page has finished loading
+- Expected results:
+  - Then at least one font file was requested
+  - And every font request went to the site's own origin
+
+Test design: UI · @acceptance · no data · not mocked · default seed. Record requests
+whose resource type is `font`; assert on their origin, not on file names, which carry
+build hashes.
+
+#### visitor on a phone should reach the basket from the header
+
+- Covers: `#9199`, `#9192` (amended 2026-12-12: no Support button)
+- Oracle: the app spec `#9199`: on a phone the basket is in the header; `#9192`: the header has no Support button.
+- Steps:
+  1. Given merch is on and the viewport is 320px, then 390px, wide
+  2. When the visitor opens the default page
+- Expected results:
+  - Then the basket link is visible in the header bar without opening the menu
+  - And there is no Support button in the header
+
+Test design: UI · @acceptance · no data · not mocked · default seed.
+
+#### visitor should see a neutral placeholder on a competition card when the organisation has no logo
+
+- Covers: `#9198`, `#3006` (amended)
+- Oracle: the app spec `#9198`: with no logo set, each card is headed by a decorative placeholder; the default favicon and share image are the site's own.
+- Steps:
+  1. Given the stack's `/config.json` has an empty `logoUrl` and an upcoming competition is seeded
+  2. When the visitor opens Competitions
+- Expected results:
+  - Then each featured card shows the placeholder and no image
+  - And the page's icon link points at `/favicon.svg` and `og:image` at `/og-image.png`, and both answer 200
+
+Test design: UI · @acceptance · no data · not mocked · default seed. The card image test
+id `bjjeire-competition-card-image` now appears only when a logo is set; the placeholder is
+`bjjeire-competition-card-placeholder`.
+
+The axe sweep in light and dark for `#9194` belongs in `accessibility.md`, which already
+runs per theme, light and dark.
+
 ## Rejected
 
 - `visitor should see the About page when opening it` here · Why not: About is retired (platform `#9163`,

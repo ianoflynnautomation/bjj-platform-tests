@@ -18,32 +18,34 @@ color: yellow
 
 # Playwright flake hunter
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission
 
 Turn an intermittent failure into a named, evidenced cause. A flaky test may be
 caused by the test, app or environment; do not assume the test is at fault.
 
-Follow `AGENTS.md`, `.agents/skills/suite-conventions/SKILL.md`, and
+Follow `AGENTS.md`, the `{conventionsSkill}` skill, and
 `.agents/skills/playwright-spec-practices/SKILL.md`, especially Determinism and
 Flaky tests.
 
-API specs use `playwright.api.config.ts`; UI specs use
-`playwright.ui.config.ts`. Never commit or run against production.
+API specs use `{apiConfig}`; UI specs use
+`{uiConfig}`. Never commit or run against production.
 
 ## 1. Measure before changing code
 
 Run the suspect test in isolation, then under CI-like parallelism:
 
 ```sh
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> -g "<title>" --project=<project> --repeat-each=20 --workers=1 \
   --max-failures=0 --trace=retain-on-failure
 
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> -g "<title>" --project=<project> --repeat-each=20 --workers=4 \
   --max-failures=0 --trace=retain-on-failure
 
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> --repeat-each=5 --workers=4 --max-failures=0
 ```
 
@@ -66,7 +68,7 @@ Interpretation:
    npm run trace:correlate -- --test '<title>' --all
    ```
 
-   Follow `.agents/skills/trace-correlation/SKILL.md`. Under four workers, a shared
+   Follow the `trace-correlation` skill (optional integration). Under four workers, a shared
    Docker log window may be ambiguous; trust it only for single-worker runs or when
    Tempo provides per-trace evidence.
 

@@ -27,11 +27,17 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadConfig } from './lib/agentic-config.mjs';
 
 const ROOT = process.cwd();
-const SPECS_DIR = path.join(ROOT, 'specs', 'features');
-const TESTS_DIR = path.join(ROOT, 'tests');
-const UNCLAIMED_OK = ['tests/agents/', 'tests/features/_template/'];
+// Folders come from agentic.config.json (paths.featureSpecs, paths.tests, specCheck.unclaimedTests).
+const { config } = loadConfig(ROOT);
+const SPECS_REL = config.paths.featureSpecs.replace(/\/+$/, '');
+const TESTS_REL = config.paths.tests.replace(/\/+$/, '');
+const TEMPLATES_README = `${config.paths.specTemplates.replace(/\/+$/, '')}/README.md`;
+const SPECS_DIR = path.join(ROOT, SPECS_REL);
+const TESTS_DIR = path.join(ROOT, TESTS_REL);
+const UNCLAIMED_OK = config.specCheck.unclaimedTests;
 const ONE_COVER = /(?:#\d+|(?:[\w.-]+\/)*[\w.-]+#\d+)/;
 const COVERS = new RegExp(`^(?:${ONE_COVER.source})(?:\\s*,\\s*${ONE_COVER.source})*$|^none\\b`);
 const ACTION =
@@ -178,7 +184,7 @@ const specFiles = fs
   .map(f => path.join(SPECS_DIR, f));
 
 if (onlyFeature && specFiles.length === 0) {
-  console.error(`spec:check: no spec file specs/features/${onlyFeature}.md`);
+  console.error(`spec:check: no spec file ${SPECS_REL}/${onlyFeature}.md`);
   process.exit(1);
 }
 
@@ -192,7 +198,7 @@ for (const specFile of specFiles) {
   const problems = [];
 
   if (!slice) {
-    problems.push('no `**Slice**:` line with a `tests/...` path');
+    problems.push(`no \`**Slice**:\` line with a \`${TESTS_REL}/...\` path`);
   } else {
     const sliceAbs = path.join(ROOT, slice);
     const files = fs.existsSync(sliceAbs)
@@ -205,10 +211,10 @@ for (const specFile of specFiles) {
     }
     for (const f of files) {
       const owner = claimed.get(f);
-      if (owner && owner !== name) problems.push(`${rel(f)} is also claimed by specs/features/${owner}.md`);
+      if (owner && owner !== name) problems.push(`${rel(f)} is also claimed by ${SPECS_REL}/${owner}.md`);
       claimed.set(f, name);
       const firstLine = fs.readFileSync(f, 'utf8').split('\n', 1)[0];
-      const expected = `// spec: specs/features/${name}.md`;
+      const expected = `// spec: ${SPECS_REL}/${name}.md`;
       if (firstLine.trim() !== expected)
         problems.push(`${rel(f)} must start with \`${expected}\` (found: ${firstLine.trim() || 'empty line'})`);
     }
@@ -243,7 +249,7 @@ for (const specFile of specFiles) {
     console.log(`✓ ${name}: ${specTitles.length} scenarios match ${slice}`);
   } else {
     failures += problems.length;
-    console.log(`✗ specs/features/${name}.md`);
+    console.log(`✗ ${SPECS_REL}/${name}.md`);
     for (const p of problems) console.log(`    ${p}`);
   }
 }
@@ -254,13 +260,13 @@ if (!onlyFeature) {
     .filter(f => !claimed.has(path.join(ROOT, f)) && !UNCLAIMED_OK.some(prefix => f.startsWith(prefix)));
   if (unclaimed.length > 0) {
     failures += unclaimed.length;
-    console.log('✗ spec files no spec claims (add a `**Slice**:` line to a spec in specs/features/):');
+    console.log(`✗ spec files no spec claims (add a \`**Slice**:\` line to a spec in ${SPECS_REL}/):`);
     for (const f of unclaimed) console.log(`    ${f}`);
   }
 }
 
 if (failures > 0) {
-  console.log(`\nspec:check: ${failures} problem${failures === 1 ? '' : 's'}. See specs/templates/README.md.`);
+  console.log(`\nspec:check: ${failures} problem${failures === 1 ? '' : 's'}. See ${TEMPLATES_README}.`);
   process.exit(1);
 }
 console.log('\nspec:check: specs and tests agree.');

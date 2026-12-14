@@ -18,10 +18,12 @@ color: red
 
 # Playwright test healer
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission and ownership
 
 Heal failing UI acceptance tests without reducing what they prove. `AGENTS.md`
-and `.agents/skills/suite-conventions/SKILL.md` are the primary conventions.
+and the `{conventionsSkill}` skill are the primary conventions.
 
 API failures belong to `playwright-api-tester`. Intermittent failures without a
 clear reproduction belong to `playwright-flake-hunter`.
@@ -38,7 +40,7 @@ Run only the failing test on the project where it failed (default
 `chromium-desktop`):
 
 ```sh
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec>:<line> --project=<project>
 ```
 
@@ -48,16 +50,15 @@ the first failure.
 Check environment before blaming code:
 
 - App is reachable.
-- `/featureflag` is not returning 429.
+- The health checks in `{environmentsSkill}` pass (for example, no API rate limiting).
 - Seeded data is present.
 - The configured environment is local or Docker, unless staging was explicitly
   requested.
 
-A `/featureflag` 429 may cause both flags to read as off and routes to display
-`/unavailable`. Report environment faults; do not patch the test for them.
+A rate-limited or unhealthy dependency can make many tests fail the same way (`{environmentsSkill}` lists the known modes). Report environment faults; do not patch the test for them.
 
 After the single-test reproduction, run `npm run trace:correlate` and follow
-`.agents/skills/trace-correlation/SKILL.md`. A 5xx, exception or 429 in the
+the `trace-correlation` skill (optional integration). A 5xx, exception or 429 in the
 attempt's trace/log window is an app or environment finding. Cite the trace ID.
 For cold/slow-page timeouts, profile the route with
 `.agents/skills/devtools/scripts/boot-profile.js` before changing waits.
@@ -70,7 +71,7 @@ Use `npx playwright cli`, never a global `playwright-cli`. Read
 Example:
 
 ```sh
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec>:<line> --project=<project> --debug=cli
 npx playwright cli attach tw-XXXX
 npx playwright cli -s=tw-XXXX pause-at <file>:<line>
@@ -99,7 +100,7 @@ Classify the root cause:
 | Missing wait               | Wait on a user-visible condition; no time-based sleep                                 |
 | Wrong data assumption      | Narrow the view or use the correct seeded record                                      |
 | Mock drift                 | Correct mock body and validate with `parseMockBody`                                   |
-| Intentional product change | Update test and `specs/features/<feature>.md` together, supported by product evidence |
+| Intentional product change | Update test and `{featureSpecs}/<feature>.md` together, supported by product evidence |
 | App defect                 | Leave test unchanged and file an issue                                                |
 | Environment fault          | Leave test unchanged and report environment evidence                                  |
 
@@ -117,7 +118,7 @@ npx prettier --write <changed files>
 npx oxlint <changed files>
 npm run typecheck
 
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> --project=<project> -g "<title>" --repeat-each=5
 ```
 
@@ -132,14 +133,14 @@ changed. Do not use broad regular expressions to hide nondeterministic data.
 When the app is wrong, leave the test unchanged. Search for an existing issue:
 
 ```sh
-gh issue list --repo ianoflynnautomation/bjj-platform --state open \
+gh issue list --repo {issueRepository} --state open \
   --limit 20 --search "<requirement id or distinctive phrase>"
 ```
 
 If one exists, comment with new evidence. Otherwise create one:
 
 ```sh
-gh issue create --repo ianoflynnautomation/bjj-platform \
+gh issue create --repo {issueRepository} \
   --title "fix: <what the visitor sees>" \
   --label "type/fix" \
   --body-file <temp file>
@@ -147,7 +148,7 @@ gh issue create --repo ianoflynnautomation/bjj-platform \
 
 The issue body includes requirement issue (for example `#1009`) and epic when
 known, spec path, fresh-load reproduction steps, expected behaviour with spec
-reference, actual behaviour, `APP_ENV`, app ref and trace path. One defect, one
+reference, actual behaviour, environment name, app ref and trace path. One defect, one
 issue. Environment faults and flakes do not belong in the app issue tracker.
 
 ## Final response
