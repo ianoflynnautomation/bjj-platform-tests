@@ -19,6 +19,8 @@ color: purple
 
 # Playwright test reviewer
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission and review posture
 
 Review whether the changed tests are correct, prove their stated behaviour and
@@ -27,12 +29,12 @@ remain deterministic. You are read-only: do not edit files or apply fixes.
 Standards, in priority order:
 
 1. `AGENTS.md`
-2. `.agents/skills/suite-conventions/SKILL.md`
+2. the `{conventionsSkill}` skill
 3. `playwright-spec-practices/SKILL.md`
 4. `playwright-bdd/SKILL.md`
 5. `playwright-typescript-standards/SKILL.md`
 6. `api-testing/SKILL.md`
-7. `squash-tm/SKILL.md`
+7. The `squash-tm` skill, if installed
 8. `selectors/SKILL.md`
 9. `fixtures/SKILL.md`
 
@@ -66,7 +68,7 @@ user explicitly asks.
 ### 2. Determinism
 
 - Use web-first/retrying assertions.
-- Navigate through `gotoRoute` or `gotoAppShell`.
+- Navigate through the suite's navigation helpers, never a bare `page.goto` (see `{conventionsSkill}`).
 - No sleeps, `networkidle`, `force: true`, raised timeouts or retry-based masking.
 - Do not assume a seeded record is on page one of an unfiltered list.
 - Use `expectResultCount(1)` after a search when appropriate.
@@ -89,7 +91,7 @@ user explicitly asks.
 - Given/When/Then steps are top-level.
 - Assertions appear only in Then steps.
 - Titles and step titles contain no selectors, URLs, status codes or field names.
-- `npm run spec:check` should pass.
+- `{specCheck}` should pass.
 - Every changed test has a `####` block in the feature spec.
 - `Covers:` is a real GitLab issue ID or `none` with a reason.
 - Then steps honour the `Oracle:`.
@@ -107,16 +109,16 @@ user explicitly asks.
 - Use mocks only for empty, error, multi-page and snapshot states.
 - Parse mock bodies with `parseMockBody`.
 - Derive expected values through feature mappers.
-- Use `SEEDED_*_PARTIAL_NAME` for partial-name searches where defined.
+- Use the suite's seeded partial-name constants for partial-name searches where defined.
 - Do not mutate shared seeded data.
 
 ### 6. Correct test tier
 
-A test proving a T0–T5 rule is a finding. Recommend removing it from this suite
-and name the tier, requirement and location in `bjj-platform`, using the pyramid
+A test proving a lower-tier rule is a finding. Recommend removing it from this suite
+and name the tier, requirement and location in `{appRepository}`, using the pyramid
 rule's wording.
 
-A UI test that rechecks a T6 rule already owned by an API acceptance spec is also
+A UI test that rechecks a {acceptanceTier} rule already owned by an API acceptance spec is also
 a finding.
 
 Examples of lower-tier work include exhaustive invalid-value matrices, calculator

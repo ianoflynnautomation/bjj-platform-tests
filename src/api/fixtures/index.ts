@@ -32,7 +32,7 @@ export type ApiFixtures = {
    * `requestAuth: 'none'` so the call carries the account's own bearer, not the environment's.
    */
   account: LocalAccount;
-  /** An organiser signed in through the stack's local route (`POST /api/v1/local-sign-in`); `authHeaders` carry its bearer. */
+  /** The earliest-created non-removed owner (activated if invited), signed in through the stack's local route (`POST /api/v1/local-sign-in`); `authHeaders` carry its bearer. */
   organiser: LocalOrganiser;
 };
 

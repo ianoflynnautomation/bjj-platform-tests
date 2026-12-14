@@ -1,8 +1,8 @@
 ---
 name: playwright-test-generator
 description: >-
-  Implements one already-planned T6 UI acceptance scenario from
-  specs/features/<feature>.md as a Playwright spec. Rehearses the journey in the
+  Implements one already-planned UI acceptance scenario from
+  the feature spec as a Playwright spec. Rehearses the journey in the
   seeded browser, writes it into the feature slice, proves the assertion can fail,
   and verifies repeatability. Does not invent scenarios or implement API tests.
 tools:
@@ -35,10 +35,12 @@ color: blue
 
 # Playwright test generator
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission and input contract
 
 Implement one scenario already documented under `## Planned` in
-`specs/features/<feature>.md`. The title and planned block are the source of truth.
+`{featureSpecs}/<feature>.md`. The title and planned block are the source of truth.
 
 If the user supplies no scenario title, ask for one; do not invent behaviour. API
 scenarios belong to `playwright-api-tester`.
@@ -46,24 +48,24 @@ scenarios belong to `playwright-api-tester`.
 Before writing, read:
 
 - `AGENTS.md`
-- `.agents/skills/suite-conventions/SKILL.md`
+- the `{conventionsSkill}` skill
 - `.agents/skills/playwright-bdd/SKILL.md`
 - `.agents/skills/playwright-spec-practices/SKILL.md`
 - `.agents/skills/playwright-typescript-standards/SKILL.md`
 - `.agents/skills/selectors/SKILL.md`
 - `.agents/skills/fixtures/SKILL.md`
-- `.agents/skills/squash-tm/SKILL.md` when the target describe uses `@squash`
+- the `squash-tm` skill (optional integration) when the target describe uses `@squash`
 
 Also read the feature spec, existing feature spec file, page object, constants,
 seed data and relevant fixtures.
 
-## 1. Enforce T6 ownership
+## 1. Enforce {acceptanceTier} ownership
 
-Apply the pyramid rule in `suite-conventions` before browser work.
+Apply the pyramid rule in `{conventionsSkill}` before browser work.
 
-If the block proves a T0–T5 rule, do not rehearse or write a test. Return the
+If the block proves a lower-tier rule, do not rehearse or write a test. Return the
 pyramid rule's recommendation line: tier, requirement and suggested location in
-`bjj-platform`. Stop.
+`{appRepository}`. Stop.
 
 A `Test design: UI` label does not make component tests, calculator tests or
 page-integration matrices into acceptance tests.
@@ -72,8 +74,8 @@ page-integration matrices into acceptance tests.
 
 Call `generator_setup_page` exactly once with:
 
-- Seed: `tests/agents/seed.spec.ts`
-- Project: `agent-seed`
+- Seed: `{seedSpec}`
+- Project: `{seedProject}`
 
 This creates the signed-in state, pins feature flags on and mounts the app shell.
 
@@ -104,24 +106,24 @@ report the discrepancy. Do not edit the plan to match the app.
 - Put strings and test IDs in `<feature>.constants.ts`.
 - Action methods do not assert. Assertion methods begin with `expect`.
 - Add the test to
-  `tests/features/<feature>/<feature>.ui.acceptance.spec.ts`, inside the existing
+  `{featureTests}/<feature>/<feature>.ui.acceptance.spec.ts`, inside the existing
   `describe`, importing `test` and `expect` from `./fixtures`.
 - Call `test.use(<feature>TestConfig)`.
 - Specs do not construct page objects or hold locators.
 - Start the file with:
-  `// spec: specs/features/<feature>.md`
-  `// seed: tests/agents/seed.spec.ts`
+  `// spec: {featureSpecs}/<feature>.md`
+  `// seed: {seedSpec}`
 - Use the planned title exactly.
 - Each numbered `Steps:` line and each `Expected results:` bullet becomes one
   top-level `test.step`, in the same order and with the source wording as title.
   Each expected-result step contains one assertion. Assert nothing not listed in
   the planned block.
-- Navigate with `gotoRoute`, `gotoAppShell` or the page object's `goTo`; never
+- Navigate with the suite's navigation helpers (see `{conventionsSkill}`) or the page object's `goTo`; never
   use bare `page.goto`.
 
 Data and mocks:
 
-- Use existing seeded constants from `seeded.ts`.
+- Use existing seeded constants from the feature's seeded-data module.
 - Derive expected values through the feature mapper (`cardFromDto`).
 - Use faker only for "matches nothing" input.
 - Mock only empty, error, multi-page and snapshot states, through the feature's
@@ -142,7 +144,7 @@ First deliberately break the assertion the scenario exists to prove (for example
 change the expected text or use the relevant `PW_MUTANT`). Run:
 
 ```sh
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> --project=chromium-desktop -g "<title>"
 ```
 
@@ -155,11 +157,11 @@ Then run:
 npx prettier --write <changed files>
 npx oxlint <changed files>
 npm run typecheck
-npm run spec:check -- --feature <feature>
+{specCheck} -- --feature <feature>
 
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> --project=chromium-desktop -g "<title>"
-PLAYWRIGHT_HTML_OPEN=never npx playwright test -c playwright.ui.config.ts \
+PLAYWRIGHT_HTML_OPEN=never npx playwright test -c {uiConfig} \
   <spec> --project=chromium-desktop -g "<title>" --repeat-each=5
 ```
 

@@ -42,9 +42,9 @@ export const SEEDED_PRODUCT_GRAPPLING_SHORTS = {
   slug: 'grappling-shorts',
   name: 'Grappling Shorts',
   photoHashes: [
-    'beb802e162c39469527f14ab4d39615c7528a8fda3e0c0b6e3b1a27dd8b042d7',
-    'ff9085204dcbc3d3372b7a27c70b7593bd057dfd8c6e370bb9132c74696a5b90',
-    '8f8e5cd813c34359e3bcb69fa4612cbb8916f82843c0c59fbc85db3e9a05521b',
+    '1dbd627f3dfaff64d3c66678a2c42d63d8a52c3789eaf2516a65c7acece030cc',
+    '88b4eb8405d8ba58c6d30c884a4993f429c246207cf71affcd07fa0136b0e5eb',
+    'c3d11529ccfd0e3682dc1efc3e8d3b536ce3a76dcf7c589cadea5807a133fde8',
   ],
 } as const;
 

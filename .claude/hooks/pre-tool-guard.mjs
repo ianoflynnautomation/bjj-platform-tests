@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // PreToolUse: shared safety checks plus optional per-agent scopes.
+// Folders and commands come from agentic.config.json, so the same rules fit any repo.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
+import { asDir, defaultConfig, escapeRegExp, loadConfig } from '../../scripts/lib/agentic-config.mjs';
 
 const SHELL_TOOLS = new Set(['Bash', 'Shell', 'run_terminal_command']);
 const READ_TOOLS = new Set(['Read', 'read_file', 'view_file']);
@@ -17,48 +19,68 @@ const WRITE_TOOLS = new Set([
   'delete_file',
 ]);
 
-// These policies apply only to the named agents. Add other agents only when
-// their actual file and shell responsibilities are known.
-const AGENT_POLICIES = {
-  'playwright-test-reviewer': { write: null, shell: 'readonly' },
-  'playwright-test-planner': { write: 'specs/features/', shell: 'none' },
-  'playwright-exploratory-tester': {
-    write: 'specs/exploration/',
-    shell: 'playwright-cli',
-  },
-  'playwright-mutation-auditor': {
-    write: 'specs/mutation/',
-    shell: 'mutation-audit',
-  },
-};
+function readConfig(root) {
+  try {
+    return loadConfig(root).config;
+  } catch (error) {
+    // The shell and secret checks below still apply. guard-edit.mjs refuses edits
+    // until the config is fixed, so falling back here cannot widen a write scope.
+    process.stderr.write(`pre-tool-guard: ${error.message}; using kit defaults.\n`);
+    return defaultConfig();
+  }
+}
 
-const READ_COMMANDS = /^(head|tail|wc|sort|cut|grep|rg|ls|cat|uniq)\b/;
-const EXPLORE_SEED = /^npx playwright test\b.*\btests\/agents\/explore\.spec\.ts\b.*--debug=cli\b/;
+const commandPattern = command => new RegExp(`^${escapeRegExp(command.trim())}\\b`);
 
-const SHELL_PROFILES = {
-  none: [],
-  readonly: [
-    /^git (status|diff|log|show|ls-files|rev-parse|merge-base|blame)\b/,
-    /^npm run (lint|typecheck|spec:check)\b/,
-    /^npx (tsc --noEmit|oxlint)\b/,
-    /^npx playwright test\b.*\s--list\b/,
-    READ_COMMANDS,
-  ],
-  'playwright-cli': [
-    /^npx playwright cli\b/,
-    EXPLORE_SEED,
-    /^curl -s\b(?!.*\s(-X|--request|-d|--data\S*|-F|--form|-T|--upload-file)\b)/,
-    /^gh issue (list|view|create|comment)\b/,
-    READ_COMMANDS,
-  ],
-  'mutation-audit': [
-    /^npm run mutation:audit\b/,
-    /^npx playwright cli\b/,
-    EXPLORE_SEED,
-    /^npx playwright test\b/,
-    READ_COMMANDS,
-  ],
-};
+function buildPolicies(config) {
+  const { paths, commands } = config;
+  const readCommands = /^(head|tail|wc|sort|cut|grep|rg|ls|cat|uniq)\b/;
+  const exploreSeed = new RegExp(`^npx playwright test\\b.*\\b${escapeRegExp(paths.exploreSpec)}\\b.*--debug=cli\\b`);
+
+  // These policies apply only to the named agents. Add other agents only when
+  // their actual file and shell responsibilities are known.
+  const agents = {
+    'playwright-test-reviewer': { write: null, shell: 'readonly' },
+    'playwright-test-planner': { write: asDir(paths.featureSpecs), shell: 'none' },
+    'playwright-exploratory-tester': { write: asDir(paths.explorationReports), shell: 'playwright-cli' },
+    'playwright-mutation-auditor': { write: asDir(paths.mutationReports), shell: 'mutation-audit' },
+  };
+
+  const profiles = {
+    none: [],
+    readonly: [
+      /^git (status|diff|log|show|ls-files|rev-parse|merge-base|blame)\b/,
+      commandPattern(commands.lint),
+      commandPattern(commands.typecheck),
+      commandPattern(commands.specCheck),
+      /^npx (tsc --noEmit|oxlint)\b/,
+      /^npx playwright test\b.*\s--list\b/,
+      readCommands,
+    ],
+    'playwright-cli': [
+      /^npx playwright cli\b/,
+      exploreSeed,
+      /^curl -s\b(?!.*\s(-X|--request|-d|--data\S*|-F|--form|-T|--upload-file)\b)/,
+      /^gh issue (list|view|create|comment)\b/,
+      readCommands,
+    ],
+    'mutation-audit': [
+      commandPattern(commands.mutationAudit),
+      /^npx playwright cli\b/,
+      exploreSeed,
+      /^npx playwright test\b/,
+      readCommands,
+    ],
+  };
+
+  const auth = escapeRegExp(asDir(paths.authState));
+  return {
+    agents,
+    profiles,
+    authInCommand: new RegExp(`(^|[\\s'"/=])${auth}`),
+    authInPath: new RegExp(`(^|/)${auth}`),
+  };
+}
 
 const deny = reason => {
   process.stdout.write(
@@ -111,9 +133,10 @@ const toolName = input.tool_name ?? '';
 const toolInput = input.tool_input ?? {};
 // Claude sends agent_type. Grok sends subagentType on the subagent's own events.
 const agent = input.agent_type ?? input.subagent_type ?? input.subagentType ?? '';
-const policy = AGENT_POLICIES[agent];
 
 const root = realpathSync(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
+const { agents: AGENT_POLICIES, profiles: SHELL_PROFILES, authInCommand, authInPath } = buildPolicies(readConfig(root));
+const policy = AGENT_POLICIES[agent];
 
 // Shared shell protections apply to every agent.
 if (SHELL_TOOLS.has(toolName) && typeof toolInput.command === 'string') {
@@ -128,7 +151,7 @@ if (SHELL_TOOLS.has(toolName) && typeof toolInput.command === 'string') {
     deny('Tests must not target production.');
   }
 
-  if (/(^|[\s'"/=])\.env\.(?!example\b)[\w.-]+|playwright\/\.auth\//.test(command)) {
+  if (/(^|[\s'"/=])\.env\.(?!example\b)[\w.-]+/.test(command) || authInCommand.test(command)) {
     deny('Do not read or modify local environment secrets or Playwright auth state.');
   }
 
@@ -156,7 +179,7 @@ if (READ_TOOLS.has(toolName)) {
   const rawPath = toolInput.file_path ?? toolInput.target_file ?? toolInput.path;
   if (typeof rawPath === 'string') {
     const normalized = rawPath.split(path.sep).join('/');
-    if (/(^|\/)\.env\.(?!example$)[^/]+$/.test(normalized) || /(^|\/)playwright\/\.auth\//.test(normalized)) {
+    if (/(^|\/)\.env\.(?!example$)[^/]+$/.test(normalized) || authInPath.test(normalized)) {
       deny('Reading local secrets or Playwright auth state is blocked.');
     }
   }

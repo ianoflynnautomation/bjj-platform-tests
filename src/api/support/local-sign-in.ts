@@ -9,13 +9,16 @@ import { expectSchema } from './schemas';
 // published OpenAPI document, so these shapes are hand-written from the app's `LocalSignInController` and the
 // `account/` package (`AccountDto`, `SaveAccountCommand`, `SaveCompetitorDetailsCommand`; accounts slice 1, ADR-0019):
 //   POST /api/v1/local-sign-in/account  body `{email}`: an account token; the same email is always the same account
-//   POST /api/v1/local-sign-in          no body: an organiser token
+//   POST /api/v1/local-sign-in          no body: a staff session for the first owner (see the Staff section below)
 // Replace the account shapes with the generated ones once `contract:pull` brings them in. Nothing here belongs to a
 // feature slice, so any feature's fixtures and specs may use it.
 
 const issuedTokenSchema = z.object({ accessToken: z.string().min(1), expiresAt: z.string().min(1) });
 
-/** A local session as the SPA keeps it in `sessionStorage`: `{accessToken, expiresAt}`. */
+/**
+ * A local access token as the API issues it: `{accessToken, expiresAt}`. The account SPA keeps it in `sessionStorage`;
+ * the staff SPA keeps it in memory and restores it from the `bjj_staff_refresh` cookie.
+ */
 export type LocalSession = z.infer<typeof issuedTokenSchema>;
 
 type PlaywrightApi = PlaywrightWorkerArgs['playwright'];
@@ -245,30 +248,66 @@ export async function withLocalAccount(
   }
 }
 
-// ---- Organiser ----------------------------------------------------------------------------------------------------
+// ---- Staff (the organiser) ----------------------------------------------------------------------------------------
 
-/** An organiser signed in through the local route. It owns no record, so there is nothing to delete afterwards. */
+// `POST /api/v1/local-sign-in` is a real staff session (app spec 007 slice 5, ADR-0024): the body `{email}` signs in that
+// staff login, no body signs in the earliest-created non-removed owner (`StaffSessionServiceImpl.localSignIn`), activating
+// it if it is still invited. The answer is `{accessToken, expiresAt, staff}` and the
+// `bjj_staff_refresh` cookie (HttpOnly, path `/api/v1/staff/session`). The SPA keeps the access token in memory and
+// restores it from that cookie on load, so a UI test signs in on the browser context's own request context and the
+// cookie is already in the browser. API specs use the bearer. The cookie jar holds one staff session: signing in a
+// second login on the same request context replaces the first, so a test uses one browser-side staff fixture only.
+
+const staffSessionSchema = issuedTokenSchema.extend({
+  staff: z.object({
+    id: z.string().min(1),
+    email: z.string().min(1),
+    role: z.enum(['OWNER', 'MANAGER', 'COACH', 'FRONT_DESK']),
+  }),
+});
+
+/** A staff login signed in through the local route. It owns no record, so there is nothing to delete afterwards. */
 export type LocalOrganiser = Readonly<{
   token: string;
-  /** The SPA's local session, to seed `sessionStorage[LOCAL_ORGANISER_SESSION_KEY]` for a UI test that starts signed in. */
   session: LocalSession;
+  /** Who signed in, as the API describes them. */
+  staff: z.infer<typeof staffSessionSchema>['staff'];
   authHeaders: Readonly<Record<string, string>>;
 }>;
 
-/** `POST /api/v1/local-sign-in`, no body. */
-export async function signInLocalOrganiser(request: APIRequestContext): Promise<LocalOrganiser> {
-  const session = await issue(request, API_ROUTES.localSignIn);
-  return { token: session.accessToken, session, authHeaders: bearer(session.accessToken) };
+/**
+ * `POST /api/v1/local-sign-in`: the earliest-created non-removed owner (activated if invited), or the seeded staff login with `email`. The refresh cookie lands
+ * in `request`'s cookie jar, so pass `page.context().request` to start a browser signed in.
+ */
+export async function signInLocalOrganiser(request: APIRequestContext, email?: string): Promise<LocalOrganiser> {
+  const route = `${env.apiUrl}${API_ROUTES.localSignIn}`;
+  const response = await request.post(route, {
+    headers: { 'content-type': 'application/json' },
+    data: email === undefined ? {} : { email },
+  });
+  if (!response.ok()) {
+    throw new Error(
+      `POST ${route} → ${response.status()}: the stack has no local sign-in. Set LOCAL_SIGN_IN=off to skip @local-sign-in specs.\n${await response.text()}`,
+    );
+  }
+  const session = expectSchema(staffSessionSchema, await response.json());
+  return {
+    token: session.accessToken,
+    session: { accessToken: session.accessToken, expiresAt: session.expiresAt },
+    staff: session.staff,
+    authHeaders: bearer(session.accessToken),
+  };
 }
 
-/** Signs in an organiser and runs `use`. */
+/** Signs in a staff login (the earliest-created non-removed owner unless `email` is given) and runs `use`. */
 export async function withLocalOrganiser(
   playwright: PlaywrightApi,
   use: (organiser: LocalOrganiser) => Promise<void>,
+  email?: string,
 ): Promise<void> {
   const context = await newLocalApiContext(playwright);
   try {
-    await use(await signInLocalOrganiser(context));
+    await use(await signInLocalOrganiser(context, email));
   } finally {
     await context.dispose();
   }

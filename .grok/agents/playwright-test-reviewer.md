@@ -1,6 +1,6 @@
 ---
 name: playwright-test-reviewer
-description: >
+description: >-
   Performs a read-only senior review of Playwright spec, page-object, fixture or
   mock changes before commit. Checks behavioural proof, determinism, test-layer
   ownership, BDD structure, data discipline, TypeScript standards and Squash

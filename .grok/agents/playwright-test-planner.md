@@ -1,10 +1,10 @@
 ---
 name: playwright-test-planner
-description: >
-  Plans missing T6 visitor-facing acceptance coverage for BJJ Platform features.
+description: >-
+  Plans missing visitor-facing acceptance coverage for the application's features.
   Reviews requirements, living feature specs, existing tests, seeded data and
   exploration reports, then writes implementation-ready scenarios into
-  specs/features/<feature>.md. Planning only: never implements test code.
+  the feature spec. Planning only: never implements test code.
 prompt_mode: full
 model: inherit
 permission_mode: default

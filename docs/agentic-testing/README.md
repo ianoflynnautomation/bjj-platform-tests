@@ -21,7 +21,6 @@ agents. It complements, rather than replaces, the existing guides:
 │   ├── guard-edit.mjs
 │   ├── format-after-write.mjs
 │   ├── subagent-stop.mjs
-│   ├── post-tool-use-failure.mjs
 │   └── precompact-workflow.mjs
 └── state/
     └── agentic-testing-state.md

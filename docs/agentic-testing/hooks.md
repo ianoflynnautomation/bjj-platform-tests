@@ -5,14 +5,13 @@ and preserve diagnostics, not attempt to perform the agents' testing work.
 
 ## Hook inventory
 
-| Script                      | Event                | Intended behaviour                                                            |
-| --------------------------- | -------------------- | ----------------------------------------------------------------------------- |
-| `pre-tool-guard.mjs`        | `PreToolUse`         | Shared command guards plus named-agent scope restrictions.                    |
-| `guard-edit.mjs`            | `PreToolUse`         | Protects sensitive/generated paths and blocks selected prohibited edits.      |
-| `format-after-write.mjs`    | `PostToolUse`        | Formats successfully changed supported files with Prettier.                   |
-| `subagent-stop.mjs`         | `SubagentStop`       | Requires a structured handoff from the eight named specialists.               |
-| `post-tool-use-failure.mjs` | `PostToolUseFailure` | Writes a redacted JSONL diagnostic and gives the model triage guidance.       |
-| `precompact-workflow.mjs`   | `PreCompact`         | Preserves the current ledger and workflow instructions in compaction context. |
+| Script                    | Event          | Intended behaviour                                                            |
+| ------------------------- | -------------- | ----------------------------------------------------------------------------- |
+| `pre-tool-guard.mjs`      | `PreToolUse`   | Shared command guards plus named-agent scope restrictions.                    |
+| `guard-edit.mjs`          | `PreToolUse`   | Protects sensitive/generated paths and blocks selected prohibited edits.      |
+| `format-after-write.mjs`  | `PostToolUse`  | Formats successfully changed supported files with Prettier.                   |
+| `subagent-stop.mjs`       | `SubagentStop` | Requires a structured handoff from the eight named specialists.               |
+| `precompact-workflow.mjs` | `PreCompact`   | Preserves the current ledger and workflow instructions in compaction context. |
 
 ## Event responsibilities
 

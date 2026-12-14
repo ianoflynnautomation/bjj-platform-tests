@@ -16,16 +16,18 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { fillPattern, loadConfig } from './lib/agentic-config.mjs';
 
 const STRUCTURAL = ['drop-first', 'drop-last', 'duplicate-first', 'reverse', 'empty', 'total-plus-one'];
 const FIELD = ['rotate', 'mangle'];
-const ALLOWED_ENVS = new Set(['local', 'docker']);
+const { config } = loadConfig(process.cwd());
+const ALLOWED_ENVS = new Set(config.mutationAudit.allowedEnvs);
 
 const { values: args } = parseArgs({
   options: {
     feature: { type: 'string' },
     spec: { type: 'string' },
-    project: { type: 'string', default: 'chromium-desktop' },
+    project: { type: 'string', default: config.mutationAudit.project },
     only: { type: 'string' },
   },
 });
@@ -35,11 +37,13 @@ if (!args.feature) {
 }
 const appEnv = process.env.APP_ENV ?? readDotEnv('APP_ENV') ?? 'local';
 if (!ALLOWED_ENVS.has(appEnv)) {
-  console.error(`mutation audit runs against local or docker only (APP_ENV=${appEnv})`);
+  console.error(`mutation audit runs against ${[...ALLOWED_ENVS].join(' or ')} only (APP_ENV=${appEnv})`);
   process.exit(1);
 }
 
-const spec = args.spec ?? `tests/features/${args.feature}/${args.feature}.ui.acceptance.spec.ts`;
+const spec =
+  args.spec ??
+  fillPattern(config.mutationAudit.specPattern, { featureTests: config.paths.featureTests, feature: args.feature });
 const outDir = path.join('playwright', '.cache', 'mutation');
 mkdirSync(outDir, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
@@ -63,7 +67,7 @@ function run(mutant) {
       'playwright',
       'test',
       '-c',
-      'playwright.ui.config.ts',
+      config.playwright.uiConfig,
       spec,
       `--project=${args.project}`,
       '--reporter=json',

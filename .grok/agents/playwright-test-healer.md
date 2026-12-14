@@ -1,6 +1,6 @@
 ---
 name: playwright-test-healer
-description: >
+description: >-
   Diagnoses and repairs a failing Playwright UI acceptance test using its error,
   CI report, trace or screenshot. Reproduces the specific failure, determines
   whether the test, app or environment is responsible, and fixes only test-owned

@@ -1,11 +1,13 @@
 ---
 name: exploratory-testing
-description: Charter-based exploratory testing of the BJJ Platform app in a live browser. Covers writing a charter, session-based test management (time-boxed sessions, session sheet), test heuristics (SFDPOT, tours, interrupts, state and URL sync), oracles (automatic probe script, HICCUPPS), BJJ Platform risk areas, how to confirm and minimise a finding, severity, and the findings report. Use when asked to explore, bug-hunt, "try to break" a page, or find what the scripted suite misses. Do not use for planning scenarios from a spec (playwright-test-planner) or writing spec code.
+description: Charter-based exploratory testing of the application in a live browser. Covers writing a charter, session-based test management (time-boxed sessions, session sheet), test heuristics (SFDPOT, tours, interrupts, state and URL sync), oracles (automatic probe script, HICCUPPS), a risk catalogue, how to confirm and minimise a finding, severity, and the findings report. Use when asked to explore, bug-hunt, "try to break" a page, or find what the scripted suite misses. Do not use for planning scenarios from a spec (playwright-test-planner) or writing spec code.
 metadata:
   author: Ian O Flynn
 ---
 
 # Exploratory testing
+
+Values in `{braces}` come from `agentic.config.json` (see "Repository configuration" in `.claude/rules/playwright-agent-policy.md`).
 
 Scripted tests confirm what the spec already says. Exploration looks for what nobody
 wrote down. A session is **time-boxed, chartered and reported**. It is not open-ended
@@ -39,7 +41,7 @@ given none, pick the highest-ranked unexplored row in §5 and state it at the to
 
 **SFDPOT** (one row = one direction to push):
 
-| Letter     | Ask                     | BJJ Platform examples                                            |
+| Letter     | Ask                     | Examples from this suite's app                                   |
 | ---------- | ----------------------- | ---------------------------------------------------------------- |
 | Structure  | What is it made of?     | Lazy route chunks, cards, header total, filters, footer links    |
 | Function   | What does it do?        | Search, county/type filters, reset, retry, theme toggle          |
@@ -53,7 +55,7 @@ open the current URL in a new tab and compare it with the original; change a fil
 while the previous request is still in flight; clear search with the filter still set;
 resize across the mobile breakpoint mid-interaction; toggle theme then reload.
 
-**Input**: empty, one char, a partial seeded name (`SEEDED_*_PARTIAL_NAME`), the full
+**Input**: empty, one char, a partial seeded name (the suite's partial-name constants), the full
 name in other case, leading and trailing spaces, `%`, `'`, `<b>`, 200 chars,
 accented vs unaccented (`Eire` vs `Éire`).
 
@@ -77,9 +79,9 @@ ids, failed/slow/repeated API calls, and the list-page invariant (stated total v
 vs empty state). `[]` means pass. Probe results are suspicions: confirm each one (§6).
 
 **Judgement (HICCUPPS).** A behaviour is suspect when it is inconsistent with:
-**H**istory (what it did before or in another feature), **I**mage (the BJJ Platform app's look and tone),
-**C**omparable products (other event-entry and shop sites), **C**laims (`specs/features/<f>.md`,
-`bjjeire-java/specs/features/`), **U**ser expectations, the **P**roduct itself (Shop
+**H**istory (what it did before or in another feature), **I**mage (the app's look and tone),
+**C**omparable products (other event-entry and shop sites), **C**laims (`{featureSpecs}/<f>.md`,
+`{appSpecs}/features/`), **U**ser expectations, the **P**roduct itself (Shop
 behaves unlike Competitions), **P**urpose (entering a competition or buying merch), **S**tatutes
 (WCAG, GDPR on external links and tracking).
 
@@ -88,26 +90,28 @@ pages handle the same situation four different ways, that is a finding.
 
 ## 5. Risk catalogue (rank before choosing a charter)
 
-| Rank | Area                       | Why it is risky here                                                             |
-| ---- | -------------------------- | -------------------------------------------------------------------------------- |
-| 1    | Filter / search / URL sync | Client-side search on the loaded page combined with server filters; back/forward |
-| 2    | Boot path                  | `/featureflag` + route chunk in parallel; a 429 on flags redirects to `/about`   |
-| 3    | Error, empty, retry states | Four pages share `ListPage`; one may diverge                                     |
-| 4    | Paging beyond page 1       | Environments hold full datasets; header total vs shown cards                     |
-| 5    | Dates and finished events  | Upcoming-only rule, Europe/Dublin timezone, DST                                  |
-| 6    | Mobile layout              | Long names, badges and filters at 360px                                          |
-| 7    | Theme and persistence      | Dark default, stored theme, `prefers-color-scheme` fallback                      |
-| 8    | External links and modal   | Gym websites, maps, support modal focus trap and Escape                          |
+The catalogue below is this suite's app. A team adopting the kit keeps its own catalogue in its overlay skill.
 
-Before choosing, check `specs/exploration/` for sessions already run on that area and
-`specs/features/<f>.md` for what is already covered by tests.
+| Rank | Area                       | Why it is risky here                                                              |
+| ---- | -------------------------- | --------------------------------------------------------------------------------- |
+| 1    | Filter / search / URL sync | Client-side search on the loaded page combined with server filters; back/forward  |
+| 2    | Boot path                  | Feature-flag fetch + route chunk in parallel; rate-limited flags send routes away |
+| 3    | Error, empty, retry states | Four pages share `ListPage`; one may diverge                                      |
+| 4    | Paging beyond page 1       | Environments hold full datasets; header total vs shown cards                      |
+| 5    | Dates and finished events  | Upcoming-only rule, Europe/Dublin timezone, DST                                   |
+| 6    | Mobile layout              | Long names, badges and filters at 360px                                           |
+| 7    | Theme and persistence      | Dark default, stored theme, `prefers-color-scheme` fallback                       |
+| 8    | External links and modal   | Gym websites, maps, support modal focus trap and Escape                           |
+
+Before choosing, check `{explorationReports}/` for sessions already run on that area and
+`{featureSpecs}/<f>.md` for what is already covered by tests.
 
 ## 6. Confirming a finding
 
 1. **Reproduce twice from a fresh load** (`goto` the start URL, then the minimal steps).
    A suspicion seen only once is reported as "seen once, not reproduced", never as a bug.
 2. **Minimise**: remove steps until it stops failing; the last set that fails is the repro.
-3. **Check the environment first**: a 429, a cold API or a missing seed is an
+3. **Check the environment first**: rate limiting, a cold API or a missing seed is an
    environment note, not a product bug.
 4. **Check the claims**: if the spec says this is intended, it is not a bug. If the spec
    is silent, it is a question for the product owner.
@@ -126,14 +130,14 @@ already covered by a failing test, or an axe `minor` on third-party content.
 
 ## 7. Report
 
-Write `specs/exploration/<YYYY-MM-DD>-<charter-slug>.md` using
+Write `{explorationReports}/<YYYY-MM-DD>-<charter-slug>.md` using
 [`references/report-template.md`](references/report-template.md). Findings carry repro
 steps, expected (with the claim it comes from), actual, severity and evidence paths.
-**Candidate scenarios** are T6 proposals in `<actor> should <outcome> [when <context>]`
-form, each with the layer (UI or API) and why a visitor would notice it on the running app. A check at T0–T5 is a recommendation for `bjj-platform` (tier and suggested test), not a candidate. The pyramid rule in `suite-conventions` is the gate. The
-`playwright-test-planner` decides whether a candidate enters `specs/features/`. Exploration
+**Candidate scenarios** are `{acceptanceTier}` proposals in `<actor> should <outcome> [when <context>]`
+form, each with the layer (UI or API) and why a visitor would notice it on the running app. A lower-tier check is a recommendation for `{appRepository}` (tier and suggested test), not a candidate. The pyramid rule in `{conventionsSkill}` is the gate. The
+`playwright-test-planner` decides whether a candidate enters `{featureSpecs}/`. Exploration
 never writes spec code.
 
-Each **Findings** item is also one GitHub issue on `ianoflynnautomation/bjj-platform`,
+Each **Findings** item is also one GitHub issue on `{issueRepository}`,
 titled `fix: …`, labelled `type/fix`. Search open issues first and comment when the
 defect is already there. Questions and environment notes stay in the report.

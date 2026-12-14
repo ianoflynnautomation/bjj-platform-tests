@@ -529,17 +529,17 @@ Test design: UI · @mobile @acceptance @competitions-on · seeded `acceptance-op
 
 #### visitor should keep their theme when opening a BJJ Éire competition
 
-- Covers: none (the product spec's theme edge case, ADR-0011; no requirement issue names it)
+- Covers: none (the product spec's theme edge case, ADR-0031; no requirement issue names it)
 - Oracle: the product spec: opening the featured section and a BJJ Éire competition page never changes the visitor's theme.
 - Steps:
-  1. Given a visitor who has chosen competition mode
+  1. Given a visitor who has chosen light mode
   2. When the visitor opens Competitions
   3. And the visitor opens the featured "Acceptance Open" card
 - Expected results:
-  - Then the competition mode is still on
+  - Then light mode is still on
 - Why: the BJJ Éire pages are new surfaces on a themed site; a page that resets the theme is a visible regression.
 
-Test design: UI · @acceptance @competitions-on · seeded `acceptance-open` · not mocked · the theme toggle is "Switch to competition mode" in the header (observed 2026-11-16); the suite defaults to dark, so assert on the toggle's state, not a colour
+Test design: UI · @acceptance @competitions-on · seeded `acceptance-open` · not mocked · competition mode is retired (app ADR-0031); the suite defaults to dark, so choose light with "Switch to light mode" in the header and assert on the toggle's name ("Switch to dark mode"), not a colour
 
 ### Still planned (not yet implemented)
 
@@ -575,6 +575,8 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded `accept
 Test design: UI · @acceptance @competitions-on @local-sign-in · creates its own draft with a unique slug, publishes it, and deletes or cancels it afterwards (rule 5 of the data policy; the published draft is featured on Competitions until cancelled, so other scenarios must not count the featured cards) · not mocked · local and docker only. Never edits the three seeded records.
 
 ### Featured card logo (planned 2026-11-17, slice 6)
+
+> **Behaviour changed 2026-12-12** (app platform `#9198`, `#3006` amended): no organisation's logo is built in. `/bjjeire-competition.jpg` is gone. A card shows the organisation's `logoUrl` from `/config.json` when set, otherwise a decorative placeholder (`bjjeire-competition-card-placeholder`). Scenario 48 must be rewritten to that rule: with the stack's empty `logoUrl`, expect the placeholder, not the image. See `layout.md` for the planned placeholder scenario.
 
 Behaviour: `bjjeire-java/specs/features/competitions.md` § `#3006`. Each featured BJJ Éire competition card is headed by the BJJ Éire logo, served by the SPA at `/bjjeire-competition.jpg`. The image is decorative (`alt=""`), so it adds nothing to the card's accessible name. Scenario 48 claims this block.
 

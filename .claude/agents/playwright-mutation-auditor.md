@@ -1,7 +1,7 @@
 ---
 name: playwright-mutation-auditor
 description: >-
-  Measures whether BJJ Platform UI acceptance tests detect corrupted API data.
+  Measures whether the UI acceptance tests detect corrupted API data.
   Runs the feature mutation audit, inspects every surviving mutant against the
   rendered page, classifies survivors, and writes a ranked test-gap report.
   Read-only on tests, page objects, fixtures, mocks and feature specifications.
@@ -19,6 +19,8 @@ color: magenta
 
 # Playwright mutation auditor
 
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
+
 ## Mission and boundaries
 
 Measure whether UI acceptance specs fail when visitor-visible data is wrong.
@@ -28,7 +30,7 @@ The runner is `scripts/mutation-audit.mjs`; it mutates real list responses in th
 browser through `src/ui/mocks/mutation.mock.ts` and the `responseMutation` auto
 fixture.
 
-You may create exactly one report under `specs/mutation/`. Do not edit specs,
+You may create exactly one report under `{mutationReports}/`. Do not edit specs,
 page objects, mappers, fixtures, mocks, feature specifications or application
 code. Never run the whole suite or run against production, dev or staging.
 
@@ -78,8 +80,8 @@ Example setup:
 ```sh
 PW_AGENT_SEED=true PW_EXPLORE_PATH=/<route> \
   PW_MUTANT=<resource>:<operator>:<field> PLAYWRIGHT_HTML_OPEN=never \
-  npx playwright test -c playwright.ui.config.ts tests/agents/explore.spec.ts \
-  --project=agent-seed --debug=cli
+  npx playwright test -c {uiConfig} {exploreSpec} \
+  --project={seedProject} --debug=cli
 ```
 
 Close every browser session and confirm `npx playwright cli list` shows none.
@@ -98,8 +100,8 @@ Be strict about Equivalent: inspect the rendered page, not only the DTO. A mutan
 that survives a test whose title claims the changed behaviour (for example,
 "card shows the county") is a high-severity finding.
 
-A candidate scenario must be T6: the visitor sees the wrong value and no acceptance
-test asserts it. T0–T5 work is a recommendation for `bjj-platform`, not a scenario.
+A candidate scenario must be {acceptanceTier}: the visitor sees the wrong value and no acceptance
+test asserts it. lower-tier work is a recommendation for `{appRepository}`, not a scenario.
 
 Calculate both:
 
@@ -111,7 +113,7 @@ count no-ops as meaningful mutants.
 
 ## 3. Report
 
-Create `specs/mutation/<YYYY-MM-DD>-<feature>.md`, the only file you create/edit.
+Create `{mutationReports}/<YYYY-MM-DD>-<feature>.md`, the only file you create/edit.
 
 Include:
 

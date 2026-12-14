@@ -1,0 +1,61 @@
+// spec: specs/features/platform.md
+// seed: tests/agents/seed.spec.ts
+import { featureSwitchedOnGiven, expectProblem, ProblemType } from '@api/support';
+import { readCompetition, requestCompetitionRename } from '@api/features/platform/platform-competitions.service';
+import { ADMIN_ROLES } from '@ui/pages/platform/admin-roles.page';
+import { expect, test, platformTestConfig } from './fixtures';
+import { SEEDED_PAID_ORDER } from './seeded';
+
+// Spec 007 slice 5: a role is refused what FR-001a does not allow. The front desk signs in through the staff refresh
+// cookie the `frontDesk` fixture puts in the browser; the competition the edit aims at is the owner's draft, cancelled afterwards.
+test.use(platformTestConfig);
+
+test.describe('Platform front desk UI acceptance', { tag: ['@platform', '@ui', '@desktop'] }, () => {
+  const givenSwitchedOn = featureSwitchedOnGiven('Competitions', 'Merch');
+
+  test(
+    'front desk should see orders only, and be told the competitions area is not theirs',
+    { tag: ['@acceptance', '@competitions-on', '@merch-on', '@local-sign-in'] },
+    async ({ frontDesk, draftCompetition, owner, organiserApi, adminRolesPage }) => {
+      await test.step('Given competitions and merch are switched on', () => {
+        givenSwitchedOn();
+      });
+
+      await test.step('When `front-desk@bjjeire.test` signs in and opens the admin area', async () => {
+        await adminRolesPage.openAdminArea();
+        await adminRolesPage.openShopOrders(SEEDED_PAID_ORDER.statusFilter, SEEDED_PAID_ORDER.number);
+      });
+
+      await test.step('And opens the admin competitions address directly', async () => {
+        await adminRolesPage.openCompetitionsAddress();
+      });
+
+      const refusal = await test.step('And a client with the same token tries to edit a competition', () =>
+        requestCompetitionRename(
+          organiserApi,
+          frontDesk.authHeaders,
+          draftCompetition,
+          `${draftCompetition.name} edited`,
+        ));
+
+      await test.step("Then the tabs offer the shop's orders and no Competitions or Staff tab", async () => {
+        await adminRolesPage.expectTabsOffer(ADMIN_ROLES.shopTab, [ADMIN_ROLES.competitionsTab, ADMIN_ROLES.staffTab]);
+      });
+
+      await test.step('And a paid order offers dispatch and no "Cancel and refund"', async () => {
+        await adminRolesPage.expectOrderOffersDispatchOnly(SEEDED_PAID_ORDER.number);
+      });
+
+      await test.step('And the competitions address says the area is not theirs', async () => {
+        await adminRolesPage.expectNotAllowed();
+      });
+
+      await test.step('And the edit is refused 403 with `reason` `role`, and the competition is unchanged', async () => {
+        await expectProblem(refusal, 403, ProblemType.Forbidden);
+        expect(await refusal.json()).toMatchObject({ reason: 'role' });
+        const after = await readCompetition(organiserApi, owner.authHeaders, draftCompetition.id);
+        expect(after).toMatchObject({ name: draftCompetition.name, version: draftCompetition.version });
+      });
+    },
+  );
+});

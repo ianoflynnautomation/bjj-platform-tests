@@ -1,24 +1,15 @@
 #!/usr/bin/env node
 // PreToolUse: block edits to generated, protected, secret and output files.
+// Built-in rules apply to every repo; agentic.config.json adds the repo's own
+// (`protectedPaths`) and names its Playwright auth folder (`paths.authState`).
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
+import { CONFIG_FILE, asDir, escapeRegExp, globToRegExp, loadConfig } from '../../scripts/lib/agentic-config.mjs';
 
-const PROTECTED = [
-  {
-    pattern: /^src\/api\/generated\//,
-    reason: 'generated from OpenAPI; use the API schema generation command',
-  },
-  {
-    pattern: /\/__(screenshots|aria)__\//,
-    reason: 'snapshot baseline; use the snapshot update workflow',
-  },
+const BUILT_IN = [
   {
     pattern: /^\.github\/workflows\/.*\.lock\.yml$/,
     reason: 'compiled workflow; edit its source instead',
-  },
-  {
-    pattern: /^playwright\/\.auth\//,
-    reason: 'Playwright authentication cache',
   },
   {
     pattern: /^\.env(?!.*\.example$)/,
@@ -65,6 +56,24 @@ if (paths.length === 0) process.exit(0);
 
 const root = realpathSync(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
 
+// A broken config must not silently drop the repo's protections: refuse every edit
+// except the one that repairs the config file itself.
+let PROTECTED = BUILT_IN;
+let configError = null;
+try {
+  const { config } = loadConfig(root);
+  PROTECTED = [
+    ...BUILT_IN,
+    {
+      pattern: new RegExp(`^${escapeRegExp(asDir(config.paths.authState))}`),
+      reason: 'Playwright authentication cache',
+    },
+    ...config.protectedPaths.map(({ glob, reason }) => ({ pattern: globToRegExp(glob), reason })),
+  ];
+} catch (error) {
+  configError = error.message;
+}
+
 for (const rawPath of paths) {
   const absolute = path.resolve(root, rawPath);
   let resolved;
@@ -89,6 +98,10 @@ for (const rawPath of paths) {
   const relative = path.relative(root, resolved).split(path.sep).join('/');
   if (!relative || relative === '..' || relative.startsWith('../') || path.isAbsolute(relative)) {
     deny(`Edit target '${rawPath}' resolves outside the repository.`);
+  }
+
+  if (configError && relative !== CONFIG_FILE) {
+    deny(`${configError}. Fix ${CONFIG_FILE} before editing other files.`);
   }
 
   const match = PROTECTED.find(({ pattern }) => pattern.test(relative));

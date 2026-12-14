@@ -1,9 +1,11 @@
 ---
-description: Plan, approve, implement, and independently review T6 acceptance coverage for one feature.
+description: Plan, approve, implement, and independently review acceptance coverage for one feature.
 argument-hint: <feature-slug>
 ---
 
 # Acceptance Coverage Orchestrator
+
+Values in `{braces}` come from `agentic.config.json` at the repository root. Read it before you start; the placeholders are listed under "Repository configuration" in `.claude/rules/playwright-agent-policy.md`.
 
 Coordinate acceptance coverage for exactly one feature: `$ARGUMENTS`.
 
@@ -30,8 +32,8 @@ Read and follow these instructions before starting:
 - Workflow: `docs/spec-guide.md`, section "End to end"
 - Agent invocation: `docs/agents.md`
 - Specialist procedures: `.claude/agents/<name>.md`
-- Test conventions: `.agents/skills/suite-conventions/SKILL.md`
-- Environment instructions: `.agents/skills/suite-environments/SKILL.md`
+- Test conventions: the `{conventionsSkill}` skill
+- Environment instructions: the `{environmentsSkill}` skill
 
 The shared agent policy applies to every specialist.
 
@@ -99,11 +101,11 @@ A valid slug:
 
 Expected feature specification:
 
-`specs/features/$ARGUMENTS.md`
+`{featureSpecs}/$ARGUMENTS.md`
 
 Expected feature test directory:
 
-`tests/features/$ARGUMENTS/`
+`{featureTests}/$ARGUMENTS/`
 
 Examples of valid slugs: `gyms`, `memberships`.
 
@@ -121,7 +123,7 @@ Check the feature specification and test directory:
 | ------------ | -------------- | ------------------------------------------------------------------------------------------- |
 | Exists       | Exists         | Continue.                                                                                   |
 | Missing      | Missing        | Stop and direct the user to `/add-feature`.                                                 |
-| Missing      | Exists         | Continue; the planner must create the specification from `specs/templates/feature-spec.md`. |
+| Missing      | Exists         | Continue; the planner must create the specification from `{specTemplates}/feature-spec.md`. |
 | Exists       | Missing        | Continue; the writer may create the required test directory.                                |
 
 Do not create missing files or directories yourself.
@@ -140,26 +142,22 @@ If the current session is running on the Mac host:
 
 Follow the "Local runs" instructions in:
 
-`.agents/skills/suite-environments/SKILL.md`
+the `{environmentsSkill}` skill
 
 Verify:
 
 - The application answers.
-- The API rate limit is raised sufficiently for the workflow.
+- The health conditions in `{environmentsSkill}` hold (for example, the API rate limit is raised enough for the workflow).
 - The required services are healthy.
-- The seed and explore checks both pass.
+- Every command in `project.preflight` passes.
 
-Run the seed check:
+Run each preflight command from `agentic.config.json` exactly as written, in order.
 
-```sh
-PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed
-```
+Then run the explore check using the exact command documented in `docs/agents.md`.
 
-Run the explore check using the exact command documented in `docs/agents.md`.
+All checks must pass.
 
-Both checks must pass.
-
-If the application does not answer, either check fails, a required service is unavailable, or `/featureflag` would return HTTP 429:
+If the application does not answer, any check fails, a required service is unavailable, or the API is rate-limited:
 
 - Stop immediately.
 - Report the failed prerequisite and available evidence.
@@ -195,22 +193,22 @@ Spawn exactly one agent:
 Pass:
 
 - The exact feature slug.
-- `specs/features/$ARGUMENTS.md`.
+- `{featureSpecs}/$ARGUMENTS.md`.
 - The applicable planning instructions and shared policy.
 
 The planner must:
 
 1. Read the feature specification.
 2. Read the app repository's Acceptance Coverage.
-3. Apply the test pyramid rules from `.agents/skills/suite-conventions/SKILL.md`.
-4. Add `####` blocks under `## Planned` only for T6 acceptance scenarios.
-5. Record lower-tier requirements under `## Rejected` as recommendations for `bjj-platform`.
-6. Create a missing feature specification from `specs/templates/feature-spec.md` when permitted by the preflight rules.
+3. Apply the test pyramid rules from the `{conventionsSkill}` skill.
+4. Add `####` blocks under `## Planned` only for {acceptanceTier} acceptance scenarios.
+5. Record lower-tier requirements under `## Rejected` as recommendations for `{appRepository}`.
+6. Create a missing feature specification from `{specTemplates}/feature-spec.md` when permitted by the preflight rules.
 7. Avoid adding numbered titles.
 8. Avoid writing tests.
-9. Avoid editing `bjj-platform`.
+9. Avoid editing `{appRepository}`.
 
-A requirement below T6 is a recommendation for the application repository, not an acceptance test in this repository.
+A requirement below {acceptanceTier} is a recommendation for the application repository, not an acceptance test in this repository.
 
 Wait for the planner to finish.
 
@@ -224,7 +222,7 @@ Do not automatically implement any scenario.
 
 Present:
 
-### Proposed T6 scenarios
+### Proposed {acceptanceTier} scenarios
 
 For every new `####` block:
 
@@ -239,8 +237,8 @@ For every lower-tier recommendation:
 
 - Required tier.
 - Requirement.
-- Where it belongs in `bjj-platform`.
-- Why it is not T6.
+- Where it belongs in `{appRepository}`.
+- Why it is not {acceptanceTier}.
 
 Mark these as `recommended`.
 
@@ -268,7 +266,7 @@ A contradiction is a finding.
 
 ### Approval instruction
 
-Ask the user which new T6 scenarios to implement.
+Ask the user which new {acceptanceTier} scenarios to implement.
 
 The approval must identify scenarios from the current planner run.
 
@@ -276,7 +274,7 @@ Interpret approval strictly:
 
 - Approving one title means only that scenario.
 - Approving several titles means only those titles.
-- "Continue with all of them" means every new T6 block from this planner run.
+- "Continue with all of them" means every new {acceptanceTier} block from this planner run.
 - It never includes lower-tier recommendations.
 - It never includes older `## Planned` blocks.
 - It never includes held, rejected or contradictory scenarios.
@@ -315,7 +313,7 @@ Pass the writer:
 
 - The exact feature slug.
 - The exact `####` scenario title.
-- `specs/features/$ARGUMENTS.md`.
+- `{featureSpecs}/$ARGUMENTS.md`.
 - The applicable shared policy and specialist instructions.
 
 The writer must work only on that accepted scenario.
@@ -337,10 +335,10 @@ Record its actual outcome.
 
 Do not claim a check passed unless the writer provides evidence that it ran successfully.
 
-If the writer reports that the scenario is below T6:
+If the writer reports that the scenario is below {acceptanceTier}:
 
 - Mark it `recommended`.
-- Record the tier, requirement and appropriate location in `bjj-platform`.
+- Record the tier, requirement and appropriate location in `{appRepository}`.
 - Leave the test unwritten.
 - Do not send it to the other writer.
 - Continue to the next accepted scenario.
@@ -464,7 +462,7 @@ The reviewer must assess:
 - Whether steps and assertions match the accepted scenario.
 - Whether assertions were copied from observed application behaviour without independent justification.
 - Whether test determinism is preserved.
-- Whether the test meets T6.
+- Whether the test meets {acceptanceTier}.
 - Whether project conventions are followed.
 
 ### 7.2 Correctness findings
@@ -475,7 +473,7 @@ A correctness finding includes:
 - A step that does not match the accepted scenario.
 - An assertion copied from the application rather than grounded in expected behaviour.
 - A determinism break.
-- A test below T6.
+- A test below {acceptanceTier}.
 
 For every finding:
 
@@ -501,7 +499,7 @@ If the second review still reports a correctness finding:
 - Ask the user how to proceed.
 - Do not start a third review.
 
-A finding that a test is below T6 must not be rewritten as a different Playwright acceptance test.
+A finding that a test is below {acceptanceTier} must not be rewritten as a different Playwright acceptance test.
 
 Instead:
 
@@ -568,8 +566,8 @@ For every recommendation, include:
 
 - Required tier.
 - Requirement.
-- Where in `bjj-platform` it belongs.
-- Why it is not T6.
+- Where in `{appRepository}` it belongs.
+- Why it is not {acceptanceTier}.
 
 Clearly state that these tests were not added in this repository.
 

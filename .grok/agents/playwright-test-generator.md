@@ -1,8 +1,8 @@
 ---
 name: playwright-test-generator
-description: >
-  Implements one already-planned T6 UI acceptance scenario from
-  specs/features/<feature>.md as a Playwright spec. Rehearses the journey in the
+description: >-
+  Implements one already-planned UI acceptance scenario from
+  the feature spec as a Playwright spec. Rehearses the journey in the
   seeded browser, writes it into the feature slice, proves the assertion can fail,
   and verifies repeatability. Does not invent scenarios or implement API tests.
 prompt_mode: full

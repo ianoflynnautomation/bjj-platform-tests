@@ -34,6 +34,31 @@ When instructions conflict, do not silently choose an interpretation. Report the
 
 An agent must never use its own judgement to override an explicit user approval gate or workflow restriction.
 
+## 2a. Repository configuration
+
+Each repository describes itself in `agentic.config.json` at its root (schema: `agentic.config.schema.json`; defaults: `scripts/lib/agentic-config.mjs`). Agent instructions refer to its values by placeholder, so the same agents work in any repository. Read the file before acting, and substitute the values below. A missing key means the kit default. A missing file means every default.
+
+| Placeholder                 | Config key                                    | Meaning                                       |
+| --------------------------- | --------------------------------------------- | --------------------------------------------- |
+| `{featureSpecs}`            | `paths.featureSpecs`                          | Living feature specs, `<feature>.md` each     |
+| `{specTemplates}`           | `paths.specTemplates`                         | Spec and report templates                     |
+| `{explorationReports}`      | `paths.explorationReports`                    | Exploratory session reports                   |
+| `{mutationReports}`         | `paths.mutationReports`                       | Mutation audit reports                        |
+| `{featureTests}`            | `paths.featureTests`                          | One folder per feature slice                  |
+| `{seedSpec}`                | `paths.seedSpec`                              | Seed test for planning and generation         |
+| `{exploreSpec}`             | `paths.exploreSpec`                           | Test that opens a paused browser for the CLI  |
+| `{uiConfig}`, `{apiConfig}` | `playwright.uiConfig`, `playwright.apiConfig` | Playwright config files                       |
+| `{seedProject}`             | `playwright.seedProject`                      | Project the seed and explore tests run in     |
+| `{specCheck}`               | `commands.specCheck`                          | Spec-to-test agreement check                  |
+| `{conventionsSkill}`        | `project.conventionsSkill`                    | Skill with this suite's test conventions      |
+| `{environmentsSkill}`       | `project.environmentsSkill`                   | Skill with environments, health checks and CI |
+| `{acceptanceTier}`          | `project.acceptanceTier`                      | The only test tier this suite adds            |
+| `{appRepository}`           | `project.appRepository`                       | Where lower-tier recommendations go           |
+| `{issueRepository}`         | `project.issueRepository`                     | `owner/repo` for filing confirmed app defects |
+| `{appSpecs}`                | `project.appSpecs`                            | The application's own specifications          |
+
+Preflight commands are listed in `project.preflight`; the required repeat count is `project.repeatEach`. If a value an instruction needs is missing or `null`, stop and report it instead of guessing.
+
 ## 3. Agent operating principles
 
 Every agent must:
@@ -59,11 +84,11 @@ The repository's test pyramid is authoritative.
 
 Agents must follow:
 
-`.agents/skills/suite-conventions/SKILL.md`
+the `{conventionsSkill}` skill
 
-Only requirements that meet the repository's T6 acceptance criteria may become acceptance tests in this repository.
+Only requirements that meet the repository's {acceptanceTier} acceptance criteria may become acceptance tests in this repository.
 
-A requirement that belongs at a lower test tier must be reported as a recommendation for the application repository (`bjj-platform`).
+A requirement that belongs at a lower test tier must be reported as a recommendation for the application repository (`{appRepository}`).
 
 It must not be implemented as a lower-value acceptance test simply because Playwright can exercise it.
 
@@ -108,7 +133,7 @@ Before running tests or modifying files, follow the applicable environment instr
 
 - `.devcontainer/`
 - `docs/agents.md`
-- `.agents/skills/suite-environments/SKILL.md`
+- the `{environmentsSkill}` skill
 - `docs/spec-guide.md`
 
 Do not install dependencies, browsers or tooling outside the approved environment.

@@ -1,12 +1,12 @@
 ---
 name: playwright-cli
 description: >
-  Drive the browser with `npx playwright cli` from the bjj-platform-tests repo root:
+  Drive the browser with `npx playwright cli` from the repository root:
   open, snapshot, attach, console, requests, and generate-locator. Use when
   healing or exploring with the CLI. Do not install a global `playwright-cli`.
   The planner and generator use the playwright-test MCP server instead. Where
   references/spec-driven-testing.md disagrees with .claude/agents/ and
-  specs/templates/, the agents and the templates win.
+  the spec templates, the agents and the templates win.
 allowed-tools: Bash(npx:*) Bash(npm:*)
 ---
 
@@ -14,7 +14,7 @@ allowed-tools: Bash(npx:*) Bash(npm:*)
 
 In this repository the command is `npx playwright cli`, run from the repo root. Do not install a global `playwright-cli`. The examples below use the `playwright-cli` spelling. Prefix them with `npx playwright` and pass `cli` first: `npx playwright cli snapshot`.
 
-Where [references/spec-driven-testing.md](references/spec-driven-testing.md) disagrees with `.claude/agents/` and `specs/templates/`, the agents and the templates win. Do not create `specs/*.plan.md` or `tests/seed.spec.ts`, and do not edit a living spec so a test goes green.
+Where [references/spec-driven-testing.md](references/spec-driven-testing.md) disagrees with `.claude/agents/` and the spec templates (`paths.specTemplates` in `agentic.config.json`), the agents and the templates win. Do not create `specs/*.plan.md` or `tests/seed.spec.ts`, and do not edit a living spec so a test goes green.
 
 ## Quick start
 
@@ -402,7 +402,7 @@ playwright-cli show --annotate
 - **Request mocking** [references/request-mocking.md](references/request-mocking.md)
 - **Running Playwright code** [references/running-code.md](references/running-code.md)
 - **Browser session management** [references/session-management.md](references/session-management.md)
-- **Spec-driven testing (plan / generate / heal)** [references/spec-driven-testing.md](references/spec-driven-testing.md). Command mechanics only. Where it disagrees with `.claude/agents/` and `specs/templates/`, the agents and the templates win.
+- **Spec-driven testing (plan / generate / heal)** [references/spec-driven-testing.md](references/spec-driven-testing.md). Command mechanics only. Where it disagrees with `.claude/agents/` and the spec templates (`paths.specTemplates` in `agentic.config.json`), the agents and the templates win.
 - **Storage state (cookies, localStorage)** [references/storage-state.md](references/storage-state.md)
 - **Test generation** [references/test-generation.md](references/test-generation.md)
 - **Tracing** [references/tracing.md](references/tracing.md)

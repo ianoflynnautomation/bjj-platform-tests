@@ -247,14 +247,13 @@ The Claude Code hook scripts are registered in
 [`.claude/settings.json`](../.claude/settings.json). Keep the settings file as the
 source of truth for event registrations; this guide describes their intended roles.
 
-| Hook                        | Event                | Responsibility                                                                                            |
-| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `pre-tool-guard.mjs`        | `PreToolUse`         | Applies shared command safety checks and the named-agent scope policies.                                  |
-| `guard-edit.mjs`            | `PreToolUse`         | Blocks edits to protected/generated paths and selected prohibited test patterns.                          |
-| `format-after-write.mjs`    | `PostToolUse`        | Runs Prettier on successfully changed supported files.                                                    |
-| `subagent-stop.mjs`         | `SubagentStop`       | Checks that the eight specialist agents return the required handoff sections and status/evidence markers. |
-| `post-tool-use-failure.mjs` | `PostToolUseFailure` | Records redacted failure diagnostics and provides triage guidance.                                        |
-| `precompact-workflow.mjs`   | `PreCompact`         | Adds workflow-preservation guidance and the current ledger to compaction context when available.          |
+| Hook                      | Event          | Responsibility                                                                                            |
+| ------------------------- | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `pre-tool-guard.mjs`      | `PreToolUse`   | Applies shared command safety checks and the named-agent scope policies.                                  |
+| `guard-edit.mjs`          | `PreToolUse`   | Blocks edits to protected/generated paths and selected prohibited test patterns.                          |
+| `format-after-write.mjs`  | `PostToolUse`  | Runs Prettier on successfully changed supported files.                                                    |
+| `subagent-stop.mjs`       | `SubagentStop` | Checks that the eight specialist agents return the required handoff sections and status/evidence markers. |
+| `precompact-workflow.mjs` | `PreCompact`   | Adds workflow-preservation guidance and the current ledger to compaction context when available.          |
 
 The shared handoff format is defined in
 [`.claude/agent-handoff-contract.md`](../.claude/agent-handoff-contract.md). The

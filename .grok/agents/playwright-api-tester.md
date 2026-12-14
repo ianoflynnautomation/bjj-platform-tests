@@ -1,10 +1,10 @@
 ---
 name: playwright-api-tester
-description: >
-  Creates, extends, or repairs T6 API acceptance tests for the BJJ Platform API.
+description: >-
+  Creates, extends, or repairs API acceptance tests for the application's API.
   Use for endpoint behaviour visible to API clients: listing, filtering, paging,
   ordering, get-by-id, validation, RFC 9457 errors, and authorization. Never opens
-  a browser. For T0–T5 rules, returns the suite's lower-tier recommendation instead
+  a browser. For lower-tier rules, returns the suite's lower-tier recommendation instead
   of adding an acceptance test.
 prompt_mode: full
 model: inherit
