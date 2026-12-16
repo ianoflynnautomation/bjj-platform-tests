@@ -3,7 +3,7 @@
 **App spec**: `bjjeire-java/specs/features/gym.md` (design record `bjjeire-java/specs/010-gym-management-insights/spec.md`; overlay: `bjjeire-java/specs/stc/gym/spec.md`)
 **Requirements**: `bjjeire/requirements` · platform epic, spec 010 Gym module (`#9210`–`#9273`, agents `#9330`–`#9333`. Provisional: the epic and issues do not exist yet)
 **Slice**: `tests/features/gym/` · `src/ui/pages/gym/` · `src/api/features/gym/` (planned)
-**Seeded**: members, plans and classes for two locations (test dataset). Sessions are not seeded. A scenario that writes creates its own member and removes it afterwards
+**Seeded**: members, plans and classes for two locations (test dataset). From slice S4: the Adult and Kids belt systems at both locations, a requirement on the first blue stripe and one kids stripe, and imported ranks for three members; Aoife Byrne's member record is linked to the local account `aoife.byrne@example.test`, so her `/m/progress` has data. Sessions are not seeded. A scenario that writes creates its own member and removes it afterwards
 **Agent seed**: `tests/agents/seed.spec.ts`
 **Status**: planned · **Written**: 2026-12-13
 
@@ -11,44 +11,44 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 
 ## Coverage
 
-| Criterion | Owned by |
-| --- | --- |
-| `#9210` | Planned below |
-| `#9211` | Planned below |
-| `#9212` | Planned below |
-| `#9213` | Planned below |
-| `#9214` | App repo (T2 billing run). Rejected below |
-| `#9215` | App repo (T2 billing history). Rejected below |
-| `#9220` | Planned below |
-| `#9221` | Planned below |
-| `#9222` | App repo (T2 no-show sweep). Rejected below |
-| `#9223` | App repo (T4 offline tablet). Rejected below |
-| `#9230` | Planned below |
-| `#9231` | Planned below |
-| `#9232` | Planned below |
-| `#9233` | Planned below |
-| `#9234` | App repo (T2 import). Rejected below |
-| `#9235` | Planned below |
-| `#9240` | Planned below |
-| `#9241` | Planned below |
-| `#9242` | Planned below |
-| `#9243` | Planned below |
-| `#9244` | Planned below |
-| `#9250` | Planned below |
-| `#9251` | App repo (T2 stock). Rejected below |
-| `#9252` | Planned below |
-| `#9253` | App repo (T2 till-day IT). Rejected below |
-| `#9260` | Planned below |
-| `#9261` | Planned below |
-| `#9262` | App repo (T2 access log). Rejected below |
-| `#9270` | Planned below |
-| `#9271` | App repo (T2 one athlete identity). Rejected below |
-| `#9272` | App repo (T2 push). Rejected below |
-| `#9273` | Planned below |
-| `#9330` | Planned below |
-| `#9331` | Planned below |
-| `#9332` | Planned below |
-| `#9333` | Planned below |
+| Criterion | Owned by                                           |
+| --------- | -------------------------------------------------- |
+| `#9210`   | Planned below                                      |
+| `#9211`   | Planned below                                      |
+| `#9212`   | Planned below                                      |
+| `#9213`   | Planned below                                      |
+| `#9214`   | App repo (T2 billing run). Rejected below          |
+| `#9215`   | App repo (T2 billing history). Rejected below      |
+| `#9220`   | Planned below                                      |
+| `#9221`   | Planned below                                      |
+| `#9222`   | App repo (T2 no-show sweep). Rejected below        |
+| `#9223`   | App repo (T4 offline tablet). Rejected below       |
+| `#9230`   | Planned below                                      |
+| `#9231`   | Planned below                                      |
+| `#9232`   | Planned below                                      |
+| `#9233`   | Planned below                                      |
+| `#9234`   | App repo (T2 import). Rejected below               |
+| `#9235`   | Planned below                                      |
+| `#9240`   | Planned below                                      |
+| `#9241`   | Planned below                                      |
+| `#9242`   | Planned below                                      |
+| `#9243`   | Planned below                                      |
+| `#9244`   | Planned below                                      |
+| `#9250`   | Planned below                                      |
+| `#9251`   | App repo (T2 stock). Rejected below                |
+| `#9252`   | Planned below                                      |
+| `#9253`   | App repo (T2 till-day IT). Rejected below          |
+| `#9260`   | Planned below                                      |
+| `#9261`   | Planned below                                      |
+| `#9262`   | App repo (T2 access log). Rejected below           |
+| `#9270`   | Planned below                                      |
+| `#9271`   | App repo (T2 one athlete identity). Rejected below |
+| `#9272`   | App repo (T2 push). Rejected below                 |
+| `#9273`   | Planned below                                      |
+| `#9330`   | Planned below                                      |
+| `#9331`   | Planned below                                      |
+| `#9332`   | Planned below                                      |
+| `#9333`   | Planned below                                      |
 
 ## Scenarios
 
