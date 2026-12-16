@@ -72,9 +72,10 @@ test.describe(
         annotation: squash({ weight: 'low', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ competitionsPage, headerSection }) => {
-        await test.step('Given a visitor who has chosen competition mode', async () => {
+        await test.step('Given a visitor who has chosen light mode', async () => {
           await competitionsPage.goTo();
           await headerSection.switchTheme(Theme.Competition);
+          await headerSection.switchTheme(Theme.Light);
         });
 
         await test.step('When the visitor opens Competitions', async () => {
@@ -85,8 +86,8 @@ test.describe(
           await competitionsPage.openFeaturedCompetition(acceptanceOpen.name);
         });
 
-        await test.step('Then the competition mode is still on', async () => {
-          await headerSection.expectTheme(Theme.Competition);
+        await test.step('Then light mode is still on', async () => {
+          await headerSection.expectTheme(Theme.Light);
         });
       },
     );

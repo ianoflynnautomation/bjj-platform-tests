@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 
-/** The admin area as a staff role sees it (`bjjeire-app` admin tabs, shop orders and the not-allowed screen, spec 007 `#9103`). */
+/** The admin area as a staff role sees it (`src/bjjeire-app` admin tabs, shop orders and the not-allowed screen, spec 007 `#9103`). */
 export const ADMIN_ROLES = {
   overviewRoute: '/admin',
   competitionsRoute: '/admin/competitions',

@@ -139,8 +139,8 @@ build hashes.
 
 #### visitor on a phone should reach the basket from the header
 
-- Covers: `#9199`, `#9192` (amended 2026-12-12: no Support button)
-- Oracle: the app spec `#9199`: on a phone the basket is in the header; `#9192`: the header has no Support button.
+- Covers: `#9199`, `#9192`
+- Oracle: the app spec `#9199`: on a phone the basket is in the header; `#9192` (amended 2026-12-12): the header has no Support button.
 - Steps:
   1. Given merch is on and the viewport is 320px, then 390px, wide
   2. When the visitor opens the default page
@@ -152,8 +152,8 @@ Test design: UI · @acceptance · no data · not mocked · default seed.
 
 #### visitor should see a neutral placeholder on a competition card when the organisation has no logo
 
-- Covers: `#9198`, `#3006` (amended)
-- Oracle: the app spec `#9198`: with no logo set, each card is headed by a decorative placeholder; the default favicon and share image are the site's own.
+- Covers: `#9198`, `#3006`
+- Oracle: the app spec `#9198` (`#3006` as amended): with no logo set, each card is headed by a decorative placeholder; the default favicon and share image are the site's own.
 - Steps:
   1. Given the stack's `/config.json` has an empty `logoUrl` and an upcoming competition is seeded
   2. When the visitor opens Competitions

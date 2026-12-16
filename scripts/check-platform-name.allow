@@ -69,6 +69,22 @@ token bjjeire\.cloudflareaccess\.com
 token docs/11-adoption-bjjeire\.md
 token docs/14-bjjeire-ci-integration\.md
 
+# The staff logins in the app's test seed (`seeder/data-test/staff-logins/`, kept by
+# spec 007) and its bootstrap owner: email addresses the app's dataset defines.
+token (owner|manager|coach|front-desk)@bjjeire\.(test|local)
+
+# Outside systems (FR-006): the Azure resources and Terraform outputs the dev
+# environment's secrets come from, and the Squash TM project folder.
+token bjjeire-terraform-azurerm-aks
+token kv-bjjeire-dev-[a-z0-9-]+
+token bjjeire_(spa_msal_tenant_id|tests_client_id|tests_client_secret|api_audience)
+token the bjjeire-api app registration
+token BjjEire(/Features/[A-Za-z]+)?$
+token squash-config\.json \(BjjEire\)
+
+# The shared kit's own check, which lists the name so the kit never contains it.
+file ^agentic-kit/scripts/check-terms\.mjs$
+
 # The flag setting's retired name, read only so the runner refuses to start when
 # it is still set (spec 009 FR-013): a stale setting would otherwise skip specs.
 token ^src/shared/config/env\.ts:[0-9]+:const RETIRED_COMPETITIONS_FLAG = 'BJJEIRE_COMPETITIONS_FLAG';$

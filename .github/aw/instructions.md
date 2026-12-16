@@ -51,7 +51,7 @@ The kit's `spec-review` template checks the generic rules. Also comment when:
 - Partial names are derived with `name.slice` instead of `SEEDED_*_PARTIAL_NAME`.
 - A bare `page.goto` is used for an app route instead of `gotoRoute` or `gotoAppShell`.
 - The feature-flag API is asserted (flags are pinned by a fixture, never asserted).
-- The change belongs in `bjjeire-java` (an app bug) rather than this suite.
+- The change belongs in `bjj-platform` (an app bug) rather than this suite.
 
 ## Suite rules for `playwright-fix`
 
