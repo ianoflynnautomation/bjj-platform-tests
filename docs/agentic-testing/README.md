@@ -11,7 +11,7 @@ agents. It complements, rather than replaces, the existing guides:
 ## Recommended repository layout
 
 ```text
-agentic-kit/                          # shared kit (future central repository)
+agentic-kit/                          # shared kit: submodule pinned to a release tag
 └── plugins/pw-agentic-core/
     ├── agents/                       # the eight specialists
     ├── commands/cover-feature.md     # the orchestrator
