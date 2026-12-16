@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-tool-guard.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/pre-tool-guard.mjs\"",
             "timeout": 10
           }
         ]
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-edit.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/guard-edit.mjs\"",
             "timeout": 10
           }
         ]
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-after-write.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/format-after-write.mjs\"",
             "timeout": 90
           }
         ]
@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-stop.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/subagent-stop.mjs\"",
             "timeout": 10
           }
         ]
@@ -56,7 +56,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/precompact-workflow.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/precompact-workflow.mjs\"",
             "timeout": 5
           }
         ]

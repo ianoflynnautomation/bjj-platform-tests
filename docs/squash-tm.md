@@ -86,9 +86,6 @@ These combinations are rejected before any test runs:
 - `--squash-iteration` without a campaign
 - `folderRules` or `projects` from the environment or a flag (those two are config-file only)
 
-CI blueprint, with central-pipeline inputs:
-[`examples/squash-tm-publish.yml`](../examples/squash-tm-publish.yml).
-
 ## Configuration
 
 One schema in `@playwright-squash/playwright-squash` (`src/infrastructure/config-schema.ts`) with flat keys, read
@@ -213,8 +210,7 @@ tests send. An unknown code fails the sync with HTTP 412.
 In CI set `SQUASH_TM_MODE=publish` and `SQUASH_TM_FAIL_ON_ERROR=true`. The
 default `failOnError` is false, so a Squash outage does not turn a green suite
 red; the failure is logged and the run stays green unless CI opts in. Publish
-once, from the merged report, never from a shard
-([`examples/squash-tm-publish.yml`](../examples/squash-tm-publish.yml)). Set
+once, from the merged report, never from a shard. Set
 `SQUASH_TM_ITERATION` to a name the jobs share, or leave it unset: the iteration
 is then `Playwright <environment> <run id>`. The environment is
 `SQUASH_TM_ENVIRONMENT`, then `APP_ENV`, then `local`. A CI run with neither

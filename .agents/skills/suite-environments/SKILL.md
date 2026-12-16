@@ -107,7 +107,7 @@ scope is stored alongside the token.
 
 ## Browser tooling
 
-The CLI skill is the official one bundled with this Playwright pin. Its canonical copy is [`.agents/skills/playwright-cli/SKILL.md`](.agents/skills/playwright-cli/SKILL.md). Refresh it with `npx playwright cli install --skills`. That writes through the `.claude/skills` symlink into `.agents/skills/playwright-cli/`. Do not also pass `--skills=agents`; that path is the same directory. Delete `.agents/skills/playwright-cli` first when the refresh must not keep stale files (the copy does not remove extras). Playwright MCP remains available when that server is connected. Specs generated from a session still follow the feature-slice rules below; snapshot refs are session-only.
+The CLI skill is the official one bundled with this Playwright pin. Its canonical copy is [`.agents/skills/playwright-cli/SKILL.md`](../playwright-cli/SKILL.md). Refresh it with `npx playwright cli install --skills`. That writes through the `.claude/skills` symlink into `.agents/skills/playwright-cli/`. Do not also pass `--skills=agents`; that path is the same directory. Delete `.agents/skills/playwright-cli` first when the refresh must not keep stale files (the copy does not remove extras). Playwright MCP remains available when that server is connected. Specs generated from a session still follow the feature-slice rules below; snapshot refs are session-only.
 
 The planner and generator use the `playwright-test` MCP server in `.mcp.json`
 (`npx playwright run-test-mcp-server`, UI config, headless): their loops lean on
@@ -210,12 +210,12 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   (policy in `.github/zizmor.yml`: `actions/*` may float on tags, everything else
   SHA-pinned). Renovate (`renovate.json`) bumps `@playwright/test`, the Dockerfile
   base image, and the workflow default image in one grouped PR — they must match.
-- Squash TM is an opt-in plugin ([docs/squash-tm.md](docs/squash-tm.md); agent skill `squash-tm`).
+- Squash TM is an opt-in plugin ([docs/squash-tm.md](../../../docs/squash-tm.md); agent skill `squash-tm`).
   The running client is the npm package `@playwright-squash/playwright-squash`: `squash:sync`,
   `squash:run`, `squash:prune`, `squash:select`, and the results reporter load that package.
   Specs import `squash()` from `@squash/annotations`, which re-exports the package through
   `src/squash-package/annotations.ts`. The results reporter loads only when `SQUASH_TM_MODE` is set; CI publishes once from
-  `merge-reports`, never per shard ([examples/squash-tm-publish.yml](examples/squash-tm-publish.yml)).
+  `merge-reports`, never per shard.
   Only tests tagged `@squash` sync. A test's Squash identity is a `@Squash_<id>` pin tag, or else its `spec#title path` in the
   case's automated test reference; the visible reference is a label such as `EVENTS-012`, and synced cases are Gherkin (manual ones stay Classic),
   assigned once from the feature folder. Every test sets its fields with
@@ -239,3 +239,14 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   a test attempt from `test-results/results.json` to its trace in Tempo, or, on Docker
   (OTel off), to the API log lines in its time window. Front-end timing, leaks and JS
   weight are the `devtools` skill (CDP scripts run through `npx playwright cli`).
+
+## Reference files
+
+What the shared kit's app-neutral skills measured or need on this suite:
+
+- [`references/performance-baselines.md`](references/performance-baselines.md): boot-path,
+  leak and JS-coverage baselines for the kit's `devtools` scripts.
+- [`references/squash-tm.md`](references/squash-tm.md): this suite's Squash folder layout
+  and local Squash TM stack (integration `squash-tm`).
+- [`references/tracing.md`](references/tracing.md): Docker and minikube tracing setup for
+  the `trace-correlation` integration.

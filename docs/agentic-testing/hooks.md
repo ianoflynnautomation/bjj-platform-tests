@@ -25,19 +25,18 @@ and preserve diagnostics, not attempt to perform the agents' testing work.
 
 ## Installation checklist
 
-1. Copy the six `.mjs` scripts into `.claude/hooks/`.
-2. Merge the registrations from `settings-combined.example.json` or the relevant
-   extension fragment into `.claude/settings.json`; preserve existing permissions,
-   environment and unrelated hooks.
-3. Copy `agent-handoff-contract.md` to `.claude/agent-handoff-contract.md`.
-4. Copy `templates/agentic-testing-state.md` to
-   `.claude/state/agentic-testing-state.md`.
-5. Add `.claude/logs/` to `.gitignore`.
-6. Add the handoff instruction to all eight agent definitions and the ledger
-   maintenance instruction to the orchestrator command.
-7. Run `node --check` on each script, then exercise the fixtures described in the
-   hook pack README. Finally, validate actual behaviour in the target Claude Code
-   version and project.
+The scripts live in the shared kit, in
+[`agentic-kit/plugins/pw-agentic-core/hooks/scripts/`](../../agentic-kit/plugins/pw-agentic-core/hooks/scripts/).
+
+- **Another repository** installs the `pw-agentic-core` plugin; its
+  [`hooks.json`](../../agentic-kit/plugins/pw-agentic-core/hooks/hooks.json) registers the
+  scripts with `${CLAUDE_PLUGIN_ROOT}`. It adds `agentic.config.json` and does not register
+  the hooks again in its own settings.
+- **This repository** registers the same scripts by path in `.claude/settings.json`,
+  because it holds the kit in a subfolder. Do not also enable the plugin here.
+- **To change a hook,** edit it in the kit, then run `node --test tests/` in
+  `agentic-kit/` (hook decisions for sample repositories) and validate the behaviour in
+  the target Claude Code version.
 
 ## Important limitations
 

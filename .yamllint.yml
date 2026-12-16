@@ -7,3 +7,6 @@ rules:
     check-keys: false
   comments:
     min-spaces-from-content: 1
+# Compiled by `gh aw compile` from the matching .md; never edited by hand.
+ignore: |
+  .github/workflows/*.lock.yml
