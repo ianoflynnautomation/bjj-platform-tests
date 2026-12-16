@@ -43,6 +43,27 @@ failed upstream is environment or flake evidence, not a clean bill of health.
 - Product architecture and Mongo contracts: `bjjeire-java/specs/` (read via
   GitHub if needed; do not copy them into this repo).
 
+## Suite rules for `spec-review`
+
+The kit's `spec-review` template checks the generic rules. Also comment when:
+
+- Search assertions omit `expectResultCount(1)` after a unique `searchFor`.
+- Partial names are derived with `name.slice` instead of `SEEDED_*_PARTIAL_NAME`.
+- A bare `page.goto` is used for an app route instead of `gotoRoute` or `gotoAppShell`.
+- The feature-flag API is asserted (flags are pinned by a fixture, never asserted).
+- The change belongs in `bjjeire-java` (an app bug) rather than this suite.
+
+## Suite rules for `playwright-fix`
+
+- Also read `specs/system-architecture.md` (CI attachment and atest notes).
+- Prefer the atest evidence bundle (ARIA snapshot, network ledger, page-object intent),
+  then `results.json` (the same adapter path as `aplaytest history ingest --playwright-json`).
+  Do not vendor atest and do not run `aplaytest ci generate`.
+- An allowed repair includes adding a missing `gotoRoute` in place of a bare navigation.
+- The stack is started by `.github/aw/start-app.sh`: frontend `http://localhost:3000`, API
+  `http://localhost:5003`, health check `http://localhost:5003/health`, `APP_ENV=docker`
+  (no auth). App logs on failure: `.github/aw/app-logs.sh`.
+
 ## Compile
 
 ```sh

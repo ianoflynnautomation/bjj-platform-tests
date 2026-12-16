@@ -11,19 +11,21 @@ agents. It complements, rather than replaces, the existing guides:
 ## Recommended repository layout
 
 ```text
+agentic-kit/                          # shared kit (future central repository)
+└── plugins/pw-agentic-core/
+    ├── agents/                       # the eight specialists
+    ├── commands/cover-feature.md     # the orchestrator
+    ├── hooks/scripts/*.mjs           # guardrail hooks
+    └── skills/agentic-testing/       # policy, hand-off contract, templates
+
 .claude/
-├── settings.json
-├── agent-handoff-contract.md
-├── agents/
-├── commands/
-├── hooks/
-│   ├── pre-tool-guard.mjs
-│   ├── guard-edit.mjs
-│   ├── format-after-write.mjs
-│   ├── subagent-stop.mjs
-│   └── precompact-workflow.mjs
+├── settings.json                     # registers the kit's hook scripts
+├── agent-handoff-contract.md  -> kit
+├── agents/                    -> kit
+├── commands/cover-feature.md  -> kit
+├── rules/playwright-agent-policy.md -> kit
 └── state/
-    └── agentic-testing-state.md
+    └── agentic-testing-state.md      # workflow ledger (paths.workflowLedger)
 
 docs/
 ├── agents.md
@@ -35,7 +37,7 @@ docs/
     └── troubleshooting.md
 ```
 
-Keep executable hook scripts and the canonical handoff contract under `.claude/`.
+Keep hook scripts, agents and the canonical hand-off contract in the kit; `.claude/` links to them.
 Keep explanatory documentation under `docs/`. Do not maintain a second, competing
 copy of the contract in this documentation folder.
 

@@ -54,5 +54,6 @@
     "acceptanceTier": "T6",
     "preflight": ["PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed"],
     "repeatEach": 5
-  }
+  },
+  "integrations": ["squash-tm", "trace-correlation"]
 }

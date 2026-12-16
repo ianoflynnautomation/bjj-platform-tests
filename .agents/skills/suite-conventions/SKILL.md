@@ -231,3 +231,9 @@ overrides`, so this wins even if the remote fetch is slow or fails. Feature
 - Screenshot baselines are **per-platform** (`-darwin.png` + `-linux.png`); the Linux
   ones are what CI compares. Regenerate both with `/update-snapshots` after visual
   changes. Aria snapshots (`__aria__/*.aria.yml`) are platform-independent.
+
+## Exploration risks
+
+The kit's `exploratory-testing` skill is app-neutral. This suite's SFDPOT examples,
+HICCUPPS claims and ranked risk catalogue are in
+[`references/exploration-risks.md`](references/exploration-risks.md).
