@@ -85,6 +85,11 @@ visitor's journeys through the real stack.
 21. visitor should see a competition's sign-up times in its location's time zone · `#9111`
 22. client should find the seeded records present after start-up, each naming a location · `#9130`
 23. client should be refused a checkout that spans two locations · `#9050`
+24. manager should see only their own location's competitions and be refused another location's · `#9102`
+25. front desk should see orders only, and be told the competitions area is not theirs · `#9103`
+26. owner should be refused removing the only owner · `#9104`
+27. account holder should see the same profile, sign-ups and medals after the move · `#9131`
+28. organiser should sign in as the first owner and still run a competition · `#9132`
 
 ## Planned
 
@@ -499,19 +504,31 @@ Test design: UI + API · @acceptance @competitions-on @merch-on @local-sign-in �
 
 Test design: UI · @acceptance @local-sign-in · seeded staff logins · not mocked · default seed. Precondition: no other active owner exists (a run that invited one removes it first).
 
-#### account holder should see the same profile and orders after the move
+#### account holder should see the same profile, sign-ups and medals after the move
 
 - Covers: `#9131`
 - Oracle: the app spec `#9131` (the athlete sign-in and account are unchanged). Not a calculation shared with the app.
 - Steps:
   1. Given the seeded medallist account
   2. When they sign in with the athlete sign-in and open their profile, sign-ups and medals
-  3. And a client with their token calls `GET /api/v1/staff/me`
 - Expected results:
   - Then the profile, sign-ups and medals are those seeded
-  - And the staff call is refused 403
 
-Test design: UI + API · @acceptance @local-sign-in · seeded accounts and sign-ups · not mocked · default seed
+Test design: UI · @acceptance @local-sign-in · seeded accounts and sign-ups · not mocked · default seed. The staff
+API's refusal is the API scenario below.
+
+#### client should be refused the staff profile with an account holder's token
+
+- Covers: `#9131`
+- Oracle: the app spec `#9131` (an athlete's sign-in grants no staff access). Not a calculation shared with the app.
+- Steps:
+  1. Given the seeded medallist account is signed in with the athlete sign-in
+  2. When a client with their token calls `GET /api/v1/staff/me`
+- Expected results:
+  - Then the call is refused 403 as a problem response
+
+Test design: API · @acceptance @local-sign-in · seeded medallist account · not mocked · default seed. Split from
+the UI scenario above so each scenario proves one behaviour at one layer.
 
 #### organiser should sign in as the first owner and still run a competition
 
