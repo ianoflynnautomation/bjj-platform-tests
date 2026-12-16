@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # agentic-kit/ is a submodule: spec:check and the agent links resolve into it.
+          submodules: true
       - uses: actions/setup-node@v7
         with:
           node-version: '26'

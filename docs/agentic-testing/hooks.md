@@ -33,10 +33,10 @@ The scripts live in the shared kit, in
   scripts with `${CLAUDE_PLUGIN_ROOT}`. It adds `agentic.config.json` and does not register
   the hooks again in its own settings.
 - **This repository** registers the same scripts by path in `.claude/settings.json`,
-  because it holds the kit in a subfolder. Do not also enable the plugin here.
-- **To change a hook,** edit it in the kit, then run `node --test tests/` in
-  `agentic-kit/` (hook decisions for sample repositories) and validate the behaviour in
-  the target Claude Code version.
+  because it holds the kit as a submodule. Do not also enable the plugin here.
+- **To change a hook,** change it in the kit repository, run `npm test` there (hook
+  decisions for sample repositories), validate the behaviour in the target Claude Code
+  version, release a tag, then move this repository's `agentic-kit` pin to it.
 
 ## Important limitations
 
