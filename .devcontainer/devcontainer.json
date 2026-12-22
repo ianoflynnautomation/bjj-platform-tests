@@ -49,7 +49,6 @@
       "version": "latest",
       "moby": true
     },
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
     // Local feature: makes `localhost:<port>` in here reach the same port on
     // the Docker host, where the app under test runs. See
     // features/host-relay/install.sh for why it is a feature and not a

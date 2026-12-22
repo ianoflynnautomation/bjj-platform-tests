@@ -17,7 +17,7 @@ devcontainer exec --workspace-folder . npm run test:smoke
 | Base image     | `mcr.microsoft.com/playwright:v1.65.1-noble` — the image CI runs in         |
 | User           | `vscode` (uid 1000, passwordless sudo), never root                          |
 | Browsers       | Pre-baked at `/ms-playwright`; nothing to download on first start           |
-| Features       | common-utils (zsh), github-cli, kubectl, docker-in-docker, claude-code      |
+| Features       | common-utils (zsh), github-cli, kubectl, docker-in-docker                   |
 | Grok           | Installed on create into `~/.grok`; login kept on `bjj-platform-tests-grok` |
 | `node_modules` | Named volume — the host tree holds darwin-arm64 binaries                    |
 

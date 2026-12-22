@@ -6,7 +6,7 @@ agents. It complements, rather than replaces, the existing guides:
 - [`../agents.md`](../agents.md): how to run the eight specialist agents.
 - [`../spec-guide.md`](../spec-guide.md): how behaviour is specified and mapped to tests.
 - [`.claude/agent-handoff-contract.md`](../../.claude/agent-handoff-contract.md): canonical agent report format.
-- [`.claude/state/agentic-testing-state.md`](../../.claude/state/agentic-testing-state.md): orchestrator-maintained workflow ledger.
+- `.agentic/state.md` (local, gitignored): orchestrator-maintained workflow ledger.
 
 ## Recommended repository layout
 
@@ -31,9 +31,10 @@ agentic-kit/                          # shared kit: submodule pinned to a releas
 ├── commands/triage.md      -> kit
 ├── commands/audit.md       -> kit
 ├── commands/explore.md     -> kit
-├── rules/playwright-agent-policy.md -> kit
-└── state/
-    └── agentic-testing-state.md      # workflow ledger (paths.workflowLedger)
+└── rules/playwright-agent-policy.md -> kit
+
+.agentic/
+└── state.md                          # workflow ledger (paths.workflowLedger), gitignored
 
 docs/
 ├── agents.md

@@ -6,7 +6,17 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|run_terminal_command|Shell|Read|read_file|view_file|Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
+        "matcher": "Bash|Monitor|PowerShell|run_terminal_command|Shell|Read|read_file|view_file|Grep|grep|Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/pre-tool-guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.+__browser_(navigate|tabs)$",
         "hooks": [
           {
             "type": "command",
@@ -40,7 +50,7 @@
     ],
     "SubagentStop": [
       {
-        "matcher": "playwright-api-tester|playwright-exploratory-tester|playwright-flake-hunter|playwright-mutation-auditor|playwright-test-generator|playwright-test-healer|playwright-test-planner|playwright-test-reviewer",
+        "matcher": "playwright-(api-tester|exploratory-tester|flake-hunter|mutation-auditor|test-generator|test-healer|test-planner|test-reviewer)",
         "hooks": [
           {
             "type": "command",

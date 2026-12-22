@@ -10,7 +10,7 @@
 | `pause-at` does not pause where expected              | Debug location          | Put the pause on a concrete Playwright interaction/assertion inside the relevant page object or test.                                |
 | Browser remains open after an agent stops             | Browser lifecycle       | List active CLI sessions, close stale sessions and stop leftover debug test processes.                                               |
 | Handoff is rejected by `SubagentStop`                 | Contract mismatch       | Check all required headings, allowed status and explicit verification markers.                                                       |
-| Compaction loses workflow context                     | Ledger maintenance      | Check that the orchestrator updated `.claude/state/agentic-testing-state.md` before compaction.                                      |
+| Compaction loses workflow context                     | Ledger maintenance      | Check that the orchestrator updated `.agentic/state.md` before compaction.                                                           |
 | Hook appears not to run in another harness            | Harness integration     | Confirm that harness supports the same lifecycle events and tool matcher names; Claude Code settings are not automatically portable. |
 
 ## Failure classification

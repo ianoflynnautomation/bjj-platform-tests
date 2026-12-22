@@ -62,6 +62,14 @@ if ! command -v kubelogin >/dev/null 2>&1; then
   rm -rf "${kubelogin_tmp}"
 fi
 
+# Claude Code's native installer always fetches the latest release into
+# ~/.local (outside the claude volume, so each rebuild reinstalls the newest)
+# and then keeps itself up to date in the background. The login and settings
+# stay on the claude volume (~/.claude).
+echo "==> Installing Claude Code..."
+curl -fsSL https://claude.ai/install.sh | bash
+export PATH="${HOME}/.local/bin:${PATH}"
+
 # Native installer writes into the vscode home directory, on the grok volume.
 # The terminal is zsh; post-create's own shell is bash, so name zsh or the
 # installer edits ~/.bashrc and `grok` stays missing.
@@ -90,6 +98,7 @@ printf '  %-14s %s\n' "playwright" "$(npx playwright --version | awk '{print $2}
 printf '  %-14s %s\n' "browsers"   "$(ls /ms-playwright | tr '\n' ' ')"
 printf '  %-14s %s\n' "kubectl"    "$(kubectl version --client -o yaml 2>/dev/null | awk '/gitVersion/{if (!seen++) print $2}')"
 printf '  %-14s %s\n' "kubelogin"  "$(kubelogin --version 2>/dev/null | awk -F'[ /]' '/git hash/{print $3}')"
+printf '  %-14s %s\n' "claude"     "$(claude --version 2>/dev/null | head -1)"
 printf '  %-14s %s\n' "grok"       "$(grok --version 2>/dev/null | head -1)"
 
 cat <<'EOF'
