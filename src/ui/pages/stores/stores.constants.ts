@@ -17,7 +17,7 @@ export const SHOP_ADMIN = {
   tabsTestId: 'merch-admin-tabs',
   adminTabsTestId: 'admin-tabs',
   ordersTab: 'Orders',
-  dashboardTab: 'Dashboard',
+  salesTab: 'Sales',
   dashboard: {
     stockTableTestId: 'merch-admin-dashboard-stock',
     stockRowTestId: 'merch-admin-dashboard-stock-row',
