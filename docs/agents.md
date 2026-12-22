@@ -285,22 +285,21 @@ source of truth for event registrations; this guide describes their intended rol
 
 | Hook                      | Event          | Responsibility                                                                                            |
 | ------------------------- | -------------- | --------------------------------------------------------------------------------------------------------- |
-| `pre-tool-guard.mjs`      | `PreToolUse`   | Applies shared command safety checks and the named-agent scope policies.                                  |
-| `guard-edit.mjs`          | `PreToolUse`   | Blocks edits to protected/generated paths and selected prohibited test patterns.                          |
+| `pre-tool-guard.mjs`      | `PreToolUse`   | Applies shared command, search and browser safety checks, and the named-agent scope policies.             |
+| `guard-edit.mjs`          | `PreToolUse`   | Blocks edits to protected and generated paths, `.env` files and run output.                               |
 | `format-after-write.mjs`  | `PostToolUse`  | Runs Prettier on successfully changed supported files.                                                    |
 | `subagent-stop.mjs`       | `SubagentStop` | Checks that the eight specialist agents return the required handoff sections and status/evidence markers. |
 | `precompact-workflow.mjs` | `PreCompact`   | Adds workflow-preservation guidance and the current ledger to compaction context when available.          |
 
 The shared handoff format is defined in
 [`.claude/agent-handoff-contract.md`](../.claude/agent-handoff-contract.md). The
-orchestrator maintains `.claude/state/agentic-testing-state.md`; the
+orchestrator maintains `.agentic/state.md`; the
 [agentic-testing guide](agentic-testing/README.md) explains the workflow and file
 locations.
 
 These hooks are guardrails, not a security sandbox. The handoff hook validates
 structure, not truth: the orchestrator must independently check files, commands,
-reports and test results. The failure hook does not retry or repair a failed tool
-call, and log redaction is best-effort. The compaction hook cannot reconstruct state
+reports and test results. The compaction hook cannot reconstruct state
 that the orchestrator has not written to the ledger.
 
 Grok loads these same registrations from `.claude/settings.json` when the folder

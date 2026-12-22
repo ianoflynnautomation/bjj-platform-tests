@@ -43,7 +43,7 @@ The orchestrator—not the specialist—owns the overall workflow:
 - Route API acceptance failures back to the API tester.
 - Stop and seek a decision when evidence points to an application defect or spec conflict.
 - Require explicit approval before quarantine, assertion weakening, commits or pushes.
-- Update `.claude/state/agentic-testing-state.md` after each handoff and approval.
+- Update `.agentic/state.md` after each handoff and approval.
 
 ## Durable state ledger
 

@@ -176,7 +176,7 @@ Include repeat-run counts and report/trace locations when relevant.
 
 The orchestrator owns sequencing and approval gates. It should check the reported
 files and evidence, resolve application/specification disagreements, and update
-`.claude/state/agentic-testing-state.md` after agent handoffs and user decisions.
+`.agentic/state.md` after agent handoffs and user decisions.
 The `SubagentStop` hook checks report structure only; it cannot prove that a command
 ran or that a claim is accurate.
 

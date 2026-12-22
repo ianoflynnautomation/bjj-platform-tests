@@ -10,7 +10,7 @@
     "seedSpec": "tests/agents/seed.spec.ts",
     "exploreSpec": "tests/agents/explore.spec.ts",
     "authState": "playwright/.auth",
-    "workflowLedger": ".claude/state/agentic-testing-state.md",
+    "workflowLedger": ".agentic/state.md",
     "sharedTests": ["tests/layout", "tests/accessibility", "tests/api", "tests/performance"]
   },
   "playwright": {
@@ -58,6 +58,8 @@
     "environmentsSkill": "suite-environments",
     "appRepository": "bjj-platform",
     "issueRepository": "ianoflynnautomation/bjj-platform",
+    "issueLabel": "type/fix",
+    "productionHosts": ["bjjeire.com", "www.bjjeire.com", "api.bjjeire.com"],
     "appSpecs": "../bjjeire-java/specs",
     "acceptanceTier": "T6",
     "preflight": ["PW_AGENT_SEED=true npx playwright test -c playwright.ui.config.ts --project=agent-seed"],
