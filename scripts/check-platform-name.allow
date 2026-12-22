@@ -50,6 +50,9 @@ token (/workspaces/|~/Sources/|\$HOME/Sources/|\$\{localEnv:HOME\}/Sources/)bjje
 token bjjeire-java/
 token bjjeire-(api|app)/
 token src/bjjeire-(api|app)
+# The API's Java package (`com.bjjeire.api`), as the folder path in test paths cited
+# from the app repo. A code name, renamed with the app's other code names.
+token /com/bjjeire/api/
 token seeder/data-test/bjjeire-competitions
 token bjjeire-competitions/acceptance-
 token bjjeire-competition-registrations/acceptance-
