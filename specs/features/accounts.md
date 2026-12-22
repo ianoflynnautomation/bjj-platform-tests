@@ -146,7 +146,7 @@ Scenarios 1 to 4 are in `accounts.api.acceptance.spec.ts`. The app names the fai
   `competitor-sign-out`, `competitor-delete-account*`) to the same name with `account-` in place of `competitor-`,
   except `competitor-delete-account*`, which becomes `account-delete*`; `competitor-details-step` is unchanged. The
   suite's constants switch in the same release (T063). The competitor suites and helpers that call the old routes move here in the
-  acceptance refactor (app tasks T060–T063), with `/cover-feature accounts`. Their blocks are under
+  acceptance refactor (app tasks T060–T063), with `/cover-spec accounts`. Their blocks are under
   [Moved from competitions](#moved-from-competitions-app-tasks-t060t063-planned-2026-11-30).
 
 ## Planned

@@ -52,7 +52,7 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 
 ## Scenarios
 
-No numbered titles yet. Each block under Planned is work for `/cover-feature gym`, and a title is listed here only in the change that adds its test.
+No numbered titles yet. Each block under Planned is work for `/cover-spec gym`, and a title is listed here only in the change that adds its test.
 
 ## Constraints
 
@@ -84,16 +84,17 @@ Test design: UI · @acceptance @local-sign-in · member created in the test and 
 #### member should be charged for the plan they chose when they join online
 
 - Covers: `#9211`
-- Oracle: the plan this scenario publishes, and the app spec `#9211` (join picks a plan, a waiver and a payment method, then a charge each period). The charge is the amount on that plan. Not a calculation shared with the app.
+- Oracle: the plan this scenario publishes, and the app spec `#9211` (join picks a plan, a waiver and a payment method, then a charge each period). The first charge is that plan's price plus its sign-up fee, read from the plan record. Not a calculation shared with the app.
 - Steps:
   1. Given Billing is on
-  2. And a monthly plan is open to join
-  3. When a member joins that plan, signs the waiver and chooses card
+  2. And a monthly plan with a sign-up fee is open to join
+  3. When a visitor joins that plan on the join page and signs the waiver
+  4. And saves a card on the payment provider's page
 - Expected results:
   - Then they are an active member of that plan
-  - And the first charge matches the plan price
+  - And their billing shows a paid first charge of the plan price plus the sign-up fee
 
-Test design: UI · @acceptance · plan created in the test · card through the payment provider's test mode · not mocked · gym seed from slice S6
+Test design: UI · @acceptance · plan created in the test · card on the payment provider's hosted page in test mode; the charge shows only once the provider's event reaches the app, so the run needs event forwarding to the control plane · not mocked · gym seed from slice S6
 
 #### member should see one family charge when joining with two children
 
@@ -102,10 +103,10 @@ Test design: UI · @acceptance · plan created in the test · card through the p
 - Steps:
   1. Given Billing is on
   2. And a family plan is open to join
-  3. When a parent joins with two children
+  3. When a parent who does not train joins with two children
 - Expected results:
   - Then both children are members
-  - And the parent sees one charge for the period
+  - And the parent sees one charge for the period, with a line for each child
 
 Test design: UI · @acceptance · family plan created in the test · not mocked · gym seed from slice S6
 
@@ -115,8 +116,8 @@ Test design: UI · @acceptance · family plan created in the test · not mocked 
 - Oracle: the discount this scenario creates (a fixed amount off), and the app spec `#9213` (the charge and the receipt show it). The expected charge is the plan price minus that amount, taken from the discount record, not from the app's proration code.
 - Steps:
   1. Given Billing is on
-  2. And the owner has a discount of a fixed amount
-  3. When a member joins a plan with that discount
+  2. And the owner has a discount of a fixed amount with a code
+  3. When a member joins a plan and types that code
 - Expected results:
   - Then the charge is the plan price minus the discount
   - And the receipt names the discount
@@ -226,14 +227,16 @@ Test design: UI · @acceptance @local-sign-in · two locations and one member cr
 #### member should join the waitlist when a class is full
 
 - Covers: `#9240`
-- Oracle: the class capacity this scenario sets, and the app spec `#9240` (a free place is held; a full class offers the waitlist). Not a calculation shared with the app.
+- Oracle: the class capacity this scenario sets, and the app spec `#9240` (a free place is held; a full class offers the waitlist, which the member joins only by choosing it). Not a calculation shared with the app.
 - Steps:
   1. Given a class with one place left
   2. When a member books it
   3. And a second member asks for a place
+  4. And the second member chooses to join the waitlist
 - Expected results:
   - Then the first member holds the place
-  - And the second member is on the waitlist
+  - And the second member was told the class is full
+  - And the second member is first on the waitlist
 
 Test design: UI · @acceptance · class created in the test with capacity 1 · not mocked · gym seed from slice S7
 
@@ -296,32 +299,34 @@ Test design: UI · @acceptance · trial class created in the test · not mocked 
 
 ### Point of sale (`#9250`, `#9252`)
 
-#### front desk should see a receipt after selling a drop-in for cash
+#### front desk should see the total with tax after selling a drop-in for cash
 
 - Covers: `#9250`
-- Oracle: the drop-in price this scenario sets, and the app spec `#9250` (the sale shows the total with tax, and cash is recorded). The expected total is that price plus the location's tax, taken from those records. Not the app's till code.
+- Oracle: the drop-in price and the location's tax rule this scenario sets, and the app spec `#9250` (the till shows the lines, the tax and the total before payment, and cash completes the sale at once). The expected tax is worked out from that price and rule, whether prices include tax or not. Not the app's till code.
 - Steps:
   1. Given Point of sale is on and Billing is on
-  2. And front desk is signed in
-  3. When they sell a drop-in and record it as cash
+  2. And front desk is signed in at the till
+  3. When they sell a drop-in to a member
+  4. And they take cash
 - Expected results:
-  - Then the receipt shows the drop-in and the total with tax
-  - And the sale is recorded as cash
+  - Then the till showed the drop-in, the tax and the total before payment
+  - And the sale shows as paid by cash
 
-Test design: UI · @acceptance @local-sign-in · drop-in price created in the test · cash, not a card reader · not mocked · gym seed from slice S9
+Test design: UI · @acceptance @local-sign-in · drop-in plan, tax rule and member created in the test · cash, not a card reader · not mocked · `/admin/till` from slice S9
 
 #### member should see a desk sale in their billing
 
 - Covers: `#9252`
-- Oracle: the sale this scenario completes for that member, and the app spec `#9252` (it appears in their billing, and a receipt can be sent). Not a calculation shared with the app.
+- Oracle: the sale this scenario completes for that member, and the app spec `#9252` (it appears in their billing history with its payment, and once paid a receipt can be emailed from the till). Not a calculation shared with the app.
 - Steps:
-  1. Given a completed cash sale to a member
-  2. When the owner opens that member's billing
+  1. Given front desk completed a cash sale to a member at the till
+  2. When front desk emails the receipt to an address they type
+  3. And the owner opens that member's billing
 - Expected results:
-  - Then the sale is listed there
-  - And a receipt for that sale is offered for the member
+  - Then the till says the receipt was sent
+  - And the sale's invoice and cash payment are listed in the member's billing
 
-Test design: UI · @acceptance @local-sign-in · member and sale created in the test · not mocked · gym seed from slice S9
+Test design: UI · @acceptance @local-sign-in · member and sale created in the test · the receipt mail itself is not read · not mocked · `/admin/till` from slice S9
 
 ### Facility access (`#9260`, `#9261`)
 
@@ -435,7 +440,12 @@ Test design: UI · @acceptance @local-sign-in · meter records created in the te
 
 ## Held for a product decision
 
-None. The owner answered the open questions on 2026-12-13.
+The owner answered the open questions on 2026-12-13. The items below were found on 2026-12-17 against the local stack. None of them removes a block from Planned. Each one stops the block it names from being handed to the generator or the API tester until it is resolved.
+
+- **Blocks for slices whose acceptance is still held (S6, S7, S9, S13).** Blocks: `#9211`, `#9212`, `#9213` (S6 Billing), `#9240`–`#9244` (S7 Booking), `#9250`, `#9252` (S9 Point of sale) and `#9330`–`#9333` (S13 agents). Expected: the journeys above. Observed when this note was written: the local app had no page for them. The admin menu lists Members, Plans, Timetable, Attendance, Access log, Belts, Readiness, Dashboard, Payments, Staff and Features only. The features page lists Billing, Booking, Point of sale and the Insights features as on, but only as switches. Source: the app spec `bjjeire-java/specs/features/gym.md` as it stood before those slices, and `specs/stc/gym/spec.md`. Owner: the app repo, when each remaining slice's hold is lifted. Do not generate these blocks yet. Their Test design lines already name the slice they wait for. The members' app (`#9270`, `#9273`) shipped in slice S8 and is ready to generate. `/m` is the phone home, with `/m/timetable` and `/m/membership`.
+- **Billing is on locally, and two blocks need it off.** Blocks: `#9210` and `#9243`. Expected: Billing off at the location the scenario uses. Observed: the features page shows Billing on for every location, and the member page offers no payment form while it is on. The feature switch is organisation state that parallel specs share, so a spec that switches it off for the whole organisation would change every other gym spec. Question for the owner: may a scenario create its own location and switch Billing off for that location only (the features page has "Choose locations")? Until that is answered the generator should not turn the switch off for every location. The manual payment form itself was not observed, because Billing could not be switched off without writing shared state.
+- **The timetable has no acceptance criterion.** Expected: a requirement issue for the timetable (spec 010 User Story 2, `bjjeire-java/specs/features/gym.md`: one session per occurrence in the next eight weeks, a public week view). Observed: no `#92xx` issue names it, so a T6 block would have `Covers: none`. The local stack also shows one session per class (two classes, two sessions, on 2026-12-20 and 2026-12-21), not an eight-week run, and the sessions page prints raw timestamps such as `2026-12-20T19:00:00Z`. The header above says sessions are not seeded, yet two exist. Question for the owner: is the sweep seeded for one week on purpose, and should the timetable get an acceptance criterion? A date-relative list is not a deterministic oracle until it does.
+- **A seeded member's rank and promotion history disagree.** Block affected: `#9231`, and any block that reads Aoife Byrne's rank. Expected (app spec `#9232`, `#9233`): a recorded promotion changes the member's rank, so a promotion to Blue with one stripe on 2026-12-16 leaves her holding Blue with one stripe. Observed: the member's rank is Blue with no stripes since 2026-01-10, while her history lists a promotion to Blue with one stripe on 2026-12-16, recorded by Acceptance Manager (source coach). The readiness list still offers her "Promote to Blue, 1 stripe" with 12 of 10 classes and 48 of 8 weeks. This is either leftover state from a write against a seeded member (the data policy forbids that) or an app defect where a recorded promotion does not move the rank. Classification: unknown, no evidence of which. Owner: whoever owns the seeder, then the app repo. No block here depends on Aoife Byrne's rank, because each belt block creates its own member.
 
 ## Rejected
 
@@ -449,6 +459,27 @@ None. The owner answered the open questions on 2026-12-13.
 - The access log lists each entry and refusal · T2 · `#9262` · access-event IT · Why not T6: `#9260` already shows the owner one logged entry
 - One sign-in across two organisations · T2 · `#9271` · athlete identity IT · Why not T6: the second organisation is another deployment
 - A phone notification for a booking, a waitlist place, a failed payment or a promotion · T2 · `#9272` · push IT · Why not T6: delivery to a real phone is outside this suite
+
+Added 2026-12-17 from the app spec's rules that no block above proves. Each is a recommendation for `bjj-platform`, not a test here.
+
+- The same `opId` returns the stored check-in, a different `opId` for the same member and class writes no second attendance, and a time more than a day old or 30 seconds ahead is refused · T2 · `#9220` · `CheckInIT` in `src/bjjeire-api` · Why not T6: `#9220` already shows the visitor one attendance for two check-ins, and the time bounds are request validation
+- The rotating app code is accepted for the current 30-second window and the window on either side · T1 · `#9220` · `RotatingCodesTest` in `src/bjjeire-api` · Why not T6: a clock-window rule, and the app spec already assigns it to T1
+- A tablet token can check people in and read today's classes, cannot read the member list, and a revoked tablet is refused · T2 · `#9220` · `CheckInIT` or a kiosk token IT in `src/bjjeire-api` · Why not T6: it is a token-scope and role rule, and pairing needs a token shown once
+- A coach or front desk sees a member but not the email, phone or date of birth, and a manager sees only their own locations · T2 · none (the member rules in the app spec's living gym page; no issue names them) · member admin IT in `src/bjjeire-api` · Why not T6: it is a role matrix, and the page rendering is T4 (`admin-gym-pages.integration.test.tsx`)
+- A member's email is unique when present, name and date of birth are unique without one, and a plan that does not open stores nothing · T2 · none (same) · `MemberManualPaymentIT` in `src/bjjeire-api` · Why not T6: it is an invalid-value rule, with a response status as its observable
+- Erasure blanks the personal fields and keeps the id · T2 · none (same) · member admin IT in `src/bjjeire-api` · Why not T6: it is a storage rule that no visitor watches
+- A trial ends on its day, a read after it moves the membership to active, and freeze, thaw, change and cancel follow the membership states, including a cancel that waits for notice · T2 · none (same) · membership state IT in `src/bjjeire-api` · Why not T6: it is a state-machine matrix, and `#9210` already shows one membership opening
+- A promotion to the rank a member already holds, or below it, is refused with `urn:bjjeire:promotion-exists`, and two people recording the same promotion at once keep one · T2 · `#9232` · `PromotionIT` in `src/bjjeire-api` · Why not T6: it is a conflict status and a race
+- A correction supersedes the latest promotion once, is not dated before the promotion that gave the rank, and emails the member · T2 · `#9232` · `PromotionIT` in `src/bjjeire-api` · Why not T6: it is a history rule with a mail side effect
+- An imported rank is refused for a member who already holds one in that system, and only the owner corrects an imported rank · T2 · `#9234` · `PromotionIT` in `src/bjjeire-api` · Why not T6: the import is a staff tool, and it is already rejected above
+- A system edit cannot remove a rank a member holds or set a stripe count below the stripes held, and a stale edit answers 409 · T2 · `#9230` · `BeltSystemIT` in `src/bjjeire-api` · Why not T6: it is a version and invariant rule with an error as its observable
+- A location that stops using a belt system keeps ranks and history, hidden there, and refuses promotions · T2 · `#9235` · `PromotionIT` in `src/bjjeire-api` · Why not T6: the app spec already assigns it to T2, and `#9235` shows the visitor the same rank at a second location once
+- Readiness: a member with no date of birth does not meet an age requirement, a step with no requirement never makes anyone ready, weeks count whole weeks, and a requirement that asks for nothing is refused · T1 · `#9231` · `ReadinessTest` in `src/bjjeire-api` · Why not T6: each is a case of one pure function
+- The readiness page lists each member and system once across locations, and a promotion from a row is recorded at that row's location · T4 · `#9231` · `admin-belts.integration.test.tsx` in `src/bjjeire-app` · Why not T6: it is list shaping that the page test proves with a mocked response
+- When several memberships apply the strongest refusal is shown (frozen, then cancelled, then past due, then outside the hours, then not covered), a class pack with no classes left does not cover a class, and a past-due member is refused after the owner's grace days · T1 · `#9261` · `AccessRulesTest` in `src/bjjeire-api` · Why not T6: it is a precedence table, and `#9261` shows one refusal reason
+- An entry that is not a class writes attendance only when the owner has chosen to count entries, and the access log is kept when Facility access is switched off · T2 · `#9262` · `AccessLogIT` in `src/bjjeire-api` · Why not T6: it is a setting and a flag rule, and `#9262` is already rejected above
+- A gym feature that is off at a location answers 404 there, ahead of authentication when it is off everywhere, and switching it off keeps the recorded data · T2 · `#9204` · feature switch IT in `src/bjjeire-api` · Why not T6: the platform spec (`specs/features/platform.md`) owns the journey, and the refusal is a status
+- The admin menu shows each entry only to the roles the app spec names (belts to the owner, readiness to an owner, a manager or a coach, access log to an owner or a manager) · T4 · none (the SPA routes in the app spec's living gym page) · `admin-gym-pages.integration.test.tsx` in `src/bjjeire-app` · Why not T6: it is a role-by-route matrix, so it needs one login per role
 
 ## Findings
 

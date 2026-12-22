@@ -5,6 +5,7 @@ import {
   HEADER_BUTTON_NAMES,
   HEADER_TEST_IDS,
   RETIRED_NAME_ENTRY_PATTERN,
+  THEME_STORAGE_KEY,
   THEME_SWITCH_LABELS,
   Theme,
 } from './header.constants';
@@ -131,24 +132,93 @@ export class HeaderSection {
     await expect(link).toHaveAttribute('href', path);
   }
 
-  /** Clicks the theme toggle; it only offers the next theme in the cycle. */
-  async switchTheme(to: Theme): Promise<void> {
-    await this.navigation.getByRole('button', { name: THEME_SWITCH_LABELS[to] }).click();
+  /** The React-rendered theme control of a page showing `shown`: it offers the other theme. */
+  private themeControlShowing(shown: Theme): Locator {
+    const offered = shown === Theme.Light ? Theme.Dark : Theme.Light;
+    return this.navigation.getByRole('button', { name: THEME_SWITCH_LABELS[offered], exact: true });
   }
 
-  /** Competition mode is a dark variant, so it carries both the `dark` and `competition` classes. */
+  /**
+   * Clicks the theme toggle (it only offers the other theme), then waits for the control to offer the theme after
+   * `to`, so the switch has taken effect before the next read.
+   */
+  async switchTheme(to: Theme): Promise<void> {
+    await this.navigation.getByRole('button', { name: THEME_SWITCH_LABELS[to], exact: true }).click();
+    await this.themeControlShowing(to).waitFor();
+  }
+
+  /**
+   * Saves `value` as the visitor's theme before the page's own scripts run. It is written once per tab (a
+   * `sessionStorage` marker), so a reload keeps whatever the app saved since instead of seeding it again.
+   */
+  async saveThemeBeforeVisit(value: string): Promise<void> {
+    await this.page.addInitScript(
+      ([key, saved]) => {
+        const marker = `${key}:seeded`;
+        if (sessionStorage.getItem(marker) === null) {
+          sessionStorage.setItem(marker, 'true');
+          localStorage.setItem(key, saved);
+        }
+      },
+      [THEME_STORAGE_KEY, value] as const,
+    );
+  }
+
+  /**
+   * Dark carries the `dark` class and light does not. Neither carries the retired `competition` class. The page
+   * shell's inline script sets the `dark` class before React mounts, so the class alone could be that script's
+   * and not the app's theme. The assertion therefore waits for the React-rendered control that offers the other
+   * theme first.
+   */
   async expectTheme(theme: Theme): Promise<void> {
+    await expect(this.themeControlShowing(theme)).toBeVisible();
     const root = this.page.locator('html');
     if (theme === Theme.Light) {
       await expect(root).not.toHaveClass(/\bdark\b/);
     } else {
       await expect(root).toHaveClass(/\bdark\b/);
     }
-    if (theme === Theme.Competition) {
-      await expect(root).toHaveClass(/\bcompetition\b/);
-    } else {
-      await expect(root).not.toHaveClass(/\bcompetition\b/);
+    await expect(root).not.toHaveClass(/\bcompetition\b/);
+  }
+
+  /**
+   * The theme the app has chosen, read once for a later assertion. Asserts nothing. It is taken from the
+   * React-rendered theme control (its label comes from the app's theme state), not from the `html` class: the page
+   * shell's inline script sets that class before React mounts, and on the first render React's own effect may not
+   * have run yet, so the class alone could be the script's guess rather than the app's choice.
+   */
+  async readTheme(): Promise<Theme> {
+    const dark = this.themeControlShowing(Theme.Dark);
+    await dark.or(this.themeControlShowing(Theme.Light)).waitFor();
+    return (await dark.count()) > 0 ? Theme.Dark : Theme.Light;
+  }
+
+  /**
+   * The theme the page shows (its `html` class) and the name of the theme control, read once for a later
+   * assertion. Asserts nothing. It reads after the React-rendered control is visible; after a click React has
+   * applied the class by then, so the two values are read independently and can disagree when the app is wrong.
+   * The control is `''` when neither the light nor the dark switch is offered.
+   */
+  async readThemeView(): Promise<{ theme: Theme; control: string }> {
+    await this.readTheme();
+    const classes = (await this.page.locator('html').getAttribute('class')) ?? '';
+    const theme = /\bdark\b/.test(classes) ? Theme.Dark : Theme.Light;
+    for (const label of [THEME_SWITCH_LABELS[Theme.Light], THEME_SWITCH_LABELS[Theme.Dark]]) {
+      if ((await this.navigation.getByRole('button', { name: label, exact: true }).count()) > 0) {
+        return { theme, control: label };
+      }
     }
+    return { theme, control: '' };
+  }
+
+  /** No button or link in the navigation offers competition mode, the retired third theme (ADR-0031). */
+  async expectNoCompetitionModeControl(): Promise<void> {
+    await expect(this.navigation).toBeVisible();
+    await expect(
+      this.navigation
+        .getByRole('button', { name: /competition mode/i })
+        .or(this.navigation.getByRole('link', { name: /competition mode/i })),
+    ).toHaveCount(0);
   }
 
   async clickSupportButton(): Promise<void> {

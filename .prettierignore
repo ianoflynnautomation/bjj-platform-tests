@@ -29,3 +29,6 @@ agentic-kit/adapters/codex/
 
 # Local `claude plugin eval` reports.
 agentic-kit/plugins/*/evals/results/
+
+# Written by spec-check as JSON.stringify. Regenerated on every spec:check run.
+specs/coverage.json

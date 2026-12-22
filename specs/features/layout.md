@@ -10,8 +10,9 @@
 Cross-cutting behaviour of the shell every feature shares: header and footer navigation,
 the mobile menu, routing defaults, document titles, themes, page structure and reflow,
 and what a disabled feature does to the shell. These specs import `@ui/fixtures`, never a
-feature's fixtures. There is no requirement issue for the shell; `Covers` is `none`
-throughout and the risk is named instead.
+feature's fixtures. The shell has no requirement issue of its own, except the theme
+requirements (`#9190`, `#9191`, `#9196`) that the theme scenarios cite. The older scenarios carry
+`Covers: none` and the risk is named instead.
 
 ## Scenarios (must match test titles)
 
@@ -26,21 +27,28 @@ throughout and the risk is named instead.
 7. <Route> page should have a document title and description · none (one test per route)
 8. visitor should see the tab title change when moving to another page · none
 9. visitor should see the site in dark mode by default · none
-10. visitor should keep competition mode after reloading the page · none
+
+- 10 withdrawn 2026-12-22: "visitor should keep competition mode after reloading the page" (the app removed competition mode; replaced by "visitor who chose competition mode should see dark mode after the change").
+
 11. visitor should keep light mode after reloading the page · none
-12. visitor should return to dark mode after cycling through every theme · none
-13. <Route> page should have one main heading · none (one test per route)
-14. visitor should not need to scroll <Route> sideways on the narrowest phone · none (one test per route, 320px)
-15. visitor should not need to scroll sideways at common screen widths · none
-16. visitor should land on Competitions when opening Shop while merch is switched off · none (flag fail-closed)
-17. visitor should not be offered Shop in the header while merch is switched off · none
-18. header logo link should keep its accessible structure (`@smoke`) · none (aria baseline)
-19. footer quick links should keep their accessible structure (`@smoke`) · none (aria baseline)
-20. footer copyright should keep its accessible structure · none (aria baseline)
+
+- 12 withdrawn 2026-12-22: "visitor should return to dark mode after cycling through every theme" (the app removed competition mode; replaced by "visitor should switch between light and dark with the theme control").
+
+13. visitor who never chose a theme should keep following their device · `#9191`
+14. <Route> page should have one main heading · none (one test per route)
+15. visitor should not need to scroll <Route> sideways on the narrowest phone · none (one test per route, 320px)
+16. visitor should not need to scroll sideways at common screen widths · none
+17. visitor should land on Competitions when opening Shop while merch is switched off · none (flag fail-closed)
+18. visitor should not be offered Shop in the header while merch is switched off · none
+19. header logo link should keep its accessible structure (`@smoke`) · none (aria baseline)
+20. footer quick links should keep their accessible structure (`@smoke`) · none (aria baseline)
+21. footer copyright should keep its accessible structure · none (aria baseline)
+22. visitor should switch between light and dark with the theme control · `#9190`, `#9196`
+23. visitor who chose competition mode should see dark mode after the change · `#9191`
 
 Files: 1 `header.ui`, 2 `footer.ui`, 3–4 `mobile-nav.ui`, 5–6 `routing.ui`, 7–8 `seo.ui`,
-9–12 `theme.ui`, 13–15 `page-structure.ui`, 16–17 `feature-flags.ui` (file-scoped
-`featureFlagOverrides` with `Merch: false`; the directory's `Stores` flag is retired), 18 `header.snapshot`, 19–20 `footer.snapshot`,
+9, 11, 13, 22–23 `theme.ui`, 14–16 `page-structure.ui`, 17–18 `feature-flags.ui` (file-scoped
+`featureFlagOverrides` with `Merch: false`; the directory's `Stores` flag is retired), 19 `header.snapshot`, 20–21 `footer.snapshot`,
 all `*.acceptance.spec.ts` under `tests/layout/`.
 
 ## Constraints
@@ -50,20 +58,20 @@ all `*.acceptance.spec.ts` under `tests/layout/`.
   (the footer reuses them), so a renamed section changes one table and every
   data-driven title with it. The route tables for titles, headings and the a11y sweep
   are local to their spec files; keep them in step with the header links.
-- Feature flags are pinned on by the auto fixture. Only 16–17 vary them, at file scope.
+- Feature flags are pinned on by the auto fixture. Only 17–18 vary them, at file scope.
 - Reflow is asserted with `expectNoSidewaysScroll`; a long seeded name that breaks a card
   is a feature finding (see `specs/exploration/2026-10-31-stores-review.md` F2, F3).
 - Aria snapshots are platform-independent; screenshots, where added, are per platform.
 
 ## Planned
 
-Scenarios 1–20 predate the Planned convention. New scenarios get a block here first.
+Scenarios 1–12 and 14–21 predate the Planned convention. New scenarios get a block here first.
 
 ### Light and dark themes (app platform User Story 14, ADR-0031)
 
-Competition mode is retired. When the app ships the change, scenario 10 is removed,
-scenario 12 becomes the toggle below, and `header.constants.ts` and
-`header.section.ts` drop `Theme.Competition` and the three-step cycle.
+Competition mode is retired. The app shipped the change (confirmed by the user on 2026-12-22):
+scenarios 10 and 12 are withdrawn, replaced by 23 and 22, and `Theme.Competition` and the
+three-step cycle are removed from `header.constants.ts` and `header.section.ts`.
 
 #### visitor should switch between light and dark with the theme control
 
@@ -77,6 +85,7 @@ scenario 12 becomes the toggle below, and `header.constants.ts` and
   - Then the page is in light mode and the control reads "Switch to dark mode"
   - And then the page is back in dark mode and the control reads "Switch to light mode"
   - And no control offers competition mode
+- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · default seed. Assert on the
 `<html>` class and the control's name, not on a colour. Replaces scenario 12.
@@ -91,6 +100,7 @@ Test design: UI · @acceptance · no data · not mocked · default seed. Assert 
 - Expected results:
   - Then the page is in dark mode and no competition class is set
   - And after a reload it is still dark mode
+- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · set the saved value before
 navigation with an init script. Replaces scenario 10.
@@ -105,6 +115,7 @@ navigation with an init script. Replaces scenario 10.
 - Expected results:
   - Then the first visit is in dark mode
   - And the second visit is in light mode
+- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · switch `colorScheme` with
 `page.emulateMedia` between the two loads; never touch the theme control. Found by QA

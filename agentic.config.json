@@ -10,21 +10,29 @@
     "seedSpec": "tests/agents/seed.spec.ts",
     "exploreSpec": "tests/agents/explore.spec.ts",
     "authState": "playwright/.auth",
-    "workflowLedger": ".claude/state/agentic-testing-state.md"
+    "workflowLedger": ".claude/state/agentic-testing-state.md",
+    "sharedTests": ["tests/layout", "tests/accessibility", "tests/api", "tests/performance"]
   },
   "playwright": {
     "uiConfig": "playwright.ui.config.ts",
     "apiConfig": "playwright.api.config.ts",
-    "seedProject": "agent-seed"
+    "seedProject": "agent-seed",
+    "testProject": "chromium-desktop"
   },
   "commands": {
     "specCheck": "npm run spec:check",
     "typecheck": "npm run typecheck",
     "lint": "npm run lint",
-    "mutationAudit": "npm run mutation:audit"
+    "mutationAudit": "npm run mutation:audit",
+    "traceCorrelate": "npm run trace:correlate"
   },
   "specCheck": {
-    "unclaimedTests": ["tests/agents/", "tests/features/_template/"]
+    "unclaimedTests": ["tests/agents/", "tests/features/_template/"],
+    "coverage": "specs/coverage.json"
+  },
+  "practices": {
+    "scenarioStyle": "playwright-bdd",
+    "specSource": "speckit-spec-source"
   },
   "mutationAudit": {
     "project": "chromium-desktop",

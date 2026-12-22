@@ -74,7 +74,6 @@ test.describe(
       async ({ competitionsPage, headerSection }) => {
         await test.step('Given a visitor who has chosen light mode', async () => {
           await competitionsPage.goTo();
-          await headerSection.switchTheme(Theme.Competition);
           await headerSection.switchTheme(Theme.Light);
         });
 

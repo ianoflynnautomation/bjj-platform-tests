@@ -16,7 +16,7 @@ Eight test agents explore the app, measure the tests, and plan, write, heal and 
 **Models.** In Claude Code, agents whose output is judgement run on `opus`: the reviewer (a missed defect ships), the flake-hunter (root cause from noisy evidence) and the explorer (deciding what is suspicious). Agents that follow a tight procedure run on `sonnet`: planner, generator, healer, API tester and mutation auditor. To change one, edit the `model:` line in `.claude/agents/`. Grok agents set `model: inherit`, so they use the session model. Pin a stronger model for the reviewer, flake-hunter and explorer when you spawn them.
 
 The usual flow is **planner → generator (UI) or api-tester (API) → reviewer**, which
-`/cover-feature <feature>` runs for you. Run the
+`/cover-spec <feature>` runs for you. Run the
 healer when a test fails and the flake hunter when it fails only sometimes. Run the
 exploratory tester to find what the specs miss; its candidate scenarios go to the planner.
 The whole loop is drawn in [docs/spec-guide.md](spec-guide.md#end-to-end).
@@ -79,7 +79,7 @@ The planner and generator need `playwright-test` connected in the parent session
 
 The healer and the explorer drive `npx playwright cli` from the repo root. They do not use the MCP server.
 
-`.claude/settings.json` loads in Grok when the folder is trusted (`/hooks-trust`). The hook scripts accept both harnesses' tool names. A reviewer cannot edit. A planner write outside `specs/` is denied.
+`.claude/settings.json` loads in Grok when the folder is trusted (`/hooks-trust`). The hook scripts accept both harnesses' tool names. A reviewer cannot edit. A planner write outside `specs/` is denied. The generator and the healer write only under the feature tests, the feature spec and `src/ui`. The API tester writes only under the feature tests, the feature spec and `src/api`. The flake hunter may write in both source trees.
 
 ### Plan coverage
 
@@ -93,6 +93,14 @@ recommendation under `## Rejected` for `bjj-platform`, not a block. It does not 
 that title in the same change as the test, so `spec:check` stays green. The block
 shape is `specs/templates/feature-spec.md`. It edits nothing outside `specs/`. Read
 the plan before generating: delete scenarios you don't want.
+
+### Resume approved scenarios
+
+```text
+/resume-spec gym
+```
+
+Use this when `## Planned` already has the scenarios and some are marked `- Status: approved` but have no numbered title and no test. It does not explore and it does not add blocks. "Continue" implements every approved block. A block with no `Status:` line stays proposed until you name it. `/cover-spec` writes `Status: approved` when you accept a scenario there.
 
 ### Generate a UI test
 
@@ -114,6 +122,34 @@ five times in a row. If the app disagrees with the spec it stops and reports ins
 
 No browser. A response that doesn't match the OpenAPI contract is reported as a
 contract finding; it never loosens the generated schema.
+
+### Triage a failed run
+
+```text
+/triage
+/triage test-results/results.json
+/triage tests/features/competitions/competitions-featured.ui.acceptance.spec.ts:33
+```
+
+`/triage` reads the last `test-results/results.json`, or the report, spec, or title you pass. It does not run the suite. It classifies each failure before any repair. With `trace-correlation` enabled it runs `npm run trace:correlate` first. An application defect stays in the report: the command does not spawn the healer and does not edit the test. A deterministic test defect goes to the healer, and an intermittent one to the flake hunter, only after you name that failure.
+
+### Audit one feature
+
+```text
+/audit gym
+```
+
+`/audit` spawns the mutation auditor for that feature and stops. It does not edit the spec or the tests. A gap at T6 is a candidate title. It enters `specs/features/` only after you accept it in `/cover-spec`. The report is `specs/mutation/<date>-<feature>.md`.
+
+### Explore
+
+```text
+/explore
+/explore gym
+/explore a member checks in on a phone with the network dropping
+```
+
+`/explore` runs one chartered session. With no argument the tester picks the highest-risk unexplored area. A feature slug charters that feature. A longer argument is the charter. The report stays in `specs/exploration/`. Candidate scenarios are not added to the feature spec here.
 
 ### Heal a failing test
 

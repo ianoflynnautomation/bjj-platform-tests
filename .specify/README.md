@@ -10,6 +10,12 @@ browser, and the reviewer checks them (see `docs/agents.md`). `/speckit-implemen
 would skip the rehearsal and the `--repeat-each` gate. `/speckit-specify` would
 also add numbered `specs/###-*/` directories beside `specs/features/`.
 
+Teams that want Spec Kit's phases for acceptance tests use the kit's phased
+commands instead: `/test-specify` (from the `bjj-platform` Spec Kit `spec.md` or
+STC catalog) → `/test-plan` → `/test-tasks` → `/test-implement` → `/test-validate`.
+They keep `specs/features/` as the only spec and add task lists under
+`specs/tasks/`. See `agentic-kit/docs/phased-workflow.md`.
+
 Only the constitution is kept, adopted in place:
 
 | Path                     | Role                                                       |

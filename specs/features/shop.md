@@ -936,7 +936,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · creates its own produ
 ### Organiser sees sales and stock (`#6022`–`#6025`, planned 2026-12-02, slice 5)
 
 Behaviour: `bjjeire-java/specs/features/shop.md` Part 2 (User Story 10) and `specs/stc/shop/spec.md` § `#6022`–`#6025`.
-The dashboard is the admin area's own Dashboard tab, `/admin/dashboard` (beside Shop, shown while merch is on; moved there from inside the Shop admin on 2026-12-02 to follow the admin spec's `#8005`), behind the organiser sign-in, and
+The dashboard is the admin area's own Sales tab, `/admin/shop/dashboard` (beside Shop, shown while merch is on; moved there from inside the Shop admin on 2026-12-02 to follow the admin spec's `#8005`, then renamed from Dashboard and moved from `/admin/dashboard` by spec 010 slice S5 on 2026-12-17, because `/admin/dashboard` is now the gym's today screen, `insights.md`; while the `Dashboard` feature is off, `/admin/dashboard` still leads here), behind the organiser sign-in, and
 `GET /api/v1/order/admin/dashboard?period=` (`TODAY`, `LAST_7_DAYS`, `LAST_30_DAYS`, `THIS_YEAR`, or `CUSTOM` with
 `from` and `to`). Periods are Irish calendar days. The suite cannot complete a Stripe payment (`competitions.md` F26),
 so no block here makes a sale: the totals are checked against the orders list, and the stock against a product the
@@ -950,7 +950,7 @@ it afterwards. Test ids: `merch-admin-dashboard*`. No test claims these blocks y
 - Steps:
   1. Given the organiser has created and published a product with 20 of M, 3 of L and none of XL (setup)
   2. And a visitor has started a checkout for 2 of M and left it unpaid
-  3. When the organiser opens the admin area's Dashboard tab
+  3. When the organiser opens the admin area's Sales tab
 - Expected results:
   - Then the product's M row shows 18 left and "In stock"
   - And its L row shows 3 left and "Low"
@@ -965,7 +965,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates 
 - Oracle: today's date in Ireland (`Europe/Dublin`), worked out by the test. Not a calculation shared with the app.
 - Steps:
   1. Given the merch shop is switched on (setup)
-  2. When the organiser opens the admin area's Dashboard tab
+  2. When the organiser opens the admin area's Sales tab
   3. And picks "Last 7 days"
 - Expected results:
   - Then the dashboard first shows today's date and the four totals: "Paid orders", "Money taken", "Refunded" and "Net sales"
@@ -980,9 +980,9 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
 - Oracle: the stock the test sets on its own product and the quantity its unpaid order holds.
 - Steps:
   1. Given the organiser has created and published a product with 10 of S (setup)
-  2. And the organiser has opened the admin area's Dashboard tab, which shows 10 of S left
+  2. And the organiser has opened the admin area's Sales tab, which shows 10 of S left
   3. When a visitor starts a checkout for 5 of S and leaves it unpaid
-  4. And the organiser opens the admin area's Shop tab and then the Dashboard tab again
+  4. And the organiser opens the admin area's Shop tab and then the Sales tab again
 - Expected results:
   - Then the product's S row shows 5 left and "Low"
 - Why: FR-026; a dashboard shown from an earlier visit tells the organiser stock is there that a shopper is holding.
@@ -995,7 +995,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates 
 - Oracle: the seeded paid orders' lines in the orders list (`GET /api/v1/order/admin`), summed per product and size by the test for this year. Not a calculation shared with the app.
 - Steps:
   1. Given the test dataset's paid orders this year (setup)
-  2. When the organiser opens the Dashboard tab and picks "This year"
+  2. When the organiser opens the Sales tab and picks "This year"
 - Expected results:
   - Then a best seller's row shows each size it sold with its units and the money those units took
   - And the row's units and money are the sums of its sizes
@@ -1006,10 +1006,10 @@ Test design: UI · @acceptance @merch-on @local-sign-in · reads the seeded paid
 #### organiser should see every admin tab on a phone
 
 - Covers: `#6022`, `#8005`
-- Oracle: the tab names (the admin area's Overview, Competitions, Shop and Dashboard, with both features on; the Shop admin's own Products, Orders and Settings) and the viewport width.
+- Oracle: the tab names (the admin area's Overview, Competitions, Shop and Sales, with both features on; the Shop admin's own Products, Orders and Settings) and the viewport width.
 - Steps:
   1. Given a phone-sized screen, 320 and 375 pixels wide (setup)
-  2. When the organiser opens the admin area's Dashboard tab
+  2. When the organiser opens the admin area's Sales tab
   3. And then the Shop tab
 - Expected results:
   - Then on each page every tab is visible within the screen
@@ -1065,7 +1065,7 @@ Test design: API · @acceptance @merch-on · `GET /api/v1/order/admin/dashboard?
 - Oracle: the app spec (the shop admin is behind the organiser sign-in).
 - Steps:
   1. Given the merch shop is switched on and nobody is signed in
-  2. When a visitor opens `/admin/dashboard`
+  2. When a visitor opens `/admin/shop/dashboard`
 - Expected results:
   - Then they are asked to sign in as the organiser
   - And no sales figure or stock row is shown
@@ -1201,7 +1201,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded orders · not 
 - Oracle: the seed file (Grappling Shorts XL 6, XXL 5; Founders T-Shirt all 0; Archived Rashguard M 3; Women's Harp Rashguard XS 5, S 5) and the app spec (5 or fewer is low).
 - Steps:
   1. Given the organiser is signed in (setup)
-  2. When the organiser opens the admin area's Dashboard tab
+  2. When the organiser opens the admin area's Sales tab
 - Expected results:
   - Then Grappling Shorts XL shows 6 and "In stock", and XXL 5 and "Low"
   - And every Founders T-Shirt size shows 0 and "Sold out"
@@ -1667,6 +1667,8 @@ Recommendations for `bjj-platform` (not T6; planned 2026-12-09):
 - A confirmation mail with the items, the amount paid and "View your order" (`#6007`) · T2 `OrderWebhookIT` · Why not T6 yet: needs Mailpit, which minikube lacks; the paid-order block says the same. Revisit when every stack the `@stripe-paid` tag covers has a mailbox.
 
 ## Findings
+
+- **2026-12-17, the sales dashboard moved (app spec 010 slice S5)**: the admin area's tab is now Sales, at `/admin/shop/dashboard`, with test id `admin-tab-sales`; `/admin/dashboard` is the gym's today screen while `Dashboard` is on. `src/ui/pages/stores/shop-admin.page.ts` `openDashboardTab()` clicks the link named `SHOP_ADMIN.dashboardTab` (`'Dashboard'` in `stores.constants.ts`), used by `tests/features/stores/stores-merch-admin.ui.acceptance.spec.ts`. With `Dashboard` on it opens the wrong screen, and with it off the link is gone. The constant becomes `'Sales'` (and the method's comment the new address) in the change that runs against an image with slice S5.
 
 - **2026-12-09, planner seed cannot reach merch**: `tests/agents/seed.spec.ts` pins `Merch` off in the browser (`src/ui/fixtures/feature-flags.fixture.ts`), so `/shop` and every merch address redirect to `/unavailable` while the real flag is on. The 2026-12-09 blocks use the app's source copy and are unrehearsed.
 - **F2 (guarded)**: one long unbroken word pushed the whole page sideways on a phone.

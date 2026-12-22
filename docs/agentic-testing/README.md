@@ -14,7 +14,11 @@ agents. It complements, rather than replaces, the existing guides:
 agentic-kit/                          # shared kit: submodule pinned to a release tag
 └── plugins/pw-agentic-core/
     ├── agents/                       # the eight specialists
-    ├── commands/cover-feature.md     # the orchestrator
+    ├── commands/cover-spec.md     # acceptance-coverage orchestrator
+    ├── commands/resume-spec.md    # approved scenarios that have no test
+    ├── commands/triage.md         # failed-run classification orchestrator
+    ├── commands/audit.md          # mutation audit, outside cover-spec
+    ├── commands/explore.md        # one exploratory session, outside cover-spec
     ├── hooks/scripts/*.mjs           # guardrail hooks
     └── skills/agentic-testing/       # policy, hand-off contract, templates
 
@@ -22,7 +26,11 @@ agentic-kit/                          # shared kit: submodule pinned to a releas
 ├── settings.json                     # registers the kit's hook scripts
 ├── agent-handoff-contract.md  -> kit
 ├── agents/                    -> kit
-├── commands/cover-feature.md  -> kit
+├── commands/cover-spec.md  -> kit
+├── commands/resume-spec.md -> kit
+├── commands/triage.md      -> kit
+├── commands/audit.md       -> kit
+├── commands/explore.md     -> kit
 ├── rules/playwright-agent-policy.md -> kit
 └── state/
     └── agentic-testing-state.md      # workflow ledger (paths.workflowLedger)

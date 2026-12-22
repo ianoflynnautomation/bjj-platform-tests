@@ -1,0 +1,4993 @@
+{
+  "version": 1,
+  "features": [
+    {
+      "feature": "accessibility",
+      "spec": "specs/features/accessibility.md",
+      "slice": "tests/accessibility/",
+      "requirements": [
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "<Route> page should have no WCAG 2.1 A/AA violations",
+              "state": "tested",
+              "test": "tests/accessibility/routes.a11y.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "feature": "accounts",
+      "spec": "specs/features/accounts.md",
+      "slice": "tests/features/accounts/",
+      "requirements": [
+        {
+          "id": "#3011",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should see no medals and no competitions entered before any results",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see no sign-ups before signing up for a competition",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-sign-ups.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3013",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused organiser-only routes with an account token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5004",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused organiser-only routes with an account token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5006",
+          "ownedBy": "Moved from competitions 2026-12-03; the signed-out page of #5006 planned below, the hosted email-code sign-in Held",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should be offered to sign in or create an account when opening their account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5007",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should keep one account when saving it twice and signing in again with the same email",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see the details they changed, with an academy typed by hand, after signing back in",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5008",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should be saved with a gym from the directory as their academy",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "account holder should see the details they changed, with an academy typed by hand, after signing back in",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5009",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the account routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5010",
+          "ownedBy": "Moved from competitions 2026-12-03; the signed-out page of #5006 planned below, the hosted email-code sign-in Held",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#5011",
+          "ownedBy": "Withdrawn 2026-12-01 in competitions (no password); the id is kept and not reused",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#5012",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should be able to create an account again with the same email after deleting their account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5021",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should see no sign-ups before signing up for a competition",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-sign-ups.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5037",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused organiser-only routes with an account token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5039",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should see no medals and no competitions entered before any results",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see their medals once results are recorded",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-medallist.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7001",
+          "ownedBy": "App repo (routes, every flag combination); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should see one account entry when only merch is switched on",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7002",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should see Details, Sign-ups and Orders when both features are on",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7003",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should be asked only for a name when creating an account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should have their account saved with their name and be told competitor details come later when creating it",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7004",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should be asked for competitor details before choosing a division at their first sign-up",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-sign-ups.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-sign-ups.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see their saved competitor details and no incomplete notice on Details",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-medallist.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7005",
+          "ownedBy": "Withdrawn 2026-11-29",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#7006",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should see their name and account email filled in at checkout",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7007",
+          "ownedBy": "App repo (API); planned UI below (@stripe-paid)",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should place an order signed in and see it in Orders, owned by their account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-payment.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7008",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should be offered Return to payment for an order awaiting payment and leave for the same payment page",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-payment.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should find no accessibility violations on the orders list when opening Orders",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see their order listed with its number, date, items, total and status",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7009",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should find no accessibility violations on the seeded order's page",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should not see another shopper's orders",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-guest.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see a dispatched order with its tracking reference",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see a guest order whose refund is still with Stripe as refund issued",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-refund.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see a linked order's items, amounts, delivery details and status",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see a refunded order as refunded in full",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-refund.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see an order that was not paid in time as not paid",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-payment.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7010",
+          "ownedBy": "App repo (API)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7011",
+          "ownedBy": "App repo; planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should be told a checkout was not found and see no order details when Stripe returns with an unknown session",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7012",
+          "ownedBy": "App repo (API); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should see a guest order whose refund is still with Stripe as refund issued",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-refund.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see the guest order placed with their email before they had an account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders-guest.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7013",
+          "ownedBy": "App repo (API, and the notice in the SPA)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7014",
+          "ownedBy": "App repo (API)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7015",
+          "ownedBy": "App repo (API)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7016",
+          "ownedBy": "App repo (T4 account-page.integration.test.tsx) and the tenant preview check; no T6 block (see Rejected). Deployed 2026-12-01",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7017",
+          "ownedBy": "Preview only: the account tenant's codes (app docs/account-operations.md); tenant task T005 and app task T039 still open",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#7018",
+          "ownedBy": "App repo (T2 order mails, T4 order page); UI implemented below; the mail itself Held below. Deployed on Docker 2026-12-01",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should be asked to sign in again on the same order address when choosing to sign in with another email",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should be told an order is not in their account and offered another sign-in when opening another email's order link",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should see their order after signing in from its order link",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be asked to sign in and see no order details when opening an order link signed out",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-orders.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7021",
+          "ownedBy": "App repo (T2 AccountDeletionIT, OrderReleaseIT; T4 account-page.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7022",
+          "ownedBy": "App repo (T2 AccountDeletionIT, OrderReleaseIT; T4 account-page.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should be signed out and their earlier session refused after deleting their account",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-deletion.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7023",
+          "ownedBy": "App repo only (T2 OrderReleaseIT, AccountDeletionIT; T4); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7024",
+          "ownedBy": "App repo (T2 AccountDeletionIT, OrderReleaseIT; T4 account-page.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should see no order from before deleting their account after creating it again with the same email",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-deletion.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7025",
+          "ownedBy": "App repo only (T2 OrderReleaseIT, AccountDeletionIT; T4); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7026",
+          "ownedBy": "App repo only (T2 OrderReleaseIT, AccountDeletionIT; T4); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7027",
+          "ownedBy": "App repo only (T2 OrderReleaseIT, AccountDeletionIT; T4); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7028",
+          "ownedBy": "App repo (T2 AccountExportIT, T4 profile-page.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should download a file with their details and medals when choosing Download my data",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-medallist.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7029",
+          "ownedBy": "App repo only (T2 AccountExportIT); no T6 block",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7030",
+          "ownedBy": "App repo (T2 AccountAdminIT, T4 admin-accounts.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should see an account's details and linked orders when searching its exact email",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7031",
+          "ownedBy": "App repo (T2 AccountAdminIT, T4 admin-accounts.integration.test.tsx); planned UI below. Built in the app 2026-12-03",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should delete an account on request and find it no longer exists",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts-admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#7032",
+          "ownedBy": "App repo only (T2 AccountAdminIT, T4 admin-accounts.integration.test.tsx); no T6 block",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7033",
+          "ownedBy": "App repo only (T2 AccountInactivitySweepIT, fixed clock); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#7034",
+          "ownedBy": "App repo only (T2 AccountInactivitySweepIT, fixed clock); no T6 block (see Rejected)",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should find no accessibility violations on their details",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "client should be refused an account save when the date of birth is in the future",
+              "state": "tested",
+              "test": "tests/features/accounts/accounts.api.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#5010",
+          "ownedBy": "Moved from competitions 2026-12-03; the signed-out page of #5006 planned below, the hosted email-code sign-in Held"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#5011",
+          "ownedBy": "Withdrawn 2026-12-01 in competitions (no password); the id is kept and not reused"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#7005",
+          "ownedBy": "Withdrawn 2026-11-29"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#7017",
+          "ownedBy": "Preview only: the account tenant's codes (app docs/account-operations.md); tenant task T005 and app task T039 still open"
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "account holder should be saved with a gym from the directory as their academy",
+          "state": "planned",
+          "requirements": [
+            "#5008"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "admin",
+      "spec": "specs/features/admin.md",
+      "slice": "tests/features/admin/",
+      "requirements": [
+        {
+          "id": "#8001",
+          "ownedBy": "App repo (T4 routes, both flags off); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should see what needs doing, each count linking to the list it counts",
+              "state": "tested",
+              "test": "tests/features/admin/admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#8002",
+          "ownedBy": "App repo (T3 navigation); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should reach the admin area from the menu on a phone, with the header still fitting",
+              "state": "tested",
+              "test": "tests/features/admin/admin-phone.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should see the Admin link in the header once signed in",
+              "state": "tested",
+              "test": "tests/features/admin/admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#8003",
+          "ownedBy": "App repo (T2 counts and filters, T4 overview); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should find no accessibility violations on the admin overview",
+              "state": "tested",
+              "test": "tests/features/admin/admin.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should land on competitions open for sign-up when following that count",
+              "state": "tested",
+              "test": "tests/features/admin/admin.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should see the admin overview and its tabs fit a phone screen",
+              "state": "tested",
+              "test": "tests/features/admin/admin-phone.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should see what needs doing, each count linking to the list it counts",
+              "state": "tested",
+              "test": "tests/features/admin/admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#8004",
+          "ownedBy": "App repo (T4, including the silent Microsoft restore of a bookmark and that signing out stops it); planned UI below for the local sign-in. No Microsoft scenario here: the stack signs in locally",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "organiser should be asked to sign in again on the Competitions tab after signing out",
+              "state": "tested",
+              "test": "tests/features/admin/admin-sign-out.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should be asked to sign in again on the overview after signing out",
+              "state": "tested",
+              "test": "tests/features/admin/admin-sign-out.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should be asked to sign in again on the Shop tab after signing out",
+              "state": "tested",
+              "test": "tests/features/admin/admin-sign-out.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should open the Competitions tab from the overview without signing in again",
+              "state": "tested",
+              "test": "tests/features/admin/admin-navigation.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should open the Shop tab from the overview without signing in again",
+              "state": "tested",
+              "test": "tests/features/admin/admin-navigation.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should return to the overview from a tab without signing in again",
+              "state": "tested",
+              "test": "tests/features/admin/admin-navigation.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should stay signed in when opening a tab by its address and reloading",
+              "state": "tested",
+              "test": "tests/features/admin/admin-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#8005",
+          "ownedBy": "App repo (T4, each flag combination). No scenario here: one stack runs one flag set",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#8006",
+          "ownedBy": "App repo (T2 summary routes refuse anonymous, account and reader callers; T4); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should see only the organiser sign-in when opening the admin area",
+              "state": "tested",
+              "test": "tests/features/admin/admin-gate.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see only the organiser sign-in when opening the admin area",
+              "state": "tested",
+              "test": "tests/features/admin/admin-gate.ui.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "feature": "authorization",
+      "spec": "specs/features/authorization.md",
+      "slice": "tests/api/",
+      "requirements": [
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be rejected when calling a protected environment without a bearer token",
+              "state": "tested",
+              "test": "tests/api/authorization.api.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "feature": "competitions",
+      "spec": "specs/features/competitions.md",
+      "slice": "tests/features/competitions/",
+      "requirements": [
+        {
+          "id": "#3002",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive finished competitions when asking to include inactive ones",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#3003",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should not find a competition by anything other than its name",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see every competition again after clearing the search",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#3004",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive an empty page with valid pagination for a page beyond the last",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the competition list after retrying when competitions failed to load",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the same page of competitions after reloading",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#3006",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should page through BJJ Éire competitions in distinct slices with correct links",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-upcoming.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive upcoming BJJ Éire competitions, earliest day first, and not the finished one",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-upcoming.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the BJJ Éire logo at the top of each featured competition card",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the featured BJJ Éire competitions fit a phone",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-featured-mobile.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see upcoming BJJ Éire competitions when opening Competitions",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3007",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should be told no competitions are coming up when no BJJ Éire competition is upcoming",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see an error with a way to retry when BJJ Éire competitions cannot be loaded",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3008",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should keep the featured BJJ Éire competitions while paging the competition list",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should keep the featured BJJ Éire competitions while searching the competition list",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#3009",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should get not found for a competition address name that is <description>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be told a competition was not found for an unknown competitions address",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-address.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should open a featured BJJ Éire competition's page at its competitions address",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-address.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see a BJJ Éire competition's details, fee, registration window and divisions",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see registration times in Irish time when the browser is in another time zone",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3010",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the sign-up routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "competitor should be offered only the divisions for their gender, belt and age",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be asked to sign in and come back to the sign-up when signing up for a BJJ Éire competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be offered to sign up when registration is open",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3011",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be told they cannot enter when they are 17 on the competition day",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "competitor should never see the retired name along the sign-up journey",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see no retired-name entry in the navigation when BJJ Éire competitions are switched on",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3013",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the organiser competition routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should manage BJJ Éire competitions at the competitions admin address",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should be asked to sign in as an organiser when opening competition management",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3014",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see no account entry when neither BJJ Éire competitions nor merch is switched on",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#3016",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should get the same answer at a retired API route as at a route that never existed",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should land on the default page when opening a retired address \"<address>\"",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-address.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5002",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive a competition by its address name with its details and divisions",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see a BJJ Éire competition's details, fee, registration window and divisions",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see a finished competition's page with its results and no sign-up",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see registration times in Irish time when the browser is in another time zone",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5003",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be offered no division when registration is not open for <competition>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see no sign-up when registration is <state>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-registration.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5004",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the organiser competition routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be asked to sign in as an organiser when opening competition management",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5009",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the registration routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive each division's confirmed competitors with academy and affiliation and nothing private",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5013",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused the sign-up routes without a token when requesting <route>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be asked to sign in and come back to the sign-up when signing up for a BJJ Éire competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be offered to sign up when registration is open",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5014",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be offered only the divisions for their gender, belt and age",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5015",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive each division's confirmed competitors with academy and affiliation and nothing private",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive every division of a competition with no confirmed competitors as an empty list",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "competitor should be signed up and listed after paying for a division",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see each division's confirmed competitors with their academy and affiliation",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-competitors.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5016",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be charged nothing and able to try again after leaving the payment page",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#5017",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused a second sign-up in a division the competitor already holds",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#5019",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be offered the adult division when they turn 18 on the competition day",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "competitor should be told they cannot enter when they are 17 on the competition day",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5021",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should see each sign-up with its competition, division, amount and status",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#5022",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be refunded in full and leave the competitor list when cancelling before registration closes",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#5028",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see a division's podium once the organiser records it",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5029",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive the academy and affiliation rankings and winners of a finished competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see academies and affiliations ranked by points",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5032",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should be told a one-competitor division adds no team points",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5034",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive an empty leaderboard before any result is recorded",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see that results will follow before any division has finished",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5038",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see no account entry when neither BJJ Éire competitions nor merch is switched on",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-navigation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5040",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive the academy and affiliation rankings and winners of a finished competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see academies and affiliations ranked by points",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5041",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive the academy and affiliation rankings and winners of a finished competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the winning academy and affiliation once the competition is finished",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-finished.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5042",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused a third unpaid sign-up in one competition",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused a sign-up request body that is not JSON when it is sent as <format>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should be refused a sign-up that does not accept both consents when the consent is <value>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should be refused cancelling an unpaid sign-up",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "client should be refused cancelling another competitor's sign-up",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "client should be refused the Stripe webhook when requesting it with <method>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get a bad request for paging <param> \"<value>\" on the BJJ Éire competitions listing",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-upcoming.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get a bad request for paging <param> \"<value>\" that is not a number",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-upcoming.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get a bad request for the leaderboard at <description>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found for the leaderboard of an unknown competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-detail.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found or bad request when asking for the competitors of a competition at <address>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-access.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found or bad request when cancelling a sign-up that is <kind>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up-changes.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found or bad request when moving a sign-up to another division and the request is <kind>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up-changes.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found or bad request when resuming payment for a sign-up that is <kind>",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should get not found when signing up for <target> that does not exist",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-sign-up.api.acceptance.spec.ts"
+            },
+            {
+              "title": "competitor should find no accessibility violations on the sign-up page",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should find no accessibility violations on a BJJ Éire competition's page",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should find no accessibility violations on the featured BJJ Éire competitions",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should keep their theme when opening a BJJ Éire competition",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-address.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should reach a competition's website and registration from its card",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a competition's dates in Irish time wherever they are",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a competition's dates on its card",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see how many competitions were found",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the shared search when opening a search link",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see website unavailable when a competition has no safe links",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "scenario-without-test",
+          "title": "client should receive finished competitions when asking to include inactive ones",
+          "state": "planned",
+          "requirements": [
+            "#3002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should not find a competition by anything other than its name",
+          "state": "planned",
+          "requirements": [
+            "#3003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see every competition again after clearing the search",
+          "state": "planned",
+          "requirements": [
+            "#3003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should receive an empty page with valid pagination for a page beyond the last",
+          "state": "planned",
+          "requirements": [
+            "#3004"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the competition list after retrying when competitions failed to load",
+          "state": "planned",
+          "requirements": [
+            "#3004"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the same page of competitions after reloading",
+          "state": "planned",
+          "requirements": [
+            "#3004"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should keep the featured BJJ Éire competitions while paging the competition list",
+          "state": "planned",
+          "requirements": [
+            "#3008"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should keep the featured BJJ Éire competitions while searching the competition list",
+          "state": "planned",
+          "requirements": [
+            "#3008"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should manage BJJ Éire competitions at the competitions admin address",
+          "state": "planned",
+          "requirements": [
+            "#3013"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "competitor should be signed up and listed after paying for a division",
+          "state": "planned",
+          "requirements": [
+            "#5015"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "competitor should be charged nothing and able to try again after leaving the payment page",
+          "state": "planned",
+          "requirements": [
+            "#5016"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused a second sign-up in a division the competitor already holds",
+          "state": "planned",
+          "requirements": [
+            "#5017"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "competitor should see each sign-up with its competition, division, amount and status",
+          "state": "planned",
+          "requirements": [
+            "#5021"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "competitor should be refunded in full and leave the competitor list when cancelling before registration closes",
+          "state": "planned",
+          "requirements": [
+            "#5022"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused a third unpaid sign-up in one competition",
+          "state": "planned",
+          "requirements": [
+            "#5042"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused cancelling an unpaid sign-up",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused cancelling another competitor's sign-up",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should reach a competition's website and registration from its card",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a competition's dates in Irish time wherever they are",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a competition's dates on its card",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see how many competitions were found",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the shared search when opening a search link",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see website unavailable when a competition has no safe links",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "gym",
+      "spec": "specs/features/gym.md",
+      "slice": "tests/features/gym/",
+      "requirements": [
+        {
+          "id": "#9210",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see a member marked paid by hand when billing is off",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9211",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be charged for the plan they chose when they join online",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9212",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see one family charge when joining with two children",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9213",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see the discount on the charge when they join with one",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9214",
+          "ownedBy": "App repo (T2 billing run). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9215",
+          "ownedBy": "App repo (T2 billing history). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9220",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see one attendance for a class however they check in",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9221",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be refused check-in when the membership does not cover the class",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9222",
+          "ownedBy": "App repo (T2 no-show sweep). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9223",
+          "ownedBy": "App repo (T4 offline tablet). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9230",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see the belt systems the organisation provides",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9231",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see a member on the readiness list when they have met the next stripe",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9232",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see a new stripe after a coach promotes them",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9233",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see what is left for the next stripe",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9234",
+          "ownedBy": "App repo (T2 import). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9235",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should hold the same rank at a second location",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9240",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should join the waitlist when a class is full",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9241",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be moved into a class when a place opens",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9242",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see the late-cancellation rule when booking",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9243",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should hold a private-lesson time after booking one",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9244",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see a trial confirmation after booking a trial class",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9250",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "front desk should see the total with tax after selling a drop-in for cash",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9251",
+          "ownedBy": "App repo (T2 stock). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9252",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see a desk sale in their billing",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9253",
+          "ownedBy": "App repo (T2 till-day IT). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9260",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be let in when their membership covers this time",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9261",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be refused entry when they are outside their hours",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9262",
+          "ownedBy": "App repo (T2 access log). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9270",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should see their own gym when they open the phone app",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9271",
+          "ownedBy": "App repo (T2 one athlete identity). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9272",
+          "ownedBy": "App repo (T2 push). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9273",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should not see a switched-off feature in the phone app",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9330",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should get an answer only from what they may see",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9331",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see a proposal left unchanged until they confirm it",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9332",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should still use a feature when its agent is off",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9333",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see each feature's AI use against the monthly allowance",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see a member marked paid by hand when billing is off",
+          "state": "planned",
+          "requirements": [
+            "#9210"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be charged for the plan they chose when they join online",
+          "state": "planned",
+          "requirements": [
+            "#9211"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see one family charge when joining with two children",
+          "state": "planned",
+          "requirements": [
+            "#9212"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see the discount on the charge when they join with one",
+          "state": "planned",
+          "requirements": [
+            "#9213"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see one attendance for a class however they check in",
+          "state": "planned",
+          "requirements": [
+            "#9220"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be refused check-in when the membership does not cover the class",
+          "state": "planned",
+          "requirements": [
+            "#9221"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see the belt systems the organisation provides",
+          "state": "planned",
+          "requirements": [
+            "#9230"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see a member on the readiness list when they have met the next stripe",
+          "state": "planned",
+          "requirements": [
+            "#9231"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see a new stripe after a coach promotes them",
+          "state": "planned",
+          "requirements": [
+            "#9232"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see what is left for the next stripe",
+          "state": "planned",
+          "requirements": [
+            "#9233"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should hold the same rank at a second location",
+          "state": "planned",
+          "requirements": [
+            "#9235"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should join the waitlist when a class is full",
+          "state": "planned",
+          "requirements": [
+            "#9240"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be moved into a class when a place opens",
+          "state": "planned",
+          "requirements": [
+            "#9241"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see the late-cancellation rule when booking",
+          "state": "planned",
+          "requirements": [
+            "#9242"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should hold a private-lesson time after booking one",
+          "state": "planned",
+          "requirements": [
+            "#9243"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a trial confirmation after booking a trial class",
+          "state": "planned",
+          "requirements": [
+            "#9244"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "front desk should see the total with tax after selling a drop-in for cash",
+          "state": "planned",
+          "requirements": [
+            "#9250"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see a desk sale in their billing",
+          "state": "planned",
+          "requirements": [
+            "#9252"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be let in when their membership covers this time",
+          "state": "planned",
+          "requirements": [
+            "#9260"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be refused entry when they are outside their hours",
+          "state": "planned",
+          "requirements": [
+            "#9261"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should see their own gym when they open the phone app",
+          "state": "planned",
+          "requirements": [
+            "#9270"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should not see a switched-off feature in the phone app",
+          "state": "planned",
+          "requirements": [
+            "#9273"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should get an answer only from what they may see",
+          "state": "planned",
+          "requirements": [
+            "#9330"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see a proposal left unchanged until they confirm it",
+          "state": "planned",
+          "requirements": [
+            "#9331"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should still use a feature when its agent is off",
+          "state": "planned",
+          "requirements": [
+            "#9332"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see each feature's AI use against the monthly allowance",
+          "state": "planned",
+          "requirements": [
+            "#9333"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "insights",
+      "spec": "specs/features/insights.md",
+      "slice": "tests/features/insights/",
+      "requirements": [
+        {
+          "id": "#9280",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see members drifting on the dashboard and the front desk should not",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "owner should see revenue this month once Billing is on",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "owner should see where the gym stands today",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9281",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "owner should see the people behind a dashboard figure",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9282",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see no money on the dashboard",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "manager should see only their own locations on the dashboard",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9283",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see the dashboard without a switched-off feature's figures",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9290",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see the revenue report for a chosen period",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9291",
+          "ownedBy": "Planned below (the export). The scheduled email is Rejected",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should receive a spreadsheet of a report",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9292",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see a report's figure when they ask in plain language",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9293",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should be told a revenue question is outside their role",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "coach should not be able to open reports",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9300",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see which hours are busiest",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9301",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see which classes fill",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9302",
+          "ownedBy": "App repo (T2 suggestions). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9310",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see expected revenue to the financial year end",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9311",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should be told the forecast is uncertain when history is short",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9312",
+          "ownedBy": "App repo (T2 what-if). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9313",
+          "ownedBy": "App repo (T2 explanation). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9320",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see who is thriving and who is drifting",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9321",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see a draft message that has not been sent",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9322",
+          "ownedBy": "App repo (T1 under-18 exclusion). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9323",
+          "ownedBy": "App repo (T2 look-back). Rejected below",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9324",
+          "ownedBy": "Planned below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should be left out of health labels after opting out",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "member should be told about health labels when they join",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see members drifting on the dashboard and the front desk should not",
+          "state": "planned",
+          "requirements": [
+            "#9280"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
+          "state": "planned",
+          "requirements": [
+            "#9280",
+            "#9281"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see revenue this month once Billing is on",
+          "state": "planned",
+          "requirements": [
+            "#9280"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see where the gym stands today",
+          "state": "planned",
+          "requirements": [
+            "#9280"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see the people behind a dashboard figure",
+          "state": "planned",
+          "requirements": [
+            "#9281"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see no money on the dashboard",
+          "state": "planned",
+          "requirements": [
+            "#9282"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "manager should see only their own locations on the dashboard",
+          "state": "planned",
+          "requirements": [
+            "#9282"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see the dashboard without a switched-off feature's figures",
+          "state": "planned",
+          "requirements": [
+            "#9283"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see the revenue report for a chosen period",
+          "state": "planned",
+          "requirements": [
+            "#9290"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should receive a spreadsheet of a report",
+          "state": "planned",
+          "requirements": [
+            "#9291"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see a report's figure when they ask in plain language",
+          "state": "planned",
+          "requirements": [
+            "#9292"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should be told a revenue question is outside their role",
+          "state": "planned",
+          "requirements": [
+            "#9293"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should not be able to open reports",
+          "state": "planned",
+          "requirements": [
+            "#9293"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see which hours are busiest",
+          "state": "planned",
+          "requirements": [
+            "#9300"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see which classes fill",
+          "state": "planned",
+          "requirements": [
+            "#9301"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see expected revenue to the financial year end",
+          "state": "planned",
+          "requirements": [
+            "#9310"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should be told the forecast is uncertain when history is short",
+          "state": "planned",
+          "requirements": [
+            "#9311"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see who is thriving and who is drifting",
+          "state": "planned",
+          "requirements": [
+            "#9320"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see a draft message that has not been sent",
+          "state": "planned",
+          "requirements": [
+            "#9321"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be left out of health labels after opting out",
+          "state": "planned",
+          "requirements": [
+            "#9324"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should be told about health labels when they join",
+          "state": "planned",
+          "requirements": [
+            "#9324"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "layout",
+      "spec": "specs/features/layout.md",
+      "slice": "tests/layout/",
+      "requirements": [
+        {
+          "id": "#3006",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9190",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should switch between light and dark with the theme control",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9191",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor who chose competition mode should see dark mode after the change",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor who never chose a theme should keep following their device",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9192",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor on a phone should reach the basket from the header",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9193",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should get the site's fonts from the site itself",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9195",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should keep their theme when moving between public, account and admin pages",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9196",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should switch between light and dark with the theme control",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9198",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9199",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor on a phone should reach the basket from the header",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "<Route> page should have a document title and description",
+              "state": "tested",
+              "test": "tests/layout/seo.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "<Route> page should have one main heading",
+              "state": "tested",
+              "test": "tests/layout/page-structure.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "footer copyright should keep its accessible structure",
+              "state": "tested",
+              "test": "tests/layout/footer.snapshot.acceptance.spec.ts"
+            },
+            {
+              "title": "footer quick links should keep their accessible structure",
+              "state": "tested",
+              "test": "tests/layout/footer.snapshot.acceptance.spec.ts"
+            },
+            {
+              "title": "header logo link should keep its accessible structure",
+              "state": "tested",
+              "test": "tests/layout/header.snapshot.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be redirected to the default page from an unknown URL",
+              "state": "tested",
+              "test": "tests/layout/routing.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should keep light mode after reloading the page",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should land on Competitions when opening Shop while merch is switched off",
+              "state": "tested",
+              "test": "tests/layout/feature-flags.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should not be offered Shop in the header while merch is switched off",
+              "state": "tested",
+              "test": "tests/layout/feature-flags.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should not need to scroll <Route> sideways on the narrowest phone",
+              "state": "tested",
+              "test": "tests/layout/page-structure.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should not need to scroll sideways at common screen widths",
+              "state": "tested",
+              "test": "tests/layout/page-structure.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should open <path> and close the menu by selecting \"<name>\" in the mobile menu",
+              "state": "tested",
+              "test": "tests/layout/mobile-nav.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should open <path> by selecting \"<name>\" in the footer",
+              "state": "tested",
+              "test": "tests/layout/footer.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should open <path> by selecting \"<name>\" in the header",
+              "state": "tested",
+              "test": "tests/layout/header.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see every section link after opening the mobile menu",
+              "state": "tested",
+              "test": "tests/layout/mobile-nav.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the default page when opening the root URL",
+              "state": "tested",
+              "test": "tests/layout/routing.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the site in dark mode by default",
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the tab title change when moving to another page",
+              "state": "tested",
+              "test": "tests/layout/seo.ui.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
+          "state": "planned",
+          "requirements": [
+            "#3006",
+            "#9198"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor on a phone should reach the basket from the header",
+          "state": "planned",
+          "requirements": [
+            "#9192",
+            "#9199"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should get the site's fonts from the site itself",
+          "state": "planned",
+          "requirements": [
+            "#9193"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should keep their theme when moving between public, account and admin pages",
+          "state": "planned",
+          "requirements": [
+            "#9195"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "performance",
+      "spec": "specs/features/performance.md",
+      "slice": "tests/performance/boot.perf.acceptance.spec.ts",
+      "requirements": [
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see <Route> load within budget on <profile>",
+              "state": "tested",
+              "test": "tests/performance/boot.perf.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "feature": "platform",
+      "spec": "specs/features/platform.md",
+      "slice": "tests/features/platform/",
+      "requirements": [
+        {
+          "id": "#9001",
+          "ownedBy": "App repo (T3 navigation); this suite UI 1",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should see Competitions and Shop in the navigation and no Gyms, Events or About",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9002",
+          "ownedBy": "App repo (T4 routes); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should land on the closure page when following an old directory link <label>",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should reach Competitions and Shop from the closure page",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should return to the page before an old directory link when going back",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9003",
+          "ownedBy": "This suite: the existing competition and merch journeys stay green; planned UI below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see only BJJ Éire competitions on Competitions, with no search",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see only BJJ Éire merch on Shop, with no store list or search",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should still sign up for a BJJ Éire competition from Competitions",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9004",
+          "ownedBy": "App repo (T2 RetiredDirectoryIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9005",
+          "ownedBy": "App repo (T3 site map, T4 meta tag); planned API below for the header and the site map",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "client should find only live pages in the site map and noindex on the closure page",
+              "state": "tested",
+              "test": "tests/features/platform/platform.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9006",
+          "ownedBy": "App repo (T4 Competitions page); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should see only BJJ Éire competitions on Competitions, with no search",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9007",
+          "ownedBy": "App repo (T4 Shop page); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should see only BJJ Éire merch on Shop, with no store list or search",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9008",
+          "ownedBy": "App repo (T4, each flag combination); planned UI below for this stack's flag set",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should land on Competitions when opening the home page",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9009",
+          "ownedBy": "App repo (T4); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should see Shop without the old search when following an old Shop search link",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9010",
+          "ownedBy": "App repo (T4 themes and links); planned UI below for the phone",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "visitor should find no accessibility violations on the closure page",
+              "state": "tested",
+              "test": "tests/features/platform/platform.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should read the closure page on a phone",
+              "state": "tested",
+              "test": "tests/features/platform/platform-phone.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9011",
+          "ownedBy": "App repo (T2 FeatureFlagIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9012",
+          "ownedBy": "App repo (T2 migration and account). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9013",
+          "ownedBy": "App repo (T2 route, T4 picker); planned UI below",
+          "elsewhere": true,
+          "scenarios": [
+            {
+              "title": "account holder should be offered academy names other competitors used, and save one",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "account holder should save an academy name of their own that nobody has used",
+              "state": "tested",
+              "test": "tests/features/platform/platform.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9014",
+          "ownedBy": "App repo (T2). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9015",
+          "ownedBy": "Operator run-book (bjjeire-java/docs/directory-archive.md). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9016",
+          "ownedBy": "Operator run-book (bjjeire-java/docs/directory-archive.md). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9050",
+          "ownedBy": "This suite: API 23 (a basket that spans two locations is refused)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused a checkout that spans two locations",
+              "state": "tested",
+              "test": "tests/features/platform/platform-locations.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9051",
+          "ownedBy": "shop.md (paid order, stock and the Dashboard tab). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9101",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should invite a staff member who signs in with the mailed link and registers a passkey",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should be answered the same way for any email when asking for a sign-in link",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9102",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "manager should see only their own location's competitions and be refused another location's",
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-scope.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9103",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "front desk should see orders only, and be told the competitions area is not theirs",
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-front-desk.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9104",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should be refused removing the only owner",
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9107",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see sign-ups without athletes' contact details",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9110",
+          "ownedBy": "This suite: UI 19 (the organiser adds a location)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should add a location and see it listed",
+              "state": "tested",
+              "test": "tests/features/platform/platform-locations.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9111",
+          "ownedBy": "This suite: UI 21 (a visitor reads times in the location's zone)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see a competition's sign-up times in its location's time zone",
+              "state": "tested",
+              "test": "tests/features/platform/platform-locations.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9112",
+          "ownedBy": "App repo (T2 LocationIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9113",
+          "ownedBy": "This suite: UI 20 (a competition hosted at a chosen location)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should host a competition at a chosen location",
+              "state": "tested",
+              "test": "tests/features/platform/platform-locations.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9120",
+          "ownedBy": "This suite: UI under Payments (the fee before anything is sold; onboarding leaves for Stripe)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should be taken to Stripe to connect the organisation's payment account",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "owner should see the platform fee before anything is sold",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9121",
+          "ownedBy": "Held below (the suite cannot complete a payment); app T2 ConnectedSignUpIT owns the routing",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9122",
+          "ownedBy": "App repo (T2 ConnectedSignUpIT, ConnectedOrderIT, PaymentSettingsIT; T4 payments page). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9123",
+          "ownedBy": "App repo (T2 ConnectedSignUpIT, ConnectedOrderIT, PaymentSettingsIT; T4 payments page). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9124",
+          "ownedBy": "This suite: UI under Payments (no figures for a coach); the manager's own-location figures are held below",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should not be offered the sales figures or the payment settings",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9125",
+          "ownedBy": "App repo (T2 ConnectedSignUpIT, ConnectedOrderIT, PaymentSettingsIT; T4 payments page). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9130",
+          "ownedBy": "This suite: API 22 (seeded records survive start-up)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should find the seeded records present after start-up, each naming a location",
+              "state": "tested",
+              "test": "tests/features/platform/platform-locations.api.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9131",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "account holder should see the same profile, sign-ups and medals after the move",
+              "state": "tested",
+              "test": "tests/features/platform/platform-account-holder.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "client should be refused the staff profile with an account holder's token",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9132",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should sign in as the first owner and still run a competition",
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-first-owner.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9140",
+          "ownedBy": "This suite: UI 16 (name in the header, contact in the footer)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see the organisation's name in the header and its contact email in the footer",
+              "state": "tested",
+              "test": "tests/features/platform/platform-organisation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9141",
+          "ownedBy": "App repo (T4 branding). No separate scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9142",
+          "ownedBy": "App repo (T3 config parser, T2 startup, T4 error page). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9160",
+          "ownedBy": "competitions.md (existing journeys unchanged). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9163",
+          "ownedBy": "This suite: UI 17 and 18 (/about and the unavailable page)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should leave `/about` the same way as an unknown address",
+              "state": "tested",
+              "test": "tests/features/platform/platform-organisation.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see that the site is unavailable when competitions and the shop are both off",
+              "state": "tested",
+              "test": "tests/features/platform/platform-organisation.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9180",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9181",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9182",
+          "ownedBy": "This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009)",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9183",
+          "ownedBy": "App repo's preview pipeline (pr-env-validation). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9184",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9185",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9186",
+          "ownedBy": "This suite: UI 14 (the organisation is still BJJ Éire after the rename)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should still see BJJ Éire as the organisation after the platform rename",
+              "state": "tested",
+              "test": "tests/features/platform/platform-rename.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#9187",
+          "ownedBy": "This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009)",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9188",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here",
+          "elsewhere": false,
+          "scenarios": []
+        },
+        {
+          "id": "#9200",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should open the features page when competitions and the shop are both off",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "owner should see each feature and whether the plan includes it",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9201",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see only the simple gym after applying Essentials",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9202",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should be told a feature is not in the organisation's plan",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9203",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should be offered the feature a new one needs",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9204",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "owner should see what stops before switching a feature off",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9205",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should be refused the features page",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#9206",
+          "ownedBy": "Planned below, including the features page while both switches are off (#9200)",
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "member should book only at a location where booking is on",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9015",
+          "ownedBy": "Operator run-book (bjjeire-java/docs/directory-archive.md). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9016",
+          "ownedBy": "Operator run-book (bjjeire-java/docs/directory-archive.md). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9051",
+          "ownedBy": "shop.md (paid order, stock and the Dashboard tab). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9121",
+          "ownedBy": "Held below (the suite cannot complete a payment); app T2 ConnectedSignUpIT owns the routing"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9160",
+          "ownedBy": "competitions.md (existing journeys unchanged). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9180",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9181",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9182",
+          "ownedBy": "This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009)"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9184",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9185",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9187",
+          "ownedBy": "This suite: the existing smoke, competition and merch journeys, run per environment after it moves (spec 009)"
+        },
+        {
+          "kind": "requirement-without-scenario",
+          "requirement": "#9188",
+          "ownedBy": "Repo searches, the chart release pipeline, and app T2 (startup with old and new setting names). No scenario here"
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should invite a staff member who signs in with the mailed link and registers a passkey",
+          "state": "planned",
+          "requirements": [
+            "#9101"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should be answered the same way for any email when asking for a sign-in link",
+          "state": "planned",
+          "requirements": [
+            "#9101"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should see sign-ups without athletes' contact details",
+          "state": "planned",
+          "requirements": [
+            "#9107"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should be taken to Stripe to connect the organisation's payment account",
+          "state": "planned",
+          "requirements": [
+            "#9120"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see the platform fee before anything is sold",
+          "state": "planned",
+          "requirements": [
+            "#9120"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should not be offered the sales figures or the payment settings",
+          "state": "planned",
+          "requirements": [
+            "#9124"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused the staff profile with an account holder's token",
+          "state": "planned",
+          "requirements": [
+            "#9131"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should open the features page when competitions and the shop are both off",
+          "state": "planned",
+          "requirements": [
+            "#9200"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see each feature and whether the plan includes it",
+          "state": "planned",
+          "requirements": [
+            "#9200"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see only the simple gym after applying Essentials",
+          "state": "planned",
+          "requirements": [
+            "#9201"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should be told a feature is not in the organisation's plan",
+          "state": "planned",
+          "requirements": [
+            "#9202"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should be offered the feature a new one needs",
+          "state": "planned",
+          "requirements": [
+            "#9203"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "owner should see what stops before switching a feature off",
+          "state": "planned",
+          "requirements": [
+            "#9204"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "coach should be refused the features page",
+          "state": "planned",
+          "requirements": [
+            "#9205"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "member should book only at a location where booking is on",
+          "state": "planned",
+          "requirements": [
+            "#9206"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "shop",
+      "spec": "specs/features/shop.md",
+      "slice": "tests/features/stores/",
+      "requirements": [
+        {
+          "id": "#4001",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should not receive an unpublished store in the directory",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a store with no description or logo as a card with its name and website link",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a store's logo on its card when the store has one",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see no match when searching for an unpublished store by its exact name",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the store list on a phone",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#4002",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should find a store when searching in a different letter case",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the full list again when clearing the search",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the search applied when opening a Shop link that carries a search term",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#4003",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should receive an empty page when asking past the last page of the directory",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should find the store that sorts last on the last page of the directory",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the store list after retrying when stores failed to load",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should stay on the same page of stores after reloading",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#4005",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should land on the Shop page when choosing Shop in the navigation",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see Shop in the navigation instead of Stores",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#4006",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should land on the Shop page when choosing Shop in the navigation",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a store with no description or logo as a card with its name and website link",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#4007",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should find the Shop address and no Stores address in the site map",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should land on the Shop page when following an old Stores link <label>",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should return to the page before the old Stores link when going back",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6001",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive the merch catalogue ordered by kind and then name",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive the published merch without stock counts",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should find no accessibility violations on the merch section when opening Shop with merch on",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see a product marked \"Out of stock\" on Shop when none of its sizes can be bought",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see BJJ Éire merch when opening Shop",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the merch section fit a phone",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-phone.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6002",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should get not found for <resource> that does not exist",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive a product photo as a long-lived image",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should receive the published merch without stock counts",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should find no accessibility violations on the seeded rashguard's product page",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see \"Product not found\" when opening a hidden product's address",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see \"Product not found\" with a way back to Shop when opening a product that is not on sale",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see a product page fit a phone",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-phone.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see a product's photos, description, price and sizes with sold-out sizes marked",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see each of a product's photos on its page",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6003",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should see no merch section on Shop when no product is on sale",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6004",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should keep seeing the merch while paging the store directory",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should keep seeing the merch while searching the store directory",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6005",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused a checkout whose quantities are out of bounds <case>",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should not be able to put more of a size in the basket than is available",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see an empty basket with a way back to Shop when nothing has been added",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see an item leave the basket when removing it",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the basket total follow a change of quantity",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the size they chose in the basket with its price and a running total",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should still have their basket after reloading the page",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6006",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused delivery to an address outside Ireland and Northern Ireland",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "client should receive the delivery fee and the countries the shop delivers to",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "client should start a guest checkout and receive a Stripe payment for the items plus delivery",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should leave for the payment page without being asked to sign in",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should pay the delivery fee the organiser set",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see checkout fit a phone",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-phone.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the items, the delivery fee and the full amount before paying",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6007",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "shopper should get a confirmed order after paying, with the stock of each size reduced",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6008",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "shopper should be charged nothing and see the stock back on sale after leaving the payment page",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should return to the same payment page from the basket while the order is held",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6010",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should be told a price changed before paying and see the basket updated",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be told an item sold out before paying",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6012",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should start a guest checkout and receive a Stripe payment for the items plus delivery",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should leave for the payment page without being asked to sign in",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6013",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should save a new product as a draft that visitors cannot see",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see the hidden and draft products in the products list with their status",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6014",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should publish a product so visitors see it, and hide it so they no longer do",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see the hidden and draft products in the products list with their status",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see \"Product not found\" when opening a hidden product's address",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6016",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should see a size the shop shows as sold out straight after setting its stock to zero",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6017",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused <action> in the shop admin without signing in",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the organiser sign-in when opening the shop admin without signing in",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6018",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should download the orders as a CSV file that lists the started order",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-admin.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should see a started order in the orders list with its items, amount and shopper",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see only the orders of the status they filter by",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6019",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused dispatching or refunding an order that was never paid <action>",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should mark a paid order dispatched with a tracking reference",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6020",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused dispatching or refunding an order that was never paid <action>",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should cancel a paid order with a full refund and see its stock back on sale",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6021",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should see a refund Stripe could not complete as \"refund pending\" and a late payment as \"Paid late\"",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-admin.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#6022",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should get a validation error for a custom period <case>",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "client should receive dashboard totals that match the orders list for the same day",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see every admin tab on a phone",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see the dates of the period they pick",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6023",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should see the units and money of each size among the best sellers",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6024",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should see seeded stock either side of the low-stock line, including hidden and draft products",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-admin.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "organiser should see the stock left of each size with low and sold-out sizes marked",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6025",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should be refused <action> in the orders admin without signing in",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "client should be refused the sales dashboard without signing in",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see the organiser sign-in when opening the dashboard without signing in",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6026",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "client should not reach the merch shop while merch is switched off <route>",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should not reach the shop admin while merch is switched off",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see no basket while merch is switched off",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see only the store directory on Shop while merch is switched off",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#6028",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should land on Shop from an old Stores link while only merch is switched on",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should not load the store directory while pointing at Shop with only merch switched on",
+              "state": "planned",
+              "test": null
+            },
+            {
+              "title": "visitor should see Shop with only BJJ Éire merch while the store directory is switched off",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "#8005",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "organiser should see every admin tab on a phone",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should still see the store directory when the merch cannot be loaded",
+              "state": "planned",
+              "test": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "scenario-without-test",
+          "title": "client should not receive an unpublished store in the directory",
+          "state": "planned",
+          "requirements": [
+            "#4001"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a store with no description or logo as a card with its name and website link",
+          "state": "planned",
+          "requirements": [
+            "#4001",
+            "#4006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see a store's logo on its card when the store has one",
+          "state": "planned",
+          "requirements": [
+            "#4001"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see no match when searching for an unpublished store by its exact name",
+          "state": "planned",
+          "requirements": [
+            "#4001"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the store list on a phone",
+          "state": "planned",
+          "requirements": [
+            "#4001"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should find a store when searching in a different letter case",
+          "state": "planned",
+          "requirements": [
+            "#4002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the full list again when clearing the search",
+          "state": "planned",
+          "requirements": [
+            "#4002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the search applied when opening a Shop link that carries a search term",
+          "state": "planned",
+          "requirements": [
+            "#4002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should receive an empty page when asking past the last page of the directory",
+          "state": "planned",
+          "requirements": [
+            "#4003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should find the store that sorts last on the last page of the directory",
+          "state": "planned",
+          "requirements": [
+            "#4003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the store list after retrying when stores failed to load",
+          "state": "planned",
+          "requirements": [
+            "#4003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should stay on the same page of stores after reloading",
+          "state": "planned",
+          "requirements": [
+            "#4003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should land on the Shop page when choosing Shop in the navigation",
+          "state": "planned",
+          "requirements": [
+            "#4005",
+            "#4006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see Shop in the navigation instead of Stores",
+          "state": "planned",
+          "requirements": [
+            "#4005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should find the Shop address and no Stores address in the site map",
+          "state": "planned",
+          "requirements": [
+            "#4007"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should land on the Shop page when following an old Stores link <label>",
+          "state": "planned",
+          "requirements": [
+            "#4007"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should return to the page before the old Stores link when going back",
+          "state": "planned",
+          "requirements": [
+            "#4007"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should receive the published merch without stock counts",
+          "state": "planned",
+          "requirements": [
+            "#6001",
+            "#6002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see \"Product not found\" with a way back to Shop when opening a product that is not on sale",
+          "state": "planned",
+          "requirements": [
+            "#6002"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see no merch section on Shop when no product is on sale",
+          "state": "planned",
+          "requirements": [
+            "#6003"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should keep seeing the merch while paging the store directory",
+          "state": "planned",
+          "requirements": [
+            "#6004"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should keep seeing the merch while searching the store directory",
+          "state": "planned",
+          "requirements": [
+            "#6004"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should not be able to put more of a size in the basket than is available",
+          "state": "planned",
+          "requirements": [
+            "#6005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see an item leave the basket when removing it",
+          "state": "planned",
+          "requirements": [
+            "#6005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the basket total follow a change of quantity",
+          "state": "planned",
+          "requirements": [
+            "#6005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the size they chose in the basket with its price and a running total",
+          "state": "planned",
+          "requirements": [
+            "#6005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused delivery to an address outside Ireland and Northern Ireland",
+          "state": "planned",
+          "requirements": [
+            "#6006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland",
+          "state": "planned",
+          "requirements": [
+            "#6006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should leave for the payment page without being asked to sign in",
+          "state": "planned",
+          "requirements": [
+            "#6006",
+            "#6012"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should pay the delivery fee the organiser set",
+          "state": "planned",
+          "requirements": [
+            "#6006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the items, the delivery fee and the full amount before paying",
+          "state": "planned",
+          "requirements": [
+            "#6006"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "shopper should get a confirmed order after paying, with the stock of each size reduced",
+          "state": "planned",
+          "requirements": [
+            "#6007"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "shopper should be charged nothing and see the stock back on sale after leaving the payment page",
+          "state": "planned",
+          "requirements": [
+            "#6008"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should be told an item sold out before paying",
+          "state": "planned",
+          "requirements": [
+            "#6010"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should save a new product as a draft that visitors cannot see",
+          "state": "planned",
+          "requirements": [
+            "#6013"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see the hidden and draft products in the products list with their status",
+          "state": "planned",
+          "requirements": [
+            "#6013",
+            "#6014"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should publish a product so visitors see it, and hide it so they no longer do",
+          "state": "planned",
+          "requirements": [
+            "#6014"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see a size the shop shows as sold out straight after setting its stock to zero",
+          "state": "planned",
+          "requirements": [
+            "#6016"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should download the orders as a CSV file that lists the started order",
+          "state": "planned",
+          "requirements": [
+            "#6018"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see a started order in the orders list with its items, amount and shopper",
+          "state": "planned",
+          "requirements": [
+            "#6018"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see only the orders of the status they filter by",
+          "state": "planned",
+          "requirements": [
+            "#6018"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused dispatching or refunding an order that was never paid <action>",
+          "state": "planned",
+          "requirements": [
+            "#6019",
+            "#6020"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should mark a paid order dispatched with a tracking reference",
+          "state": "planned",
+          "requirements": [
+            "#6019"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out",
+          "state": "planned",
+          "requirements": [
+            "#6020"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should cancel a paid order with a full refund and see its stock back on sale",
+          "state": "planned",
+          "requirements": [
+            "#6020"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should get a validation error for a custom period <case>",
+          "state": "planned",
+          "requirements": [
+            "#6022"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should receive dashboard totals that match the orders list for the same day",
+          "state": "planned",
+          "requirements": [
+            "#6022"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see every admin tab on a phone",
+          "state": "planned",
+          "requirements": [
+            "#6022",
+            "#8005"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see the dates of the period they pick",
+          "state": "planned",
+          "requirements": [
+            "#6022"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see the units and money of each size among the best sellers",
+          "state": "planned",
+          "requirements": [
+            "#6023"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see the stock left of each size with low and sold-out sizes marked",
+          "state": "planned",
+          "requirements": [
+            "#6024"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard",
+          "state": "planned",
+          "requirements": [
+            "#6024"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused <action> in the orders admin without signing in",
+          "state": "planned",
+          "requirements": [
+            "#6025"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should be refused the sales dashboard without signing in",
+          "state": "planned",
+          "requirements": [
+            "#6025"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see the organiser sign-in when opening the dashboard without signing in",
+          "state": "planned",
+          "requirements": [
+            "#6025"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "client should not reach the merch shop while merch is switched off <route>",
+          "state": "planned",
+          "requirements": [
+            "#6026"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should not reach the shop admin while merch is switched off",
+          "state": "planned",
+          "requirements": [
+            "#6026"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see no basket while merch is switched off",
+          "state": "planned",
+          "requirements": [
+            "#6026"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see only the store directory on Shop while merch is switched off",
+          "state": "planned",
+          "requirements": [
+            "#6026"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should land on Shop from an old Stores link while only merch is switched on",
+          "state": "planned",
+          "requirements": [
+            "#6028"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should not load the store directory while pointing at Shop with only merch switched on",
+          "state": "planned",
+          "requirements": [
+            "#6028"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should see Shop with only BJJ Éire merch while the store directory is switched off",
+          "state": "planned",
+          "requirements": [
+            "#6028"
+          ]
+        },
+        {
+          "kind": "scenario-without-test",
+          "title": "visitor should still see the store directory when the merch cannot be loaded",
+          "state": "planned",
+          "requirements": [
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "support",
+      "spec": "specs/features/support.md",
+      "slice": "tests/features/support/",
+      "requirements": [
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "bitcoin support modal should keep its accessible structure",
+              "state": "tested",
+              "test": "tests/features/support/support.snapshot.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be able to close the support modal",
+              "state": "tested",
+              "test": "tests/features/support/support.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be able to dismiss the support modal with Escape",
+              "state": "tested",
+              "test": "tests/features/support/support.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see the bitcoin support modal after selecting the support option",
+              "state": "tested",
+              "test": "tests/features/support/support.ui.acceptance.spec.ts"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

@@ -19,7 +19,7 @@ suite. Read this once; after that the templates and `npm run spec:check` carry y
 
 ## End to end
 
-`/cover-feature <feature>` runs the middle: plan, then one scenario at a time,
+`/cover-spec <feature>` runs the middle: plan, then one scenario at a time,
 then review. A numbered title is added only in the change that adds its test.
 
 ```mermaid
@@ -111,7 +111,7 @@ Skip a new block when the spec already says the thing:
 
 - A typo in a step title is an edit to that line.
 - A behaviour that is already a numbered scenario needs no second block.
-- A rule the Coverage table marks `App repo`, or that sits below T6, is not re-proved here. Recommend the tier and the test to add in `bjj-platform` (the pyramid rule in the `suite-conventions` skill). `/cover-feature` stops on that recommendation and does not generate a Playwright test.
+- A rule the Coverage table marks `App repo`, or that sits below T6, is not re-proved here. Recommend the tier and the test to add in `bjj-platform` (the pyramid rule in the `suite-conventions` skill). `/cover-spec` stops on that recommendation and does not generate a Playwright test.
 
 | Temptation                                                           | What to do                                                                                     |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -134,7 +134,7 @@ Skip a new block when the spec already says the thing:
 5. Add the title to the numbered list, with its tags and the issue id, in that same change.
 6. Run `npm run spec:check`, then ask `@agent-playwright-test-reviewer` to review the diff.
 
-Or let the agents do steps 3 to 6: `/cover-feature <feature>` runs planner, generator or
+Or let the agents do steps 3 to 6: `/cover-spec <feature>` runs planner, generator or
 API tester, and reviewer. You still read the plan before the generator runs.
 
 ## Writing a good block
@@ -194,13 +194,13 @@ ran or that a claim is accurate.
 ```sh
 npm run spec:check                      # every spec against its slice
 npm run spec:check -- --feature competitions    # one feature
-/cover-feature competitions             # plan → generate → review with the agents
+/cover-spec competitions             # plan → generate → review with the agents
 npm run mutation:audit -- --feature competitions
 ```
 
 Related: [`AGENTS.md`](../AGENTS.md) (conventions), [`docs/agents.md`](agents.md)
 (running the agents), [`specs/templates/README.md`](../specs/templates/README.md)
-(scenario lifecycle), the `suite-conventions` and `playwright-spec-practices` skills.
+(scenario lifecycle), the `suite-conventions`, `test-design` and `playwright-bdd` skills.
 
 ## How this maps to Playwright's test agents
 

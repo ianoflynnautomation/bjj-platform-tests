@@ -1,0 +1,1 @@
+../../agentic-kit/plugins/pw-agentic-core/commands/test-specify.md

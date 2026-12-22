@@ -12,18 +12,22 @@ export const HEADER_TEST_IDS = {
 export const Theme = {
   Light: 'light',
   Dark: 'dark',
-  Competition: 'competition',
 } as const;
 export type Theme = (typeof Theme)[keyof typeof Theme];
 
+/** Where the app saves the visitor's theme choice (`src/bjjeire-app/src/hooks/useTheme.ts`). */
+export const THEME_STORAGE_KEY = 'bjjeire-theme';
+
+/** The value an older app version saved for the retired competition mode (ADR-0031). Not a theme any more. */
+export const RETIRED_THEME_VALUE = 'competition';
+
 /**
- * The theme toggle cycles light → dark → competition → light and is labelled
- * with the theme it switches to (`src/bjjeire-app` `uiContent.navigation.switchTo*`).
+ * The theme toggle switches between light and dark and is labelled with the theme it switches to
+ * (`src/bjjeire-app` `uiContent.navigation.switchTo*`).
  */
 export const THEME_SWITCH_LABELS = {
   [Theme.Light]: 'Switch to light mode',
   [Theme.Dark]: 'Switch to dark mode',
-  [Theme.Competition]: 'Switch to competition mode',
 } as const satisfies Record<Theme, string>;
 
 /** Shop, called Stores until the merch shop's first slice (`#4005`). The one place its name and address are written. */
