@@ -62,6 +62,8 @@ export type Env = Readonly<{
   localSignIn: FlagState;
   /** Does the environment's API serve the merch shop? `undefined` = unknown, see `MERCH_FLAG`. */
   merchFlag: FlagState | undefined;
+  /** Are the gym's Booking, Billing, Point of sale, Facility access and Mobile app on in the environment? See `GYM_EXTRAS_FLAG`. */
+  gymExtrasFlag: FlagState | undefined;
   /** The organisation the environment serves, from its profile (spec 009, `#9186`). */
   organisation: Organisation;
   isCI: boolean;
@@ -157,6 +159,7 @@ export const env: Env = Object.freeze({
   competitionsFlag: readFlagState('COMPETITIONS_FLAG', defaults.competitions),
   localSignIn: readFlagState('LOCAL_SIGN_IN', defaults.localSignIn) ?? defaults.localSignIn,
   merchFlag: readFlagState('MERCH_FLAG', defaults.merch),
+  gymExtrasFlag: readFlagState('GYM_EXTRAS_FLAG', defaults.gymExtras),
   organisation: defaults.organisation,
   isCI,
   acceptInvalidCerts: readEnvFlag('ACCEPT_INVALID_CERTS', PROFILE === 'local' || PROFILE === 'docker'),

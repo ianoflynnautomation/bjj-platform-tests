@@ -7,6 +7,8 @@ const TEST_FLAG_OVERRIDES_GLOBAL = '__BJJEIRE_TEST_FLAG_OVERRIDES__';
 export type FeatureFlagOverrides = {
   Competitions: boolean;
   Merch: boolean;
+  /** Unset keeps the server's value. A gym spec that mocks the trial page pins it so the page mounts. */
+  Booking?: boolean;
 };
 
 /**

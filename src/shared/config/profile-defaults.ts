@@ -34,6 +34,13 @@ export type ProfileDefaults = Readonly<{
    * launches.
    */
   merch: FlagState | undefined;
+  /**
+   * Whether the environment's gym features beyond the test seed are on: `Booking`, `Billing`, `PointOfSale`, `FacilityAccess` and `MemberApp`, all
+   * on for every location, because some specs create their own. The flag endpoint only proves "on somewhere". The seeder switches on only Gym, Attendance, BeltTracking and Dashboard, so an owner has to
+   * switch these on. Local: on. Docker: off, because its stacks start from a fresh seed. Dev and staging: off.
+   * Override with `GYM_EXTRAS_FLAG`.
+   */
+  gymExtras: FlagState;
   /** The organisation the environment serves. */
   organisation: Organisation;
 }>;
@@ -45,6 +52,7 @@ export const PROFILE_DEFAULTS: Readonly<Record<Profile, ProfileDefaults>> = {
     competitions: 'on',
     localSignIn: 'on',
     merch: 'on',
+    gymExtras: 'on',
     organisation: SERVED_ORGANISATION,
   },
   docker: {
@@ -53,6 +61,7 @@ export const PROFILE_DEFAULTS: Readonly<Record<Profile, ProfileDefaults>> = {
     competitions: 'on',
     localSignIn: 'on',
     merch: 'on',
+    gymExtras: 'off',
     organisation: SERVED_ORGANISATION,
   },
   dev: {
@@ -61,6 +70,7 @@ export const PROFILE_DEFAULTS: Readonly<Record<Profile, ProfileDefaults>> = {
     competitions: 'off',
     localSignIn: 'off',
     merch: 'off',
+    gymExtras: 'off',
     organisation: SERVED_ORGANISATION,
   },
   staging: {
@@ -69,6 +79,7 @@ export const PROFILE_DEFAULTS: Readonly<Record<Profile, ProfileDefaults>> = {
     competitions: 'off',
     localSignIn: 'off',
     merch: 'off',
+    gymExtras: 'off',
     organisation: SERVED_ORGANISATION,
   },
 };

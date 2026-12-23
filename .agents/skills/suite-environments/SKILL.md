@@ -172,14 +172,22 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   for API, `merch-switched-on-ui.ts` for UI) in its Given step, so a wrong setting fails naming `MERCH_FLAG`. In the
   browser `ALL_FEATURES_ENABLED` pins `Merch: false`; `merchTestConfig` pins it on.
   Competitions and accounts specs, API and UI, use one shared helper instead: `featureSwitchedOnGiven(...flags)`, each
-  `'Competitions'` or `'Merch'`, from `@api/support` (`src/api/support/feature-switched-on.ts`). Call it in the
+  `'Competitions'`, `'Merch'`, `'Booking'`, `'Billing'`, `'PointOfSale'`, `'FacilityAccess'` or `'MemberApp'`, from `@api/support` (`src/api/support/feature-switched-on.ts`). Call it in the
   describe whose tests need those flags (its `beforeAll` reads `/api/v1/featureflag`), and call the returned function in the Given step; it fails
-  naming `COMPETITIONS_FLAG` or `MERCH_FLAG` for each flag the endpoint reports off.
+  naming `COMPETITIONS_FLAG`, `MERCH_FLAG` or `GYM_EXTRAS_FLAG` for each flag the endpoint reports off.
 - **Either flag (admin).** The admin area exists while `Competitions` or `Merch` is on, so its specs carry
   `@competitions-or-merch-on` instead of both flag tags. `competitionsOrMerchFlagExclusions` (`COMMON_GREP_INVERT`) excludes
   the tag only when `COMPETITIONS_FLAG` and `MERCH_FLAG` are both not `on`, and the runner prints both values. The Given
   step is `featureSwitchedOnGiven.any('Competitions', 'Merch')` (`@api/support`): it passes when the flag endpoint
   reports at least one on, and fails naming both environment variables and each flag's state otherwise.
+- **Gym extras.** Specs that need the organisation's `Booking`, `Billing`, `PointOfSale`, `FacilityAccess` and `MemberApp` switches on carry `@gym-extras-on`.
+  `GYM_EXTRAS_FLAG=on|off` says which state the environment is in, and `COMMON_GREP_INVERT` excludes the tag unless it is `on`.
+  `PROFILE_DEFAULTS.gymExtras` is on for local and off for docker, dev and staging. The app's test seed switches on only Gym,
+  Attendance, BeltTracking and Dashboard, so an owner switches these on **for every location** at `/admin/features` after a fresh seed (chosen locations are not
+  enough: the till specs create their own location, and the check below only proves a flag is on somewhere). The booking,
+  till and public-page specs call `featureSwitchedOnGiven` in a `beforeEach`, before their fixtures create records, so a wrong setting fails naming
+  `GYM_EXTRAS_FLAG`. A test that mocks its page's data pins the flag in the browser instead and does not carry the tag. The check-in and
+  entry specs check the switches at BJJ Éire itself, in the `deskMember` fixture (`desk-member.ts`), and also name the variable.
 - **Local account sign-in.** Specs that need an account token carry `@local-sign-in`. The API's
   `POST /api/v1/local-sign-in/account` (`LocalSignInController`, local profile only, hidden from the OpenAPI document)
   issues one for any email. `LOCAL_SIGN_IN=on|off` says whether the environment has it; `PROFILE_DEFAULTS.localSignIn`
