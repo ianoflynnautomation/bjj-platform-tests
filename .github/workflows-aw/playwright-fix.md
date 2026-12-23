@@ -19,6 +19,8 @@ on:
         description: Git ref of ianoflynnautomation/bjj-platform to build the stack from
         required: false
         default: main
+# Off by default. Agents run locally; see AGENTS.md, "Agent handoff".
+if: vars.AGENTS_CI_ENABLED == 'true'
 permissions:
   contents: read
   pull-requests: read

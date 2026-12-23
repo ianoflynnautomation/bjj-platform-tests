@@ -16,6 +16,11 @@ const WIDE_TAGS_GREP = /@layout|@wide/;
 const MOBILE_TAGS_GREP = /@smoke|@mobile/;
 const MOBILE_TAG = /@mobile/;
 const THEME_TAG = /@theme/;
+/**
+ * Desktop tests that sign in staff locally. The staff refresh cookie is always `Secure`, and WebKit does not keep a
+ * `Secure` cookie from `http://localhost`, so they can only fail there. The local sign-in exists on no HTTPS environment.
+ */
+const DESKTOP_LOCAL_SIGN_IN = /(?=.*@desktop)(?=.*@local-sign-in)/;
 
 export const STRIPE_PAID_UI_PROJECT = 'chromium-desktop-stripe';
 
@@ -111,7 +116,7 @@ function desktopProjects(ctx: AuthContext): Project[] {
       name: 'webkit-desktop',
       testMatch: UI_TEST_MATCH,
       grep: SMOKE_TAG,
-      grepInvert: excluding(MOBILE_TAG),
+      grepInvert: excluding(MOBILE_TAG, DESKTOP_LOCAL_SIGN_IN),
       dependencies: ctx.dependencies,
       use: desktopUse(ctx, devices['Desktop Safari']),
     },
@@ -151,6 +156,7 @@ function mobileProjects(ctx: AuthContext): Project[] {
       name: 'mobile-iphone',
       testMatch: UI_TEST_MATCH,
       grep: MOBILE_TAGS_GREP,
+      grepInvert: excluding(DESKTOP_LOCAL_SIGN_IN),
       dependencies: ctx.dependencies,
       use: mobileUse(ctx, devices['iPhone 16']),
     },

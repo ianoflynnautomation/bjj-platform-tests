@@ -26,8 +26,8 @@ test.describe(
     test(
       'client should receive upcoming BJJ Éire competitions, earliest day first, and not the finished one',
       {
-        tag: '@acceptance',
-        annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+        tag: ['@smoke', '@acceptance'],
+        annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
       },
       async ({ request }) => {
         const listing = await test.step('When a client requests the BJJ Éire competitions listing', () =>

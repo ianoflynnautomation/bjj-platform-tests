@@ -7,6 +7,9 @@ upstream defaults where they conflict.
 
 - Engine is Claude Code (`engine: claude`). Authenticate with repository
   secret `ANTHROPIC_API_KEY` (or Anthropic WIF).
+- Off by default. Each workflow has `if: vars.AGENTS_CI_ENABLED == 'true'`, so it runs
+  only when that repository variable is `true`. Agents normally run locally, in the dev
+  container, with no API key.
 - Agent jobs stay read-only. Test patches go through
   `safe-outputs.create-pull-request` with an `allowed-files` allowlist.
   A reproduced app defect goes through `safe-outputs.create-issue` on
@@ -55,6 +58,8 @@ The kit's `spec-review` template checks the generic rules. Also comment when:
 
 ## Suite rules for `playwright-fix`
 
+- An app defect issue uses the field labels of `bjj-platform`'s
+  `.github/ISSUE_TEMPLATE/acceptance-defect.yml` as `###` headings. Never add an `agent:*` label.
 - Also read `specs/system-architecture.md` (CI attachment and atest notes).
 - Prefer the atest evidence bundle (ARIA snapshot, network ledger, page-object intent),
   then `results.json` (the same adapter path as `aplaytest history ingest --playwright-json`).
