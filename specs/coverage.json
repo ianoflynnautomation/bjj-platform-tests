@@ -1664,7 +1664,7 @@
           "scenarios": [
             {
               "title": "member should be charged for the plan they chose when they join online",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1676,7 +1676,7 @@
           "scenarios": [
             {
               "title": "member should see one family charge when joining with two children",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1688,7 +1688,7 @@
           "scenarios": [
             {
               "title": "member should see the discount on the charge when they join with one",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1814,8 +1814,8 @@
           "scenarios": [
             {
               "title": "member should join the waitlist when a class is full",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1826,7 +1826,7 @@
           "scenarios": [
             {
               "title": "member should be moved into a class when a place opens",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1838,7 +1838,7 @@
           "scenarios": [
             {
               "title": "member should see the late-cancellation rule when booking",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1850,7 +1850,7 @@
           "scenarios": [
             {
               "title": "member should hold a private-lesson time after booking one",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1862,7 +1862,7 @@
           "scenarios": [
             {
               "title": "visitor should see a trial confirmation after booking a trial class",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1874,8 +1874,8 @@
           "scenarios": [
             {
               "title": "front desk should see the total with tax after selling a drop-in for cash",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1892,8 +1892,8 @@
           "scenarios": [
             {
               "title": "member should see a desk sale in their billing",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2030,7 +2030,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should be charged for the plan they chose when they join online",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9211"
           ]
@@ -2038,7 +2038,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should see one family charge when joining with two children",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9212"
           ]
@@ -2046,7 +2046,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should see the discount on the charge when they join with one",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9213"
           ]
@@ -2109,16 +2109,8 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "member should join the waitlist when a class is full",
-          "state": "planned",
-          "requirements": [
-            "#9240"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "member should be moved into a class when a place opens",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9241"
           ]
@@ -2126,7 +2118,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should see the late-cancellation rule when booking",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9242"
           ]
@@ -2134,7 +2126,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should hold a private-lesson time after booking one",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9243"
           ]
@@ -2142,25 +2134,9 @@
         {
           "kind": "scenario-without-test",
           "title": "visitor should see a trial confirmation after booking a trial class",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9244"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "front desk should see the total with tax after selling a drop-in for cash",
-          "state": "planned",
-          "requirements": [
-            "#9250"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see a desk sale in their billing",
-          "state": "planned",
-          "requirements": [
-            "#9252"
           ]
         },
         {

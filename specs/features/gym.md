@@ -52,7 +52,11 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 
 ## Scenarios
 
-No numbered titles yet. Each block under Planned is work for `/cover-spec gym`, and a title is listed here only in the change that adds its test.
+### UI
+
+1. member should join the waitlist when a class is full · #9240
+2. front desk should see the total with tax after selling a drop-in for cash · #9250
+3. member should see a desk sale in their billing · #9252
 
 ## Constraints
 
@@ -93,6 +97,7 @@ Test design: UI · @acceptance @local-sign-in · member created in the test and 
 - Expected results:
   - Then they are an active member of that plan
   - And their billing shows a paid first charge of the plan price plus the sign-up fee
+- Status: approved
 
 Test design: UI · @acceptance · plan created in the test · card on the payment provider's hosted page in test mode; the charge shows only once the provider's event reaches the app, so the run needs event forwarding to the control plane · not mocked · gym seed from slice S6
 
@@ -107,6 +112,7 @@ Test design: UI · @acceptance · plan created in the test · card on the paymen
 - Expected results:
   - Then both children are members
   - And the parent sees one charge for the period, with a line for each child
+- Status: approved
 
 Test design: UI · @acceptance · family plan created in the test · not mocked · gym seed from slice S6
 
@@ -121,6 +127,7 @@ Test design: UI · @acceptance · family plan created in the test · not mocked 
 - Expected results:
   - Then the charge is the plan price minus the discount
   - And the receipt names the discount
+- Status: approved
 
 Test design: UI · @acceptance · plan and discount created in the test · not mocked · gym seed from slice S6
 
@@ -237,6 +244,7 @@ Test design: UI · @acceptance @local-sign-in · two locations and one member cr
   - Then the first member holds the place
   - And the second member was told the class is full
   - And the second member is first on the waitlist
+- Status: approved
 
 Test design: UI · @acceptance · class created in the test with capacity 1 · not mocked · gym seed from slice S7
 
@@ -250,6 +258,7 @@ Test design: UI · @acceptance · class created in the test with capacity 1 · n
 - Expected results:
   - Then the waiting member holds the place
   - And they are told
+- Status: approved
 
 Test design: UI · @acceptance · class, booking and waitlist created in the test · not mocked · gym seed from slice S7
 
@@ -264,6 +273,7 @@ Test design: UI · @acceptance · class, booking and waitlist created in the tes
 - Expected results:
   - Then the booking showed that a late cancel counts as a used class
   - And the class is counted as used
+- Status: approved
 
 Test design: UI · @acceptance · class and rule created in the test · not mocked · gym seed from slice S7
 
@@ -279,6 +289,7 @@ Test design: UI · @acceptance · class and rule created in the test · not mock
   - Then the member holds that time
   - And the coach and the member are both told
   - And the lesson is marked to pay, with no card asked for
+- Status: approved
 
 Test design: UI · @acceptance · offered time created in the test · not mocked · gym seed from slice S7
 
@@ -294,6 +305,7 @@ Test design: UI · @acceptance · offered time created in the test · not mocked
   - Then the visitor sees a confirmation
   - And staff see that trial on the class list
   - And the visitor is offered membership
+- Status: approved
 
 Test design: UI · @acceptance · trial class created in the test · not mocked · gym seed from slice S7
 
@@ -311,6 +323,7 @@ Test design: UI · @acceptance · trial class created in the test · not mocked 
 - Expected results:
   - Then the till showed the drop-in, the tax and the total before payment
   - And the sale shows as paid by cash
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · drop-in plan, tax rule and member created in the test · cash, not a card reader · not mocked · `/admin/till` from slice S9
 
@@ -325,6 +338,7 @@ Test design: UI · @acceptance @local-sign-in · drop-in plan, tax rule and memb
 - Expected results:
   - Then the till says the receipt was sent
   - And the sale's invoice and cash payment are listed in the member's billing
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member and sale created in the test · the receipt mail itself is not read · not mocked · `/admin/till` from slice S9
 
