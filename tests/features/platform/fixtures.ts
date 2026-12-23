@@ -150,10 +150,11 @@ export const test = core.extend<PlatformUiFixtures>({
 /**
  * Option values every platform spec runs with — each of them calls `test.use(platformTestConfig)`. The platform's
  * journeys need the stack's flag set, BJJ Éire competitions and merch both on, which the core fixtures also pin, so
- * this only names it. A spec that needs a flag off sets it in its own `featureFlagOverrides`.
+ * this only names it. Booking is pinned off because it adds "Try a class" to the header, and an environment may have it
+ * on. A spec that needs another flag off sets it in its own `featureFlagOverrides`.
  */
 export const platformTestConfig: Parameters<typeof test.use>[0] = {
-  featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Competitions: true, Merch: true },
+  featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Competitions: true, Merch: true, Booking: false },
 };
 
 export { expect } from '@ui/fixtures';

@@ -78,6 +78,9 @@ A 401 with an empty body is the edge or a rejected JWT. A request that sends onl
 | `mobile-iphone` (iPhone 16), `mobile-galaxy` (Galaxy S24) | UI specs                                                        | `@smoke\|@mobile`                           |
 | `perf` (only with `PW_PERF=true`)                         | `*.perf.acceptance.spec.ts`, one worker                         | —                                           |
 
+The two WebKit projects (`webkit-desktop`, `mobile-iphone`) also exclude `@desktop` tests tagged `@local-sign-in`: the staff
+cookie is always `Secure`, and WebKit does not keep it over `http://localhost`.
+
 Chromium desktop is the system of record. `perf` measures boot budgets (shell, first
 content, LCP, CLS) per route under desktop and slow-4G throttling via CDP
 (`src/ui/support/performance.ts`). It is opt-in so CI time and noise stay out of the
@@ -128,6 +131,8 @@ tool names only; do not overwrite them. Keep `docs/agents.md` in step with the
 agent files.
 
 ## Agentic workflows
+
+Off by default: both run only when the repository variable `AGENTS_CI_ENABLED` is `true`. Agents normally run locally.
 
 GitHub Agentic Workflows (sources under `.github/workflows-aw/`, compiled to
 `.github/workflows/*.lock.yml`):
@@ -205,7 +210,8 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   the tag. Every hold is released in teardown, so the two projects together hold at most two or three unpaid orders, within the limit of three; they are not chained (a teardown project cannot have the `api-setup` dependency).
   Select the tests with `--project=chromium-desktop-stripe` (UI) or `--project=api-stripe`.
 - Reusable runners live in `bjj-platform-ci-templates`: `playwright-docker-tests.yml`
-  (compose stack + shards) and `playwright-tests.yml` / `acceptance-gate.yml` (existing
+  (compose stack + shards, the app's PR `@smoke` gate: `api` and `chromium-desktop` each need at least one `@smoke` test,
+  or that project fails with "No tests found") and `playwright-tests.yml` / `acceptance-gate.yml` (existing
   or Flux ephemeral AKS). The app repo pins those workflows by commit SHA; the SHA pins
   the **workflow logic only** — test code is always checked out from this repo's `main`.
   Bump the pin only when the workflow files themselves change.

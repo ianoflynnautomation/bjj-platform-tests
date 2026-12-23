@@ -57,7 +57,7 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 1. member should join the waitlist when a class is full · #9240
 2. front desk should see the total with tax after selling a drop-in for cash · #9250
 3. member should see a desk sale in their billing · #9252
-4. owner should see the belt systems the organisation provides · #9230
+4. owner should see the belt systems the organisation provides (`@smoke`) · #9230
 5. coach should see a member on the readiness list when they have met the next stripe · #9231
 6. member should hold the same rank at a second location · #9235
 7. visitor should be told when no class is open for a trial · none
@@ -193,7 +193,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class
   - And this location shows which of those systems it uses
 - Status: approved
 
-Test design: UI · @acceptance @local-sign-in · organisation with no custom belts yet · not mocked · gym seed from slice S4
+Test design: UI · @smoke @acceptance @local-sign-in · writes nothing and needs only seeded features · organisation with no custom belts yet · not mocked · gym seed from slice S4
 
 #### coach should see a member on the readiness list when they have met the next stripe
 

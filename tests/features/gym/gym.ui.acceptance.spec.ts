@@ -170,8 +170,8 @@ test.describe('Gym UI acceptance', { tag: ['@gym', '@ui', '@desktop', '@squash']
   test(
     'owner should see the belt systems the organisation provides',
     {
-      tag: ['@acceptance', '@local-sign-in'],
-      annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      tag: ['@smoke', '@acceptance', '@local-sign-in'],
+      annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
     },
     async ({ beltsPage }) => {
       await test.step('Given the owner is signed in', async () => {
