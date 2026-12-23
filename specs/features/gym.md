@@ -57,6 +57,21 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 1. member should join the waitlist when a class is full · #9240
 2. front desk should see the total with tax after selling a drop-in for cash · #9250
 3. member should see a desk sale in their billing · #9252
+4. owner should see the belt systems the organisation provides · #9230
+5. coach should see a member on the readiness list when they have met the next stripe · #9231
+6. member should hold the same rank at a second location · #9235
+7. visitor should be told when no class is open for a trial · none
+8. visitor should be able to try again when the trial classes cannot be loaded · none
+9. member should see what is left for the next stripe · #9233
+10. member should be let in when their membership covers this time · #9260
+11. member should be refused entry when they are outside their hours · #9261
+12. member should see one attendance for a class however they check in · #9220
+13. member should be refused check-in when the membership does not cover the class · #9221
+
+### A11y
+
+14. visitor should find no accessibility violations on the trial class page · none
+15. visitor should find no accessibility violations on the join page · none
 
 ## Constraints
 
@@ -82,6 +97,7 @@ Staff run the gym day to day, and members book, check in and see their rank. The
   - Then the member is active
   - And the month shows as paid in cash
   - And no card is asked for
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member created in the test and removed afterwards · not mocked · gym seed from slice S2
 
@@ -144,8 +160,9 @@ Test design: UI · @acceptance · plan and discount created in the test · not m
 - Expected results:
   - Then the class list shows the member once
   - And the member's history shows one attendance for that class
+- Status: approved
 
-Test design: UI · @acceptance · class and member created in the test · not mocked · gym seed from slice S3
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member created in the test · not mocked · checks in at the tablet, then as the member's app would (`POST /api/v1/me/check-in`), because the phone app has no check-in button · gym seed from slice S3
 
 #### member should be refused check-in when the membership does not cover the class
 
@@ -158,8 +175,9 @@ Test design: UI · @acceptance · class and member created in the test · not mo
 - Expected results:
   - Then the member is told why check-in was refused
   - And after the coach's reason, the class list shows them
+- Status: approved
 
-Test design: UI · @acceptance @local-sign-in · member and class created in the test · not mocked · gym seed from slice S3
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class created in the test · not mocked · the plan is a class pack with no classes left, which covers no class · gym seed from slice S3
 
 ### Belts (`#9230`–`#9233`, `#9235`)
 
@@ -173,6 +191,7 @@ Test design: UI · @acceptance @local-sign-in · member and class created in the
 - Expected results:
   - Then the adult system and the children's system are both listed
   - And this location shows which of those systems it uses
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · organisation with no custom belts yet · not mocked · gym seed from slice S4
 
@@ -187,6 +206,7 @@ Test design: UI · @acceptance @local-sign-in · organisation with no custom bel
 - Expected results:
   - Then the member is listed, with the classes they met
   - And their rank is unchanged
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member, requirement and attendances created in the test · not mocked · gym seed from slice S4
 
@@ -201,21 +221,23 @@ Test design: UI · @acceptance @local-sign-in · member, requirement and attenda
 - Expected results:
   - Then the member's profile shows the new stripe, today's date and that coach
   - And the member is told
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member created in the test · not mocked · gym seed from slice S4
 
 #### member should see what is left for the next stripe
 
 - Covers: `#9233`
-- Oracle: the requirement this scenario sets and the member's recorded attendances. What is left is that requirement minus those attendances. The app spec `#9233` also shows rank and history.
+- Oracle: the requirement this scenario sets and the member's recorded attendances. The page shows what is still to do as those attendances out of that requirement, such as "1 of 3 classes" (accepted by the owner on 2026-12-23). The app spec `#9233` also shows rank and history.
 - Steps:
   1. Given a member with a rank and some classes still to go
   2. When they open their progress
 - Expected results:
   - Then they see their rank and their promotion history
-  - And they see how many classes are left for the next stripe
+  - And they see, as still to do, how many of the required classes they have done
+- Status: approved
 
-Test design: UI · @acceptance @mobile · member created in the test · not mocked · gym seed from slice S4
+Test design: UI · @acceptance @local-sign-in @mobile · member created in the test · not mocked · gym seed from slice S4
 
 #### member should hold the same rank at a second location
 
@@ -226,6 +248,7 @@ Test design: UI · @acceptance @mobile · member created in the test · not mock
   2. When a coach at another location of the same organisation opens that member
 - Expected results:
   - Then the member holds the same rank there
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · two locations and one member created in the test · not mocked · gym seed from slice S4
 
@@ -246,7 +269,7 @@ Test design: UI · @acceptance @local-sign-in · two locations and one member cr
   - And the second member is first on the waitlist
 - Status: approved
 
-Test design: UI · @acceptance · class created in the test with capacity 1 · not mocked · gym seed from slice S7
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · class created in the test with capacity 1 · not mocked · gym seed from slice S7
 
 #### member should be moved into a class when a place opens
 
@@ -325,7 +348,7 @@ Test design: UI · @acceptance · trial class created in the test · not mocked 
   - And the sale shows as paid by cash
 - Status: approved
 
-Test design: UI · @acceptance @local-sign-in · drop-in plan, tax rule and member created in the test · cash, not a card reader · not mocked · `/admin/till` from slice S9
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · drop-in plan, tax rule and member created in the test · cash, not a card reader · not mocked · `/admin/till` from slice S9
 
 #### member should see a desk sale in their billing
 
@@ -340,7 +363,7 @@ Test design: UI · @acceptance @local-sign-in · drop-in plan, tax rule and memb
   - And the sale's invoice and cash payment are listed in the member's billing
 - Status: approved
 
-Test design: UI · @acceptance @local-sign-in · member and sale created in the test · the receipt mail itself is not read · not mocked · `/admin/till` from slice S9
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and sale created in the test · the receipt mail itself is not read · not mocked · `/admin/till` from slice S9
 
 ### Facility access (`#9260`, `#9261`)
 
@@ -354,8 +377,9 @@ Test design: UI · @acceptance @local-sign-in · member and sale created in the 
 - Expected results:
   - Then they are let in
   - And the owner can see that entry in the access log
+- Status: approved
 
-Test design: UI · @acceptance · member and open-mat plan created in the test · kiosk page · not mocked · gym seed from slice S3
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and open-mat plan created in the test · kiosk page · not mocked · gym seed from slice S3
 
 #### member should be refused entry when they are outside their hours
 
@@ -367,8 +391,9 @@ Test design: UI · @acceptance · member and open-mat plan created in the test �
 - Expected results:
   - Then they are refused
   - And staff see that the reason is the hours
+- Status: approved
 
-Test design: UI · @acceptance · open-mat-only plan created in the test · kiosk page · not mocked · gym seed from slice S3
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · open-mat-only plan created in the test · kiosk page · not mocked · gym seed from slice S3
 
 ### Members' app (`#9270`, `#9273`)
 
@@ -382,6 +407,7 @@ Test design: UI · @acceptance · open-mat-only plan created in the test · kios
 - Expected results:
   - Then they see the organisation's name and logo
   - And they see the timetable for their locations, their bookings, their membership and their progress
+- Status: approved
 
 Test design: UI · @acceptance @mobile · member created in the test · not mocked · gym seed from slice S8
 
@@ -394,6 +420,7 @@ Test design: UI · @acceptance @mobile · member created in the test · not mock
   2. When a member opens the phone app
 - Expected results:
   - Then booking is not offered
+- Status: approved
 
 Test design: UI · @acceptance @mobile · feature setting created in the test · not mocked · gym seed from slice S8
 
@@ -409,6 +436,7 @@ Test design: UI · @acceptance @mobile · feature setting created in the test ·
   3. When they ask the agent about another location
 - Expected results:
   - Then the answer uses only their own location
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · two locations created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
 
@@ -421,6 +449,7 @@ Test design: UI · @acceptance @local-sign-in · two locations created in the te
   2. When the owner has not confirmed it
 - Expected results:
   - Then the class is unchanged
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · class created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
 
@@ -434,6 +463,7 @@ Test design: UI · @acceptance @local-sign-in · class created in the test · no
 - Expected results:
   - Then the member holds the place
   - And no agent is offered
+- Status: approved
 
 Test design: UI · @acceptance · feature and agent settings created in the test · not mocked · gym seed from slice S13
 
@@ -449,8 +479,72 @@ Test design: UI · @acceptance · feature and agent settings created in the test
   - Then they see each feature's use against the allowance
   - And the agents stop
   - And the features themselves still work
+- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · meter records created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
+
+### Public gym pages (empty, failed and accessibility)
+
+No requirement issue names these. They are the suite's one empty state, one failed-and-retried load and the sweep of the two gym pages a visitor reaches without signing in. None of them proves `#9211` or `#9244`: no form is submitted.
+
+#### visitor should be told when no class is open for a trial
+
+- Covers: none, no requirement issue names the empty trial page
+- Oracle: a fixed mock body with no classes, for a location with Booking on. The page must say that none is open this week.
+- Steps:
+  1. Given no class is open for a trial this week
+  2. When a visitor opens the trial class page
+- Expected results:
+  - Then they are told there are no classes open to a trial this week
+  - And no trial booking form is offered
+- Why: A blank page reads as broken, and the visitor does not come back.
+- Status: approved
+
+Test design: UI · @acceptance · mocked location list (the seeded location, Booking on) and an empty mocked trial list, so leftover locations and the calendar do not matter · mocked · slice keeps its own body schema (the generated schemas have no trial route)
+
+#### visitor should be able to try again when the trial classes cannot be loaded
+
+- Covers: none, no requirement issue names the failed trial page
+- Oracle: a fixed server failure followed by a fixed mock body with one class. The class offered after trying again is that body.
+- Steps:
+  1. Given a visitor is on the trial class page and has been told the classes could not be loaded
+  2. When the classes can be loaded again
+  3. And the visitor tries again
+- Expected results:
+  - Then the class from the fixed body is offered
+  - And the load failure is no longer shown
+- Why: One brief failure should not cost the gym a new member.
+- Status: approved
+
+Test design: UI · @acceptance · mocked location list (the seeded location, Booking on) · mocked trial list that answers 500 until the test lifts it, then one class (the page does not retry by itself) · mocked · slice keeps its own body schema
+
+#### visitor should find no accessibility violations on the trial class page
+
+- Covers: none, a cross-cutting accessibility sweep; no requirement issue names it
+- Oracle: the WCAG 2.1 A and AA rules axe checks, with a seeded class offered. Not a calculation shared with the app.
+- Steps:
+  1. Given a seeded class is open for a trial this week
+  2. When a visitor opens the trial class page
+- Expected results:
+  - Then the trial class page has no accessibility violations
+- Why: It is the gym's public way in, linked from every page's navigation.
+- Status: approved
+
+Test design: A11y · @acceptance · seeded classes (`Sunday Gi` at BJJ Éire, `Monday Kids` at New York Open; either one is enough, because each drops out for some hours a week) · not mocked · `@gym-extras-on`: needs the server's Booking switch on, which the seed does not set · `tests/features/gym/gym.a11y.acceptance.spec.ts`, describe tags `@gym @a11y @desktop @squash` · scan after the booking form lists a class; the page asks each Booking location in turn, so allow the boot budget · the form is not submitted
+
+#### visitor should find no accessibility violations on the join page
+
+- Covers: none, a cross-cutting accessibility sweep; no requirement issue names it
+- Oracle: the WCAG 2.1 A and AA rules axe checks, on the join form with the seeded plans. Not a calculation shared with the app.
+- Steps:
+  1. Given Billing is on and a plan is open to join
+  2. When a visitor opens the join page
+- Expected results:
+  - Then the join page has no accessibility violations
+- Why: A visitor who cannot use the form cannot become a member online.
+- Status: approved
+
+Test design: A11y · @acceptance · seeded plans · not mocked · `@gym-extras-on`: needs the server's Billing switch on, which the seed does not set · `tests/features/gym/gym.a11y.acceptance.spec.ts` · scan after the plan choices have loaded · the form is not submitted, so no connected payment account is needed
 
 ## Held for a product decision
 
@@ -460,6 +554,12 @@ The owner answered the open questions on 2026-12-13. The items below were found 
 - **Billing is on locally, and two blocks need it off.** Blocks: `#9210` and `#9243`. Expected: Billing off at the location the scenario uses. Observed: the features page shows Billing on for every location, and the member page offers no payment form while it is on. The feature switch is organisation state that parallel specs share, so a spec that switches it off for the whole organisation would change every other gym spec. Question for the owner: may a scenario create its own location and switch Billing off for that location only (the features page has "Choose locations")? Until that is answered the generator should not turn the switch off for every location. The manual payment form itself was not observed, because Billing could not be switched off without writing shared state.
 - **The timetable has no acceptance criterion.** Expected: a requirement issue for the timetable (spec 010 User Story 2, `bjjeire-java/specs/features/gym.md`: one session per occurrence in the next eight weeks, a public week view). Observed: no `#92xx` issue names it, so a T6 block would have `Covers: none`. The local stack also shows one session per class (two classes, two sessions, on 2026-12-20 and 2026-12-21), not an eight-week run, and the sessions page prints raw timestamps such as `2026-12-20T19:00:00Z`. The header above says sessions are not seeded, yet two exist. Question for the owner: is the sweep seeded for one week on purpose, and should the timetable get an acceptance criterion? A date-relative list is not a deterministic oracle until it does.
 - **A seeded member's rank and promotion history disagree.** Block affected: `#9231`, and any block that reads Aoife Byrne's rank. Expected (app spec `#9232`, `#9233`): a recorded promotion changes the member's rank, so a promotion to Blue with one stripe on 2026-12-16 leaves her holding Blue with one stripe. Observed: the member's rank is Blue with no stripes since 2026-01-10, while her history lists a promotion to Blue with one stripe on 2026-12-16, recorded by Acceptance Manager (source coach). The readiness list still offers her "Promote to Blue, 1 stripe" with 12 of 10 classes and 48 of 8 weeks. This is either leftover state from a write against a seeded member (the data policy forbids that) or an app defect where a recorded promotion does not move the rank. Classification: unknown, no evidence of which. Owner: whoever owns the seeder, then the app repo. No block here depends on Aoife Byrne's rank, because each belt block creates its own member.
+
+Added 2026-12-23. The notes above are kept as written. Rechecked today on the local stack: the till, bookings, billing, join and trial pages now exist (the agents still do not); Billing is still on for every location; a class now has sessions about seven weeks ahead, so the eight-week run is there, while the admin timetable still prints raw timestamps; Aoife Byrne's rank and history still disagree.
+
+- **"Told" and "offered" arrive by mail.** Blocks: `#9232`, `#9241`, `#9244`. The app spec `bjjeire-java/specs/features/gym.md` says a promotion and a waitlist place are told by email (or a phone notification), and that membership is offered to a trial visitor in one email after the class. The blocks expect these to be observed, and this suite reads no mail. Question for the owner: what should a visitor-observable result be for each, or does the delivery belong to the app repo (`PromotionIT`, `BookingIT`, `TrialIT`)? Asked: 2026-12-23. Owner: the product owner.
+- **A parent managing a child's bookings.** Block affected: `#9212`. Expected (overlay `specs/stc/gym/spec.md` and design record `#9212`): the parent manages the children's bookings. The app spec's known limit (not rehearsed here): the bookings page books for the signed-in member only. Question for the owner: is this still part of `#9212`? No block is written for it until that is answered. Asked: 2026-12-23. Owner: the app repo.
+- **The unpaid list.** Block affected: `#9210`. The app spec's `#9210` now says the unpaid list includes the member until the payment is recorded. The approved block does not check that. Question for the owner: should the block gain that result? Asked: 2026-12-23. Owner: the product owner.
 
 ## Rejected
 
@@ -494,6 +594,23 @@ Added 2026-12-17 from the app spec's rules that no block above proves. Each is a
 - An entry that is not a class writes attendance only when the owner has chosen to count entries, and the access log is kept when Facility access is switched off · T2 · `#9262` · `AccessLogIT` in `src/bjjeire-api` · Why not T6: it is a setting and a flag rule, and `#9262` is already rejected above
 - A gym feature that is off at a location answers 404 there, ahead of authentication when it is off everywhere, and switching it off keeps the recorded data · T2 · `#9204` · feature switch IT in `src/bjjeire-api` · Why not T6: the platform spec (`specs/features/platform.md`) owns the journey, and the refusal is a status
 - The admin menu shows each entry only to the roles the app spec names (belts to the owner, readiness to an owner, a manager or a coach, access log to an owner or a manager) · T4 · none (the SPA routes in the app spec's living gym page) · `admin-gym-pages.integration.test.tsx` in `src/bjjeire-app` · Why not T6: it is a role-by-route matrix, so it needs one login per role
+
+Added 2026-12-23 from the timetable and the rules of slices S6 to S9 that no block above proves. Each is a recommendation for `bjj-platform`, not a test here. Where a named test exists, check it covers the line before adding to it.
+
+- A class gets one session per occurrence for eight weeks, a second API copy writes none again, and changing one session leaves the class · T2 · none (app spec User Story 2; no issue names it) · `ClassSessionSweepIT` in `src/bjjeire-api` · Why not T6: it is a scheduled writer and a storage rule
+- The public week view lists the location's scheduled sessions for the asked week, in its time zone, and leaves out cancelled ones · T2 · none (same) · a timetable read IT in `src/bjjeire-api` (no test reads this route today) · Why not T6: it is a query rule, and no public page shows this view
+- Cancelling a session emails everyone booked or waiting, gives their classes back and records no no-show · T2 · `#9222` · `NoShowIT` in `src/bjjeire-api` · Why not T6: the result is mail and credit records
+- A class with booking off, a second booking of the same class and a stranger's booking are refused, and the waitlist stays after the cut-off · T2 · `#9240` · `BookingIT` in `src/bjjeire-api` · Why not T6: these are refusals and a clock rule
+- A taken private-lesson time is refused, a coach manages only their own times, and staff cancelling reopens the time and voids an uncollected invoice · T2 · `#9243` · `PrivateLessonIT` in `src/bjjeire-api` · Why not T6: it is a conflict and role matrix
+- A full class and an email past the trial limit are refused, one follow-up is emailed after the class, and joining marks the trial converted · T2 · `#9244` · `TrialIT` in `src/bjjeire-api` · Why not T6: these are limits, mail and a stored mark
+- When the location list cannot be loaded, the trial page says the classes could not be loaded, not that none is open (read from the component, not reproduced) · T4 · none · `booking.integration.test.tsx` in `src/bjjeire-app` · Why not T6: the T6 failed-load journey above covers one failure; which request failed is page wiring
+- Joining without a waiver, with an unknown code or without a payment account stores nothing, a trial plan puts the sign-up fee on the first invoice, and a repeated processor event changes nothing · T2 · `#9211` · `BillingJoinIT` in `src/bjjeire-api` · Why not T6: these are refusals and idempotency
+- A payer pays a past-due invoice on the processor's page without being charged twice, and an invoice with no saved method waits · T2 · `#9214` · `BillingPayNowIT` and `BillingRunIT` in `src/bjjeire-api` · Why not T6: it needs the processor's events and a fixed clock
+- Discounts stack without taking a line below zero, a code is unique, and a rename does not change an old receipt · T1, T2 · `#9213` · `InvoiceMathsTest` and `BillingDiscountIT` in `src/bjjeire-api` · Why not T6: it is arithmetic and history
+- A card sale completes only when the processor's event is read back, a declined card reopens the sale, and a taken card cannot be cancelled · T2 · `#9250` · `PosSaleIT` in `src/bjjeire-api` · Why not T6: it needs a paired reader and processor events, and `#9250` already sells for cash
+- The till refuses a coach, too little stock, a plan with no member and another location's member · T2 · `#9250` · `PosSaleIT` in `src/bjjeire-api` · Why not T6: it is an invalid-input and role matrix
+- The phone app installs under the organisation's name, theme colour and logo, with defaults when unset · T3 · `#9270` · `member-manifest.unit.test.ts` in `src/bjjeire-app` · Why not T6: it is what the start script writes from its settings
+- A phone with no signal still shows the member's timetable, bookings and membership, and never a stored check-in code or staff page · T5 · none (app spec User Story 9) · a member-app `*.browser.test.tsx` in `src/bjjeire-app`, beside `member-sw.unit.test.ts` · Why not T6: it needs a simulated disconnect, as for `#9223`, and no issue names it
 
 ## Findings
 

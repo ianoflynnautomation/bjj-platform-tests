@@ -85,6 +85,21 @@ export function competitionsOrMerchFlagExclusions(
   return [COMPETITIONS_OR_MERCH_ON_TAG];
 }
 
+// Specs that need the environment's gym features beyond the test seed (`Booking`, `Billing`, `PointOfSale`, `FacilityAccess`, `MemberApp`) carry this tag.
+// Where those are off they are excluded, so a run against a freshly seeded stack is not red by construction.
+export const GYM_EXTRAS_ON_TAG = /@gym-extras-on/;
+
+/** `@gym-extras-on` unless the environment's gym extras are known to be on. The runner says why. */
+export function gymExtrasFlagExclusions(flag: FlagState | undefined = env.gymExtrasFlag): RegExp[] {
+  if (flag === 'on') return [];
+  // Workers load this config too; only the runner explains.
+  if (process.env['TEST_WORKER_INDEX'] === undefined)
+    process.stderr.write(
+      `GYM_EXTRAS_FLAG is ${flag ?? 'not set'} for APP_ENV=${env.profile}: skipping @gym-extras-on specs. Set GYM_EXTRAS_FLAG=on when Booking, Billing, Point of sale, Facility access and Mobile app are on in the environment.\n`,
+    );
+  return [GYM_EXTRAS_ON_TAG];
+}
+
 // Specs that pay (or leave payment) through Stripe's test mode carry this tag. They need the stack's test secret key and
 // webhook secret, and they never run against dev or staging.
 export const STRIPE_PAID_TAG = /@stripe-paid/;
@@ -111,6 +126,7 @@ export const COMMON_GREP_INVERT: RegExp[] = [
   ...localSignInExclusions(),
   ...merchFlagExclusions(),
   ...competitionsOrMerchFlagExclusions(),
+  ...gymExtrasFlagExclusions(),
   ...stripePaidExclusions(),
 ];
 

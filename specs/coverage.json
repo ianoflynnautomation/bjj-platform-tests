@@ -1652,7 +1652,7 @@
           "scenarios": [
             {
               "title": "owner should see a member marked paid by hand when billing is off",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1712,8 +1712,8 @@
           "scenarios": [
             {
               "title": "member should see one attendance for a class however they check in",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1724,8 +1724,8 @@
           "scenarios": [
             {
               "title": "member should be refused check-in when the membership does not cover the class",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1748,8 +1748,8 @@
           "scenarios": [
             {
               "title": "owner should see the belt systems the organisation provides",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1760,8 +1760,8 @@
           "scenarios": [
             {
               "title": "coach should see a member on the readiness list when they have met the next stripe",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1772,7 +1772,7 @@
           "scenarios": [
             {
               "title": "member should see a new stripe after a coach promotes them",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1784,8 +1784,8 @@
           "scenarios": [
             {
               "title": "member should see what is left for the next stripe",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1802,8 +1802,8 @@
           "scenarios": [
             {
               "title": "member should hold the same rank at a second location",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1910,8 +1910,8 @@
           "scenarios": [
             {
               "title": "member should be let in when their membership covers this time",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1922,8 +1922,8 @@
           "scenarios": [
             {
               "title": "member should be refused entry when they are outside their hours",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1940,7 +1940,7 @@
           "scenarios": [
             {
               "title": "member should see their own gym when they open the phone app",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1964,7 +1964,7 @@
           "scenarios": [
             {
               "title": "member should not see a switched-off feature in the phone app",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1976,7 +1976,7 @@
           "scenarios": [
             {
               "title": "coach should get an answer only from what they may see",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -1988,7 +1988,7 @@
           "scenarios": [
             {
               "title": "owner should see a proposal left unchanged until they confirm it",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -2000,7 +2000,7 @@
           "scenarios": [
             {
               "title": "owner should still use a feature when its agent is off",
-              "state": "planned",
+              "state": "approved",
               "test": null
             }
           ]
@@ -2012,8 +2012,35 @@
           "scenarios": [
             {
               "title": "owner should see each feature's AI use against the monthly allowance",
-              "state": "planned",
+              "state": "approved",
               "test": null
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "visitor should be able to try again when the trial classes cannot be loaded",
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should be told when no class is open for a trial",
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should find no accessibility violations on the join page",
+              "state": "tested",
+              "test": "tests/features/gym/gym.a11y.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should find no accessibility violations on the trial class page",
+              "state": "tested",
+              "test": "tests/features/gym/gym.a11y.acceptance.spec.ts"
             }
           ]
         }
@@ -2022,7 +2049,7 @@
         {
           "kind": "scenario-without-test",
           "title": "owner should see a member marked paid by hand when billing is off",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9210"
           ]
@@ -2053,58 +2080,10 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "member should see one attendance for a class however they check in",
-          "state": "planned",
-          "requirements": [
-            "#9220"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should be refused check-in when the membership does not cover the class",
-          "state": "planned",
-          "requirements": [
-            "#9221"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see the belt systems the organisation provides",
-          "state": "planned",
-          "requirements": [
-            "#9230"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "coach should see a member on the readiness list when they have met the next stripe",
-          "state": "planned",
-          "requirements": [
-            "#9231"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "member should see a new stripe after a coach promotes them",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9232"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see what is left for the next stripe",
-          "state": "planned",
-          "requirements": [
-            "#9233"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should hold the same rank at a second location",
-          "state": "planned",
-          "requirements": [
-            "#9235"
           ]
         },
         {
@@ -2141,24 +2120,8 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "member should be let in when their membership covers this time",
-          "state": "planned",
-          "requirements": [
-            "#9260"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should be refused entry when they are outside their hours",
-          "state": "planned",
-          "requirements": [
-            "#9261"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "member should see their own gym when they open the phone app",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9270"
           ]
@@ -2166,7 +2129,7 @@
         {
           "kind": "scenario-without-test",
           "title": "member should not see a switched-off feature in the phone app",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9273"
           ]
@@ -2174,7 +2137,7 @@
         {
           "kind": "scenario-without-test",
           "title": "coach should get an answer only from what they may see",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9330"
           ]
@@ -2182,7 +2145,7 @@
         {
           "kind": "scenario-without-test",
           "title": "owner should see a proposal left unchanged until they confirm it",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9331"
           ]
@@ -2190,7 +2153,7 @@
         {
           "kind": "scenario-without-test",
           "title": "owner should still use a feature when its agent is off",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9332"
           ]
@@ -2198,7 +2161,7 @@
         {
           "kind": "scenario-without-test",
           "title": "owner should see each feature's AI use against the monthly allowance",
-          "state": "planned",
+          "state": "approved",
           "requirements": [
             "#9333"
           ]

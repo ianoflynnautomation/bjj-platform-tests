@@ -221,7 +221,10 @@ async function waitUntilDeskOn(request: APIRequestContext, locationId: string): 
     await pause(FLAG_POLL_MS);
     on = deskIsOn(await featureLocations(request), locationId);
   }
-  if (!on) throw new Error(`Point of sale or Billing is not on at ${locationId}`);
+  if (!on)
+    throw new Error(
+      `Point of sale or Billing is not on at ${locationId}. GYM_EXTRAS_FLAG=on needs both on for every location.`,
+    );
 }
 
 function pause(ms: number): Promise<void> {

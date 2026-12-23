@@ -8,9 +8,16 @@ import { API_ROUTES } from './routes';
 /**
  * A feature flag a spec can need the environment to report on. The value is the flag's name on `/api/v1/featureflag`.
  */
-export type SwitchableFeature = 'Competitions' | 'Merch';
+export type SwitchableFeature =
+  'Competitions' | 'Merch' | 'Booking' | 'Billing' | 'PointOfSale' | 'FacilityAccess' | 'MemberApp';
 
 type FeatureSet = Readonly<{ tag: string; envVar: string; state: () => string | undefined }>;
+
+const GYM_EXTRAS: FeatureSet = {
+  tag: '@gym-extras-on',
+  envVar: 'GYM_EXTRAS_FLAG',
+  state: () => env.gymExtrasFlag,
+};
 
 /** Which tag and environment variable selects the set that needs each flag, for the failure message. */
 const FEATURE_SETS: Readonly<Record<SwitchableFeature, FeatureSet>> = {
@@ -20,6 +27,11 @@ const FEATURE_SETS: Readonly<Record<SwitchableFeature, FeatureSet>> = {
     state: () => env.competitionsFlag,
   },
   Merch: { tag: '@merch-on', envVar: 'MERCH_FLAG', state: () => env.merchFlag },
+  Booking: GYM_EXTRAS,
+  Billing: GYM_EXTRAS,
+  PointOfSale: GYM_EXTRAS,
+  FacilityAccess: GYM_EXTRAS,
+  MemberApp: GYM_EXTRAS,
 };
 
 /**
@@ -58,7 +70,7 @@ function readFlagsOnce(features: readonly SwitchableFeature[]): Map<SwitchableFe
  * Call inside a describe whose tests need the environment's API to serve `features`. Reads the environment's own flags
  * once per worker, from that describe's `beforeAll`, with the environment's own auth (only the calls under test are
  * anonymous), and returns the Given step. The step fails, naming the environment variable and the flag, for every flag
- * the endpoint reports off: `COMPETITIONS_FLAG` or `MERCH_FLAG` selects the tagged set, so a mismatch with the
+ * the endpoint reports off: `COMPETITIONS_FLAG`, `MERCH_FLAG` or `GYM_EXTRAS_FLAG` selects the tagged set, so a mismatch with the
  * real flag is a misconfiguration, not a result.
  *
  * Works for API and UI specs alike: the flag endpoint is addressed by the absolute API URL, because a UI project's

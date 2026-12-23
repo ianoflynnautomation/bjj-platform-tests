@@ -59,6 +59,7 @@ Two-tier taxonomy:
 - `@competitions-on` marks specs that need the environment's real `Competitions` flag on (`FEATURE_COMPETITIONS`); `COMPETITIONS_FLAG=on|off` (on for local and docker, off for dev and staging) excludes them via config unless it is `on`, see `suite-environments`.
 - `@merch-on` marks specs that need the environment's real `Merch` flag (BJJ Éire merch shop) on; `MERCH_FLAG=on|off` (on for local and docker, off for dev and staging) excludes them via config unless it is `on`. In the browser `Merch` is pinned off; `merchTestConfig` (stores fixtures) pins it on.
 - `@competitions-or-merch-on` marks specs for the admin area, which exists while either `Competitions` or `Merch` is on; they are excluded via config only when `COMPETITIONS_FLAG` and `MERCH_FLAG` are both off, and the Given step is `featureSwitchedOnGiven.any(...)`.
+- `@gym-extras-on` marks specs that need the environment's real `Booking`, `Billing`, `PointOfSale`, `FacilityAccess` and `MemberApp` gym switches on for every location (the seed leaves them off); `GYM_EXTRAS_FLAG=on|off` (on for local, off for docker, dev and staging) excludes them via config unless it is `on`, see `suite-environments`.
 - `@local-sign-in` marks specs that need the stack's local competitor sign-in (a token for any email); `LOCAL_SIGN_IN=on|off` (on for local and docker, off for dev and staging) excludes them via config, see `suite-environments`.
 
 ## Spec-driven development
