@@ -1711,6 +1711,11 @@
           "elsewhere": false,
           "scenarios": [
             {
+              "title": "member should be let in with the code on screen when the app has stayed open",
+              "state": "tested",
+              "test": "tests/features/gym/gym-check-in.ui.acceptance.spec.ts"
+            },
+            {
               "title": "member should see one attendance for a class however they check in",
               "state": "tested",
               "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
@@ -1722,6 +1727,11 @@
           "ownedBy": "Planned below",
           "elsewhere": false,
           "scenarios": [
+            {
+              "title": "coach should be asked for a reason when letting a refused member in",
+              "state": "tested",
+              "test": "tests/features/gym/gym-check-in.ui.acceptance.spec.ts"
+            },
             {
               "title": "member should be refused check-in when the membership does not cover the class",
               "state": "tested",

@@ -11,6 +11,7 @@ import { SEEDED_GYM_LOCATION } from './seeded';
 
 const CLASS_PATH = '/api/v1/timetable/admin/class';
 const APP_CHECK_IN_PATH = '/api/v1/me/check-in';
+const ROLL_CALL_PATH = '/api/v1/attendance/admin/roll-call';
 
 const LOCATION_TIME_ZONE = 'Europe/Dublin';
 const DISCIPLINE_GI = 'gi';
@@ -36,6 +37,8 @@ export type TodayClass = Readonly<{
   className: string;
   /** The member's own app checks them in for this class with the code it shows. Throws unless it is accepted. */
   checkInByApp: (accountHeaders: Readonly<Record<string, string>>, code: string) => Promise<void>;
+  /** Staff mark the member present on the roll. No page offers the roll. Throws unless it is accepted. */
+  markOnRoll: (memberId: string) => Promise<void>;
 }>;
 
 export type TodayClassHandle = Readonly<{
@@ -112,6 +115,7 @@ async function provision(staff: APIRequestContext): Promise<TodayClassHandle> {
       todayClass: {
         className: body.name,
         checkInByApp: (accountHeaders, code) => checkInByApp(staff, { accountHeaders, code, sessionId }),
+        markOnRoll: memberId => markOnRoll(api, { memberId, sessionId }),
       },
       remove,
     };
@@ -144,6 +148,25 @@ async function checkInByApp(
   const result = expectSchema(checkInSchema, await requireJson(response, `POST ${APP_CHECK_IN_PATH}`));
   if (result.outcome !== ALLOWED || !result.attendanceId) {
     throw new Error(`app check-in was ${result.outcome}: ${result.reason ?? 'no attendance'}`);
+  }
+}
+
+async function markOnRoll(
+  { staff, staffHeaders }: StaffApi,
+  roll: Readonly<{ memberId: string; sessionId: string }>,
+): Promise<void> {
+  const response = await staff.post(ROLL_CALL_PATH, {
+    headers: staffHeaders,
+    data: {
+      sessionId: roll.sessionId,
+      memberIds: [roll.memberId],
+      opId: randomUUID(),
+      at: new Date().toISOString(),
+    },
+  });
+  const [result] = expectSchema(z.array(checkInSchema), await requireJson(response, `POST ${ROLL_CALL_PATH}`));
+  if (result?.outcome !== ALLOWED || !result.attendanceId) {
+    throw new Error(`roll call was ${result?.outcome ?? 'empty'}: ${result?.reason ?? 'no attendance'}`);
   }
 }
 

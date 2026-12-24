@@ -10,6 +10,10 @@ export class GymAttendancePage {
     return this.page.getByTestId(GYM_ATTENDANCE_TEST_IDS.classGroup).filter({ hasText: className });
   }
 
+  private refusal(memberName: string): Locator {
+    return this.page.getByTestId(GYM_ATTENDANCE_TEST_IDS.refusalRow).filter({ hasText: memberName });
+  }
+
   /** The browser must already hold a staff sign-in. */
   async open(): Promise<void> {
     await gotoRoute(
@@ -21,10 +25,26 @@ export class GymAttendancePage {
 
   /** Lets that member in from the refused check-ins, with the reason staff must give. */
   async letIn(memberName: string, reason: string): Promise<void> {
-    const refusal = this.page.getByTestId(GYM_ATTENDANCE_TEST_IDS.refusalRow).filter({ hasText: memberName });
+    const refusal = this.refusal(memberName);
     await refusal.getByTestId(GYM_ATTENDANCE_TEST_IDS.overrideOpen).click();
     await refusal.getByRole('textbox', { name: GYM_ATTENDANCE_COPY.overrideReason, exact: true }).fill(reason);
     await refusal.getByTestId(GYM_ATTENDANCE_TEST_IDS.overrideSubmit).click();
+  }
+
+  /** Tries to let that member in with the reason left empty. */
+  async attemptLetInWithoutReason(memberName: string): Promise<void> {
+    const refusal = this.refusal(memberName);
+    await refusal.getByTestId(GYM_ATTENDANCE_TEST_IDS.overrideOpen).click();
+    await refusal.getByTestId(GYM_ATTENDANCE_TEST_IDS.overrideSubmit).click();
+  }
+
+  async expectReasonRequired(memberName: string): Promise<void> {
+    await expect(this.refusal(memberName).getByRole('alert')).toHaveText(GYM_ATTENDANCE_COPY.overrideReasonRequired);
+  }
+
+  /** The member is still among the refused check-ins. Letting them in takes them off that list. */
+  async expectStillRefused(memberName: string): Promise<void> {
+    await expect(this.refusal(memberName)).toBeVisible();
   }
 
   /** That member's row under that class carries the reason staff gave. */

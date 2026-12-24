@@ -163,6 +163,7 @@ export const GYM_ATTENDANCE_COPY = {
   heading: 'Attendance',
   /** The field on a refused check-in, before staff let the member in. */
   overrideReason: 'Why are you letting them in?',
+  overrideReasonRequired: 'Enter a reason.',
 } as const;
 
 export const GYM_ATTENDANCE_TEST_IDS = {

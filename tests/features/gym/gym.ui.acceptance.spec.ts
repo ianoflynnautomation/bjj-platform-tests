@@ -392,6 +392,10 @@ test.describe('Gym check-in UI acceptance', { tag: ['@gym', '@ui', '@desktop', '
         await todayClass.checkInByApp(account.authHeaders, await memberAppPage.readCheckInCode());
       });
 
+      await test.step('And staff mark them present on the roll', async () => {
+        await todayClass.markOnRoll(deskMember.memberId);
+      });
+
       await test.step('Then the class list shows the member once', async () => {
         await ownerAttendance.classList.open();
         await ownerAttendance.classList.expectListedOnce(todayClass.className, deskMember.memberName);
