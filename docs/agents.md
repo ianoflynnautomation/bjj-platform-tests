@@ -133,6 +133,15 @@ contract finding; it never loosens the generated schema.
 
 `/triage` reads the last `test-results/results.json`, or the report, spec, or title you pass. It does not run the suite. It classifies each failure before any repair. With `trace-correlation` enabled it runs `npm run trace:correlate` first. An application defect stays in the report: the command does not spawn the healer and does not edit the test. A deterministic test defect goes to the healer, and an intermittent one to the flake hunter, only after you name that failure.
 
+### Verify a fix from the app repository
+
+```text
+/verify-fix
+/verify-fix 429
+```
+
+`/verify-fix` takes one `bjj-platform` issue labelled `agent:verifying`, the oldest when you give no number. It checks that the running local app has the fix, runs the issue's scenarios five times, and shows you a verdict and a draft comment. It posts the comment, or changes the label, only after you approve. It never edits a test. A check with no test is reported as a gap for `/resume-spec` or `/cover-spec`.
+
 ### Audit one feature
 
 ```text
