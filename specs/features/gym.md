@@ -67,11 +67,13 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 11. member should be refused entry when they are outside their hours · #9261
 12. member should see one attendance for a class however they check in · #9220
 13. member should be refused check-in when the membership does not cover the class · #9221
+14. member should be let in with the code on screen when the app has stayed open · #9220
+15. coach should be asked for a reason when letting a refused member in · #9221
 
 ### A11y
 
-14. visitor should find no accessibility violations on the trial class page · none
-15. visitor should find no accessibility violations on the join page · none
+16. visitor should find no accessibility violations on the trial class page · none
+17. visitor should find no accessibility violations on the join page · none
 
 ## Constraints
 
@@ -157,12 +159,13 @@ Test design: UI · @acceptance · plan and discount created in the test · not m
   1. Given a class today at the member's location
   2. When the member checks in for it
   3. And checks in for it again
+  4. And staff mark them present on the roll
 - Expected results:
   - Then the class list shows the member once
   - And the member's history shows one attendance for that class
 - Status: approved
 
-Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member created in the test · not mocked · checks in at the tablet, then as the member's app would (`POST /api/v1/me/check-in`), because the phone app has no check-in button · gym seed from slice S3
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member created in the test · not mocked · checks in at the tablet, then as the member's app would (`POST /api/v1/me/check-in`), because the phone app has no check-in button, and staff use the roll through the API (`POST /api/v1/attendance/admin/roll-call`), because no page offers it · gym seed from slice S3
 
 #### member should be refused check-in when the membership does not cover the class
 
@@ -178,6 +181,34 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member
 - Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class created in the test · not mocked · the plan is a class pack with no classes left, which covers no class · gym seed from slice S3
+
+#### member should be let in with the code on screen when the app has stayed open
+
+- Covers: `#9220`
+- Oracle: the app spec's rotating code (the phone home shows the code the tablet accepts, and a code is accepted only for its 30-second window and the window on either side), so an open app has to replace it. Not a calculation shared with the app.
+- Steps:
+  1. Given a member with their check-in code open on the app
+  2. When they leave the app open until that code is replaced
+  3. And show the code now on screen at the front-desk tablet
+- Expected results:
+  - Then they are let in
+- Status: approved
+
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · member created in the test · not mocked · waits up to 40 seconds for the real code to change, and never reopens the app · guards bjj-platform issue 429
+
+#### coach should be asked for a reason when letting a refused member in
+
+- Covers: `#9221`
+- Oracle: the app spec `#9221` (staff can override a refusal only with a recorded reason). Not a calculation shared with the app.
+- Steps:
+  1. Given a member refused check-in for a class
+  2. When a coach lets them in without a reason
+- Expected results:
+  - Then the coach is asked for a reason
+  - And the member is still refused
+- Status: approved
+
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class created in the test · not mocked · the plan is a class pack with no classes left · one empty reason only, the API's validation is `CheckInIT`
 
 ### Belts (`#9230`–`#9233`, `#9235`)
 
