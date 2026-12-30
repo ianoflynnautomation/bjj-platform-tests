@@ -41,12 +41,21 @@ that container:
 kubectl port-forward -n bjj-platform-app service/bjj-frontend 8080:80
 ```
 
-That container forwards port 8080 to the Mac. `kubectl` and `kubelogin` are
+To read the mail the app sends, forward Mailpit from there too, in a second terminal:
+
+```sh
+kubectl port-forward -n bjj-platform-app service/mailpit 8025:8025
+```
+
+Then `http://localhost:8025/api/v1/messages` answers in here. The compose stack
+publishes Mailpit on 8025 itself.
+
+That container forwards port 8080 to the Mac. It must forward 8025 as well. `kubectl` and `kubelogin` are
 also installed here, for a kubeconfig this container can reach.
 
 Inside the container, `localhost` still works: `host-relay.cjs` listens on the
 container loopback and forwards to `host.docker.internal`. Ports come from
-`HOST_RELAY_PORTS` in `devcontainer.json` — `8080,3000,5000,5003,4318` by
+`HOST_RELAY_PORTS` in `devcontainer.json` — `8080,3000,5000,5003,4318,8025` by
 default; ports already bound are skipped.
 
 It ships as a local feature (`features/host-relay/`) so it can run from the
@@ -102,6 +111,7 @@ files — all gitignored.
 | 9323                | `npm run play-report` — forwarded to the host, opens a tab |
 | 8080/3000/5000/5003 | App under test, relayed **from** the host                  |
 | 4318                | OTLP collector, relayed from the host                      |
+| 8025                | Mailpit (mail the app sends), relayed from the host        |
 
 The relayed ports are marked `onAutoForward: ignore`: they are inbound from the
 host, and forwarding them back out would collide with the process they point at.

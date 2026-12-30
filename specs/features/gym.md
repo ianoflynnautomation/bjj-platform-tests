@@ -69,11 +69,18 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 13. member should be refused check-in when the membership does not cover the class · #9221
 14. member should be let in with the code on screen when the app has stayed open · #9220
 15. coach should be asked for a reason when letting a refused member in · #9221
+16. member should see the late-cancellation rule when booking · #9242
+17. member should see a new stripe after a coach promotes them · #9232
+18. member should be moved into a class when a place opens · #9241
+19. member should see their own gym when they open the phone app · #9270
+20. member should be charged for the plan they chose when they join online · #9211
+21. member should see the discount on the charge when they join with one · #9213
+22. member should see one family charge when joining with two children · #9212
 
 ### A11y
 
-16. visitor should find no accessibility violations on the trial class page · none
-17. visitor should find no accessibility violations on the join page · none
+23. visitor should find no accessibility violations on the trial class page · none
+24. visitor should find no accessibility violations on the join page · none
 
 ## Constraints
 

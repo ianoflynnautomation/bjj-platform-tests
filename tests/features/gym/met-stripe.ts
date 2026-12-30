@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { expectSchema, newLocalApiContext, signInLocalOrganiser } from '@api/support';
 import type { MemberProgress } from '@ui/pages/gym/progress.page';
 import type { ReadyMember } from '@ui/pages/gym/readiness.page';
-import { cancelClassSessions, collectSessions, requireJson, type StaffApi } from './class-sessions';
+import { cancelClassSessions, collectSessions, dublinWeekday, requireJson, type StaffApi } from './class-sessions';
 import { dublinToday } from './full-class';
 import { SEEDED_GYM_LOCATION } from './seeded';
 
@@ -27,7 +27,8 @@ const PLAN_FREE = 'free';
 const CURRENCY_EUR = 'EUR';
 const DISCIPLINE_GI = 'gi';
 const BOOKING_OFF = 'off';
-const CLASS_STARTS_AT = '10:00';
+/** When the attendance class starts, on the location's clock. */
+export const CLASS_STARTS_AT = '10:00';
 const ALLOWED = 'allowed';
 const ACCOUNT_SUBJECT_PREFIX = 'local-account:';
 const LAST_PROMOTION_ON = '2020-01-15';
@@ -42,8 +43,6 @@ const RANK_STRIPES = 4;
 const RANK_ORDER = 1;
 const CLASS_MINUTES = 60;
 const CLASS_CAPACITY = 20;
-const ISO_SUNDAY = 7;
-const NOON_UTC_HOUR = 12;
 
 const idSchema = z.object({ id: z.string().min(1) });
 const versionedSchema = z.object({ id: z.string().min(1), version: z.number() });
@@ -85,6 +84,7 @@ type Draft = {
   systemName: string;
   coachEmail: string;
   coachName: string;
+  locationId: string;
   staffHeaders?: Readonly<Record<string, string>>;
   memberId?: string;
   coachId?: string;
@@ -102,11 +102,28 @@ type Draft = {
 /** The member, the class requirement and the attendances this scenario records. Removed with `remove`. */
 export type MetStripe = Readonly<{
   coachEmail: string;
+  /** What a coach promoting this member should lead to, from the records this creates. */
+  promotion: MetStripePromotion;
   member: ReadyMember;
+  /** The class the attendances are recorded at, on today's weekday. */
+  classId: string;
   /** What the member's own progress page shows for the records this creates. */
   progress: MemberProgress;
   setClassRequirement: () => Promise<void>;
   recordAttendancesSincePromotion: () => Promise<void>;
+}>;
+
+export type MetStripePromotion = Readonly<{
+  memberId: string;
+  memberName: string;
+  memberEmail: string;
+  systemName: string;
+  /** The step after the one held, as the app words it. */
+  step: string;
+  /** The profile's held rank once that step is recorded. */
+  rankLine: string;
+  /** The profile's line for that step, recorded by this coach on `day` (`YYYY-MM-DD`). */
+  historyLine: (day: string) => string;
 }>;
 
 export type MetStripeHandle = Readonly<{
@@ -123,10 +140,12 @@ export type MetStripeOptions = Readonly<{
   attendances?: number;
   /** Links the member to the local account with this email. A new `pw-` address otherwise. */
   memberEmail?: string;
+  /** Where the member, coach, belt system, plan and class are created. BJJ Éire otherwise. */
+  locationId?: string;
 }>;
 
 /**
- * A member at BJJ Éire, a coach there, and a belt system used only at that location.
+ * A member at BJJ Éire (or `locationId`), a coach there, and a belt system used only at that location.
  * The test sets the class requirement and records the attendances. Not a seeded member.
  */
 export async function createMetStripe(
@@ -160,14 +179,18 @@ function blankDraft(options: MetStripeOptions): Draft {
     systemName: `PW stripe ${token}`,
     coachEmail: `pw-coach-${token}@example.test`,
     coachName: `PW coach ${token}`,
+    locationId: options.locationId ?? SEEDED_GYM_LOCATION.id,
     sessionIds: [],
   };
 }
 
 function expose(staff: APIRequestContext, draft: Draft): MetStripe {
   const classesDone = `${draft.attendances} of ${draft.classesRequired} classes`;
+  if (!draft.classId) throw new Error('class was not created');
   return {
+    classId: draft.classId,
     coachEmail: draft.coachEmail,
+    promotion: promotionOf(draft),
     member: {
       memberName: draft.memberName,
       classesMet: classesDone,
@@ -185,6 +208,27 @@ function expose(staff: APIRequestContext, draft: Draft): MetStripe {
   };
 }
 
+function promotionOf(draft: Draft): MetStripePromotion {
+  if (!draft.memberId) throw new Error('member was not created');
+  const step = `${WHITE_NAME}, ${NEXT_STRIPE} stripe`;
+  return {
+    memberId: draft.memberId,
+    memberName: draft.memberName,
+    memberEmail: draft.memberEmail,
+    systemName: draft.systemName,
+    step,
+    rankLine: `${draft.systemName}: ${step}`,
+    historyLine: day => `${shownDay(day)}: ${step}, recorded by ${draft.coachName}`,
+  };
+}
+
+/** A `YYYY-MM-DD` day as the app writes it, such as "15 Jan 2020". */
+function shownDay(day: string): string {
+  return new Intl.DateTimeFormat('en-IE', { dateStyle: 'medium', timeZone: 'UTC' }).format(
+    new Date(`${day}T00:00:00Z`),
+  );
+}
+
 async function provision(staff: APIRequestContext, draft: Draft): Promise<void> {
   const organiser = await signInLocalOrganiser(staff);
   const api: StaffApi = { staff, staffHeaders: organiser.authHeaders };
@@ -193,21 +237,21 @@ async function provision(staff: APIRequestContext, draft: Draft): Promise<void> 
   draft.memberId = member.id;
   const coach = await createCoach(api, draft);
   draft.coachId = coach.id;
-  const system = await createSystem(api, draft.systemName);
+  const system = await createSystem(api, draft);
   draft.systemId = system.id;
   draft.systemVersion = system.version;
-  const plan = planCommand(draft.memberName);
+  const plan = planCommand(draft);
   draft.plan = plan;
   const createdPlan = await createPlan(api, plan);
   draft.planId = createdPlan.id;
   draft.planVersion = createdPlan.version;
-  await openMembership(api, member.id, createdPlan.id);
-  const body = classCommand(draft.memberName, dublinWeekday(dublinToday()));
+  await openMembership(api, draft, createdPlan.id);
+  const body = classCommand(draft, dublinWeekday(dublinToday()));
   draft.classBody = body;
   const createdClass = await createClass(api, body);
   draft.classId = createdClass.id;
   draft.classVersion = createdClass.version;
-  draft.sessionIds = await collectSessions(api, createdClass.id, draft.attendances);
+  draft.sessionIds = await collectSessions(api, createdClass.id, draft.attendances, draft.locationId);
 }
 
 async function setClassRequirement(api: StaffApi | undefined, draft: Draft): Promise<void> {
@@ -257,20 +301,20 @@ function whiteRank(): BeltRank {
   return { key: WHITE_KEY, name: WHITE_NAME, colour: RANK_COLOUR, stripes: RANK_STRIPES, order: RANK_ORDER };
 }
 
-async function createSystem(api: StaffApi, name: string): Promise<{ id: string; version: number }> {
+async function createSystem(api: StaffApi, draft: Draft): Promise<{ id: string; version: number }> {
   const response = await api.staff.post(SYSTEM_PATH, {
     headers: api.staffHeaders,
-    data: { name, ranks: [whiteRank()], locationIds: [SEEDED_GYM_LOCATION.id] },
+    data: { name: draft.systemName, ranks: [whiteRank()], locationIds: [draft.locationId] },
   });
   return expectSchema(versionedSchema, await requireJson(response, `POST ${SYSTEM_PATH}`));
 }
 
-function planCommand(name: string): PlanCommand {
+function planCommand({ memberName: name, locationId }: Draft): PlanCommand {
   return {
     name,
     kind: PLAN_FREE,
-    locationIds: [SEEDED_GYM_LOCATION.id],
-    prices: [{ locationId: SEEDED_GYM_LOCATION.id, amount: 0, currency: CURRENCY_EUR }],
+    locationIds: [locationId],
+    prices: [{ locationId, amount: 0, currency: CURRENCY_EUR }],
     trialDays: 0,
     anyOpenHours: true,
     active: true,
@@ -288,7 +332,7 @@ async function createMember(api: StaffApi, draft: Draft): Promise<{ id: string }
     data: {
       name: draft.memberName,
       email: draft.memberEmail,
-      homeLocationId: SEEDED_GYM_LOCATION.id,
+      homeLocationId: draft.locationId,
       athleteId: athleteIdFor(draft.memberEmail),
     },
   });
@@ -307,24 +351,24 @@ async function createCoach(api: StaffApi, draft: Draft): Promise<{ id: string }>
       email: draft.coachEmail,
       displayName: draft.coachName,
       role: ROLE_COACH,
-      locationIds: [SEEDED_GYM_LOCATION.id],
+      locationIds: [draft.locationId],
     },
   });
   return expectSchema(idSchema, await requireJson(response, `POST ${STAFF_PATH}`));
 }
 
-async function openMembership(api: StaffApi, memberId: string, planId: string): Promise<void> {
+async function openMembership(api: StaffApi, draft: Draft, planId: string): Promise<void> {
   const response = await api.staff.post(MEMBERSHIP_PATH, {
     headers: api.staffHeaders,
-    data: { memberId, planId, soldAtLocationId: SEEDED_GYM_LOCATION.id },
+    data: { memberId: draft.memberId, planId, soldAtLocationId: draft.locationId },
   });
   await requireJson(response, `POST ${MEMBERSHIP_PATH}`);
 }
 
-function classCommand(name: string, weekday: number): ClassCommand {
+function classCommand({ memberName: name, locationId }: Draft, weekday: number): ClassCommand {
   return {
     name,
-    locationId: SEEDED_GYM_LOCATION.id,
+    locationId,
     discipline: DISCIPLINE_GI,
     weekday,
     startsAt: CLASS_STARTS_AT,
@@ -367,7 +411,7 @@ async function retireClass(api: StaffApi | undefined, draft: Draft): Promise<voi
     data: { ...draft.classBody, active: false, version: draft.classVersion },
   });
   await requireJson(response, `PUT ${CLASS_PATH}/${draft.classId}`);
-  await cancelClassSessions(api, draft.classId);
+  await cancelClassSessions(api, draft.classId, draft.locationId);
 }
 
 async function deactivatePlan(api: StaffApi | undefined, draft: Draft): Promise<void> {
@@ -409,11 +453,4 @@ async function attempt(action: () => Promise<void>, problems: unknown[]): Promis
   } catch (error) {
     problems.push(error);
   }
-}
-
-/** ISO weekday of a Dublin calendar date. Noon UTC stays that same Dublin day. */
-function dublinWeekday(iso: string): number {
-  const hour = String(NOON_UTC_HOUR).padStart(2, '0');
-  const sundayBased = new Date(`${iso}T${hour}:00:00Z`).getUTCDay();
-  return sundayBased === 0 ? ISO_SUNDAY : sundayBased;
 }

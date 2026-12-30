@@ -10,7 +10,7 @@
 # ---------------------------------------------------------------------------
 set -euo pipefail
 
-PORTS="${PORTS:-8080,3000,5000,5003,4318}"
+PORTS="${PORTS:-8080,3000,5000,5003,4318,8025}"
 TARGET="${TARGET:-host.docker.internal}"
 
 FEATURE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

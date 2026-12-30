@@ -1664,8 +1664,8 @@
           "scenarios": [
             {
               "title": "member should be charged for the plan they chose when they join online",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-join.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1676,8 +1676,8 @@
           "scenarios": [
             {
               "title": "member should see one family charge when joining with two children",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-join.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1688,8 +1688,8 @@
           "scenarios": [
             {
               "title": "member should see the discount on the charge when they join with one",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-join.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1782,8 +1782,8 @@
           "scenarios": [
             {
               "title": "member should see a new stripe after a coach promotes them",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-promotion.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1836,8 +1836,8 @@
           "scenarios": [
             {
               "title": "member should be moved into a class when a place opens",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-booking.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1848,8 +1848,8 @@
           "scenarios": [
             {
               "title": "member should see the late-cancellation rule when booking",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1950,8 +1950,8 @@
           "scenarios": [
             {
               "title": "member should see their own gym when they open the phone app",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-member-app.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2066,54 +2066,6 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "member should be charged for the plan they chose when they join online",
-          "state": "approved",
-          "requirements": [
-            "#9211"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see one family charge when joining with two children",
-          "state": "approved",
-          "requirements": [
-            "#9212"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see the discount on the charge when they join with one",
-          "state": "approved",
-          "requirements": [
-            "#9213"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see a new stripe after a coach promotes them",
-          "state": "approved",
-          "requirements": [
-            "#9232"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should be moved into a class when a place opens",
-          "state": "approved",
-          "requirements": [
-            "#9241"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see the late-cancellation rule when booking",
-          "state": "approved",
-          "requirements": [
-            "#9242"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "member should hold a private-lesson time after booking one",
           "state": "approved",
           "requirements": [
@@ -2126,14 +2078,6 @@
           "state": "approved",
           "requirements": [
             "#9244"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should see their own gym when they open the phone app",
-          "state": "approved",
-          "requirements": [
-            "#9270"
           ]
         },
         {

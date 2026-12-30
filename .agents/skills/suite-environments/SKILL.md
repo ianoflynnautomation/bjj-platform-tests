@@ -40,7 +40,7 @@ covers this Dockerfile too.
 
 The app under test still runs on the **host**. A local feature
 (`.devcontainer/features/host-relay/`) starts a TCP relay from the container's
-entrypoint so `localhost:8080` (and 3000/5000/5003/4318) reaches the same port on
+entrypoint so `localhost:8080` (and 3000/5000/5003/4318/8025) reaches the same port on
 the host — the app needs a `localhost` origin for MSAL's secure-context check, so
 `host.docker.internal` is not a substitute. It has to be an entrypoint, not a
 `postStartCommand`: lifecycle hooks run in a `docker exec` whose leftovers the CLI
@@ -48,6 +48,10 @@ kills. `node_modules` is a named volume — the host tree holds darwin-arm64 bin
 The host's `~/Sources/bjjeire-java` is bind-mounted read-write at
 `/workspaces/bjjeire-java`; the folder must exist or the container will not start.
 Details in `.devcontainer/README.md`.
+
+Specs that check a mail read it from Mailpit through `expectMailReceived` (`@ui/support`). `MAILPIT_URL` says where it
+is and defaults to `http://localhost:8025` for local and docker. A stack without Mailpit fails those specs, and the
+message names the variable. Forwarding the port is in `.devcontainer/README.md`.
 
 ## Live AKS dev
 
@@ -209,6 +213,11 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   the one-worker projects `chromium-desktop-stripe` and `api-stripe` (project-level `workers: 1`). `chromium-desktop` and `api` exclude
   the tag. Every hold is released in teardown, so the two projects together hold at most two or three unpaid orders, within the limit of three; they are not chained (a teardown project cannot have the `api-setup` dependency).
   Select the tests with `--project=chromium-desktop-stripe` (UI) or `--project=api-stripe`.
+  The gym join specs (`gym-join.ui.acceptance.spec.ts`) also need a real event: the gym's payment account must be connected at
+  `/admin/payments`, and the Stripe CLI must forward Connect events (`stripe listen --forward-connect-to …/api/v1/stripe/connect-webhook`,
+  with `setup_intent.succeeded` and `payment_intent.succeeded` among its events). The `whsec_` it prints, the app's webhook secret and
+  `STRIPE_TEST_WEBHOOK_SECRET` must be the same value. If they differ the app answers 400, the invoice stays "Due", and these specs fail
+  at their billing step.
 - Reusable runners live in `bjj-platform-ci-templates`: `playwright-docker-tests.yml`
   (compose stack + shards, the app's PR `@smoke` gate: `api` and `chromium-desktop` each need at least one `@smoke` test,
   or that project fails with "No tests found") and `playwright-tests.yml` / `acceptance-gate.yml` (existing

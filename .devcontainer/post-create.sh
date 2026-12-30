@@ -107,7 +107,7 @@ cat <<'EOF'
  BJJ Platform acceptance-test dev container is ready.
 
  The compose stack runs on your Mac. localhost in here is the relay, which
- forwards 8080/3000/5000/5003/4318 to the host.
+ forwards 8080/3000/5000/5003/4318/8025 to the host.
 
  Sign in once: grok login
  The login is kept on the bjj-platform-tests-grok volume. Headless runs can use
