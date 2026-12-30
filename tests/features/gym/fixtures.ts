@@ -4,10 +4,11 @@ import type { GymAccessLogPage } from '@ui/pages/gym/access-log.page';
 import type { GymAttendancePage } from '@ui/pages/gym/attendance.page';
 import { GymBeltsPage } from '@ui/pages/gym/belts.page';
 import type { GymKioskPage } from '@ui/pages/gym/kiosk.page';
-import { GymMemberAppPage } from '@ui/pages/gym/member-app.page';
+import { GymMemberAppPage, type OrganisationBrand } from '@ui/pages/gym/member-app.page';
 import { GymMemberBillingPage } from '@ui/pages/gym/member-billing.page';
 import { GymMemberPage } from '@ui/pages/gym/member.page';
 import { GymBookingsPage } from '@ui/pages/gym/gym.page';
+import { GymCardSetupPage } from '@ui/pages/gym/card-setup.page';
 import { GymJoinPage } from '@ui/pages/gym/join.page';
 import { GymProgressPage } from '@ui/pages/gym/progress.page';
 import { GymReadinessPage } from '@ui/pages/gym/readiness.page';
@@ -26,14 +27,22 @@ import {
   useOwnerAccessLog,
   useOwnerAttendance,
 } from './front-desk-tablet';
+import { createFreedPlace, type FreedPlace } from './freed-place';
 import { createFullClass, type FullClass } from './full-class';
+import { createMemberGym, type MemberGym } from './member-gym';
 import { createMetStripe, type MetStripe } from './met-stripe';
+import { useOrganisationBrand } from './organisation-brand';
+import { createLateCancel, type LateCancel } from './late-cancel';
 import { mockFeatureLocations, mockTrialClasses, mockTrialClassesFailure } from './mocks';
+import { createOnlineJoin, type OnlineJoin } from './online-join';
 import { createSameRank, type SameRank } from './same-rank';
 import { createTodayClass, isNearLocationMidnight, MIDNIGHT_MARGIN_MS, type TodayClass } from './today-class';
 
 /** How long a new location can stay off the flag list (`FeatureFlagServiceImpl` cache). */
 const FLAG_CACHE_WAIT_MS = 30_000;
+
+/** Stripe's page loading, and the wait for its event to charge the first period. */
+const PAYMENT_WAIT_MS = 30_000;
 
 const CLASSES_FOR_NEXT_STRIPE = 3;
 const CLASSES_ATTENDED = 1;
@@ -43,6 +52,10 @@ export type GymUiFixtures = {
   beltsPage: GymBeltsPage;
   /** A class with one place, and the two members who book it. Removed after the test. Not mocked. */
   fullClass: FullClass;
+  /** A one-place class at a new location, and the members who book it and wait for it. Removed after. Not mocked. */
+  freedPlace: FreedPlace;
+  /** A class and a class pack for `account` at a new location, whose cancellation rule the test sets. Removed after. Not mocked. */
+  lateCancel: LateCancel;
   /** A drop-in, its tax rule and a member, sold by a front desk at that location. Removed after the test. Not mocked. */
   cashSale: DropInSale;
   /** The same desk sale, kept so the owner can open that member's billing. Removed after the test. Not mocked. */
@@ -63,6 +76,10 @@ export type GymUiFixtures = {
   /** How far from the moment of joining the plan's hours are centred. At 0 they cover it. */
   planHoursAhead: number;
   memberAppPage: GymMemberAppPage;
+  /** `account` as a member of a new location, with everything the phone app lists. Removed after. Not mocked. */
+  memberGym: MemberGym;
+  /** The organisation's name from the public config, and a logo the config does not have yet. The logo is mocked. */
+  organisationBrand: OrganisationBrand;
   /** Whether `deskMember` requires Facility access on, which only a test that reads the access log does. */
   deskNeedsFacilityAccess: boolean;
   /** Makes `deskMember`'s plan a class pack of this many classes. Unset, the plan limits no classes. */
@@ -79,6 +96,9 @@ export type GymUiFixtures = {
   ownerAccessLog: GymAccessLogPage;
   trialPage: GymTrialPage;
   joinPage: GymJoinPage;
+  cardSetupPage: GymCardSetupPage;
+  /** A new location and monthly plan for `account` to join online and pay. Removed after the test. Not mocked. */
+  onlineJoin: OnlineJoin;
   /** Which switches each location has on. Mocked. */
   mockFeatureLocations: (body: unknown) => Promise<void>;
   /** The classes open to a trial at a location. Mocked. */
@@ -104,6 +124,26 @@ export const test = core.extend<GymUiFixtures>({
       if (blockedOrders.length > 0) {
         throw new Error('a UI test must never submit an order: it opens a Stripe payment');
       }
+    }
+  },
+  freedPlace: async ({ playwright }, use) => {
+    // A new location joins the flag cache on its next read, up to 30s, and that wait is part of this test.
+    test.setTimeout(TIMEOUTS.max + FLAG_CACHE_WAIT_MS);
+    const created = await createFreedPlace(playwright);
+    try {
+      await use(created.freedPlace);
+    } finally {
+      await created.remove();
+    }
+  },
+  lateCancel: async ({ account, playwright }, use) => {
+    // A new location joins the flag cache on its next read, up to 30s, and that wait is part of this test.
+    test.setTimeout(TIMEOUTS.max + FLAG_CACHE_WAIT_MS);
+    const created = await createLateCancel(playwright, account.email);
+    try {
+      await use(created.lateCancel);
+    } finally {
+      await created.remove();
     }
   },
   tillPage: pageFixture(GymTillPage),
@@ -154,6 +194,19 @@ export const test = core.extend<GymUiFixtures>({
     }
   },
   memberAppPage: pageFixture(GymMemberAppPage),
+  memberGym: async ({ account, playwright }, use) => {
+    // A new location joins the flag cache on its next read, up to 30s, and that wait is part of this test.
+    // Near midnight the classes wait for the new day, and that wait is part of this test too.
+    const midnightWait = isNearLocationMidnight() ? MIDNIGHT_MARGIN_MS : 0;
+    test.setTimeout(TIMEOUTS.max + FLAG_CACHE_WAIT_MS + midnightWait);
+    const created = await createMemberGym(playwright, account);
+    try {
+      await use(created.memberGym);
+    } finally {
+      await created.remove();
+    }
+  },
+  organisationBrand: ({ page, request, baseURL }, use) => useOrganisationBrand({ page, request, baseURL }, use),
   // Depends on the member so that the tablet is revoked before the member is erased.
   frontDeskTablet: ({ browser, playwright, featureFlagOverrides, deskMember }, use) =>
     // The tablet is paired and showing its desk before the test fetches a code.
@@ -162,6 +215,17 @@ export const test = core.extend<GymUiFixtures>({
     useOwnerAccessLog({ browser, flags: featureFlagOverrides }, use),
   trialPage: pageFixture(GymTrialPage),
   joinPage: pageFixture(GymJoinPage),
+  cardSetupPage: pageFixture(GymCardSetupPage),
+  onlineJoin: async ({ account, page, playwright }, use) => {
+    // A new location joins the flag cache on its next read, up to 30s, and that wait is part of this test.
+    test.setTimeout(TIMEOUTS.max + FLAG_CACHE_WAIT_MS + PAYMENT_WAIT_MS);
+    const created = await createOnlineJoin(playwright, account, page);
+    try {
+      await use(created.onlineJoin);
+    } finally {
+      await created.remove();
+    }
+  },
   mockFeatureLocations: mockFixture(mockFeatureLocations),
   mockTrialClasses: mockFixture(mockTrialClasses),
   mockTrialClassesFailure: mockFixture(mockTrialClassesFailure),

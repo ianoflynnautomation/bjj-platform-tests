@@ -22,7 +22,7 @@
 const net = require('node:net');
 
 const TARGET_HOST = process.env.HOST_RELAY_TARGET || 'host.docker.internal';
-const DEFAULT_PORTS = '8080,3000,5000,5003,4318';
+const DEFAULT_PORTS = '8080,3000,5000,5003,4318,8025';
 
 const ports = (process.env.HOST_RELAY_PORTS || DEFAULT_PORTS)
   .split(',')

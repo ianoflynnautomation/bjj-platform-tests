@@ -32,8 +32,33 @@ export class GymReadinessPage {
 
   /** Signs in as that coach and opens the readiness list. The refresh cookie is what this page reads on load. */
   async openAsCoach(email: string): Promise<void> {
+    await this.signInAsCoach(email);
+    await this.open();
+  }
+
+  /** Signs this browser in as that coach, without opening a page. */
+  async signInAsCoach(email: string): Promise<void> {
     await signInLocalOrganiser(this.page.context().request, email);
+  }
+
+  /** The browser must already hold a staff sign-in. */
+  async open(): Promise<void> {
     await gotoRoute(this.page, GYM_ROUTES.readiness, this.heading);
+  }
+
+  /** Records that member's next step, with the date the form offers, and waits for the page to say it was stored. */
+  async recordPromotion(memberName: string, step: string): Promise<void> {
+    await this.row(memberName)
+      .getByRole('button', { name: GYM_READINESS_COPY.promote(step), exact: true })
+      .click();
+    await this.row(memberName)
+      .getByRole('form', { name: GYM_READINESS_COPY.confirmHeading(memberName), exact: true })
+      .getByRole('button', { name: GYM_READINESS_COPY.confirm, exact: true })
+      .click();
+    await this.panel
+      .getByRole('status')
+      .filter({ hasText: GYM_READINESS_COPY.recorded(memberName) })
+      .waitFor();
   }
 
   async expectListedWithClasses(member: ReadyMember): Promise<void> {

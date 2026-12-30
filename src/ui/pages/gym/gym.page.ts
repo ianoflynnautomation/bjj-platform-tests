@@ -2,6 +2,9 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute, LOCAL_ACCOUNT_SESSION_KEY } from '@ui/support';
 import { GYM_BOOKING_COPY, GYM_ROUTES } from './gym.constants';
 
+const PROMOTION_ATTEMPT_TIMEOUT_MS = 2_000;
+const PROMOTION_TIMEOUT_MS = 15_000;
+
 /** A local account session, as the bookings page reads it from `sessionStorage`. */
 export type GymMemberSession = Readonly<{ accessToken: string; expiresAt: string }>;
 
@@ -54,6 +57,23 @@ export class GymBookingsPage {
     await this.bookingRow(className).filter({ hasText: GYM_BOOKING_COPY.booked }).waitFor();
   }
 
+  /** What the page said when the booking was made. The next action replaces it, so read it straight after `book`. */
+  async readBookingConfirmation(): Promise<string> {
+    return this.page
+      .getByRole('status')
+      .filter({ hasText: `${GYM_BOOKING_COPY.booked}.` })
+      .innerText();
+  }
+
+  /** Waits for the row to end its date line with exactly `state`, so an in-time cancel is not read as a late one. */
+  async cancel(className: string, state: string = GYM_BOOKING_COPY.cancelled): Promise<void> {
+    await this.bookingRow(className).getByRole('button', { name: GYM_BOOKING_COPY.cancel, exact: true }).click();
+    await this.bookingRow(className)
+      .getByRole('paragraph')
+      .filter({ hasText: new RegExp(`· ${state}$`) })
+      .waitFor();
+  }
+
   /** Readiness only: the class is listed as full, which is how a member is told before they choose the waitlist. */
   async askForPlace(className: string): Promise<void> {
     await this.sessionRow(className).filter({ hasText: GYM_BOOKING_COPY.full }).waitFor();
@@ -71,6 +91,19 @@ export class GymBookingsPage {
 
   async expectHoldsThePlace(className: string): Promise<void> {
     await expect(this.bookingRow(className)).toContainText(GYM_BOOKING_COPY.booked);
+  }
+
+  /**
+   * A freed place moves the waiting member off the request thread, and an open page does not read it again, so each
+   * attempt reopens My bookings.
+   */
+  async expectMovedIntoThePlace(session: GymMemberSession, className: string): Promise<void> {
+    await expect(async () => {
+      await this.openAs(session);
+      await expect(this.bookingRow(className)).toContainText(GYM_BOOKING_COPY.booked, {
+        timeout: PROMOTION_ATTEMPT_TIMEOUT_MS,
+      });
+    }).toPass({ timeout: PROMOTION_TIMEOUT_MS });
   }
 
   async expectToldTheClassIsFull(className: string): Promise<void> {

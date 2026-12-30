@@ -22,6 +22,29 @@ const trialClassesSchema = z.array(
   }),
 );
 
+/** The one key this mock replaces in the stack's real `/config.json`. Every other key passes through. */
+const runtimeConfigSchema = z.looseObject({ logoUrl: z.string() });
+
+export const MOCK_LOGO = {
+  path: '/pw-mock-logo.svg',
+  width: 48,
+  body: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" fill="#c00"/></svg>',
+} as const;
+
+/**
+ * Gives the organisation a logo: the local stack's `/config.json` has an empty `logoUrl`. Only that value is changed, and
+ * the image at `logoUrl` is served here so it really loads. Call before the app is opened: it reads the file before it
+ * renders. Remove once the stacks configure `APP_LOGO_URL`.
+ */
+export async function mockOrganisationLogo(page: Page, logoUrl: string): Promise<void> {
+  await page.route('**/config.json', async route => {
+    const response = await route.fetch();
+    const config = parseMockBody(runtimeConfigSchema, await response.json(), 'runtime config');
+    await route.fulfill({ response, json: { ...config, logoUrl } });
+  });
+  await page.route(logoUrl, route => route.fulfill({ contentType: 'image/svg+xml', body: MOCK_LOGO.body }));
+}
+
 export async function mockFeatureLocations(page: Page, body: unknown): Promise<void> {
   await mockJsonResponse(
     page,

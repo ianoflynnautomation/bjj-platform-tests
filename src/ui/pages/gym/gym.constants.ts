@@ -12,6 +12,10 @@ export const GYM_ROUTES = {
   trial: '/trial',
   /** Where a visitor joins on a plan (`paths.join`). Public. */
   join: '/join',
+  /** Where the payment provider sends a new member back (`paths.joinComplete`). */
+  joinComplete: '/join/complete',
+  /** The signed-in payer's invoices (`paths.memberBilling`). Needs an account. */
+  myBilling: '/m/billing',
   /** A member's own rank and next step (`paths.memberProgress`). Needs an account. */
   progress: '/m/progress',
   /** The home of the member's phone app (`paths.memberHome`). Needs an account. */
@@ -49,9 +53,21 @@ export const GYM_KIOSK_API_ROUTES = {
   checkIn: '/api/v1/attendance/kiosk/check-in',
 } as const;
 
-/** The check-in code on the member's app (`GymTestIds.MEMBER_APP_CHECK_IN`). */
+/** The check-in code, next booking and lists on the member's app (`GymTestIds.MEMBER_APP_*`). */
 export const GYM_MEMBER_APP_TEST_IDS = {
   checkIn: 'member-app-check-in',
+  nextBooking: 'member-app-next',
+  session: 'member-app-session',
+  membership: 'member-app-membership',
+} as const;
+
+/** Copy on the member's phone app (`uiContent.memberApp`). */
+export const GYM_MEMBER_APP_COPY = {
+  nav: 'Phone app',
+  timetable: 'Timetable',
+  membership: 'Membership',
+  progress: 'Progress',
+  active: 'Active',
 } as const;
 
 /** Copy and hooks on the access log (`uiContent.kiosk.accessLog`, `KioskTestIds.ACCESS_ROW`). */
@@ -79,10 +95,46 @@ export const GYM_PROGRESS_TEST_IDS = {
 /** Copy and hooks on the join page (`uiContent.billing.join`, `BillingTestIds`). */
 export const GYM_JOIN_COPY = {
   heading: 'Join BJJ Éire',
+  payerName: 'Your name',
+  payerEmail: 'Your email',
+  discountCode: 'Discount code',
+  waiverSignedBy: 'Type your full name to sign',
+  /** Ticked until a payer says they will not train themself. */
+  trainSelf: 'I will train',
+  addChild: 'Add a child',
+  childName: 'Child’s name',
+  childDateOfBirth: 'Date of birth',
 } as const;
 
 export const GYM_JOIN_TEST_IDS = {
   plan: 'billing-join-plan',
+  child: 'billing-join-child',
+  submit: 'billing-join-submit',
+} as const;
+
+/** Stripe's hosted setup page and its published test card. */
+export const GYM_CARD_SETUP = {
+  origin: 'https://checkout.stripe.com',
+  frameTitle: 'Secure embedded form frame',
+  cardNumberLabel: 'Card number',
+  expiryLabel: 'Expiration (MM/YY)',
+  securityCodeLabel: 'Security code',
+  nameLabel: 'Name on card',
+  submitTestId: 'payment-form-submit-button',
+  cardNumber: '4242424242424242',
+  expiry: '12 / 35',
+  securityCode: '123',
+} as const;
+
+/** The mail a payer gets for a paid invoice (`BillingMail.receipt`). */
+export const GYM_RECEIPT_MAIL = {
+  subject: 'Your receipt',
+} as const;
+
+/** Copy on the signed-in payer's billing page (`uiContent.billing`). */
+export const GYM_MY_BILLING_COPY = {
+  heading: 'My billing',
+  total: 'Total',
 } as const;
 
 /** What the trial class page loads: each location's switches, then that location's classes. */
@@ -118,6 +170,22 @@ export const GYM_BELT_TEST_IDS = {
 export const GYM_READINESS_COPY = {
   heading: 'Ready for promotion',
   met: 'Met',
+  promote: (step: string) => `Promote to ${step}`,
+  confirmHeading: (memberName: string) => `Record a promotion for ${memberName}`,
+  confirm: 'Record promotion',
+  recorded: (memberName: string) => `Promotion recorded for ${memberName}.`,
+} as const;
+
+/** What the app mails a member about a promotion (`BeltServiceImpl`, #9232). */
+export const GYM_PROMOTION_MAIL = {
+  subject: 'You have been promoted',
+  text: (step: string, systemName: string) => `you were promoted to ${step} in ${systemName}`,
+} as const;
+
+/** What the app mails the first person waiting when a place frees (`BookingMail.placeFromWaitlist`, #9241). */
+export const GYM_WAITLIST_MAIL = {
+  subject: (className: string) => `You have a place in ${className}`,
+  text: (className: string) => `A place came free and it is yours: ${className} on`,
 } as const;
 
 export const GYM_READINESS_TEST_IDS = {
@@ -149,9 +217,14 @@ export const GYM_TILL_TEST_IDS = {
 export const GYM_MEMBER_COPY = {
   /** The list of ranks the member holds. */
   belts: 'Belts',
+  /** The list of the member's promotions. */
+  promotions: 'Promotions',
+  /** The line under the member's name for a current member (`uiContent.gym.member.stateLabel`). */
+  activeState: 'State: active',
 } as const;
 
 export const GYM_MEMBER_TEST_IDS = {
+  profile: 'gym-member',
   belts: 'gym-member-belts',
   /** The member's attendance (`KioskTestIds.MEMBER_ATTENDANCE`). */
   attendance: 'admin-member-attendance',
@@ -198,4 +271,14 @@ export const GYM_BOOKING_COPY = {
   mineLabel: 'Your bookings',
   booked: 'Booked',
   waitlistFirst: 'Waitlist: number 1',
+  cancel: 'Cancel',
+  /** The state of a booking cancelled in time. */
+  cancelled: 'Cancelled',
+  /** The state of a booking cancelled inside the location's window. */
+  cancelledLate: 'Cancelled late',
 } as const;
+
+/** What a booking says where a late cancel uses a class (`LateRules.describe`), after "Booked". */
+export const bookedUnderUseCreditRule = (cancelWindowHours: number): string =>
+  `${GYM_BOOKING_COPY.booked}. Cancel at least ${cancelWindowHours} hours before class. ` +
+  'A later cancellation or a no-show uses a class from your pack.';

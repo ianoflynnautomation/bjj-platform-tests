@@ -36,8 +36,36 @@ export class GymMemberPage {
     );
   }
 
+  /**
+   * `family` holds exactly the members with these names, and each one's own profile reads active. The browser must
+   * already hold a staff sign-in.
+   */
+  async expectActiveMembers(
+    names: readonly string[],
+    family: readonly Readonly<{ memberId: string; memberName: string }>[],
+  ): Promise<void> {
+    const listed = family.map(member => member.memberName);
+    expect(listed.sort()).toEqual([...names].sort());
+    for (const member of family) {
+      await this.open(member);
+      await expect(
+        this.page.getByTestId(GYM_MEMBER_TEST_IDS.profile).getByText(GYM_MEMBER_COPY.activeState, { exact: true }),
+      ).toBeVisible();
+    }
+  }
+
   async expectHoldsRank(rankLine: string): Promise<void> {
     await expect(this.ranks().getByRole('listitem')).toHaveText(rankLine);
+  }
+
+  /** One line of the member's promotions, with its date, step and who recorded it. */
+  async expectShowsPromotion(line: string): Promise<void> {
+    await expect(
+      this.page
+        .getByTestId(GYM_MEMBER_TEST_IDS.belts)
+        .getByRole('list', { name: GYM_MEMBER_COPY.promotions, exact: true })
+        .getByRole('listitem'),
+    ).toContainText([line]);
   }
 
   /** The browser must already hold a staff sign-in. */

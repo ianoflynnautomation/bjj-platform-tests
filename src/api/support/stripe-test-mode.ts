@@ -4,14 +4,20 @@ import { z } from 'zod';
 import { env, type StripeTestKeys } from '@shared/config';
 import { API_ROUTES } from './routes';
 
-// Stripe test mode for `@stripe-paid` specs. The suite never drives Stripe's hosted page: it starts payment as a shopper
-// would, stops at the navigation to `checkout.stripe.com`, and ends a hold the way Stripe would, by expiring the session
-// at Stripe and sending the signed `checkout.session.expired` event to the app's webhook. Nothing here may log, attach
-// or put in an error message a key, a secret or a Stripe response body that could echo one.
+// Stripe test mode for `@stripe-paid` specs. The shop and account specs never drive Stripe's hosted page: they start
+// payment as a shopper would, stop at the navigation to `checkout.stripe.com`, and end a hold the way Stripe would, by
+// expiring the session at Stripe and sending the signed `checkout.session.expired` event to the app's webhook. The gym
+// join specs do save a test card on that page and wait for Stripe's own event; they use `deleteStripeCustomers` here to
+// clean up. Nothing here may log, attach or put in an error message a key, a secret or a Stripe response body that could
+// echo one.
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 const SESSION_ID = /cs_test_[A-Za-z0-9]+/;
 const ALREADY_ENDED_STATUS = 400;
+const NOT_FOUND_STATUS = 404;
+const MAX_CONNECTED_ACCOUNTS = 100;
+/** A stalled Stripe call must not use up a fixture's teardown budget. */
+const STRIPE_CALL_TIMEOUT_MS = 15_000;
 
 /** The Stripe Checkout session id inside a hosted Checkout address (`https://checkout.stripe.com/c/pay/cs_test_…`). */
 export function checkoutSessionIdOf(checkoutUrl: string): string {
@@ -35,8 +41,68 @@ async function failure(action: string, response: Response): Promise<Error> {
   return new Error(`${action} → ${response.status}${detail}`);
 }
 
-function stripeFetch(keys: StripeTestKeys, path: string, method: 'GET' | 'POST'): Promise<Response> {
-  return fetch(`${STRIPE_API}${path}`, { method, headers: { authorization: `Bearer ${keys.secretKey}` } });
+/** `account` is the connected account to act on; without it the call is made on the platform's own account. */
+function stripeFetch(
+  keys: StripeTestKeys,
+  path: string,
+  method: 'GET' | 'POST' | 'DELETE',
+  account?: string,
+): Promise<Response> {
+  return fetch(`${STRIPE_API}${path}`, {
+    method,
+    signal: AbortSignal.timeout(STRIPE_CALL_TIMEOUT_MS),
+    headers: {
+      authorization: `Bearer ${keys.secretKey}`,
+      ...(account === undefined ? {} : { 'stripe-account': account }),
+    },
+  });
+}
+
+const accountListSchema = z.object({ data: z.array(z.object({ id: z.string() })) });
+
+async function connectedAccountIds(keys: StripeTestKeys): Promise<string[]> {
+  const listed = await stripeFetch(keys, `/accounts?limit=${MAX_CONNECTED_ACCOUNTS}`, 'GET');
+  if (!listed.ok) throw await failure('Stripe list connected accounts', listed);
+  return accountListSchema.parse(await listed.json()).data.map(({ id }) => id);
+}
+
+const customerListSchema = z.object({ data: z.array(z.object({ id: z.string(), email: z.string().nullish() })) });
+
+/**
+ * Deletes the customers the app opened for `email` on the connected accounts. `email` must be an address only the test
+ * uses; a row Stripe returns for any other address is left alone.
+ */
+export async function deleteStripeCustomers(keys: StripeTestKeys, email: string): Promise<void> {
+  for (const account of await connectedAccountIds(keys)) {
+    const listed = await stripeFetch(keys, `/customers?email=${encodeURIComponent(email)}`, 'GET', account);
+    if (!listed.ok) throw await failure('Stripe list customers', listed);
+    const customers = customerListSchema.parse(await listed.json()).data.filter(customer => customer.email === email);
+    for (const { id } of customers) {
+      const deleted = await stripeFetch(keys, `/customers/${id}`, 'DELETE', account);
+      if (!deleted.ok && deleted.status !== NOT_FOUND_STATUS) throw await failure('Stripe delete customer', deleted);
+    }
+  }
+}
+
+/** A Checkout session as Stripe holds it, and the connected account it is on (none: the platform's own). */
+type HeldSession = Readonly<{ body: unknown; account?: string }>;
+
+/**
+ * Finds the session wherever the app opened it. Until the organisation connects a payment account a sale is on the
+ * platform's own account; after that it is on the connected one, and the platform's account answers 404 for it.
+ */
+async function findCheckoutSession(keys: StripeTestKeys, sessionId: string): Promise<HeldSession> {
+  const path = `/checkout/sessions/${sessionId}`;
+  const onPlatform = await stripeFetch(keys, path, 'GET');
+  if (onPlatform.ok) return { body: await onPlatform.json() };
+  if (onPlatform.status !== NOT_FOUND_STATUS) throw await failure('Stripe get session', onPlatform);
+
+  for (const account of await connectedAccountIds(keys)) {
+    const onAccount = await stripeFetch(keys, path, 'GET', account);
+    if (onAccount.ok) return { body: await onAccount.json(), account };
+    if (onAccount.status !== NOT_FOUND_STATUS) throw await failure('Stripe get session', onAccount);
+  }
+  throw await failure('Stripe get session, on the platform and every connected account', onPlatform);
 }
 
 const sessionDetailSchema = z.looseObject({
@@ -49,9 +115,7 @@ export type StripeSessionDetail = z.infer<typeof sessionDetailSchema>;
 
 /** `GET /v1/checkout/sessions/{id}`: Stripe's own record of what the shopper would be charged. */
 export async function getCheckoutSession(keys: StripeTestKeys, sessionId: string): Promise<StripeSessionDetail> {
-  const response = await stripeFetch(keys, `/checkout/sessions/${sessionId}`, 'GET');
-  if (!response.ok) throw await failure('Stripe get session', response);
-  return sessionDetailSchema.parse(await response.json());
+  return sessionDetailSchema.parse((await findCheckoutSession(keys, sessionId)).body);
 }
 
 /**
@@ -60,12 +124,11 @@ export async function getCheckoutSession(keys: StripeTestKeys, sessionId: string
  * Stripe, so the retrieved session is returned instead.
  */
 export async function expireCheckoutSession(keys: StripeTestKeys, sessionId: string): Promise<StripeSession> {
-  const expired = await stripeFetch(keys, `/checkout/sessions/${sessionId}/expire`, 'POST');
+  const { account } = await findCheckoutSession(keys, sessionId);
+  const expired = await stripeFetch(keys, `/checkout/sessions/${sessionId}/expire`, 'POST', account);
   if (expired.ok) return sessionSchema.parse(await expired.json());
   if (expired.status !== ALREADY_ENDED_STATUS) throw await failure('Stripe expire session', expired);
-  const current = await stripeFetch(keys, `/checkout/sessions/${sessionId}`, 'GET');
-  if (!current.ok) throw await failure('Stripe get session', current);
-  return sessionSchema.parse(await current.json());
+  return sessionSchema.parse((await findCheckoutSession(keys, sessionId)).body);
 }
 
 /** `Stripe-Signature` for `payload`: `t=<seconds>,v1=<HMAC-SHA256 of "t.payload">`, as Stripe's SDKs build it. */
@@ -124,9 +187,7 @@ export async function completeCheckoutPayment(
   keys: StripeTestKeys,
   sessionId: string,
 ): Promise<void> {
-  const current = await stripeFetch(keys, `/checkout/sessions/${sessionId}`, 'GET');
-  if (!current.ok) throw await failure('Stripe get session', current);
-  const session = sessionSchema.parse(await current.json());
+  const session = sessionSchema.parse((await findCheckoutSession(keys, sessionId)).body);
   await sendSessionEvent(request, keys, 'checkout.session.completed', {
     ...session,
     status: 'complete',

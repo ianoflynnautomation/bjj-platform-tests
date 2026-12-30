@@ -3,7 +3,8 @@
 import { featureSwitchedOnGiven } from '@api/support';
 import { squash } from '@squash/annotations';
 import { ALL_FEATURES_ENABLED } from '@ui/fixtures/feature-flags.fixture';
-import { gymTestConfig, test } from './fixtures';
+import { bookedUnderUseCreditRule, GYM_BOOKING_COPY } from '@ui/pages/gym/gym.constants';
+import { expect, gymTestConfig, test } from './fixtures';
 import { SEEDED_GYM_LOCATION, SEEDED_PROVIDED_BELT_SYSTEMS } from './seeded';
 
 test.use(gymTestConfig);
@@ -363,6 +364,46 @@ test.describe('Gym UI acceptance', { tag: ['@gym', '@ui', '@desktop', '@squash']
       },
     );
   });
+});
+
+// The class, the pack and the cancellation rule are at a location this test creates, so no other test sees the rule.
+test.describe('Gym late-cancellation UI acceptance', { tag: ['@gym', '@ui', '@desktop', '@squash'] }, () => {
+  const expectBookingOn = featureSwitchedOnGiven('Booking');
+
+  test.beforeEach(() => {
+    expectBookingOn();
+  });
+
+  test(
+    'member should see the late-cancellation rule when booking',
+    {
+      tag: ['@acceptance', '@local-sign-in', '@gym-extras-on'],
+      annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+    },
+    async ({ bookingsPage, account, lateCancel }) => {
+      await test.step('Given the owner counts a late cancel as a used class', async () => {
+        await lateCancel.countLateCancelAsUsed();
+      });
+
+      const confirmation = await test.step('When a member books a class', async () => {
+        await bookingsPage.openAs(account.session);
+        await bookingsPage.book(lateCancel.className);
+        return bookingsPage.readBookingConfirmation();
+      });
+
+      await test.step('And they cancel after that window', async () => {
+        await bookingsPage.cancel(lateCancel.className, GYM_BOOKING_COPY.cancelledLate);
+      });
+
+      await test.step('Then the booking showed that a late cancel counts as a used class', () => {
+        expect(confirmation).toBe(bookedUnderUseCreditRule(lateCancel.cancelWindowHours));
+      });
+
+      await test.step('And the class is counted as used', async () => {
+        expect(await lateCancel.readClassesLeft(account.authHeaders)).toBe(lateCancel.classesInPack - 1);
+      });
+    },
+  );
 });
 
 // The tablet and the member's app need Attendance, and the code is shown at /m only while MemberApp is on. The second

@@ -54,7 +54,7 @@
     // features/host-relay/install.sh for why it is a feature and not a
     // postStartCommand.
     "./features/host-relay": {
-      "ports": "8080,3000,5000,5003,4318",
+      "ports": "8080,3000,5000,5003,4318,8025",
       "target": "host.docker.internal"
     }
   },
@@ -63,8 +63,8 @@
     "DOCKER_BUILDKIT": "1",
     // Host ports the relay re-publishes on the container's loopback. Covers the
     // minikube ingress (8080), the app-repo compose stack (3000/5000/5003) and
-    // the OTLP collector (4318). Ports already bound are skipped.
-    "HOST_RELAY_PORTS": "8080,3000,5000,5003,4318",
+    // the OTLP collector (4318) and Mailpit (8025). Ports already bound are skipped.
+    "HOST_RELAY_PORTS": "8080,3000,5000,5003,4318,8025",
     "GROK_HOME": "/home/vscode/.grok",
     "XAI_API_KEY": "${localEnv:XAI_API_KEY}"
   },
@@ -117,6 +117,10 @@
     },
     "4318": {
       "label": "OTLP collector (relay → host)",
+      "onAutoForward": "ignore"
+    },
+    "8025": {
+      "label": "Mailpit (relay → host)",
       "onAutoForward": "ignore"
     }
   },
