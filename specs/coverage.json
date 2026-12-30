@@ -1652,8 +1652,8 @@
           "scenarios": [
             {
               "title": "owner should see a member marked paid by hand when billing is off",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-billing-off.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1860,8 +1860,8 @@
           "scenarios": [
             {
               "title": "member should hold a private-lesson time after booking one",
-              "state": "approved",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/gym/gym-billing-off.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2056,22 +2056,6 @@
         }
       ],
       "gaps": [
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see a member marked paid by hand when billing is off",
-          "state": "approved",
-          "requirements": [
-            "#9210"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should hold a private-lesson time after booking one",
-          "state": "approved",
-          "requirements": [
-            "#9243"
-          ]
-        },
         {
           "kind": "scenario-without-test",
           "title": "visitor should see a trial confirmation after booking a trial class",

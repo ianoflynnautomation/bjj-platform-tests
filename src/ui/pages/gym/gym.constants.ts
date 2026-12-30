@@ -135,6 +135,13 @@ export const GYM_RECEIPT_MAIL = {
 export const GYM_MY_BILLING_COPY = {
   heading: 'My billing',
   total: 'Total',
+  noInvoices: 'No invoices yet.',
+  /** Opens the payment provider's page to pay one invoice. */
+  payNow: 'Pay now',
+} as const;
+
+export const GYM_MY_BILLING_TEST_IDS = {
+  panel: 'billing-mine',
 } as const;
 
 /** What the trial class page loads: each location's switches, then that location's classes. */
@@ -226,6 +233,7 @@ export const GYM_MEMBER_COPY = {
 export const GYM_MEMBER_TEST_IDS = {
   profile: 'gym-member',
   belts: 'gym-member-belts',
+  payment: 'gym-payment-form',
   /** The member's attendance (`KioskTestIds.MEMBER_ATTENDANCE`). */
   attendance: 'admin-member-attendance',
   attendanceRow: 'admin-member-attendance-row',
@@ -251,6 +259,8 @@ export const GYM_ATTENDANCE_TEST_IDS = {
 export const GYM_BILLING_COPY = {
   heading: 'Billing',
   paid: 'Paid',
+  /** The list of payments in a member's billing history. */
+  payments: 'Payments',
   /** `uiContent.billing.methods.cash`, as the payment line names it. */
   cash: 'Cash',
 } as const;
@@ -259,6 +269,21 @@ export const GYM_BILLING_TEST_IDS = {
   history: 'billing-history',
   invoice: 'billing-invoice',
   payment: 'billing-payment-row',
+} as const;
+
+/** The hand payment form on a member (`uiContent.gym.member.payment`), shown where Billing is off. */
+export const GYM_PAYMENT_COPY = {
+  amount: 'Amount',
+  date: 'Date paid',
+  method: 'Method',
+  methodPlaceholder: 'Choose a method',
+  cash: 'Cash',
+  bankTransfer: 'Bank transfer',
+  other: 'Other',
+  submit: 'Record payment',
+  recorded: 'Payment recorded.',
+  /** Names any control that would ask for a card. */
+  cardControl: /card/i,
 } as const;
 
 /** Copy the member sees on My bookings (`uiContent.booking.mine`). */
@@ -276,6 +301,24 @@ export const GYM_BOOKING_COPY = {
   cancelled: 'Cancelled',
   /** The state of a booking cancelled inside the location's window. */
   cancelledLate: 'Cancelled late',
+  /** The heading of a private lesson in Your bookings, before the member's name. */
+  privateLesson: 'Private lesson',
+  openTimesLabel: 'Open private-lesson times',
+  withCoach: (coachName: string) => `With ${coachName}`,
+  bookPrivate: 'Book this lesson',
+  privateBooked: 'Your private lesson is booked. We emailed you and your coach.',
+  /** What a lesson that is marked to pay says. */
+  payAtDesk: 'Pay at the front desk',
+  /** Names any control that would ask for a card or take a payment. */
+  paymentControl: /card|pay now|payment method/i,
+} as const;
+
+/** What booking mails about a private lesson (`BookingMail.privateLessonBooked` and `privateLessonForCoach`, #9243). */
+export const GYM_PRIVATE_LESSON_MAIL = {
+  memberSubject: 'Your private lesson is booked',
+  memberText: (coachName: string, when: string) => `Your private lesson with ${coachName} is booked for ${when}.`,
+  coachSubject: (memberName: string) => `Private lesson booked: ${memberName}`,
+  coachText: (memberName: string, when: string) => `${memberName} booked your private lesson on ${when}.`,
 } as const;
 
 /** What a booking says where a late cancel uses a class (`LateRules.describe`), after "Booked". */

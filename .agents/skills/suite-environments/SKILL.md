@@ -69,18 +69,19 @@ A 401 with an empty body is the edge or a rejected JWT. A request that sends onl
 
 ## Playwright projects
 
-| Project                                                   | Runs                                                            | Filter                                      |
-| --------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
-| `api`                                                     | `*.api.acceptance.spec.ts` (config: `playwright.api.config.ts`) | —                                           |
-| `chromium-desktop`                                        | `*.ui.acceptance.spec.ts`                                       | excludes `@mobile`                          |
-| `firefox-desktop`, `webkit-desktop`                       | UI specs                                                        | `@smoke` only, excludes `@mobile`           |
-| `chromium-desktop-light`                                  | UI specs with `colorScheme: 'light'`                            | `@smoke` only, excludes `@mobile`, `@theme` |
-| `chromium-wide`                                           | UI specs at 1728×1117                                           | `@layout\|@wide`, excludes `@mobile`        |
-| `snapshots`                                               | `*.snapshot.acceptance.spec.ts`                                 | —                                           |
-| `a11y`                                                    | `*.a11y.acceptance.spec.ts`                                     | —                                           |
-| `a11y-light`                                              | a11y specs with `colorScheme: 'light'`                          | —                                           |
-| `mobile-iphone` (iPhone 16), `mobile-galaxy` (Galaxy S24) | UI specs                                                        | `@smoke\|@mobile`                           |
-| `perf` (only with `PW_PERF=true`)                         | `*.perf.acceptance.spec.ts`, one worker                         | —                                           |
+| Project                                                          | Runs                                                            | Filter                                      |
+| ---------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
+| `api`                                                            | `*.api.acceptance.spec.ts` (config: `playwright.api.config.ts`) | —                                           |
+| `chromium-desktop`                                               | `*.ui.acceptance.spec.ts`                                       | excludes `@mobile`                          |
+| `firefox-desktop`, `webkit-desktop`                              | UI specs                                                        | `@smoke` only, excludes `@mobile`           |
+| `chromium-desktop-light`                                         | UI specs with `colorScheme: 'light'`                            | `@smoke` only, excludes `@mobile`, `@theme` |
+| `chromium-wide`                                                  | UI specs at 1728×1117                                           | `@layout\|@wide`, excludes `@mobile`        |
+| `snapshots`                                                      | `*.snapshot.acceptance.spec.ts`                                 | —                                           |
+| `a11y`                                                           | `*.a11y.acceptance.spec.ts`                                     | —                                           |
+| `a11y-light`                                                     | a11y specs with `colorScheme: 'light'`                          | —                                           |
+| `mobile-iphone` (iPhone 16), `mobile-galaxy` (Galaxy S24)        | UI specs                                                        | `@smoke\|@mobile`                           |
+| `perf` (only with `PW_PERF=true`)                                | `*.perf.acceptance.spec.ts`, one worker                         | —                                           |
+| `chromium-desktop-billing-off` (only with `PW_BILLING_OFF=true`) | UI specs, one worker, no other project beside it                | `@billing-off`                              |
 
 The two WebKit projects (`webkit-desktop`, `mobile-iphone`) also exclude `@desktop` tests tagged `@local-sign-in`: the staff
 cookie is always `Secure`, and WebKit does not keep it over `http://localhost`.
@@ -218,6 +219,15 @@ Engine is Claude Code (`engine: claude`); the jobs need repository secret
   with `setup_intent.succeeded` and `payment_intent.succeeded` among its events). The `whsec_` it prints, the app's webhook secret and
   `STRIPE_TEST_WEBHOOK_SECRET` must be the same value. If they differ the app answers 400, the invoice stays "Due", and these specs fail
   at their billing step.
+- **Billing off.** Specs that need Billing off at a location carry `@billing-off` as well as `@gym-extras-on`. The switch is one
+  record for the organisation, so the fixture moves it from every location to chosen locations (all open ones except the
+  test's own) and back in teardown. A location another test creates meanwhile would have Billing off, so these specs run only in
+  `chromium-desktop-billing-off`, which exists when `PW_BILLING_OFF=true` (`npm run test:billing-off`), with nothing else running.
+  While the variable is set, the UI and acceptance configs hold no other test project. `squash:sync` lists the acceptance config, so it
+  sees these tests only with `PW_BILLING_OFF=true`, and then sees no others.
+  `COMMON_GREP_INVERT` excludes the tag everywhere else, and the config throws for dev and staging. On docker `@gym-extras-on` is off by
+  default, so they are skipped there. If a run is killed before
+  teardown, set Billing back to every location at `/admin/features`; the fixture refuses to start from any other state.
 - Reusable runners live in `bjj-platform-ci-templates`: `playwright-docker-tests.yml`
   (compose stack + shards, the app's PR `@smoke` gate: `api` and `chromium-desktop` each need at least one `@smoke` test,
   or that project fails with "No tests found") and `playwright-tests.yml` / `acceptance-gate.yml` (existing

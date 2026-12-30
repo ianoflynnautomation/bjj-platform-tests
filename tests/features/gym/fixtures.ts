@@ -1,5 +1,6 @@
 import { signInLocalOrganiser } from '@api/support';
 import { TIMEOUTS } from '@shared/config/timeouts';
+import { BILLING_OFF_UI_PROJECT } from '@ui/config/playwright';
 import type { GymAccessLogPage } from '@ui/pages/gym/access-log.page';
 import type { GymAttendancePage } from '@ui/pages/gym/attendance.page';
 import { GymBeltsPage } from '@ui/pages/gym/belts.page';
@@ -18,6 +19,7 @@ import { test as core } from '@ui/fixtures';
 import { abortSubmitPosts, ORDER_SUBMIT_ROUTE, SIGN_UP_SUBMIT_ROUTES } from '@ui/fixtures/local-sign-in.fixture';
 import { mockFixture } from '@ui/fixtures/mock-fixture';
 import { pageFixture } from '@ui/fixtures/page-fixture';
+import { type BillingOffLocation, createBillingOffLocation } from './billing-off';
 import { createCashSale } from './cash-sale';
 import { createDeskMember, type DeskMember, hoursCentredAhead } from './desk-member';
 import {
@@ -29,12 +31,14 @@ import {
 } from './front-desk-tablet';
 import { createFreedPlace, type FreedPlace } from './freed-place';
 import { createFullClass, type FullClass } from './full-class';
+import { createManualMember, type ManualMember } from './manual-member';
 import { createMemberGym, type MemberGym } from './member-gym';
 import { createMetStripe, type MetStripe } from './met-stripe';
 import { useOrganisationBrand } from './organisation-brand';
 import { createLateCancel, type LateCancel } from './late-cancel';
 import { mockFeatureLocations, mockTrialClasses, mockTrialClassesFailure } from './mocks';
 import { createOnlineJoin, type OnlineJoin } from './online-join';
+import { createPrivateLesson, type PrivateLesson } from './private-lesson';
 import { createSameRank, type SameRank } from './same-rank';
 import { createTodayClass, isNearLocationMidnight, MIDNIGHT_MARGIN_MS, type TodayClass } from './today-class';
 
@@ -43,6 +47,9 @@ const FLAG_CACHE_WAIT_MS = 30_000;
 
 /** Stripe's page loading, and the wait for its event to charge the first period. */
 const PAYMENT_WAIT_MS = 30_000;
+
+/** A new location, the switch moved and confirmed, and in teardown a restore that may wait out an API restart. */
+const BILLING_OFF_FIXTURE_MS = 180_000;
 
 const CLASSES_FOR_NEXT_STRIPE = 3;
 const CLASSES_ATTENDED = 1;
@@ -65,6 +72,12 @@ export type GymUiFixtures = {
   readinessPage: GymReadinessPage;
   /** A member who can meet the next stripe. The test sets the requirement and records the attendances. Removed after. Not mocked. */
   metStripe: MetStripe;
+  /** A new location with Billing off there only, and Billing put back afterwards. `@billing-off` only. Not mocked. */
+  billingOffLocation: BillingOffLocation;
+  /** A member and a monthly plan at `billingOffLocation`. Removed after Billing is back on. Not mocked. */
+  manualMember: ManualMember;
+  /** A coach, their private-lesson time and a member at `billingOffLocation`. Removed after Billing is back on. Not mocked. */
+  privateLesson: PrivateLesson;
   memberPage: GymMemberPage;
   progressPage: GymProgressPage;
   /** A member linked to `account`, with fewer attendances than the next stripe needs once the test records them. Removed after. Not mocked. */
@@ -149,6 +162,28 @@ export const test = core.extend<GymUiFixtures>({
   tillPage: pageFixture(GymTillPage),
   memberBillingPage: pageFixture(GymMemberBillingPage),
   readinessPage: pageFixture(GymReadinessPage),
+  billingOffLocation: [
+    async ({ playwright }, use, testInfo) => {
+      // Only that project runs alone, with one worker. Anywhere else the switch would move under other tests.
+      if (testInfo.project.name !== BILLING_OFF_UI_PROJECT) {
+        throw new Error(
+          `billingOffLocation runs only in the ${BILLING_OFF_UI_PROJECT} project (npm run test:billing-off), ` +
+            `not ${testInfo.project.name}. Tag the test @billing-off.`,
+        );
+      }
+      const created = await createBillingOffLocation(playwright);
+      try {
+        await use(created.billingOffLocation);
+      } finally {
+        await created.remove();
+      }
+    },
+    // Its own budget, so a test that runs out of time still leaves time to put Billing back.
+    { timeout: BILLING_OFF_FIXTURE_MS },
+  ],
+  manualMember: async ({ billingOffLocation }, use) => use(createManualMember(billingOffLocation)),
+  privateLesson: async ({ billingOffLocation, playwright }, use) =>
+    use(await createPrivateLesson(playwright, billingOffLocation)),
   memberPage: pageFixture(GymMemberPage),
   progressPage: pageFixture(GymProgressPage),
   stripeInProgress: async ({ account, playwright }, use) => {

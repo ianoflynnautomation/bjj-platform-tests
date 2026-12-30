@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute, LOCAL_ACCOUNT_SESSION_KEY } from '@ui/support';
-import { GYM_BOOKING_COPY, GYM_ROUTES } from './gym.constants';
+import { GYM_BOOKING_COPY, GYM_MY_BILLING_COPY, GYM_MY_BILLING_TEST_IDS, GYM_ROUTES } from './gym.constants';
 
 const PROMOTION_ATTEMPT_TIMEOUT_MS = 2_000;
 const PROMOTION_TIMEOUT_MS = 15_000;
@@ -104,6 +104,67 @@ export class GymBookingsPage {
         timeout: PROMOTION_ATTEMPT_TIMEOUT_MS,
       });
     }).toPass({ timeout: PROMOTION_TIMEOUT_MS });
+  }
+
+  /** Books the open time `coachName` offers, and waits for the page to say so, after it has read the bookings again. */
+  async bookPrivateLesson(coachName: string): Promise<void> {
+    await this.page
+      .getByRole('list', { name: GYM_BOOKING_COPY.openTimesLabel })
+      .getByRole('listitem')
+      .filter({ hasText: GYM_BOOKING_COPY.withCoach(coachName) })
+      .getByRole('button', { name: GYM_BOOKING_COPY.bookPrivate, exact: true })
+      .click();
+    await this.page.getByRole('status').filter({ hasText: GYM_BOOKING_COPY.privateBooked }).waitFor();
+  }
+
+  /** The member's lesson in Your bookings is booked for that start. */
+  async expectHoldsPrivateLesson(memberName: string, shownStart: string): Promise<void> {
+    await expect(this.privateLessonRow(memberName)).toContainText(`${shownStart} · ${GYM_BOOKING_COPY.booked}`);
+  }
+
+  /**
+   * The lesson's row says to pay at the desk, and nothing on the page asks for a card: a payment button, link, field or
+   * embedded form would add to what this matches.
+   */
+  async expectMarkedToPayWithNoCard(memberName: string, shownStart: string): Promise<void> {
+    const control = { name: GYM_BOOKING_COPY.paymentControl };
+    const main = this.page.getByRole('main');
+    await expect(
+      this.privateLessonRow(memberName)
+        .getByRole('paragraph')
+        .or(main.getByRole('button', control))
+        .or(main.getByRole('link', control))
+        .or(main.getByRole('textbox', control))
+        .or(main.locator('iframe')),
+    ).toHaveText([
+      `${GYM_BOOKING_COPY.privateLesson} · ${memberName}`,
+      `${shownStart} · ${GYM_BOOKING_COPY.booked}`,
+      GYM_BOOKING_COPY.payAtDesk,
+    ]);
+  }
+
+  /** Opens My billing as the member who is signed in, and waits for their payer's invoices to be read. */
+  async openMyBilling(): Promise<void> {
+    const heading = this.page.getByRole('heading', { name: GYM_MY_BILLING_COPY.heading, level: 1, exact: true });
+    await gotoRoute(this.page, GYM_ROUTES.myBilling, heading);
+    await this.page.getByTestId(GYM_MY_BILLING_TEST_IDS.panel).waitFor();
+  }
+
+  /**
+   * My billing lists no invoice, so it offers none to pay by card. "Update payment method" is not matched: the page
+   * offers it to every payer, whatever Billing says.
+   */
+  async expectNoInvoiceToPay(): Promise<void> {
+    const billing = this.page.getByTestId(GYM_MY_BILLING_TEST_IDS.panel);
+    await expect(
+      billing
+        .getByText(GYM_MY_BILLING_COPY.noInvoices, { exact: true })
+        .or(billing.getByRole('button', { name: GYM_MY_BILLING_COPY.payNow, exact: true })),
+    ).toHaveText([GYM_MY_BILLING_COPY.noInvoices]);
+  }
+
+  private privateLessonRow(memberName: string): Locator {
+    return this.bookingRow(`${GYM_BOOKING_COPY.privateLesson} · ${memberName}`);
   }
 
   async expectToldTheClassIsFull(className: string): Promise<void> {

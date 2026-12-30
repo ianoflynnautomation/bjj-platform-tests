@@ -44,15 +44,25 @@ async function mailTo(request: APIRequestContext, recipient: string): Promise<Ma
   );
 }
 
-/** Waits for a mail to `to` with this subject whose text contains `text`. The app may send it after it answers. */
+/**
+ * Waits for a mail to `to` with this subject whose text contains `text`. The app may send it after it answers. A failure
+ * prints each subject and whether its text matched, never a body: a mail can hold a one-use sign-in link.
+ */
 export async function expectMailReceived(
   request: APIRequestContext,
   expected: Readonly<{ to: string; subject: string; text: string }>,
 ): Promise<void> {
   await expect
-    .poll(() => mailTo(request, expected.to), {
-      message: `No "${expected.subject}" mail to ${expected.to} in Mailpit (MAILPIT_URL)`,
-      timeout: TIMEOUTS.action,
-    })
-    .toContainEqual({ subject: expected.subject, text: expect.stringContaining(expected.text) });
+    .poll(
+      async () =>
+        (await mailTo(request, expected.to)).map(mail => ({
+          subject: mail.subject,
+          hasExpectedText: mail.text.includes(expected.text),
+        })),
+      {
+        message: `No "${expected.subject}" mail with the expected text to ${expected.to} in Mailpit (MAILPIT_URL)`,
+        timeout: TIMEOUTS.action,
+      },
+    )
+    .toContainEqual({ subject: expected.subject, hasExpectedText: true });
 }

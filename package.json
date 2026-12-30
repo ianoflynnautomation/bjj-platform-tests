@@ -35,6 +35,7 @@
     "test:ci": "CI=true playwright test -c playwright.acceptance.config.ts -g '@acceptance' --reporter=list,html",
     "test:snapshots": "playwright test -c playwright.ui.config.ts --project=snapshots",
     "test:perf": "PW_PERF=true playwright test -c playwright.ui.config.ts --project=perf --workers=1",
+    "test:billing-off": "PW_BILLING_OFF=true playwright test -c playwright.ui.config.ts --project=chromium-desktop-billing-off --workers=1",
     "test:a11y": "playwright test -c playwright.ui.config.ts --project=a11y",
     "snapshots:update": "playwright test -c playwright.ui.config.ts --project=snapshots --update-snapshots",
     "test:mobile": "playwright test -c playwright.ui.config.ts --grep @mobile",

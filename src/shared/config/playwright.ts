@@ -119,6 +119,11 @@ export function stripePaidExclusions(
   return [STRIPE_PAID_TAG];
 }
 
+// Specs that switch Billing off at a location they create carry this tag. The switch is one record for the whole
+// organisation, so any location another test creates meanwhile would have Billing off too. They run alone, in the
+// opt-in Billing-off project (`npm run test:billing-off`), and every other project excludes them.
+export const BILLING_OFF_TAG = /@billing-off/;
+
 /** Every exclusion that applies to every project. A project's own `grepInvert` replaces the config's, so it restates this. */
 export const COMMON_GREP_INVERT: RegExp[] = [
   QUARANTINE_TAG,
@@ -128,6 +133,7 @@ export const COMMON_GREP_INVERT: RegExp[] = [
   ...competitionsOrMerchFlagExclusions(),
   ...gymExtrasFlagExclusions(),
   ...stripePaidExclusions(),
+  BILLING_OFF_TAG,
 ];
 
 function resolveWorkers(): number | string {
