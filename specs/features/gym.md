@@ -76,11 +76,13 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 20. member should be charged for the plan they chose when they join online · #9211
 21. member should see the discount on the charge when they join with one · #9213
 22. member should see one family charge when joining with two children · #9212
+23. owner should see a member marked paid by hand when billing is off · #9210
+24. member should hold a private-lesson time after booking one · #9243
 
 ### A11y
 
-23. visitor should find no accessibility violations on the trial class page · none
-24. visitor should find no accessibility violations on the join page · none
+25. visitor should find no accessibility violations on the trial class page · none
+26. visitor should find no accessibility violations on the join page · none
 
 ## Constraints
 

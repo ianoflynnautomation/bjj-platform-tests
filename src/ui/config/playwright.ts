@@ -1,7 +1,8 @@
 import { devices, type PlaywrightTestOptions, type PlaywrightWorkerOptions, type Project } from '@playwright/test';
 import { env } from '@shared/config/env';
 import { readEnvFlag } from '@shared/config/process-env';
-import { COMMON_GREP_INVERT, DESKTOP_VIEWPORT, STRIPE_PAID_TAG } from '@shared/config/playwright';
+import { isRemoteProfile } from '@shared/config/profile-defaults';
+import { BILLING_OFF_TAG, COMMON_GREP_INVERT, DESKTOP_VIEWPORT, STRIPE_PAID_TAG } from '@shared/config/playwright';
 
 export const STORAGE_STATE_PATH = 'playwright/.auth/ui-user.json';
 
@@ -23,6 +24,7 @@ const THEME_TAG = /@theme/;
 const DESKTOP_LOCAL_SIGN_IN = /(?=.*@desktop)(?=.*@local-sign-in)/;
 
 export const STRIPE_PAID_UI_PROJECT = 'chromium-desktop-stripe';
+export const BILLING_OFF_UI_PROJECT = 'chromium-desktop-billing-off';
 
 const WIDE_VIEWPORT = { width: 1728, height: 1117 };
 
@@ -205,9 +207,41 @@ function perfProjects(ctx: AuthContext): Project[] {
   ];
 }
 
+/** True when only the Billing-off tests may run. */
+export function isBillingOffRun(): boolean {
+  return readEnvFlag('PW_BILLING_OFF', false);
+}
+
+/**
+ * Tests that narrow the organisation's Billing switch (`@billing-off`). Opt-in with `PW_BILLING_OFF`, one worker, and
+ * nothing else may run against the stack meanwhile (`npm run test:billing-off`). Never a shared remote environment.
+ * While the variable is set, `createUiProjects` and the acceptance config leave every other test project out.
+ */
+function billingOffProjects(ctx: AuthContext): Project[] {
+  if (isRemoteProfile(env.profile)) {
+    throw new Error(
+      `PW_BILLING_OFF changes the organisation's Billing switch, so it never runs against APP_ENV=${env.profile}.`,
+    );
+  }
+  return [
+    {
+      name: BILLING_OFF_UI_PROJECT,
+      testMatch: UI_TEST_MATCH,
+      grep: BILLING_OFF_TAG,
+      grepInvert: excluding(MOBILE_TAG).filter(tag => tag !== BILLING_OFF_TAG),
+      fullyParallel: false,
+      workers: 1,
+      retries: 0,
+      dependencies: ctx.dependencies,
+      use: desktopUse(ctx, CHROMIUM_DESKTOP_DEVICE),
+    },
+  ];
+}
+
 export function createUiProjects(): Project[] {
   const ctx = resolveAuthContext();
   const setup: Project[] = ctx.configured ? [{ name: 'setup', testMatch: UI_SETUP_TEST_MATCH }] : [];
+  if (isBillingOffRun()) return [...setup, ...billingOffProjects(ctx)];
   return [
     ...setup,
     ...desktopProjects(ctx),
