@@ -41,15 +41,22 @@ async function failure(action: string, response: Response): Promise<Error> {
   return new Error(`${action} → ${response.status}${detail}`);
 }
 
-/** `account` is the connected account to act on; without it the call is made on the platform's own account. */
+type StripeCallOptions = Readonly<{
+  /** The connected account to act on; without it the call is made on the platform's own account. */
+  account?: string | undefined;
+  /** The body of a POST, form-encoded as Stripe expects. */
+  form?: Readonly<Record<string, string>>;
+}>;
+
 function stripeFetch(
   keys: StripeTestKeys,
   path: string,
   method: 'GET' | 'POST' | 'DELETE',
-  account?: string,
+  { account, form }: StripeCallOptions = {},
 ): Promise<Response> {
   return fetch(`${STRIPE_API}${path}`, {
     method,
+    ...(form === undefined ? {} : { body: new URLSearchParams(form) }),
     signal: AbortSignal.timeout(STRIPE_CALL_TIMEOUT_MS),
     headers: {
       authorization: `Bearer ${keys.secretKey}`,
@@ -74,11 +81,11 @@ const customerListSchema = z.object({ data: z.array(z.object({ id: z.string(), e
  */
 export async function deleteStripeCustomers(keys: StripeTestKeys, email: string): Promise<void> {
   for (const account of await connectedAccountIds(keys)) {
-    const listed = await stripeFetch(keys, `/customers?email=${encodeURIComponent(email)}`, 'GET', account);
+    const listed = await stripeFetch(keys, `/customers?email=${encodeURIComponent(email)}`, 'GET', { account });
     if (!listed.ok) throw await failure('Stripe list customers', listed);
     const customers = customerListSchema.parse(await listed.json()).data.filter(customer => customer.email === email);
     for (const { id } of customers) {
-      const deleted = await stripeFetch(keys, `/customers/${id}`, 'DELETE', account);
+      const deleted = await stripeFetch(keys, `/customers/${id}`, 'DELETE', { account });
       if (!deleted.ok && deleted.status !== NOT_FOUND_STATUS) throw await failure('Stripe delete customer', deleted);
     }
   }
@@ -98,7 +105,7 @@ async function findCheckoutSession(keys: StripeTestKeys, sessionId: string): Pro
   if (onPlatform.status !== NOT_FOUND_STATUS) throw await failure('Stripe get session', onPlatform);
 
   for (const account of await connectedAccountIds(keys)) {
-    const onAccount = await stripeFetch(keys, path, 'GET', account);
+    const onAccount = await stripeFetch(keys, path, 'GET', { account });
     if (onAccount.ok) return { body: await onAccount.json(), account };
     if (onAccount.status !== NOT_FOUND_STATUS) throw await failure('Stripe get session', onAccount);
   }
@@ -110,6 +117,7 @@ const sessionDetailSchema = z.looseObject({
   amount_total: z.number().int(),
   currency: z.string(),
   customer_email: z.string().nullish(),
+  success_url: z.string().nullish(),
 });
 export type StripeSessionDetail = z.infer<typeof sessionDetailSchema>;
 
@@ -125,7 +133,7 @@ export async function getCheckoutSession(keys: StripeTestKeys, sessionId: string
  */
 export async function expireCheckoutSession(keys: StripeTestKeys, sessionId: string): Promise<StripeSession> {
   const { account } = await findCheckoutSession(keys, sessionId);
-  const expired = await stripeFetch(keys, `/checkout/sessions/${sessionId}/expire`, 'POST', account);
+  const expired = await stripeFetch(keys, `/checkout/sessions/${sessionId}/expire`, 'POST', { account });
   if (expired.ok) return sessionSchema.parse(await expired.json());
   if (expired.status !== ALREADY_ENDED_STATUS) throw await failure('Stripe expire session', expired);
   return sessionSchema.parse((await findCheckoutSession(keys, sessionId)).body);
@@ -194,6 +202,59 @@ export async function completeCheckoutPayment(
     payment_status: 'paid',
     payment_intent: `pi_pw_${randomUUID().replaceAll('-', '')}`,
   });
+}
+
+const paymentIntentSchema = z.looseObject({ id: z.string(), status: z.string() });
+
+/** A payment Stripe really took in test mode: `account` is the connected account that received it (none: the platform's own). */
+export type StripeTestPayment = Readonly<{ paymentIntentId: string; amountCents: number; account?: string }>;
+
+/**
+ * Like `completeCheckoutPayment`, but with a real test payment behind the event, so a later refund reaches a real charge.
+ * It pays a PaymentIntent for the session's amount with Stripe's test Visa card, on the account that holds the session.
+ */
+export async function payCheckoutSession(
+  request: APIRequestContext,
+  keys: StripeTestKeys,
+  sessionId: string,
+): Promise<StripeTestPayment> {
+  const { body, account } = await findCheckoutSession(keys, sessionId);
+  const { amount_total: amountCents, currency } = sessionDetailSchema.parse(body);
+  const answer = await stripeFetch(keys, '/payment_intents', 'POST', {
+    account,
+    form: {
+      amount: String(amountCents),
+      currency,
+      payment_method: 'pm_card_visa',
+      'automatic_payment_methods[enabled]': 'true',
+      'automatic_payment_methods[allow_redirects]': 'never',
+      confirm: 'true',
+    },
+  });
+  if (!answer.ok) throw await failure('Stripe pay with the test card', answer);
+  const paid = paymentIntentSchema.parse(await answer.json());
+  if (paid.status !== 'succeeded') throw new Error(`Stripe pay with the test card → ${paid.status}`);
+  await sendSessionEvent(request, keys, 'checkout.session.completed', {
+    ...sessionSchema.parse(body),
+    status: 'complete',
+    payment_status: 'paid',
+    payment_intent: paid.id,
+  });
+  return { paymentIntentId: paid.id, amountCents, ...(account === undefined ? {} : { account }) };
+}
+
+const refundListSchema = z.object({
+  data: z.array(z.object({ amount: z.number().int(), status: z.string().nullish() })),
+});
+
+/** `GET /v1/refunds?payment_intent=`: every refund Stripe holds for the payment. */
+export async function listStripeRefunds(
+  keys: StripeTestKeys,
+  { paymentIntentId, account }: StripeTestPayment,
+): Promise<z.infer<typeof refundListSchema>['data']> {
+  const listed = await stripeFetch(keys, `/refunds?payment_intent=${paymentIntentId}`, 'GET', { account });
+  if (!listed.ok) throw await failure('Stripe list refunds', listed);
+  return refundListSchema.parse(await listed.json()).data;
 }
 
 /** Ends an unpaid order's hold: expires its session at Stripe, then tells the app, as Stripe would. */

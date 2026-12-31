@@ -7,12 +7,12 @@ import { ORDER_SUBMIT_ROUTE } from '@ui/fixtures/local-sign-in.fixture';
 
 type PlaywrightApi = Parameters<typeof newLocalApiContext>[0];
 
-const startedOrderSchema = z.looseObject({ orderNumber: z.string(), checkoutUrl: z.string() });
+const startedOrderSchema = z.looseObject({ orderId: z.string(), orderNumber: z.string(), checkoutUrl: z.string() });
 
 const STRIPE_CHECKOUT_ORIGIN = 'https://checkout.stripe.com';
 
 /** An order the page started (`POST /api/v1/order`) and left unpaid. */
-export type StartedOrder = Readonly<{ orderNumber: string; checkoutUrl: string; sessionId: string }>;
+export type StartedOrder = Readonly<{ orderId: string; orderNumber: string; checkoutUrl: string; sessionId: string }>;
 
 export type ShopPayment = {
   /**
@@ -59,15 +59,15 @@ export async function useShopPayment(
       const raw = startedOrderSchema.safeParse(await response.json().catch(() => undefined));
       if (raw.success) {
         try {
-          const { orderNumber, checkoutUrl } = raw.data;
-          started.push({ orderNumber, checkoutUrl, sessionId: checkoutSessionIdOf(checkoutUrl) });
+          const { orderId, orderNumber, checkoutUrl } = raw.data;
+          started.push({ orderId, orderNumber, checkoutUrl, sessionId: checkoutSessionIdOf(checkoutUrl) });
         } catch (error) {
           badOrderAnswer ??= error instanceof Error ? error.message : 'The order answer has no Stripe session.';
         }
         const checked = orderCheckoutSchema.safeParse(raw.data);
         if (!checked.success) badOrderAnswer ??= 'The order answer does not match the order schema.';
       } else {
-        badOrderAnswer ??= 'The order answer has no orderNumber and checkoutUrl.';
+        badOrderAnswer ??= 'The order answer has no orderId, orderNumber and checkoutUrl.';
       }
     }
     // Always answer the page, so a bad answer fails the test with a clear error and not a timeout.

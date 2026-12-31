@@ -35,6 +35,11 @@ export const SHOP_ADMIN = {
     trackingPrefix: /^Tracking: /,
     markDispatchedButton: 'Mark dispatched',
     retryRefundButton: 'Retry refund',
+    refundButton: 'Cancel and refund',
+    trackingLabel: (number: string): string => `Tracking reference for ${number}`,
+    rowShopperTestId: 'merch-admin-order-shopper',
+    exportTestId: 'merch-admin-orders-export',
+    noticeTestId: 'merch-admin-orders-notice',
     refundFilterTestId: 'merch-admin-orders-refund-filter',
     unsettledRefundsOption: 'Pending or failed',
     paidLateStatus: 'Paid late',
@@ -168,3 +173,14 @@ export const SHOP_ROUTE = '/shop';
 
 /** The merch catalogue list (`GET /api/v1/product`) only, not `/product/photo` or a product page. */
 export const PRODUCTS_ROUTE = /\/api\/v[12]\/product(?:\?|$)/i;
+
+/** The page Stripe returns the shopper to, paid or not. */
+export const CHECKOUT_COMPLETE = {
+  testId: 'checkout-complete-page',
+  heading: 'Thank you',
+  numberTestId: 'checkout-complete-number',
+  stateTestId: 'checkout-complete-state',
+  confirmed: 'Your payment is confirmed and a receipt is on its way to your email.',
+  notPaid: 'This order was not paid, so nothing was charged.',
+  backToBasket: 'Back to basket',
+} as const;
