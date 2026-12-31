@@ -1,9 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type Locator, type Page } from '@playwright/test';
-import { gotoRoute } from '@ui/support';
+import { gotoRoute, sidewaysOverflow } from '@ui/support';
 import { goToNextListPage, isOnLastListPage } from '../common/pagination.page';
 import { SHOP_ADMIN } from './stores.constants';
-import type { AdminOrderDetails, AdminOrderRow, DownloadedFile, DashboardStockExpectation } from './stores.types';
+import type {
+  AdminOrderDetails,
+  AdminOrderRow,
+  BestSeller,
+  DownloadedFile,
+  TabFit,
+  DashboardStockExpectation,
+} from './stores.types';
 
 /** The organiser's shop admin (`/admin/shop`), behind the organiser sign-in gate. */
 export class ShopAdminPage {
@@ -33,6 +40,107 @@ export class ShopAdminPage {
       .getByTestId(SHOP_ADMIN.adminTabsTestId)
       .getByRole('link', { name: SHOP_ADMIN.salesTab, exact: true })
       .click();
+  }
+
+  /** The admin area's Shop tab, once its products are listed. */
+  async openShopTab(): Promise<void> {
+    await this.page
+      .getByTestId(SHOP_ADMIN.adminTabsTestId)
+      .getByRole('link', { name: SHOP_ADMIN.shopTab, exact: true })
+      .click();
+    await this.page.getByTestId(SHOP_ADMIN.productListTestId).waitFor();
+  }
+
+  /** Opens the sales dashboard's address with nobody signed in and returns the requests the page made for its figures. */
+  async goToDashboardSignedOut(): Promise<readonly string[]> {
+    const { route, apiPath } = SHOP_ADMIN.dashboard;
+    const asked: string[] = [];
+    this.page.on('request', request => {
+      if (new URL(request.url()).pathname === apiPath) asked.push(request.url());
+    });
+    await gotoRoute(this.page, route, this.signInPrompt);
+    return asked;
+  }
+
+  async expectNoSalesOrStockShown(): Promise<void> {
+    const { dashboard } = SHOP_ADMIN;
+    for (const testId of [dashboard.totalTestId, dashboard.bestSellerRowTestId, dashboard.stockRowTestId]) {
+      await expect(this.page.getByTestId(testId)).toHaveCount(0);
+    }
+  }
+
+  private get salesRange(): Locator {
+    return this.page.getByTestId(SHOP_ADMIN.dashboard.rangeTestId);
+  }
+
+  /** The dates the figures cover and the names of the totals, once they have loaded. */
+  async readSalesSummary(): Promise<Readonly<{ range: string; totals: string[] }>> {
+    const { dashboard } = SHOP_ADMIN;
+    const range = await this.salesRange.innerText();
+    const totals = this.page.getByTestId(dashboard.totalTestId).filter({
+      has: this.page.getByTestId(dashboard.totalValueTestId).filter({ hasText: /\d/ }),
+    });
+    return { range, totals: await totals.locator('span:first-child').allTextContents() };
+  }
+
+  async pickSalesPeriod(label: string): Promise<void> {
+    await this.page.getByTestId(SHOP_ADMIN.dashboard.periodTestId).selectOption({ label });
+  }
+
+  async expectSalesRange(text: string): Promise<void> {
+    await expect(this.salesRange).toHaveText(text);
+  }
+
+  private bestSeller(product: string): Locator {
+    return this.page
+      .getByTestId(SHOP_ADMIN.dashboard.bestSellerRowTestId)
+      .filter({ has: this.page.getByRole('rowheader', { name: product, exact: true }) });
+  }
+
+  /** The product's best-seller row lists exactly these sizes, each with its units and money. */
+  async expectBestSellerSizes(product: string, { sizes }: BestSeller): Promise<void> {
+    await expect(this.bestSeller(product).getByRole('listitem')).toHaveText([...sizes]);
+  }
+
+  async expectBestSellerSums(product: string, { units, money }: BestSeller): Promise<void> {
+    const row = this.bestSeller(product);
+    await expect(row.getByTestId(SHOP_ADMIN.dashboard.unitsTestId)).toHaveText(String(units));
+    await expect(row.getByRole('cell').last()).toHaveText(money);
+  }
+
+  /** Opens the Sales tab at this screen width and measures its tabs once the figures show. */
+  async measureSalesTabs(width: number): Promise<TabFit> {
+    return this.measureTabs(width, SHOP_ADMIN.dashboard.route, this.salesRange);
+  }
+
+  /** Opens the Shop tab at this screen width and measures its tabs, the Shop admin's own included. */
+  async measureShopTabs(width: number): Promise<TabFit> {
+    return this.measureTabs(width, SHOP_ADMIN.route, this.page.getByTestId(SHOP_ADMIN.productListTestId));
+  }
+
+  private async measureTabs(width: number, route: string, loaded: Locator): Promise<TabFit> {
+    const height = this.page.viewportSize()?.height ?? width;
+    await this.page.setViewportSize({ width, height });
+    await gotoRoute(this.page, route, loaded);
+    const tabs = this.page
+      .getByTestId(SHOP_ADMIN.adminTabsTestId)
+      .getByRole('link')
+      .or(this.page.getByTestId(SHOP_ADMIN.tabsTestId).getByRole('tab'));
+    const placed = await tabs.evaluateAll(elements =>
+      elements.map(element => {
+        const { left, right, width: size } = element.getBoundingClientRect();
+        return {
+          name: element.textContent.trim(),
+          // Tabs wrap onto rows, so only the sides matter: the page itself scrolls down.
+          onScreen: size > 0 && left >= 0 && right <= window.innerWidth,
+        };
+      }),
+    );
+    return {
+      names: placed.map(({ name }) => name),
+      offScreen: placed.filter(({ onScreen }) => !onScreen).map(({ name }) => name),
+      sidewaysScroll: await sidewaysOverflow(this.page),
+    };
   }
 
   private stockRowsOf(product: string): Locator {

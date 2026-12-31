@@ -1,5 +1,5 @@
 import { mockProductsServerError } from './mocks';
-import { withPublishedProduct, type PublishedProduct } from './published-product';
+import { DEFAULT_SIZES, withPublishedProduct, type PublishedProduct, type SizeStock } from './published-product';
 import { useShopOrders, type ShopOrders } from './shop-orders';
 import { useShopPayment, type ShopPayment } from './shop-payment';
 import { BasketPage } from '@ui/pages/stores/basket.page';
@@ -25,6 +25,8 @@ export type StoresUiFixtures = {
    * stays a visitor: the organiser signs in through the API only.
    */
   publishedProduct: PublishedProduct;
+  /** The sizes and stock of `publishedProduct`. */
+  productStock: SizeStock;
   /**
    * For `@stripe-paid` specs: stops every navigation to Stripe's payment page, records the orders the page starts, and
    * expires each one at Stripe in teardown so no unpaid order keeps holding stock. Needs the Stripe test keys.
@@ -42,7 +44,9 @@ export const test = core.extend<StoresUiFixtures>({
   basketPage: pageFixture(BasketPage),
   checkoutPage: pageFixture(CheckoutPage),
   checkoutCompletePage: pageFixture(CheckoutCompletePage),
-  publishedProduct: ({ playwright }, use) => withPublishedProduct(playwright, use),
+  productStock: [DEFAULT_SIZES, { option: true }],
+  publishedProduct: ({ playwright, productStock }, use) =>
+    withPublishedProduct(playwright, use, undefined, productStock),
   shopPayment: ({ page, playwright }, use) => useShopPayment(page, playwright, use),
   shopOrders: ({ playwright, publishedProduct }, use) => useShopOrders(playwright, publishedProduct, use),
   mockProductsServerError: mockFixture(mockProductsServerError),

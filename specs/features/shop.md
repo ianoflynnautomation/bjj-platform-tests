@@ -87,12 +87,19 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 58. organiser should mark a paid order dispatched with a tracking reference · `#6019`
 59. organiser should cancel a paid order with a full refund and see its stock back on sale · `#6020`
 60. organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out · `#6020`
+61. organiser should see the dates of the period they pick · `#6022`
+62. organiser should see the stock left of each size with low and sold-out sizes marked · `#6024`
+63. organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard · `#6024`
+64. organiser should see the units and money of each size among the best sellers · `#6023`
+65. organiser should see every admin tab on a phone · `#6022`, `#8005`
+66. visitor should see the organiser sign-in when opening the dashboard without signing in · `#6025`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
 spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
 `stores-merch-admin.ui.acceptance.spec.ts`; 22, 23 and 44 in `stores-merch-phone.ui.acceptance.spec.ts`; 26 and 27 in
 `stores-merch.a11y.acceptance.spec.ts`; 42, 43 and 52 in `stores-merch-checkout.ui.acceptance.spec.ts`; 45 to 51
-in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders.ui.acceptance.spec.ts`.
+in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders.ui.acceptance.spec.ts`; 65 in
+`stores-merch-admin-phone.ui.acceptance.spec.ts`; 61 to 64 and 66 in `stores-merch-dashboard.ui.acceptance.spec.ts`.
 
 ### API
 
@@ -116,10 +123,14 @@ in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders
 17. client should be refused delivery to an address outside Ireland and Northern Ireland <place> · `#6006`
 18. client should be refused dispatching or refunding an order that was never paid <action> · `#6019`, `#6020`
 19. client should be refused <action> in the orders admin without signing in · `#6025`
+20. client should receive dashboard totals that match the orders list for the same day · `#6022`
+21. client should get a validation error for a custom period <case> · `#6022`
+22. client should be refused the sales dashboard without signing in · `#6025`
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
 site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 and 17 in
-`stores-merch.api.acceptance.spec.ts`; 18 and 19 in `stores-merch-orders.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
+`stores-merch.api.acceptance.spec.ts`; 18 and 19 in `stores-merch-orders.api.acceptance.spec.ts`;
+20 to 22 in `stores-merch-dashboard.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
 `type`, and `field` + `errorCode`.
 
 ## Constraints
@@ -958,10 +969,11 @@ Test design: UI · @acceptance @merch-on @local-sign-in · creates its own produ
 Behaviour: `bjjeire-java/specs/features/shop.md` Part 2 (User Story 10) and `specs/stc/shop/spec.md` § `#6022`–`#6025`.
 The dashboard is the admin area's own Sales tab, `/admin/shop/dashboard` (beside Shop, shown while merch is on; moved there from inside the Shop admin on 2026-12-02 to follow the admin spec's `#8005`, then renamed from Dashboard and moved from `/admin/dashboard` by spec 010 slice S5 on 2026-12-17, because `/admin/dashboard` is now the gym's today screen, `insights.md`; while the `Dashboard` feature is off, `/admin/dashboard` still leads here), behind the organiser sign-in, and
 `GET /api/v1/order/admin/dashboard?period=` (`TODAY`, `LAST_7_DAYS`, `LAST_30_DAYS`, `THIS_YEAR`, or `CUSTOM` with
-`from` and `to`). Periods are Irish calendar days. The suite cannot complete a Stripe payment (`competitions.md` F26),
-so no block here makes a sale: the totals are checked against the orders list, and the stock against a product the
-test creates and an unpaid order that holds some of it. Each block that creates a product uses a unique slug and hides
-it afterwards. Test ids: `merch-admin-dashboard*`. No test claims these blocks yet.
+`from` and `to`). Periods are Irish calendar days. The blocks written before the suite could pay were
+revised on 2026-12-31: the totals and the best sellers now make their own paid orders ("Paid orders" below). The totals
+are checked against the orders list, and the stock against a product the test creates and an unpaid order that holds
+some of it. Each block that creates a product uses a unique slug and hides
+it afterwards. Test ids: `merch-admin-dashboard*`. Automated 2026-12-31.
 
 #### organiser should see the stock left of each size with low and sold-out sizes marked
 
@@ -977,7 +989,7 @@ it afterwards. Test ids: `merch-admin-dashboard*`. No test claims these blocks y
   - And its XL row shows 0 left and "Sold out"
 - Why: the organiser reorders from this table; a size shown in stock that is held or gone is a sale they cannot fill.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`) · not mocked · local and docker only, with Stripe test keys. Find the rows by the product's unique name within the "Stock left to sell" table (`merch-admin-dashboard-stock-row`); the environment may hold other products, so never assert the table's length.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`) · not mocked · local and docker only, with Stripe test keys. Find the rows by the product's unique name within the "Stock left to sell" table (`merch-admin-dashboard-stock-row`); the environment may hold other products, so never assert the table's length.
 
 #### organiser should see the dates of the period they pick
 
@@ -1007,21 +1019,21 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
   - Then the product's S row shows 5 left and "Low"
 - Why: FR-026; a dashboard shown from an earlier visit tells the organiser stock is there that a shopper is holding.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product and an unpaid order through the API · not mocked · local and docker only. Do not reload the page between the two visits: the point is the tab switch.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order through the API · not mocked · local and docker only. Do not reload the page between the two visits: the point is the tab switch.
 
 #### organiser should see the units and money of each size among the best sellers
 
 - Covers: `#6023`
-- Oracle: the seeded paid orders' lines in the orders list (`GET /api/v1/order/admin`), summed per product and size by the test for this year. Not a calculation shared with the app.
+- Oracle: what the test's own visitors bought (two of M, one of L) and the price the test set. Not a calculation shared with the app.
 - Steps:
-  1. Given the test dataset's paid orders this year (setup)
+  1. Given visitors have paid for two of M and one of L of the test's own product (setup)
   2. When the organiser opens the Sales tab and picks "This year"
 - Expected results:
   - Then a best seller's row shows each size it sold with its units and the money those units took
   - And the row's units and money are the sums of its sizes
 - Why: the organiser reorders by size; a total per product alone does not say which size sold.
 
-Test design: UI · @acceptance @merch-on @local-sign-in · reads the seeded paid orders; makes none (the suite cannot pay) · not mocked · local and docker only. Find the row by a product name from the seeded orders; never assert the table's length.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and orders, refunded in teardown (a refunded sale still counts as sold) · not mocked · local and docker only. The seeded sales are not used: they are dated by the seed run, so "This year" loses them on 1 January. Find the row by the product's name; never assert the table's length.
 
 #### organiser should see every admin tab on a phone
 
@@ -1044,14 +1056,14 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
 - Oracle: the organiser's orders list (`GET /api/v1/order/admin`, every page): orders whose `paidAt` falls on today's Irish date, and refunds whose `refund.completedAt` does. Not a calculation shared with the app.
 - Steps:
   1. Given the merch shop is switched on (setup)
-  2. When a client signed in as the organiser asks for today's dashboard
-  3. And reads every page of the orders list
+  2. And one order has been paid today and another paid and refunded
+  3. When a client signed in as the organiser asks for today's dashboard and reads every page of the orders list
 - Expected results:
   - Then the dashboard's orders equal the count of orders paid today
   - And its money taken equals their totals, its refunded the amounts of refunds completed today, and its net the one less the other
 - Why: FR-026 and SC-005; figures that disagree with the list the organiser fulfils from cannot be trusted for the books.
 
-Test design: API · @acceptance @merch-on @local-sign-in · organiser token from the local sign-in · no data of its own · not mocked. Read the dashboard and the list back to back; another test that pays or refunds an order in between makes them differ, so retry once on a mismatch before failing. Parse the response with the regenerated Zod schema for `DashboardDto`.
+Test design: API · @acceptance @merch-on @local-sign-in · organiser token from the local sign-in @stripe-paid · own paid and refunded orders, so a day with no sales cannot pass as zero equals zero · not mocked. Another test may pay or refund an order between the reads, so read the dashboard before and after the list and start again if it moved; never retry on a mismatch with the list. Parse the response with the regenerated Zod schema for `DashboardDto`.
 
 #### client should get a validation error for a custom period <case>
 

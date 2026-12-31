@@ -16,6 +16,12 @@ export type AdminOrderDetails = Readonly<{
   address: string;
 }>;
 
+/** What a best seller's row shows: each size it sold with units and money, then the row's own units and money. */
+export type BestSeller = Readonly<{ sizes: readonly string[]; units: number; money: string }>;
+
+/** How a page's tabs sit on the screen: every tab's name, the ones not wholly on it, and how far the page scrolls sideways. */
+export type TabFit = Readonly<{ names: string[]; offScreen: string[]; sidewaysScroll: number }>;
+
 /** A file the organiser downloaded: the name it is saved under and its text. */
 export type DownloadedFile = Readonly<{ name: string; text: string }>;
 

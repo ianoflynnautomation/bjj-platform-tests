@@ -1,5 +1,9 @@
 import { z, type ZodType } from 'zod';
-import type { OrderCheckoutDto } from './orders.types';
+import { openApiSchema } from '@api/support';
+import { zDashboardDto } from '@api/generated/zod.gen';
+import type { OrderCheckoutDto, SalesDashboardDto } from './orders.types';
+
+export const salesDashboardSchema = openApiSchema<SalesDashboardDto>(zDashboardDto);
 
 // `POST /order` is not in the published OpenAPI contract, so there is no generated schema to reuse. This mirrors the
 // app's `OrderCheckoutDto`.

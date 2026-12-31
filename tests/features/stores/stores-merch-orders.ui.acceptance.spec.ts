@@ -2,6 +2,7 @@
 // seed: tests/agents/seed.spec.ts
 import { expect, test, merchTestConfig } from './fixtures';
 import { merchSwitchedOnGiven } from './merch-switched-on-ui';
+import { irishToday } from './irish-date';
 import { eurosFromCents } from './shop-delivery';
 import { OrderStatus } from '@api/features/stores/orders-admin.service';
 import { newAccountIdentity } from '@api/support';
@@ -12,9 +13,6 @@ const TWO = 2;
 /** The product is published with 5 in stock, so an order for two leaves 3. */
 const FULL_STOCK = 5;
 const LEFT_AFTER_TWO = 3;
-
-/** Today in Ireland, `YYYY-MM-DD`: the date the export is named by. */
-const irishToday = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
 test.use(merchTestConfig);
 

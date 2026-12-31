@@ -25,7 +25,7 @@ import type { PublishedProduct } from './published-product';
 
 type PlaywrightApi = Parameters<typeof newLocalApiContext>[0];
 
-const SIZE = 'M';
+const DEFAULT_SIZE = 'M';
 const ADDRESS = {
   line1: '1 Main Street',
   town: 'Dublin',
@@ -34,7 +34,7 @@ const ADDRESS = {
   country: 'IE',
 } as const;
 
-/** An order a guest started through the API for the test's own product, in size M, and what the guest gave. */
+/** An order a guest started through the API for the test's own product, and what the guest gave. */
 export type PlacedOrder = Readonly<{
   orderId: string;
   orderNumber: string;
@@ -52,16 +52,18 @@ export type PlacedOrder = Readonly<{
 type OrderRef = Pick<PlacedOrder, 'orderId' | 'sessionId'>;
 
 export type ShopOrders = {
-  /** A guest starts a checkout for `quantity` of the test's product and leaves it unpaid. Its hold ends in teardown. */
-  start: (quantity: number) => Promise<PlacedOrder>;
+  /** A guest starts a checkout for `quantity` of the test's product, in size M unless `size` is given, and leaves it unpaid. Its hold ends in teardown. */
+  start: (quantity: number, size?: string) => Promise<PlacedOrder>;
   /** Stripe takes a real test payment for the order and tells the shop. The order is refunded in teardown. */
   pay: (order: OrderRef) => Promise<StripeTestPayment>;
   /** `start`, then `pay`. */
-  startPaid: (quantity: number) => Promise<PlacedOrder & Readonly<{ payment: StripeTestPayment }>>;
+  startPaid: (quantity: number, size?: string) => Promise<PlacedOrder & Readonly<{ payment: StripeTestPayment }>>;
   /** The shopper leaves without paying: Stripe expires the session and tells the shop. */
   leaveUnpaid: (order: OrderRef) => Promise<void>;
   /** The organiser marks the paid order dispatched. */
   dispatch: (order: OrderRef) => Promise<void>;
+  /** The organiser cancels the paid order with a full refund. */
+  refund: (order: OrderRef) => Promise<void>;
   /** The page that tells the shopper where the payment stands: the path and query of the return address the shop gave Stripe. */
   returnAddress: (order: OrderRef) => Promise<string>;
   /** The newest orders in a status, as the organiser's list has them. */
@@ -85,14 +87,14 @@ export async function useShopOrders(
   const heldSessions: string[] = [];
   const paidOrders: string[] = [];
 
-  const start = async (quantity: number): Promise<PlacedOrder> => {
+  const start = async (quantity: number, size = DEFAULT_SIZE): Promise<PlacedOrder> => {
     const { deliveryFeeCents } = await getShopDelivery(api, shopDeliverySchema);
     const { email, displayName: name } = newAccountIdentity();
     const started = await startOrder(
       api,
       orderCheckoutSchema,
       {
-        lines: [{ productId: product.id, sizeId: SIZE, quantity, unitPriceCents: product.priceCents }],
+        lines: [{ productId: product.id, sizeId: size, quantity, unitPriceCents: product.priceCents }],
         email,
         address: { name, ...ADDRESS },
         deliveryCents: deliveryFeeCents,
@@ -104,7 +106,7 @@ export async function useShopOrders(
       orderId: started.orderId,
       orderNumber: started.orderNumber,
       sessionId: checkoutSessionIdOf(started.checkoutUrl),
-      size: SIZE,
+      size,
       quantity,
       totalCents: product.priceCents * quantity + deliveryFeeCents,
       name,
@@ -121,12 +123,16 @@ export async function useShopOrders(
 
   try {
     const { authHeaders } = await signInLocalOrganiser(api);
+    const refund = async (id: string): Promise<void> => {
+      const response = await requestRefund(api, authHeaders, id, true);
+      if (!response.ok()) throw new Error(`POST order refund → ${response.status()}\n${await response.text()}`);
+    };
     try {
       await use({
         start,
         pay,
-        startPaid: async quantity => {
-          const order = await start(quantity);
+        startPaid: async (quantity, size) => {
+          const order = await start(quantity, size);
           return { ...order, payment: await pay(order) };
         },
         leaveUnpaid: ({ sessionId }) => releaseCheckoutHold(api, keys, sessionId),
@@ -134,6 +140,7 @@ export async function useShopOrders(
           const response = await requestDispatch(api, authHeaders, orderId);
           if (!response.ok()) throw new Error(`POST order dispatch → ${response.status()}\n${await response.text()}`);
         },
+        refund: ({ orderId }) => refund(orderId),
         returnAddress: async ({ sessionId }) => {
           const { success_url: address } = await getCheckoutSession(keys, sessionId);
           if (!address) throw new Error('The Stripe session has no return address.');
@@ -145,10 +152,7 @@ export async function useShopOrders(
       });
     } finally {
       // Asking again for an order the test already refunded changes nothing.
-      for (const id of paidOrders) {
-        const response = await requestRefund(api, authHeaders, id, true);
-        if (!response.ok()) throw new Error(`Refunding order ${id} in teardown → ${response.status()}`);
-      }
+      for (const id of paidOrders) await refund(id);
       // The shop ignores an expired session for an order that was paid.
       for (const id of heldSessions) await releaseCheckoutHold(api, keys, id);
     }
