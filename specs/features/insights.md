@@ -2,41 +2,58 @@
 
 **App spec**: `bjjeire-java/specs/features/insights.md` for the dashboard (slice S5), reports and attendance analytics (slice S10) and the revenue forecast (slice S11); later slices in `bjjeire-java/specs/010-gym-management-insights/spec.md` (overlay: `bjjeire-java/specs/stc/insights/spec.md`)
 **Requirements**: `bjjeire/requirements` · platform epic, spec 010 Insights module (`#9280`–`#9324`. Provisional: the epic and issues do not exist yet)
-**Slice**: `tests/features/insights/` · `src/ui/pages/insights/` · `src/api/features/insights/` (planned)
+**Slice**: `tests/features/insights/` · `src/ui/pages/insights/` · `src/api/features/insights/`
 **Seeded**: nothing of its own. The dashboard reads the gym's seeded members, plans and classes (`gym.md`). Figures are checked against the records the scenario creates, before and after, not against a formula copied from the app, because the environment may hold other records
 **Agent seed**: `tests/agents/seed.spec.ts`
-**Status**: planned · **Written**: 2026-12-13
+**Status**: partly covered; what is left is Held · **Written**: 2026-12-13 · **Updated**: 2026-12-31
 
 Owners and managers see where the gym stands. Coaches see attendance and member health, and no money. Every figure comes from the organisation's own records. Agents (`#9330`–`#9333`) are planned in `gym.md`. Rules the app repo owns at a lower tier are under Rejected.
 
 ## Coverage
 
-| Criterion | Owned by                                                    |
-| --------- | ----------------------------------------------------------- |
-| `#9280`   | Planned below                                               |
-| `#9281`   | Planned below                                               |
-| `#9282`   | Planned below                                               |
-| `#9283`   | Planned below                                               |
-| `#9290`   | Planned below                                               |
-| `#9291`   | Planned below (the export). The scheduled email is Rejected |
-| `#9292`   | Planned below                                               |
-| `#9293`   | Planned below                                               |
-| `#9300`   | Planned below                                               |
-| `#9301`   | Planned below                                               |
-| `#9302`   | App repo (T2 suggestions). Rejected below                   |
-| `#9310`   | Planned below                                               |
-| `#9311`   | Planned below                                               |
-| `#9312`   | App repo (T2 what-if). Rejected below                       |
-| `#9313`   | App repo (T2 explanation). Rejected below                   |
-| `#9320`   | Planned below                                               |
-| `#9321`   | Planned below                                               |
-| `#9322`   | App repo (T1 under-18 exclusion). Rejected below            |
-| `#9323`   | App repo (T2 look-back). Rejected below                     |
-| `#9324`   | Planned below                                               |
+| Criterion | Owned by                                         |
+| --------- | ------------------------------------------------ |
+| `#9280`   | 1, 2, 6. Members drifting is Held                |
+| `#9281`   | 2, 3                                             |
+| `#9282`   | 4, 5                                             |
+| `#9283`   | Held                                             |
+| `#9290`   | 7                                                |
+| `#9291`   | 8 (the export). The scheduled email is Rejected  |
+| `#9292`   | Held                                             |
+| `#9293`   | 9. The question to an agent is Held              |
+| `#9300`   | 10                                               |
+| `#9301`   | 11                                               |
+| `#9302`   | App repo (T2 suggestions). Rejected below        |
+| `#9310`   | 12                                               |
+| `#9311`   | 13                                               |
+| `#9312`   | App repo (T2 what-if). Rejected below            |
+| `#9313`   | App repo (T2 explanation). Rejected below        |
+| `#9320`   | Held                                             |
+| `#9321`   | Held                                             |
+| `#9322`   | App repo (T1 under-18 exclusion). Rejected below |
+| `#9323`   | App repo (T2 look-back). Rejected below          |
+| `#9324`   | 14 (the notice). Opting out is Held              |
 
 ## Scenarios
 
-No numbered titles yet. Each block under Planned is work for `/cover-spec insights`, and a title is listed here only in the change that adds its test.
+### UI
+
+1. owner should see where the gym stands today · #9280
+2. front desk should see a check-in on the dashboard as soon as it is recorded · #9280, #9281
+3. owner should see the people behind a dashboard figure · #9281
+4. manager should see only their own locations on the dashboard · #9282
+5. coach should see no money on the dashboard · #9282
+6. owner should see revenue this month once Billing is on · #9280
+7. owner should see the revenue report for a chosen period · #9290
+8. owner should receive a spreadsheet of a report · #9291
+9. coach should not be able to open reports · #9293
+10. owner should see which hours are busiest · #9300
+11. owner should see which classes fill · #9301
+12. owner should see expected revenue to the financial year end · #9310
+13. owner should be told the forecast is uncertain when history is short · #9311
+14. member should be told about health labels when they join · #9324
+
+Titles 6 and 7 are tagged `@billing-off` and run only with `npm run test:billing-off`. Each block under Planned without a title here is work for `/cover-spec insights`, and a title is listed only in the change that adds its test.
 
 ## Constraints
 
@@ -64,7 +81,7 @@ The dashboard is the admin area's Dashboard tab, `/admin/dashboard`, shown while
   - And the active-member count matches the members created for this gym
   - And new members and trials this week are shown
 
-Test design: UI · @acceptance @local-sign-in · members and a class created in the test · not mocked. Read each figure before creating the records and assert the difference; the gym's seeded members are also counted.
+Test design: UI · @acceptance @local-sign-in · members and a class created in the test · not mocked. The owner sees every location, where parallel tests add and erase members, so a before-and-after difference is not stable. The test finds the created members by name behind the figure, and checks that the list's count equals the figure.
 
 #### front desk should see a check-in on the dashboard as soon as it is recorded
 
@@ -95,7 +112,7 @@ Test design: UI · @acceptance @local-sign-in · a member and a session for toda
   - Then "Revenue this month" has grown by the payment's amount, with last month beside it
   - And "Failed payments this month" is shown
 
-Test design: UI · @acceptance @local-sign-in · a member on a plan and a cash payment created in the test, Billing switched on through the features page and back off afterwards · not mocked. Until card billing (slice S6) a hand payment recorded while Billing is off is the only way to make revenue. Members drifting join this scenario in slice S12; the dashboard shows no drifting figure before then.
+Test design: UI · @acceptance @local-sign-in · @gym-extras-on @billing-off · a member on a plan and a cash payment created in the test, at a new location with Billing off there only; the staff API switches Billing back on for every location · not mocked. Nothing else runs in that project, so the difference is exact. Members drifting join this scenario in slice S12; the dashboard shows no drifting figure before then.
 
 #### owner should see the people behind a dashboard figure
 
@@ -133,7 +150,7 @@ Test design: UI · @acceptance @local-sign-in · two locations and a scoped mana
 - Expected results:
   - Then no revenue or failed-payment figure is shown
 
-Test design: UI · @acceptance @local-sign-in · coach login, and a cash payment recorded while Billing is off and then Billing switched on, created in the test · not mocked. Card billing (slice S6) adds paid invoices; until then a hand payment is the revenue. Switch Billing back off afterwards.
+Test design: UI · @acceptance @local-sign-in · @gym-extras-on · coach login and a cash till sale created in the test, at a new location · not mocked. The owner's revenue there is read first, so there is money the coach is not shown. Billing stays on.
 
 #### owner should see the dashboard without a switched-off feature's figures
 
@@ -178,7 +195,7 @@ Reports are the admin area's Reports tab, `/admin/reports`, shown while the `Rep
   - Then the revenue shown equals those payments
   - And it is broken down by that plan and location
 
-Test design: UI · @acceptance @local-sign-in · payments created in the test · not mocked · insights seed from slice S10
+Test design: UI · @acceptance @local-sign-in @gym-extras-on @billing-off · two cash payments on one plan at a new location, taken by hand while Billing is off there. A till sale will not do: the report puts it under "Not a plan" · not mocked · insights seed from slice S10
 
 #### owner should receive a spreadsheet of a report
 
@@ -191,7 +208,7 @@ Test design: UI · @acceptance @local-sign-in · payments created in the test ·
   - Then they receive a spreadsheet
   - And its rows match the report they were shown
 
-Test design: UI · @acceptance @local-sign-in · payments created in the test · not mocked · insights seed from slice S10
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · a cash till sale at a new location · not mocked · insights seed from slice S10
 
 #### owner should see a report's figure when they ask in plain language
 
@@ -233,7 +250,7 @@ Test design: UI · @acceptance @local-sign-in · coach login · not mocked · in
   - And there is no Reports tab
   - And no revenue figure is shown
 
-Test design: UI · @acceptance @local-sign-in · coach login · not mocked
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · coach login at a new location that has revenue · not mocked
 
 ### Attendance analytics (`#9300`, `#9301`)
 
@@ -251,7 +268,7 @@ Attendance patterns are the admin area's "Attendance patterns" tab, `/admin/atte
   - Then that hour is shown as the busiest
   - And the counts are by weekday for the location
 
-Test design: UI · @acceptance @local-sign-in · attendance created in the test · not mocked · insights seed from slice S10
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · two classes today at a new location, at 00:00 and 01:00, with different numbers checked in. A check-in cannot be in the future, so it needs to be after 01:05 in Dublin · not mocked · insights seed from slice S10
 
 #### owner should see which classes fill
 
@@ -264,7 +281,7 @@ Test design: UI · @acceptance @local-sign-in · attendance created in the test 
   - Then each class shows its average fill
   - And the full classes are distinguished from the quiet ones
 
-Test design: UI · @acceptance @local-sign-in · classes and attendance created in the test · not mocked · insights seed from slice S10
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · classes and attendance created in the test at a new location, as in the busiest-hours scenario · not mocked · insights seed from slice S10
 
 ### Revenue forecasting (`#9310`, `#9311`)
 
@@ -283,7 +300,7 @@ The forecast is the admin area's "Forecast" tab, `/admin/forecast`, shown while 
   - And each month shows a low and a high around its expected figure
   - And the page says the forecast is based on the memberships renewing
 
-Test design: UI · @acceptance @local-sign-in · memberships with schedules created in the test · not mocked · insights seed from slice S11
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · one monthly membership at a new location, which the page shows under New locations. The year end is one shared setting, so the test only reads it. In December the months run to the end of the next year (app spec) · not mocked · insights seed from slice S11
 
 #### owner should be told the forecast is uncertain when history is short
 
@@ -297,7 +314,7 @@ Test design: UI · @acceptance @local-sign-in · memberships with schedules crea
   - And the reason is the short history
   - And the forecast is built from scheduled renewals only
 
-Test design: UI · @acceptance @local-sign-in · a short billing history created in the test · not mocked · insights seed from slice S11
+Test design: UI · @acceptance @local-sign-in @gym-extras-on · one monthly membership at a new location with no billing history · not mocked · insights seed from slice S11
 
 ### Member insights (`#9320`, `#9321`, `#9324`)
 
@@ -340,7 +357,7 @@ Test design: UI · @acceptance @local-sign-in · member created in the test · n
 - Expected results:
   - Then the privacy notice says staff see a health label from their attendance, bookings and payments
 
-Test design: UI · @acceptance · join flow · not mocked · insights seed from slice S12
+Test design: UI · @acceptance @gym-extras-on · the join page, where the notice stands above the form. Nothing is submitted · not mocked · insights seed from slice S12
 
 #### member should be left out of health labels after opting out
 
@@ -358,7 +375,12 @@ Test design: UI · @acceptance · member created in the test · not mocked · in
 
 ## Held for a product decision
 
-None. The financial year end defaults to 31 December unless the owner sets another (answered 2026-12-13).
+The financial year end defaults to 31 December unless the owner sets another (answered 2026-12-13). Found on 2026-12-31 against the local stack:
+
+- `owner should see the dashboard without a switched-off feature's figures` (`#9283`) · Deferred: the owner's dashboard covers every location and offers no choice of one, so "no revenue figure" needs Billing off everywhere. Tests may switch it off only at a location they create. Decided 2026-12-31: left for now. When it is written, switching Billing off for the whole organisation belongs in a separate fixture of its own, outside the normal tests, not in the `billingOffLocation` fixture.
+- `coach should see members drifting on the dashboard and the front desk should not` (`#9280`) · Blocked: the label comes from the member health run, which starts only on its schedule (04:00 UTC, `MemberHealthSweep`). No route starts it, so a member the test makes is not labelled while it runs. The same run blocks `coach should see who is thriving and who is drifting` (`#9320`), `coach should see a draft message that has not been sent` (`#9321`) and `member should be left out of health labels after opting out` (`#9324`). They need a way to start the run on a local stack, or a seeded drifting member.
+
+- `owner should see a report's figure when they ask in plain language` (`#9292`) and `coach should be told a revenue question is outside their role` (`#9293`) · Blocked: there is nowhere to ask. Neither the site nor the API has the Reporting agent (slice S13) yet.
 
 ## Rejected
 

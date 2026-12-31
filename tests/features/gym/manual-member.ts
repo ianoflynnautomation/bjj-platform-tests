@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { z } from 'zod';
 import { expectSchema } from '@api/support';
-import type { BillingOffLocation } from './billing-off';
+import type { BillingOffLocation } from '@api/features/organisation/billing-off-location';
 import { requireJson } from './class-sessions';
 import { dublinToday } from './full-class';
 
