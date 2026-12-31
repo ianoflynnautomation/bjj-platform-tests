@@ -19,7 +19,7 @@ import { test as core } from '@ui/fixtures';
 import { abortSubmitPosts, ORDER_SUBMIT_ROUTE, SIGN_UP_SUBMIT_ROUTES } from '@ui/fixtures/local-sign-in.fixture';
 import { mockFixture } from '@ui/fixtures/mock-fixture';
 import { pageFixture } from '@ui/fixtures/page-fixture';
-import { type BillingOffLocation, createBillingOffLocation } from './billing-off';
+import { type BillingOffLocation, createBillingOffLocation } from '@api/features/organisation/billing-off-location';
 import { createCashSale } from './cash-sale';
 import { createDeskMember, type DeskMember, hoursCentredAhead } from './desk-member';
 import {

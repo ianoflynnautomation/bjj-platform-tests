@@ -3,8 +3,7 @@ import { expect, type APIRequestContext, type PlaywrightWorkerArgs } from '@play
 import { z } from 'zod';
 import { expectSchema, newLocalApiContext, signInLocalOrganiser } from '@api/support';
 import { TIMEOUTS } from '@shared/config/timeouts';
-import { requireJson, type StaffApi } from './class-sessions';
-import { closeLocation, LOCATION_ADDRESS } from './late-cancel';
+import { closeOwnLocation, LOCATION_ADDRESS, requireJson, type StaffApi, waitForFlags } from './own-location';
 
 // Billing off at one temporary location (`@billing-off`). The switch is one record for the organisation, so it moves
 // from every location to every open location except this test's own, and back again when the test ends. Nothing else
@@ -62,6 +61,8 @@ export type BillingOffLocation = Readonly<{
   api: StaffApi;
   /** Throws unless the API says Billing is off here and on at every other open location. */
   confirmBillingOff: () => Promise<void>;
+  /** Puts Billing back on at every location before the test ends, and waits until the API says it is on here. */
+  switchBillingOn: () => Promise<void>;
   /** Removes a record made at this location. Runs after Billing is back on everywhere, and before the location closes. */
   afterRestore: (cleanup: Cleanup) => void;
 }>;
@@ -119,6 +120,10 @@ async function provision(api: StaffApi, draft: Draft): Promise<BillingOffLocatio
     timeZone: DUBLIN,
     api,
     confirmBillingOff,
+    switchBillingOn: async () => {
+      await restoreBilling(api);
+      await waitForFlags(api.staff, locationId, [BILLING]);
+    },
     afterRestore: cleanup => {
       draft.cleanups.push(cleanup);
     },
@@ -226,7 +231,7 @@ async function closeOut(staff: APIRequestContext, api: StaffApi | undefined, dra
     if (api) {
       if (draft.narrowed) await attempt(() => restoreBilling(api));
       for (const cleanup of draft.cleanups) await attempt(cleanup);
-      await attempt(() => closeLocation(api, draft.location));
+      await attempt(() => closeOwnLocation(api, draft.location));
     }
     if (problems.length > 0) {
       throw new AggregateError(problems, `billing-off teardown failed\n${problems.map(String).join('\n')}`);

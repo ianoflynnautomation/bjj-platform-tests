@@ -2108,7 +2108,7 @@
       "requirements": [
         {
           "id": "#9280",
-          "ownedBy": "Planned below",
+          "ownedBy": "1, 2, 6. Members drifting is Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2118,58 +2118,58 @@
             },
             {
               "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             },
             {
               "title": "owner should see revenue this month once Billing is on",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-billing-off.ui.acceptance.spec.ts"
             },
             {
               "title": "owner should see where the gym stands today",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9281",
-          "ownedBy": "Planned below",
+          "ownedBy": "2, 3",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             },
             {
               "title": "owner should see the people behind a dashboard figure",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9282",
-          "ownedBy": "Planned below",
+          "ownedBy": "4, 5",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "coach should see no money on the dashboard",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             },
             {
               "title": "manager should see only their own locations on the dashboard",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-dashboard.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9283",
-          "ownedBy": "Planned below",
+          "ownedBy": "Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2359,55 +2359,6 @@
           "state": "planned",
           "requirements": [
             "#9280"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "front desk should see a check-in on the dashboard as soon as it is recorded",
-          "state": "planned",
-          "requirements": [
-            "#9280",
-            "#9281"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see revenue this month once Billing is on",
-          "state": "planned",
-          "requirements": [
-            "#9280"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see where the gym stands today",
-          "state": "planned",
-          "requirements": [
-            "#9280"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see the people behind a dashboard figure",
-          "state": "planned",
-          "requirements": [
-            "#9281"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "coach should see no money on the dashboard",
-          "state": "planned",
-          "requirements": [
-            "#9282"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "manager should see only their own locations on the dashboard",
-          "state": "planned",
-          "requirements": [
-            "#9282"
           ]
         },
         {
