@@ -4,7 +4,11 @@ import { TIMEOUTS } from '@shared/config/timeouts';
 import { BILLING_OFF_UI_PROJECT } from '@ui/config/playwright';
 import { expect, test as core } from '@ui/fixtures';
 import { pageFixture } from '@ui/fixtures/page-fixture';
+import { AttendancePatternsPage } from '@ui/pages/insights/attendance-patterns.page';
 import { InsightsDashboardPage } from '@ui/pages/insights/dashboard.page';
+import { ForecastPage } from '@ui/pages/insights/forecast.page';
+import { JoinNoticePage } from '@ui/pages/insights/join-notice.page';
+import { ReportsPage } from '@ui/pages/insights/reports.page';
 
 /** How long a new location can stay off the flag list (`FeatureFlagServiceImpl` cache). */
 const FLAG_CACHE_WAIT_MS = 30_000;
@@ -15,6 +19,10 @@ const BILLING_OFF_FIXTURE_MS = 180_000;
 
 export type InsightsUiFixtures = {
   dashboardPage: InsightsDashboardPage;
+  reportsPage: ReportsPage;
+  attendancePatternsPage: AttendancePatternsPage;
+  forecastPage: ForecastPage;
+  joinNoticePage: JoinNoticePage;
   /** A new location with no records. The test adds them. All removed after. Not mocked. */
   gym: InsightsGym;
   /** A second location, as `gym`. */
@@ -27,6 +35,10 @@ export type InsightsUiFixtures = {
 
 export const test = core.extend<InsightsUiFixtures>({
   dashboardPage: pageFixture(InsightsDashboardPage),
+  reportsPage: pageFixture(ReportsPage),
+  attendancePatternsPage: pageFixture(AttendancePatternsPage),
+  forecastPage: pageFixture(ForecastPage),
+  joinNoticePage: pageFixture(JoinNoticePage),
   gym: async ({ playwright }, use) => {
     // The wait for the flag list, and for the new day when it is near midnight, is part of this test.
     const nearMidnight = isNearLocationMidnight(MIDNIGHT_MARGIN_MS);
@@ -62,7 +74,7 @@ export const test = core.extend<InsightsUiFixtures>({
   billingOffGym: async ({ billingOffLocation }, use) => {
     // Switching Billing back on waits for the flag list, up to 41s, inside the test.
     test.setTimeout(TIMEOUTS.max + FLAG_CACHE_WAIT_MS * 2);
-    const gym = new InsightsGym(billingOffLocation.api, billingOffLocation.locationId);
+    const gym = new InsightsGym(billingOffLocation.api, billingOffLocation.locationId, billingOffLocation.name);
     billingOffLocation.afterRestore(() => gym.remove());
     await use(gym);
   },

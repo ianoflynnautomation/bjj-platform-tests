@@ -55,6 +55,7 @@ type Draft = {
 /** A location this test made, the only one with Billing off. */
 export type BillingOffLocation = Readonly<{
   locationId: string;
+  name: string;
   currency: string;
   timeZone: string;
   /** The organiser's API, for the records the test creates at this location. */
@@ -116,6 +117,7 @@ async function provision(api: StaffApi, draft: Draft): Promise<BillingOffLocatio
   await confirmBillingOff();
   return {
     locationId,
+    name,
     currency: CURRENCY_EUR,
     timeZone: DUBLIN,
     api,

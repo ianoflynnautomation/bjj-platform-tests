@@ -25,6 +25,7 @@ const ROLL_CALL_PATH = '/api/v1/attendance/admin/roll-call';
 const SALE_PATH = '/api/v1/pos/admin/sale';
 const STAFF_PATH = '/api/v1/staff/admin/login';
 const FIGURE_PATH = '/api/v1/dashboard/admin/figure';
+const ORGANISATION_PATH = '/api/v1/organisation/admin';
 
 const TIME_ZONE = 'Europe/Dublin';
 const CURRENCY = 'EUR';
@@ -34,6 +35,7 @@ const MONTHLY_PRICE = 4700;
 const DROP_IN_PRICE = 1500;
 const CLASS_MINUTES = 60;
 const CLASS_CAPACITY = 20;
+const LATE_MS = 300_000;
 const ISO_SUNDAY = 7;
 const HTTP_NOT_FOUND = 404;
 const HTTP_CONFLICT = 409;
@@ -54,6 +56,7 @@ const membershipsSchema = z.looseObject({
   data: z.array(z.looseObject({ id: z.string(), version: z.number(), state: z.string() })),
 });
 const checkInsSchema = z.array(z.looseObject({ outcome: z.string(), reason: z.string().nullish() }));
+const yearEndSchema = z.looseObject({ financialYearEnd: z.object({ month: z.number(), day: z.number() }) });
 const figureSchema = z.looseObject({ total: z.number().nullish() });
 
 type PlaywrightApi = PlaywrightWorkerArgs['playwright'];
@@ -67,7 +70,12 @@ const MONTHLY_WITH_TRIAL: PlanTerms = { ...MONTHLY, trialDays: TRIAL_DAYS };
 const DROP_IN: PlanTerms = { kind: 'dropIn', amount: DROP_IN_PRICE };
 
 export type GymMember = Readonly<{ id: string; name: string }>;
-export type GymClass = Readonly<{ name: string; sessionId: string }>;
+/** `startsAt` is the session's own start, as an instant. */
+export type GymClass = Readonly<{ name: string; sessionId: string; startsAt: Date }>;
+/** `startsAt` is a time on the location's clock. */
+export type ClassTerms = Readonly<{ startsAt?: string; capacity?: number }>;
+/** Amounts are in cents. */
+export type PlanPayments = Readonly<{ planName: string; total: number; count: number }>;
 
 /** Creates records at one location and removes them, newest first, with `remove`. */
 export class InsightsGym {
@@ -76,6 +84,7 @@ export class InsightsGym {
   constructor(
     private readonly api: StaffApi,
     readonly locationId: string,
+    readonly name: string,
   ) {}
 
   /** An active member, on a free plan. */
@@ -88,17 +97,23 @@ export class InsightsGym {
     return this.addMemberOn(MONTHLY_WITH_TRIAL);
   }
 
+  /** A member on a monthly plan that renews every month. Returns its price in cents. */
+  async addRenewingMember(): Promise<number> {
+    await this.addMemberOn(MONTHLY);
+    return MONTHLY_PRICE;
+  }
+
   /** A class with a session today, on the location's calendar. */
-  async addClassToday(): Promise<GymClass> {
+  async addClassToday({ startsAt = '10:00', capacity = CLASS_CAPACITY }: ClassTerms = {}): Promise<GymClass> {
     const today = locationDate(new Date());
     const body = {
       name: `PW class ${newToken()}`,
       locationId: this.locationId,
       discipline: 'gi',
       weekday: isoWeekday(today),
-      startsAt: '10:00',
+      startsAt,
       durationMinutes: CLASS_MINUTES,
-      capacity: CLASS_CAPACITY,
+      capacity,
       booking: 'off',
       active: true,
     };
@@ -108,27 +123,53 @@ export class InsightsGym {
     this.cleanups.push(() => this.cancelSessions(id, today));
     const session = sessions.find(item => item.classId === id && locationDate(new Date(item.startsAt)) === today);
     if (!session) throw new Error(`class ${id} has no session today`);
-    return { name: body.name, sessionId: session.id };
+    return { name: body.name, sessionId: session.id, startsAt: new Date(session.startsAt) };
   }
 
   /** Marks the member present on the class's roll. Throws unless it is accepted. */
-  async checkIn(member: GymMember, gymClass: GymClass): Promise<void> {
+  async checkIn(member: GymMember, gymClass: GymClass, at = new Date()): Promise<void> {
     const results = expectSchema(
       checkInsSchema,
       await this.post(ROLL_CALL_PATH, {
         sessionId: gymClass.sessionId,
         memberIds: [member.id],
         opId: randomUUID(),
-        at: new Date().toISOString(),
+        at: at.toISOString(),
       }),
     );
     if (results[0]?.outcome !== 'allowed') throw new Error(`roll call was not accepted: ${JSON.stringify(results)}`);
   }
 
-  /** Records cash by hand for a new member on a monthly plan. Only while Billing is off here. Returns cents. */
-  async recordCashPayment(): Promise<number> {
+  /**
+   * Checks in that many new members, five minutes after the class starts. A check-in cannot be in the future, so this
+   * needs a class that has already begun.
+   */
+  async fillClass(gymClass: GymClass, count: number): Promise<void> {
+    const at = new Date(gymClass.startsAt.getTime() + LATE_MS);
+    if (at > new Date()) throw new Error(`the class at ${gymClass.startsAt.toISOString()} has not begun yet`);
+    for (let index = 0; index < count; index += 1) await this.checkIn(await this.addActiveMember(), gymClass, at);
+  }
+
+  /** Throws unless the organisation's financial year ends on that day. It is one shared setting, so it is only read. */
+  async confirmFinancialYearEnd(expected: Readonly<{ month: number; day: number }>): Promise<void> {
+    const response = await this.api.staff.get(ORGANISATION_PATH, { headers: this.api.staffHeaders });
+    const { financialYearEnd } = expectSchema(yearEndSchema, await requireJson(response, `GET ${ORGANISATION_PATH}`));
+    if (financialYearEnd.month !== expected.month || financialYearEnd.day !== expected.day) {
+      throw new Error(
+        `the financial year ends on ${JSON.stringify(financialYearEnd)}. Set it back at /admin/forecast.`,
+      );
+    }
+  }
+
+  /** Records cash by hand for new members on one monthly plan. Only while Billing is off here. */
+  async recordCashPayments(count = 1): Promise<PlanPayments> {
+    const plan = await this.addPlan(MONTHLY);
+    for (let index = 0; index < count; index += 1) await this.recordCash(plan.id);
+    return { planName: plan.name, total: MONTHLY_PRICE * count, count };
+  }
+
+  private async recordCash(planId: string): Promise<void> {
     const member = await this.createMember();
-    const planId = await this.addPlan(MONTHLY);
     const membershipId = await this.join(member, planId);
     await this.post(`${MEMBER_PATH}/${member.id}/payment`, {
       membershipId,
@@ -136,13 +177,12 @@ export class InsightsGym {
       paidOn: locationDate(new Date()),
       method: 'cash',
     });
-    return MONTHLY_PRICE;
   }
 
-  /** Sells a drop-in for cash at the till, and checks that the owner's revenue here is that sale. */
-  async takeRevenue(): Promise<void> {
+  /** Sells a drop-in for cash at the till, and checks that the owner's revenue here is that sale. Returns cents. */
+  async takeRevenue(): Promise<number> {
     const member = await this.createMember();
-    const planId = await this.addPlan(DROP_IN);
+    const { id: planId } = await this.addPlan(DROP_IN);
     const sale = expectSchema(
       idSchema,
       await this.post(SALE_PATH, {
@@ -158,6 +198,7 @@ export class InsightsGym {
     });
     const { total } = expectSchema(figureSchema, await requireJson(response, `GET ${FIGURE_PATH}/revenue`));
     if (total !== DROP_IN_PRICE) throw new Error(`revenue here is ${String(total)}, expected ${DROP_IN_PRICE}`);
+    return DROP_IN_PRICE;
   }
 
   /** A new login that works only at this location. Returns its email. */
@@ -198,7 +239,7 @@ export class InsightsGym {
 
   private async addMemberOn(terms: PlanTerms): Promise<GymMember> {
     const member = await this.createMember();
-    await this.join(member, await this.addPlan(terms));
+    await this.join(member, (await this.addPlan(terms)).id);
     return member;
   }
 
@@ -214,7 +255,12 @@ export class InsightsGym {
     return { id, name };
   }
 
-  private async addPlan({ kind, amount, trialDays = 0, period }: PlanTerms): Promise<string> {
+  private async addPlan({
+    kind,
+    amount,
+    trialDays = 0,
+    period,
+  }: PlanTerms): Promise<Readonly<{ id: string; name: string }>> {
     const body = {
       name: `PW plan ${newToken()}`,
       kind,
@@ -227,7 +273,7 @@ export class InsightsGym {
     };
     const { id, version } = expectSchema(versionedSchema, await this.post(PLAN_PATH, body));
     this.cleanups.push(() => this.put(`${PLAN_PATH}/${id}`, { ...body, active: false, version }));
-    return id;
+    return { id, name: body.name };
   }
 
   private async join(member: GymMember, planId: string): Promise<string> {
@@ -286,8 +332,9 @@ export async function withInsightsGym(
   const staff = await newLocalApiContext(playwright);
   try {
     const api: StaffApi = { staff, staffHeaders: (await signInLocalOrganiser(staff)).authHeaders };
-    const location = await createOwnLocation(api, `PW ${newToken()}`);
-    const gym = new InsightsGym(api, location.id);
+    const name = `PW ${newToken()}`;
+    const location = await createOwnLocation(api, name);
+    const gym = new InsightsGym(api, location.id, name);
     try {
       await waitForFlags(staff, location.id, DASHBOARD_FLAGS);
       await use(gym);
@@ -310,6 +357,11 @@ export function isNearLocationMidnight(marginMs: number): boolean {
 
 function newToken(): string {
   return faker.string.alphanumeric({ length: TOKEN_LENGTH, casing: 'lower' });
+}
+
+/** Today at the location, `YYYY-MM-DD`. */
+export function locationToday(): string {
+  return locationDate(new Date());
 }
 
 function locationDate(at: Date): string {

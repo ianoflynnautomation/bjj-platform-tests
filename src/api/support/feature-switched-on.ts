@@ -9,7 +9,17 @@ import { API_ROUTES } from './routes';
  * A feature flag a spec can need the environment to report on. The value is the flag's name on `/api/v1/featureflag`.
  */
 export type SwitchableFeature =
-  'Competitions' | 'Merch' | 'Booking' | 'Billing' | 'PointOfSale' | 'FacilityAccess' | 'MemberApp';
+  | 'Competitions'
+  | 'Merch'
+  | 'Booking'
+  | 'Billing'
+  | 'PointOfSale'
+  | 'FacilityAccess'
+  | 'MemberApp'
+  | 'Reporting'
+  | 'AttendanceAnalytics'
+  | 'RevenueForecasting'
+  | 'MemberInsights';
 
 type FeatureSet = Readonly<{ tag: string; envVar: string; state: () => string | undefined }>;
 
@@ -32,6 +42,10 @@ const FEATURE_SETS: Readonly<Record<SwitchableFeature, FeatureSet>> = {
   PointOfSale: GYM_EXTRAS,
   FacilityAccess: GYM_EXTRAS,
   MemberApp: GYM_EXTRAS,
+  Reporting: GYM_EXTRAS,
+  AttendanceAnalytics: GYM_EXTRAS,
+  RevenueForecasting: GYM_EXTRAS,
+  MemberInsights: GYM_EXTRAS,
 };
 
 /**

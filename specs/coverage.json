@@ -2181,31 +2181,31 @@
         },
         {
           "id": "#9290",
-          "ownedBy": "Planned below",
+          "ownedBy": "7",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should see the revenue report for a chosen period",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights-billing-off.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9291",
-          "ownedBy": "Planned below (the export). The scheduled email is Rejected",
+          "ownedBy": "8 (the export). The scheduled email is Rejected",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should receive a spreadsheet of a report",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9292",
-          "ownedBy": "Planned below",
+          "ownedBy": "Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2217,7 +2217,7 @@
         },
         {
           "id": "#9293",
-          "ownedBy": "Planned below",
+          "ownedBy": "9. The question to an agent is Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2227,32 +2227,32 @@
             },
             {
               "title": "coach should not be able to open reports",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9300",
-          "ownedBy": "Planned below",
+          "ownedBy": "10",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should see which hours are busiest",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9301",
-          "ownedBy": "Planned below",
+          "ownedBy": "11",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should see which classes fill",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2264,25 +2264,25 @@
         },
         {
           "id": "#9310",
-          "ownedBy": "Planned below",
+          "ownedBy": "12",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should see expected revenue to the financial year end",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
         {
           "id": "#9311",
-          "ownedBy": "Planned below",
+          "ownedBy": "13",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "owner should be told the forecast is uncertain when history is short",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2300,7 +2300,7 @@
         },
         {
           "id": "#9320",
-          "ownedBy": "Planned below",
+          "ownedBy": "Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2312,7 +2312,7 @@
         },
         {
           "id": "#9321",
-          "ownedBy": "Planned below",
+          "ownedBy": "Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2336,7 +2336,7 @@
         },
         {
           "id": "#9324",
-          "ownedBy": "Planned below",
+          "ownedBy": "14 (the notice). Opting out is Held",
           "elsewhere": false,
           "scenarios": [
             {
@@ -2346,8 +2346,8 @@
             },
             {
               "title": "member should be told about health labels when they join",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/insights/insights.ui.acceptance.spec.ts"
             }
           ]
         }
@@ -2371,22 +2371,6 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "owner should see the revenue report for a chosen period",
-          "state": "planned",
-          "requirements": [
-            "#9290"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should receive a spreadsheet of a report",
-          "state": "planned",
-          "requirements": [
-            "#9291"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "owner should see a report's figure when they ask in plain language",
           "state": "planned",
           "requirements": [
@@ -2399,46 +2383,6 @@
           "state": "planned",
           "requirements": [
             "#9293"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "coach should not be able to open reports",
-          "state": "planned",
-          "requirements": [
-            "#9293"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see which hours are busiest",
-          "state": "planned",
-          "requirements": [
-            "#9300"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see which classes fill",
-          "state": "planned",
-          "requirements": [
-            "#9301"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see expected revenue to the financial year end",
-          "state": "planned",
-          "requirements": [
-            "#9310"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should be told the forecast is uncertain when history is short",
-          "state": "planned",
-          "requirements": [
-            "#9311"
           ]
         },
         {
@@ -2460,14 +2404,6 @@
         {
           "kind": "scenario-without-test",
           "title": "member should be left out of health labels after opting out",
-          "state": "planned",
-          "requirements": [
-            "#9324"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "member should be told about health labels when they join",
           "state": "planned",
           "requirements": [
             "#9324"

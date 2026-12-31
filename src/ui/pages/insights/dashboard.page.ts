@@ -9,9 +9,9 @@ import {
   type DashboardFigure,
   INSIGHTS_ROUTES,
 } from './insights.constants';
+import { centsIn, euros } from './money';
 
 const EURO = '€';
-const MINOR_UNITS = 100;
 /** Time, Class, then Checked in while Attendance is on. */
 const CHECKED_IN_CELL = 2;
 /** The chart's table is Day, Check-ins. */
@@ -100,9 +100,7 @@ export class InsightsDashboardPage {
   /** This month's revenue in euro, in cents. */
   async readEuroRevenue(): Promise<number> {
     const shown = await this.euroRevenue().getByTestId(DASHBOARD_TEST_IDS.figureValue).innerText();
-    const cents = Math.round(Number(shown.replace(/[€,]/g, '')) * MINOR_UNITS);
-    if (!Number.isSafeInteger(cents)) throw new Error(`"${shown}" is not an amount in euro`);
-    return cents;
+    return centsIn(shown);
   }
 
   async expectFigure(figure: DashboardFigure, count: number): Promise<void> {
@@ -119,8 +117,7 @@ export class InsightsDashboardPage {
 
   /** This month's euro revenue, with last month's under it. */
   async expectEuroRevenue(cents: number): Promise<void> {
-    const amount = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(cents / MINOR_UNITS);
-    await expect(this.euroRevenue().getByTestId(DASHBOARD_TEST_IDS.figureValue)).toHaveText(amount);
+    await expect(this.euroRevenue().getByTestId(DASHBOARD_TEST_IDS.figureValue)).toHaveText(euros(cents));
     await expect(this.euroRevenue()).toContainText(`${DASHBOARD_COPY.lastMonth}${EURO}`);
   }
 
