@@ -7,5 +7,17 @@ export type AdminOrderRow = Readonly<{
   offersRetryRefund: boolean;
 }>;
 
+/** What the organiser needs from the list to send an order: what was bought, what it cost, who for and where. */
+export type AdminOrderDetails = Readonly<{
+  item: string;
+  total: string;
+  name: string;
+  email: string;
+  address: string;
+}>;
+
+/** A file the organiser downloaded: the name it is saved under and its text. */
+export type DownloadedFile = Readonly<{ name: string; text: string }>;
+
 /** One size of one product in the dashboard's stock table: what is left to sell and, when asked, its status badge. */
 export type DashboardStockExpectation = Readonly<{ product: string; size: string; left: number; status?: string }>;

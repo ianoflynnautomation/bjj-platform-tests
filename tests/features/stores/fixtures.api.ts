@@ -1,6 +1,7 @@
 import { releaseCheckoutHold, checkoutSessionIdOf, newLocalApiContext } from '@api/support';
 import { test as base } from '@api/fixtures';
 import { requireStripeTestKeys } from '@shared/config';
+import { useShopOrders, type ShopOrders } from './shop-orders';
 import { withPublishedProduct, type PublishedProduct } from './published-product';
 
 export type StoresApiFixtures = {
@@ -11,10 +12,13 @@ export type StoresApiFixtures = {
    * at Stripe and its signed expired event sent, so no unpaid order keeps holding stock or an unpaid slot.
    */
   holdUntilTeardown: (checkoutUrl: string) => void;
+  /** For `@stripe-paid` specs: orders for `publishedProduct` that the test starts, pays and sends, undone in teardown. */
+  shopOrders: ShopOrders;
 };
 
 export const test = base.extend<StoresApiFixtures>({
   publishedProduct: ({ playwright }, use) => withPublishedProduct(playwright, use),
+  shopOrders: ({ playwright, publishedProduct }, use) => useShopOrders(playwright, publishedProduct, use),
   holdUntilTeardown: async ({ playwright }, use) => {
     const keys = requireStripeTestKeys();
     const sessionIds: string[] = [];

@@ -30,6 +30,8 @@ export type PublishedProduct = Readonly<{
   stock: Readonly<Record<string, number>>;
   /** The organiser sets a new price (`PUT /product/admin/{id}`). Applies to new checkouts only. */
   changePrice: (priceCents: number) => Promise<void>;
+  /** The organiser sets the stock of size M to 0 (`PUT /product/admin/{id}`). */
+  sellOut: () => Promise<void>;
   /** What visitors can still buy in a size, as the public product route reports it (`GET /product/<slug>`). */
   availableIn: (size: string) => Promise<number>;
 }>;
@@ -68,22 +70,21 @@ export async function withPublishedProduct(
       const photo = await addProductPhoto(upload, organiser.authHeaders, created.id);
       let version = (await publishProduct(api, organiser.authHeaders, created.id)).version;
       published = true;
+      let current = draft;
+      const save = async (change: Partial<NewProduct>): Promise<void> => {
+        current = { ...current, ...change };
+        version = (
+          await updateProduct(api, organiser.authHeaders, created.id, { ...current, photos: [photo], version })
+        ).version;
+      };
       await use({
         id: created.id,
         slug: draft.slug,
         name: draft.name,
         priceCents: draft.priceCents,
         stock: { M: DEFAULT_STOCK },
-        changePrice: async priceCents => {
-          version = (
-            await updateProduct(api, organiser.authHeaders, created.id, {
-              ...draft,
-              priceCents,
-              photos: [photo],
-              version,
-            })
-          ).version;
-        },
+        changePrice: priceCents => save({ priceCents }),
+        sellOut: () => save({ sizes: [{ id: 'M', stock: 0 }] }),
         availableIn: async size => {
           const product = await getProductBySlug(api, productSchema, draft.slug);
           const found = product.sizes.find(entry => entry.id === size);
