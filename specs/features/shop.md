@@ -71,11 +71,28 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 42. visitor should return to the same payment page from the basket while the order is held · `#6008`
 43. visitor should be told a price changed before paying and see the basket updated · `#6010`
 44. visitor should see checkout fit a phone · `#6006`
+45. visitor should see the size they chose in the basket with its price and a running total · `#6005`
+46. visitor should see the basket total follow a change of quantity · `#6005`
+47. visitor should see an item leave the basket when removing it · `#6005`
+48. visitor should not be able to put more of a size in the basket than is available · `#6005`
+49. visitor should be told an item sold out before paying · `#6010`
+50. visitor should see the items, the delivery fee and the full amount before paying · `#6006`
+51. visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland · `#6006`
+52. visitor should leave for the payment page without being asked to sign in · `#6012`, `#6006`
+53. organiser should see a started order in the orders list with its items, amount and shopper · `#6018`
+54. organiser should see only the orders of the status they filter by · `#6018`
+55. organiser should download the orders as a CSV file that lists the started order · `#6018`
+56. shopper should get a confirmed order after paying, with the stock of each size reduced · `#6007`
+57. shopper should be charged nothing and see the stock back on sale after leaving the payment page · `#6008`
+58. organiser should mark a paid order dispatched with a tracking reference · `#6019`
+59. organiser should cancel a paid order with a full refund and see its stock back on sale · `#6020`
+60. organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out · `#6020`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
 spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
 `stores-merch-admin.ui.acceptance.spec.ts`; 22, 23 and 44 in `stores-merch-phone.ui.acceptance.spec.ts`; 26 and 27 in
-`stores-merch.a11y.acceptance.spec.ts`; 42 and 43 in `stores-merch-checkout.ui.acceptance.spec.ts`.
+`stores-merch.a11y.acceptance.spec.ts`; 42, 43 and 52 in `stores-merch-checkout.ui.acceptance.spec.ts`; 45 to 51
+in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders.ui.acceptance.spec.ts`.
 
 ### API
 
@@ -96,10 +113,13 @@ spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.accepta
 14. client should receive the delivery fee and the countries the shop delivers to · `#6006`
 15. client should receive a product photo as a long-lived image · `#6002`
 16. client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
+17. client should be refused delivery to an address outside Ireland and Northern Ireland <place> · `#6006`
+18. client should be refused dispatching or refunding an order that was never paid <action> · `#6019`, `#6020`
+19. client should be refused <action> in the orders admin without signing in · `#6025`
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
-site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 in
-`stores-merch.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
+site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 and 17 in
+`stores-merch.api.acceptance.spec.ts`; 18 and 19 in `stores-merch-orders.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
 `type`, and `field` + `errorCode`.
 
 ## Constraints
@@ -690,7 +710,7 @@ Starting a checkout holds stock for 30 minutes, so any block that reaches the pa
 creates as the organiser, never the seeded products, and hides it afterwards. Delivery is free (`€0.00`) until the
 organiser sets a fee on the shop admin's Settings tab (slice 4); read the fee from `GET /api/v1/order/delivery`, never
 assume it. Test ids: `basket-*`, `checkout-*`, `order-*`,
-`product-add-to-basket*`. No test claims these blocks yet.
+`product-add-to-basket*`. Automated 2026-12-31, except "visitor should see no basket while merch is switched off".
 
 #### visitor should see the size they chose in the basket with its price and a running total
 
@@ -770,13 +790,13 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · the form refuses it before any request.
 
-#### client should be refused delivery to an address outside Ireland and Northern Ireland
+#### client should be refused delivery to an address outside Ireland and Northern Ireland <place>
 
 - Covers: `#6006`
 - Oracle: ADR-0016 and the app's STC overlay `#6006` (`urn:bjjeire:delivery-not-available`).
 - Steps:
   1. Given the merch shop is switched on
-  2. When a client with no token starts a checkout for one seeded rashguard to an address in <country> <postcode>
+  2. When a client with no token starts a checkout for one seeded rashguard to an address in <where>
 - Expected results:
   - Then the checkout is refused because BJJ Éire does not deliver there
   - And no payment page is returned
@@ -797,7 +817,7 @@ Test design: API · @acceptance @merch-on · data-driven over `GB` with `SW1A 1A
   - And at no point was the visitor asked to sign in or create an account
 - Why: FR-016, anyone can buy as a guest.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product (unique slug) as the organiser and hides it afterwards; the order it starts holds that product's stock for 30 minutes and is never paid · not mocked · local and docker only, with Stripe test keys. Stop at the `checkout.stripe.com` navigation; do not interact with Stripe's page.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product (unique slug) as the organiser and hides it afterwards; the order it starts holds that product's stock for 30 minutes and is never paid · not mocked · local and docker only, with Stripe test keys. Stop at the `checkout.stripe.com` navigation; do not interact with Stripe's page.
 
 #### visitor should be told an item sold out before paying
 
@@ -844,7 +864,7 @@ organiser sign-in. The suite cannot complete a Stripe payment (`competitions.md`
 order: the blocks use an order the test starts and leaves unpaid ("Waiting for payment"), which holds its product's
 stock for 30 minutes. Each block creates its own product with a unique slug as the organiser and hides it afterwards.
 The paid-order scenarios are under Held. Test ids: `merch-admin-tabs`, `merch-admin-orders*`, `merch-admin-order-*`,
-`merch-admin-settings*`. No test claims these blocks yet.
+`merch-admin-settings*`. Automated 2026-12-31, except "visitor should pay the delivery fee the organiser set": the fee is one setting for every checkout on the stack, so its test needs to run apart from the others.
 
 #### organiser should see a started order in the orders list with its items, amount and shopper
 
@@ -860,7 +880,7 @@ The paid-order scenarios are under Held. Test ids: `merch-admin-tabs`, `merch-ad
   - And it offers neither "Mark dispatched" nor "Cancel and refund"
 - Why: the organiser fulfils orders from this list; an order missing from it, or shown with the wrong address, is a parcel that never arrives.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`, so no browser reaches Stripe) · not mocked · local and docker only, with Stripe test keys. Find the row by the order's number or the unique email; the environment may hold other orders, so never assert the list's length or its first row.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`, so no browser reaches Stripe) · not mocked · local and docker only, with Stripe test keys. Find the row by the order's number or the unique email; the environment may hold other orders, so never assert the list's length or its first row.
 
 #### organiser should see only the orders of the status they filter by
 
@@ -875,7 +895,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates 
   - And it is listed among those waiting for payment
 - Why: the organiser works through what is paid and waiting to be sent; an unpaid order there would be posted without payment.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product and an unpaid order · not mocked · local and docker only. Use the "Show" select (`merch-admin-orders-filter`).
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order · not mocked · local and docker only. Use the "Show" select (`merch-admin-orders-filter`).
 
 #### organiser should download the orders as a CSV file that lists the started order
 
@@ -890,7 +910,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates 
   - And a row holds the order's number and the shopper's email
 - Why: the organiser keeps the export for bookkeeping and posting; a file that drops orders or columns is a lost sale.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product and an unpaid order · not mocked · local and docker only. Capture the download (`page.waitForEvent('download')`) and read its text; assert the header contains `number` and `email`, never the full column list (the app owns it, `OrderCsv.COLUMNS`). The SPA names the file by the browser's date, the API by the Irish date; they differ only between midnight UTC and midnight in Ireland, so accept either.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order · not mocked · local and docker only. Capture the download (`page.waitForEvent('download')`) and read its text; assert the header contains `number` and `email`, never the full column list (the app owns it, `OrderCsv.COLUMNS`). The SPA names the file by the browser's date, the API by the Irish date; they differ only between midnight UTC and midnight in Ireland, so accept either.
 
 #### client should be refused dispatching or refunding an order that was never paid <action>
 
@@ -904,7 +924,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates 
   - And the order is still waiting for payment
 - Why: dispatching an unpaid order gives the goods away; "refunding" one would tell the shopper money is coming that was never taken.
 
-Test design: API · @acceptance @merch-on @local-sign-in @stripe-test · data-driven over `dispatch` (`POST /api/v1/order/admin/<id>/dispatch`, `{}`, expect `urn:bjjeire:order-not-confirmed`) and `refund` (`POST /api/v1/order/admin/<id>/refund`, `{"confirmDispatched":false}`, expect `urn:bjjeire:order-not-refundable`) · organiser token from the local sign-in · creates its own product and an unpaid order · not mocked. Assert with `expectProblem` (409 and `type`), never the `detail` wording. "Still waiting" is read back from `GET /api/v1/order/admin?status=AWAITING_PAYMENT`.
+Test design: API · @acceptance @merch-on @local-sign-in @stripe-paid · data-driven over `dispatch` (`POST /api/v1/order/admin/<id>/dispatch`, `{}`, expect `urn:bjjeire:order-not-confirmed`) and `refund` (`POST /api/v1/order/admin/<id>/refund`, `{"confirmDispatched":false}`, expect `urn:bjjeire:order-not-refundable`) · organiser token from the local sign-in · creates its own product and an unpaid order · not mocked. Assert with `expectProblem` (409 and `type`), never the `detail` wording. "Still waiting" is read back from `GET /api/v1/order/admin?status=AWAITING_PAYMENT`.
 
 #### client should be refused <action> in the orders admin without signing in
 
@@ -1264,18 +1284,18 @@ The seeded rashguard has S 10, M 10, L 8 available. No test claims these blocks 
 #### visitor should not be able to put more of a size in the basket than is available
 
 - Covers: `#6005`
-- Oracle: the seeded rashguard's size L, 8 available (below the line cap of 10). Not a calculation shared with the app.
+- Oracle: the stock the test sets on its own product, 5 of size M (below the line cap of 10). Not a calculation shared with the app.
 - Steps:
-  1. Given the merch shop is switched on
-  2. And the visitor's basket holds one of size L of the seeded rashguard
+  1. Given the organiser has published a product with 5 of size M in stock (setup)
+  2. And the visitor's basket holds one of size M
   3. When the visitor raises its quantity as far as the basket allows
 - Expected results:
-  - Then the quantity stops at 8
-  - And the control to raise it further is disabled
-  - And the line total is eight times the price
+  - Then the quantity stops at 5
+  - And the basket offers no higher quantity
+  - And the line total is five times the price
 - Why: a basket that accepts more than is in stock promises a sale the shop cannot fill.
 
-Test design: UI · @acceptance @merch-on · seeded `harp-rashguard`, size L · not mocked · default seed. Raise via the quantity control, not by writing `localStorage`; the seeded stock is never changed by any scenario, so 8 is stable. Do not also assert the 10-line cap in the UI; the API block below owns it.
+Test design: UI · @acceptance @merch-on @local-sign-in · creates its own product, hides it at the end · not mocked. Raise via the quantity control, not by writing `localStorage`. Changed 2026-12-31: the seed now holds 10 of every rashguard size, which is also the line cap, so it can no longer show that stock is the limit; and the control is a list of quantities, not a button that can be disabled. Do not also assert the 10-line cap in the UI; the API block below owns it.
 
 #### visitor should still have their basket after reloading the page
 
@@ -1457,7 +1477,8 @@ Moved from Held: each needed a payment the suite could not make, or a paid order
 `competitions.md` Constraints § "Paying in a test" says (`@stripe-paid`): the order is started for real, Stripe's page
 is never opened, and the test sends a signed `checkout.session.completed` to the shop's webhook with a real test
 PaymentIntent behind it. Each test creates its own product (unique slug, hidden afterwards) and its own order, so no
-seeded order or seeded stock changes. Never assert the seeded catalogue's stock.
+seeded order or seeded stock changes. Never assert the seeded catalogue's stock. Automated 2026-12-31. Teardown refunds
+every paid order, so none is left waiting to be sent.
 
 #### shopper should get a confirmed order after paying, with the stock of each size reduced
 
@@ -1490,7 +1511,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
   - And the product shows 5 left in size M again
 - Why: stock held for a payment that never comes must go back on sale, and the shopper must know they were not charged.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product · the test expires the session at Stripe and sends the signed `checkout.session.expired`, then opens the session's `cancel_url` · not mocked. Before Stripe ends the session the page offers "Return to payment" instead; this block does not assert that state.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product · the test expires the session at Stripe and sends the signed `checkout.session.expired`, then opens the page that reports the payment (the session's `success_url`; its `cancel_url` is the basket, which does not carry this copy) · not mocked. Before Stripe ends the session the page offers "Return to payment" instead; this block does not assert that state.
 
 #### organiser should mark a paid order dispatched with a tracking reference
 

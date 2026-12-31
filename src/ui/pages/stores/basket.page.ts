@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 import {
+  BASKET_LINE_SOLD_OUT,
   BASKET_RESUME_BUTTON,
   BASKET_ROUTE,
   BASKET_TEST_IDS,
@@ -61,6 +62,47 @@ export class BasketPage {
     await expect(this.root.getByTestId(BASKET_TEST_IDS.line).getByTestId(BASKET_TEST_IDS.linePrice)).toHaveText(
       `${price} each`,
     );
+  }
+
+  /** The basket's only line costs this much in all. */
+  async expectSingleLineTotal(total: string): Promise<void> {
+    await expect(this.root.getByTestId(BASKET_TEST_IDS.line).getByTestId(BASKET_TEST_IDS.lineTotal)).toHaveText(total);
+  }
+
+  async expectBasketTotal(total: string): Promise<void> {
+    await expect(this.root.getByTestId(BASKET_TEST_IDS.itemsTotal)).toHaveText(total);
+  }
+
+  private lineOf(name: string): Locator {
+    return this.root
+      .getByTestId(BASKET_TEST_IDS.line)
+      .filter({ has: this.page.getByTestId(BASKET_TEST_IDS.lineName).getByText(name, { exact: true }) });
+  }
+
+  async changeQuantity(name: string, quantity: number): Promise<void> {
+    await this.lineOf(name).getByTestId(BASKET_TEST_IDS.lineQuantity).selectOption(String(quantity));
+  }
+
+  /** Raises the line to the highest quantity its control offers. */
+  async raiseQuantityAsFarAsOffered(name: string): Promise<void> {
+    const control = this.lineOf(name).getByTestId(BASKET_TEST_IDS.lineQuantity);
+    await control.waitFor(); // The options are counted once, so the list must have rendered.
+    await control.selectOption({ index: (await control.getByRole('option').count()) - 1 });
+  }
+
+  /** The line's quantity control offers 1 up to this many and nothing higher. */
+  async expectQuantitiesOfferedUpTo(name: string, highest: number): Promise<void> {
+    await expect(this.lineOf(name).getByTestId(BASKET_TEST_IDS.lineQuantity).getByRole('option')).toHaveText(
+      Array.from({ length: highest }, (_unused, index) => String(index + 1)),
+    );
+  }
+
+  async removeLine(name: string): Promise<void> {
+    await this.lineOf(name).getByTestId(BASKET_TEST_IDS.lineRemove).click();
+  }
+
+  async expectLineSoldOut(name: string): Promise<void> {
+    await expect(this.lineOf(name).getByTestId(BASKET_TEST_IDS.lineProblem)).toHaveText(BASKET_LINE_SOLD_OUT);
   }
 
   async expectNavigationCount(items: number): Promise<void> {

@@ -1,7 +1,9 @@
+import { readFile } from 'node:fs/promises';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
+import { goToNextListPage, isOnLastListPage } from '../common/pagination.page';
 import { SHOP_ADMIN } from './stores.constants';
-import type { AdminOrderRow, DashboardStockExpectation } from './stores.types';
+import type { AdminOrderDetails, AdminOrderRow, DownloadedFile, DashboardStockExpectation } from './stores.types';
 
 /** The organiser's shop admin (`/admin/shop`), behind the organiser sign-in gate. */
 export class ShopAdminPage {
@@ -66,9 +68,13 @@ export class ShopAdminPage {
     }
   }
 
-  /** Shows only orders in the given status, named as the filter names it ("Dispatched", "Refunded"). */
+  /** Shows only orders in the given status, named as the filter names it ("Dispatched", "Refunded"), and waits until every row has it. */
   async showOnlyOrdersWithStatus(label: string): Promise<void> {
-    await this.page.getByTestId(SHOP_ADMIN.orders.statusFilterTestId).selectOption({ label });
+    const { orders } = SHOP_ADMIN;
+    await this.page.getByTestId(orders.statusFilterTestId).selectOption({ label });
+    const statuses = this.page.getByTestId(orders.rowStatusTestId);
+    await expect(statuses.filter({ hasText: label })).not.toHaveCount(0);
+    await expect(statuses.filter({ hasNotText: label })).toHaveCount(0);
   }
 
   /** Shows only orders whose refund is pending or failed (the Refund filter's one option). */
@@ -94,12 +100,99 @@ export class ShopAdminPage {
     return Number(await value.textContent());
   }
 
+  private orderRow(number: string): Locator {
+    const { orders } = SHOP_ADMIN;
+    return this.page
+      .getByTestId(orders.rowTestId)
+      .filter({ has: this.page.getByTestId(orders.rowNumberTestId).getByText(number, { exact: true }) });
+  }
+
+  /** The order's status badge, with its tracking or refund note when one is given. */
+  async expectOrderStatus(number: string, status: string, note?: string): Promise<void> {
+    const row = this.orderRow(number);
+    await expect(row.getByTestId(SHOP_ADMIN.orders.rowStatusTestId)).toHaveText(status);
+    if (note !== undefined) await expect(row.getByText(note, { exact: true })).toBeVisible();
+  }
+
+  async expectOrderDetails(number: string, details: AdminOrderDetails): Promise<void> {
+    const row = this.orderRow(number);
+    const shopper = row.getByTestId(SHOP_ADMIN.orders.rowShopperTestId);
+    await expect(row.getByRole('listitem')).toHaveText(details.item);
+    await expect(row.getByText(details.total, { exact: true })).toBeVisible();
+    for (const text of [details.name, details.email, details.address]) {
+      await expect(shopper.getByText(text, { exact: true })).toBeVisible();
+    }
+  }
+
+  /** The row is on screen and offers neither dispatch nor a refund. */
+  async expectOrderOffersNoAction(number: string): Promise<void> {
+    const row = this.orderRow(number);
+    await expect(row).toBeVisible();
+    await expect(row.getByRole('button')).toHaveCount(0);
+  }
+
+  /** The numbers of the orders on the page of the list that is showing. */
+  listedOrderNumbers(): Promise<string[]> {
+    return this.page.getByTestId(SHOP_ADMIN.orders.rowNumberTestId).allTextContents();
+  }
+
+  /** Pages through the filtered list until the order is on screen. Newer orders push an older one off the first page. */
+  async findOrder(number: string): Promise<void> {
+    const firstNumber = this.page.getByTestId(SHOP_ADMIN.orders.rowNumberTestId).first();
+    while (!(await this.orderRow(number).isVisible())) {
+      if (await isOnLastListPage(this.page)) throw new Error(`Order ${number} is not in the filtered list`);
+      const previous = await firstNumber.innerText();
+      await goToNextListPage(this.page);
+      // The pager's page number changes before the rows do.
+      await firstNumber.filter({ hasNotText: previous }).waitFor();
+    }
+  }
+
+  /** The dates the listed orders were placed on, top to bottom, in milliseconds. Waits for `number` to be listed. */
+  async listedOrderDates(number: string): Promise<number[]> {
+    await this.orderRow(number).waitFor();
+    const { orders } = SHOP_ADMIN;
+    const cells = this.page.getByRole('cell').filter({ has: this.page.getByTestId(orders.rowNumberTestId) });
+    return (await cells.locator('span:last-child').allTextContents()).map(text => Date.parse(text));
+  }
+
+  async exportOrders(): Promise<DownloadedFile> {
+    const downloading = this.page.waitForEvent('download');
+    await this.page.getByTestId(SHOP_ADMIN.orders.exportTestId).click();
+    const download = await downloading;
+    return { name: download.suggestedFilename(), text: await readFile(await download.path(), 'utf8') };
+  }
+
+  async markDispatched(number: string, trackingReference: string): Promise<void> {
+    const { orders } = SHOP_ADMIN;
+    const row = this.orderRow(number);
+    await row.getByRole('textbox', { name: orders.trackingLabel(number) }).fill(trackingReference);
+    await row.getByRole('button', { name: orders.markDispatchedButton }).click();
+  }
+
+  async expectOrdersNotice(text: string): Promise<void> {
+    await expect(this.page.getByTestId(SHOP_ADMIN.orders.noticeTestId)).toHaveText(text);
+  }
+
+  /** Cancels the order with a refund, accepts the browser's confirmation and returns what it asked. */
+  async cancelWithRefund(number: string): Promise<string> {
+    const asking = this.page.waitForEvent('dialog');
+    // The click only returns once the confirmation is answered, so both run together.
+    const clicking = this.orderRow(number).getByRole('button', { name: SHOP_ADMIN.orders.refundButton }).click();
+    const [question] = await Promise.all([
+      asking.then(async dialog => {
+        await dialog.accept();
+        return dialog.message();
+      }),
+      clicking,
+    ]);
+    return question;
+  }
+
   /** Waits for the order's row, then reads what it shows. Never acts on the row. */
   async readOrderRow(number: string): Promise<AdminOrderRow> {
     const { orders } = SHOP_ADMIN;
-    const row = this.page
-      .getByTestId(orders.rowTestId)
-      .filter({ has: this.page.getByTestId(orders.rowNumberTestId).getByText(number, { exact: true }) });
+    const row = this.orderRow(number);
     await row.waitFor();
     const [refundNote = null] = await row.getByTestId(orders.rowRefundTestId).allTextContents();
     const [trackingNote = null] = await row.getByText(orders.trackingPrefix).allTextContents();

@@ -100,6 +100,13 @@ export class ProductPage {
     await this.root.getByTestId(PRODUCT_PAGE_TEST_IDS.addToBasket).click();
   }
 
+  /** Opens a published product and puts one of the size in the basket. */
+  async addSizeToBasket(slug: string, size: string): Promise<void> {
+    await this.goToPublishedProduct(slug);
+    await this.chooseSize(size);
+    await this.addToBasket();
+  }
+
   /** Opens a published product's address and waits for its page to mount. */
   async goToPublishedProduct(slug: string): Promise<void> {
     await gotoRoute(this.page, productRoute(slug), this.root);

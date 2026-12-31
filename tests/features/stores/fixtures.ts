@@ -1,7 +1,9 @@
 import { mockProductsServerError } from './mocks';
 import { withPublishedProduct, type PublishedProduct } from './published-product';
+import { useShopOrders, type ShopOrders } from './shop-orders';
 import { useShopPayment, type ShopPayment } from './shop-payment';
 import { BasketPage } from '@ui/pages/stores/basket.page';
+import { CheckoutCompletePage } from '@ui/pages/stores/checkout-complete.page';
 import { CheckoutPage } from '@ui/pages/stores/checkout.page';
 import { ProductPage } from '@ui/pages/stores/product.page';
 import { ShopAdminPage } from '@ui/pages/stores/shop-admin.page';
@@ -17,6 +19,7 @@ export type StoresUiFixtures = {
   productPage: ProductPage;
   basketPage: BasketPage;
   checkoutPage: CheckoutPage;
+  checkoutCompletePage: CheckoutCompletePage;
   /**
    * A product the test creates and publishes as the organiser (`@local-sign-in`), hidden again afterwards. The browser
    * stays a visitor: the organiser signs in through the API only.
@@ -27,6 +30,8 @@ export type StoresUiFixtures = {
    * expires each one at Stripe in teardown so no unpaid order keeps holding stock. Needs the Stripe test keys.
    */
   shopPayment: ShopPayment;
+  /** For `@stripe-paid` specs: orders for `publishedProduct` that the test starts, pays and sends, undone in teardown. */
+  shopOrders: ShopOrders;
   mockProductsServerError: () => Promise<void>;
 };
 
@@ -36,8 +41,10 @@ export const test = core.extend<StoresUiFixtures>({
   productPage: pageFixture(ProductPage),
   basketPage: pageFixture(BasketPage),
   checkoutPage: pageFixture(CheckoutPage),
+  checkoutCompletePage: pageFixture(CheckoutCompletePage),
   publishedProduct: ({ playwright }, use) => withPublishedProduct(playwright, use),
   shopPayment: ({ page, playwright }, use) => useShopPayment(page, playwright, use),
+  shopOrders: ({ playwright, publishedProduct }, use) => useShopOrders(playwright, publishedProduct, use),
   mockProductsServerError: mockFixture(mockProductsServerError),
 });
 

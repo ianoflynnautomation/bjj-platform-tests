@@ -42,11 +42,13 @@ test.describe(
           await shopAdminPage.openOrdersTab();
           await shopAdminPage.showOnlyOrdersWithStatus('Dispatched');
           // Read the row while this filter shows it: the next filter hides it.
+          await shopAdminPage.findOrder(SEEDED_ORDER_DISPATCHED.number);
           dispatched = await shopAdminPage.readOrderRow(SEEDED_ORDER_DISPATCHED.number);
         });
 
         await test.step('And then only refunded orders', async () => {
           await shopAdminPage.showOnlyOrdersWithStatus('Refunded');
+          await shopAdminPage.findOrder(SEEDED_ORDER_REFUNDED.number);
           refunded = await shopAdminPage.readOrderRow(SEEDED_ORDER_REFUNDED.number);
         });
 
