@@ -46,6 +46,13 @@ const SHOP_ADMIN_ACTIONS = [
   },
 ] as const;
 
+// Outside the Republic of Ireland and Northern Ireland (`GB` with a `BT` postcode). The address is checked before any
+// stock is held.
+const UNDELIVERABLE_ADDRESSES = [
+  { place: 'in Great Britain', where: 'Great Britain with the postcode SW1A 1AA', country: 'GB', postcode: 'SW1A 1AA' },
+  { place: 'in France', where: 'France with no postcode', country: 'FR' },
+] as const;
+
 // Both are refused before any stock is taken. The order path is not in the published OpenAPI contract, so the body
 // shape is the app's `CreateOrderCommand`; the price and fee are the ones the shopper was shown (seed: 4500 and free).
 // The basket case keeps every line within the per-line cap (10) so only the basket cap (20) can refuse it; the app
@@ -257,6 +264,54 @@ test.describe('Merch API acceptance', { tag: ['@stores', '@api', '@merch-on', '@
             expect(problem.errors ?? []).toEqual(
               expect.arrayContaining(fields.map(field => expect.objectContaining({ field }))),
             );
+          });
+
+          await test.step('And no payment page is returned', async () => {
+            expect(await response.json()).not.toHaveProperty('checkoutUrl');
+          });
+        },
+      );
+    }
+
+    for (const { place, where, ...destination } of UNDELIVERABLE_ADDRESSES) {
+      test(
+        `client should be refused delivery to an address outside Ireland and Northern Ireland ${place}`,
+        {
+          tag: '@acceptance',
+          annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
+        },
+        async ({ request }) => {
+          await test.step('Given the merch shop is switched on', merchSwitchedOn);
+
+          const rashguard = await getProductBySlug(request, productSchema, SEEDED_PRODUCT_HARP_RASHGUARD.slug);
+
+          const response =
+            await test.step(`When a client with no token starts a checkout for one seeded rashguard to an address in ${where}`, () =>
+              request.post(API_ROUTES.order, {
+                data: {
+                  lines: [
+                    {
+                      productId: rashguard.id,
+                      sizeId: 'M',
+                      quantity: 1,
+                      unitPriceCents: SEEDED_PRODUCT_HARP_RASHGUARD.priceCents,
+                    },
+                  ],
+                  email: `pw-${faker.string.alphanumeric({ length: 10, casing: 'lower' })}@example.ie`,
+                  address: {
+                    name: 'PW Buyer',
+                    line1: '1 Main Street',
+                    town: 'Testtown',
+                    county: 'Testshire',
+                    ...destination,
+                  },
+                  deliveryCents: SHOWN_DELIVERY_CENTS,
+                  acceptTerms: true,
+                },
+              }));
+
+          await test.step('Then the checkout is refused because BJJ Éire does not deliver there', async () => {
+            await expectProblem(response, 409, ProblemType.DeliveryNotAvailable);
           });
 
           await test.step('And no payment page is returned', async () => {

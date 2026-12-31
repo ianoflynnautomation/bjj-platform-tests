@@ -71,11 +71,20 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 42. visitor should return to the same payment page from the basket while the order is held · `#6008`
 43. visitor should be told a price changed before paying and see the basket updated · `#6010`
 44. visitor should see checkout fit a phone · `#6006`
+45. visitor should see the size they chose in the basket with its price and a running total · `#6005`
+46. visitor should see the basket total follow a change of quantity · `#6005`
+47. visitor should see an item leave the basket when removing it · `#6005`
+48. visitor should not be able to put more of a size in the basket than is available · `#6005`
+49. visitor should be told an item sold out before paying · `#6010`
+50. visitor should see the items, the delivery fee and the full amount before paying · `#6006`
+51. visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland · `#6006`
+52. visitor should leave for the payment page without being asked to sign in · `#6012`, `#6006`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
 spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
 `stores-merch-admin.ui.acceptance.spec.ts`; 22, 23 and 44 in `stores-merch-phone.ui.acceptance.spec.ts`; 26 and 27 in
-`stores-merch.a11y.acceptance.spec.ts`; 42 and 43 in `stores-merch-checkout.ui.acceptance.spec.ts`.
+`stores-merch.a11y.acceptance.spec.ts`; 42, 43 and 52 in `stores-merch-checkout.ui.acceptance.spec.ts`; 45 to 51
+in `stores-merch-basket.ui.acceptance.spec.ts`.
 
 ### API
 
@@ -96,9 +105,10 @@ spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.accepta
 14. client should receive the delivery fee and the countries the shop delivers to · `#6006`
 15. client should receive a product photo as a long-lived image · `#6002`
 16. client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
+17. client should be refused delivery to an address outside Ireland and Northern Ireland <place> · `#6006`
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
-site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 in
+site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 and 17 in
 `stores-merch.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
 `type`, and `field` + `errorCode`.
 
@@ -690,7 +700,7 @@ Starting a checkout holds stock for 30 minutes, so any block that reaches the pa
 creates as the organiser, never the seeded products, and hides it afterwards. Delivery is free (`€0.00`) until the
 organiser sets a fee on the shop admin's Settings tab (slice 4); read the fee from `GET /api/v1/order/delivery`, never
 assume it. Test ids: `basket-*`, `checkout-*`, `order-*`,
-`product-add-to-basket*`. No test claims these blocks yet.
+`product-add-to-basket*`. Automated 2026-12-31, except "visitor should see no basket while merch is switched off".
 
 #### visitor should see the size they chose in the basket with its price and a running total
 
@@ -770,13 +780,13 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · the form refuses it before any request.
 
-#### client should be refused delivery to an address outside Ireland and Northern Ireland
+#### client should be refused delivery to an address outside Ireland and Northern Ireland <place>
 
 - Covers: `#6006`
 - Oracle: ADR-0016 and the app's STC overlay `#6006` (`urn:bjjeire:delivery-not-available`).
 - Steps:
   1. Given the merch shop is switched on
-  2. When a client with no token starts a checkout for one seeded rashguard to an address in <country> <postcode>
+  2. When a client with no token starts a checkout for one seeded rashguard to an address in <where>
 - Expected results:
   - Then the checkout is refused because BJJ Éire does not deliver there
   - And no payment page is returned
@@ -797,7 +807,7 @@ Test design: API · @acceptance @merch-on · data-driven over `GB` with `SW1A 1A
   - And at no point was the visitor asked to sign in or create an account
 - Why: FR-016, anyone can buy as a guest.
 
-Test design: UI · @acceptance @merch-on @local-sign-in @stripe-test · creates its own product (unique slug) as the organiser and hides it afterwards; the order it starts holds that product's stock for 30 minutes and is never paid · not mocked · local and docker only, with Stripe test keys. Stop at the `checkout.stripe.com` navigation; do not interact with Stripe's page.
+Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product (unique slug) as the organiser and hides it afterwards; the order it starts holds that product's stock for 30 minutes and is never paid · not mocked · local and docker only, with Stripe test keys. Stop at the `checkout.stripe.com` navigation; do not interact with Stripe's page.
 
 #### visitor should be told an item sold out before paying
 
@@ -1264,18 +1274,18 @@ The seeded rashguard has S 10, M 10, L 8 available. No test claims these blocks 
 #### visitor should not be able to put more of a size in the basket than is available
 
 - Covers: `#6005`
-- Oracle: the seeded rashguard's size L, 8 available (below the line cap of 10). Not a calculation shared with the app.
+- Oracle: the stock the test sets on its own product, 5 of size M (below the line cap of 10). Not a calculation shared with the app.
 - Steps:
-  1. Given the merch shop is switched on
-  2. And the visitor's basket holds one of size L of the seeded rashguard
+  1. Given the organiser has published a product with 5 of size M in stock (setup)
+  2. And the visitor's basket holds one of size M
   3. When the visitor raises its quantity as far as the basket allows
 - Expected results:
-  - Then the quantity stops at 8
-  - And the control to raise it further is disabled
-  - And the line total is eight times the price
+  - Then the quantity stops at 5
+  - And the basket offers no higher quantity
+  - And the line total is five times the price
 - Why: a basket that accepts more than is in stock promises a sale the shop cannot fill.
 
-Test design: UI · @acceptance @merch-on · seeded `harp-rashguard`, size L · not mocked · default seed. Raise via the quantity control, not by writing `localStorage`; the seeded stock is never changed by any scenario, so 8 is stable. Do not also assert the 10-line cap in the UI; the API block below owns it.
+Test design: UI · @acceptance @merch-on @local-sign-in · creates its own product, hides it at the end · not mocked. Raise via the quantity control, not by writing `localStorage`. Changed 2026-12-31: the seed now holds 10 of every rashguard size, which is also the line cap, so it can no longer show that stock is the limit; and the control is a list of quantities, not a button that can be disabled. Do not also assert the 10-line cap in the UI; the API block below owns it.
 
 #### visitor should still have their basket after reloading the page
 

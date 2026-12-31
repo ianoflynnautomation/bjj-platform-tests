@@ -3915,8 +3915,8 @@
             },
             {
               "title": "visitor should not be able to put more of a size in the basket than is available",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see an empty basket with a way back to Shop when nothing has been added",
@@ -3925,18 +3925,18 @@
             },
             {
               "title": "visitor should see an item leave the basket when removing it",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see the basket total follow a change of quantity",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see the size they chose in the basket with its price and a running total",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should still have their basket after reloading the page",
@@ -3951,9 +3951,9 @@
           "elsewhere": false,
           "scenarios": [
             {
-              "title": "client should be refused delivery to an address outside Ireland and Northern Ireland",
-              "state": "planned",
-              "test": null
+              "title": "client should be refused delivery to an address outside Ireland and Northern Ireland <place>",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
             },
             {
               "title": "client should receive the delivery fee and the countries the shop delivers to",
@@ -3967,13 +3967,13 @@
             },
             {
               "title": "visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should leave for the payment page without being asked to sign in",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should pay the delivery fee the organiser set",
@@ -3987,8 +3987,8 @@
             },
             {
               "title": "visitor should see the items, the delivery fee and the full amount before paying",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -4033,8 +4033,8 @@
             },
             {
               "title": "visitor should be told an item sold out before paying",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-basket.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -4050,8 +4050,8 @@
             },
             {
               "title": "visitor should leave for the payment page without being asked to sign in",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-checkout.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -4540,72 +4540,7 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "visitor should not be able to put more of a size in the basket than is available",
-          "state": "planned",
-          "requirements": [
-            "#6005"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see an item leave the basket when removing it",
-          "state": "planned",
-          "requirements": [
-            "#6005"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the basket total follow a change of quantity",
-          "state": "planned",
-          "requirements": [
-            "#6005"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the size they chose in the basket with its price and a running total",
-          "state": "planned",
-          "requirements": [
-            "#6005"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused delivery to an address outside Ireland and Northern Ireland",
-          "state": "planned",
-          "requirements": [
-            "#6006"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland",
-          "state": "planned",
-          "requirements": [
-            "#6006"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should leave for the payment page without being asked to sign in",
-          "state": "planned",
-          "requirements": [
-            "#6006",
-            "#6012"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "visitor should pay the delivery fee the organiser set",
-          "state": "planned",
-          "requirements": [
-            "#6006"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the items, the delivery fee and the full amount before paying",
           "state": "planned",
           "requirements": [
             "#6006"
@@ -4625,14 +4560,6 @@
           "state": "planned",
           "requirements": [
             "#6008"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should be told an item sold out before paying",
-          "state": "planned",
-          "requirements": [
-            "#6010"
           ]
         },
         {

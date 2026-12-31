@@ -2,6 +2,9 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import {
   CHECKOUT_CHANGED_HEADING,
   CHECKOUT_FIELDS,
+  CHECKOUT_GUEST_NOTE,
+  CHECKOUT_NI_POSTCODE_NEEDED,
+  CHECKOUT_ROUTE,
   CHECKOUT_TEST_IDS,
   checkoutPayLabel,
   checkoutPriceChanged,
@@ -32,6 +35,28 @@ export class CheckoutPage {
     await this.root.getByRole('textbox', { name: CHECKOUT_FIELDS.town }).fill(details.town);
     await this.root.getByRole('textbox', { name: CHECKOUT_FIELDS.county }).fill(details.county);
     await this.root.getByRole('checkbox', { name: CHECKOUT_FIELDS.terms }).check();
+  }
+
+  /** Chooses Northern Ireland as the country and gives this postcode. */
+  async chooseNorthernIreland(postcode: string): Promise<void> {
+    await this.root
+      .getByRole('combobox', { name: CHECKOUT_FIELDS.country })
+      .selectOption({ label: CHECKOUT_FIELDS.northernIreland });
+    await this.root.getByRole('textbox', { name: CHECKOUT_FIELDS.postcode }).fill(postcode);
+  }
+
+  async expectNorthernIrelandPostcodeNeeded(): Promise<void> {
+    await expect(this.root.getByText(CHECKOUT_NI_POSTCODE_NEEDED, { exact: true })).toBeVisible();
+  }
+
+  async expectStillAtCheckout(): Promise<void> {
+    await expect(this.page).toHaveURL(url => url.pathname === CHECKOUT_ROUTE);
+    await expect(this.root.getByTestId(CHECKOUT_TEST_IDS.submit)).toBeEnabled();
+  }
+
+  /** The form tells a guest that no account is needed. */
+  async expectNoAccountNeeded(): Promise<void> {
+    await expect(this.root.getByText(CHECKOUT_GUEST_NOTE)).toBeVisible();
   }
 
   /** Presses the pay button. The page then leaves for Stripe's hosted payment page. */

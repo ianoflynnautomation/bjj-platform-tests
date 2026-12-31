@@ -81,6 +81,50 @@ test.describe(
     );
 
     test(
+      'visitor should leave for the payment page without being asked to sign in',
+      {
+        tag: ['@acceptance', '@local-sign-in', '@stripe-paid'],
+        annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      },
+      async ({ publishedProduct, productPage, basketPage, checkoutPage, shopPayment }) => {
+        let paymentAddress = '';
+
+        await test.step('Given the organiser has published a product with stock (setup)', () => {
+          givenSwitchedOn();
+        });
+
+        await test.step('And a visitor who is not signed in has one in their basket', async () => {
+          await productPage.addSizeToBasket(publishedProduct.slug, 'M');
+        });
+
+        await test.step('When the visitor gives a name, an email and an Irish address, accepts the terms and asks to pay', async () => {
+          const buyer = newAccountIdentity();
+          await basketPage.openFromNavigation();
+          await basketPage.goToCheckout();
+          await checkoutPage.fillGuestDetails({
+            name: buyer.displayName,
+            email: buyer.email,
+            line1: '1 Test Street',
+            town: 'Galway',
+            county: 'Galway',
+          });
+          const leaving = shopPayment.nextStripeAddress();
+          await checkoutPage.pay();
+          paymentAddress = await leaving;
+        });
+
+        await test.step("Then the visitor is taken to Stripe's payment page", () => {
+          expect(checkoutSessionIdOf(paymentAddress)).toBe(shopPayment.lastStartedOrder().sessionId);
+        });
+
+        await test.step('And at no point was the visitor asked to sign in or create an account', async () => {
+          await checkoutPage.expectNoAccountNeeded();
+          expect(shopPayment.stripeNavigations()).toBe(1);
+        });
+      },
+    );
+
+    test(
       'visitor should be told a price changed before paying and see the basket updated',
       {
         tag: ['@acceptance', '@local-sign-in', '@stripe-paid'],

@@ -11,6 +11,7 @@ export const ProblemType = {
   MethodNotAllowed: 'urn:bjjeire:method-not-allowed',
   Conflict: 'urn:bjjeire:conflict',
   BasketTooLarge: 'urn:bjjeire:basket-too-large',
+  DeliveryNotAvailable: 'urn:bjjeire:delivery-not-available',
   RegistrationNotOpen: 'urn:bjjeire:registration-not-open',
   Validation: 'urn:bjjeire:validation-error',
   RateLimit: 'urn:bjjeire:rate-limit-exceeded',

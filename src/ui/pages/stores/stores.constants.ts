@@ -98,6 +98,10 @@ export const BASKET_TEST_IDS = {
   lineSize: 'basket-line-size',
   lineQuantity: 'basket-line-quantity',
   linePrice: 'basket-line-price',
+  lineTotal: 'basket-line-total',
+  lineRemove: 'basket-line-remove',
+  lineProblem: 'basket-line-problem',
+  itemsTotal: 'basket-items-total',
   empty: 'basket-empty',
   checkout: 'basket-checkout',
   resume: 'basket-resume',
@@ -132,6 +136,14 @@ export const CHECKOUT_CHANGED_HEADING = 'Your basket changed';
 export const checkoutPriceChanged = (name: string, size: string, price: string): string =>
   `${name}, size ${size}, now costs ${price}.`;
 
+/** What a basket line says once its size has sold out (`merch.basket.soldOut`, `#6010`). */
+export const BASKET_LINE_SOLD_OUT = 'Sold out. Remove it to carry on.';
+
+/** The checkout form's refusal of a postcode outside Northern Ireland (`#6006`). */
+export const CHECKOUT_NI_POSTCODE_NEEDED = 'Enter a Northern Ireland postcode starting with BT.';
+/** The start of the note a guest sees above the form (`#6012`). */
+export const CHECKOUT_GUEST_NOTE = /^No account needed\./;
+
 /** Checkout form labels (`merch.checkout` in the app's content). */
 export const CHECKOUT_FIELDS = {
   name: 'Full name',
@@ -139,11 +151,17 @@ export const CHECKOUT_FIELDS = {
   line1: 'Address line 1',
   town: 'Town or city',
   county: 'County',
+  country: 'Country',
+  northernIreland: 'Northern Ireland',
+  postcode: 'Postcode',
   terms: 'I accept the terms of sale, including the right to cancel within 14 days.',
 } as const;
 
 /** The basket address. */
 export const BASKET_ROUTE = '/shop/basket';
+
+/** The checkout address. */
+export const CHECKOUT_ROUTE = '/shop/checkout';
 
 /** Where the empty basket's link back to Shop leads. */
 export const SHOP_ROUTE = '/shop';
