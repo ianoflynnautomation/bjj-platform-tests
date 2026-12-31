@@ -98,6 +98,11 @@ test.describe('Accounts UI acceptance', { tag: ['@accounts', '@ui', '@desktop', 
 test.describe('Accounts sections UI acceptance', { tag: ['@accounts', '@ui', '@desktop', '@squash'] }, () => {
   const givenCompetitionsAndMerchSwitchedOn = featureSwitchedOnGiven('Competitions', 'Merch');
 
+  // `Booking` and `MemberApp` add the gym's own sections (`#9240`, `#9270`), and some environments have them on.
+  test.use({
+    featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Booking: false, MemberApp: false },
+  });
+
   test(
     'account holder should see Details, Sign-ups and Orders when both features are on',
     {

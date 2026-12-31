@@ -4,8 +4,6 @@ export const HEADER_TEST_IDS = {
   logoLink: 'navigation-logo-link',
   navigation: 'navigation',
   desktopLinks: 'navigation-desktop-links',
-  supportButton: 'navigation-support-button',
-  supportModalContent: 'support-modal-content',
   accountLink: 'competitor-account-link',
 } as const;
 
@@ -50,5 +48,5 @@ export const RETIRED_NAME_ENTRY_PATTERN = /tournament/i;
 export const ACCOUNT_ENTRY_PATTERN =
   /sign[ -]?in|sign[ -]?up|log[ -]?in|log[ -]?out|register|registration|account|profile|competitor|my |user menu/i;
 
-/** The navigation buttons a visitor sees on desktop: the theme toggle and Support, nothing else. */
-export const HEADER_BUTTON_NAMES = { themeToggle: /^Switch to \w+ mode$/, support: 'Support' } as const;
+/** The navigation buttons a visitor sees on desktop: the theme toggle alone (Support was retired 2026-12-12, platform `#9192`). */
+export const HEADER_BUTTON_NAMES = { themeToggle: /^Switch to \w+ mode$/ } as const;

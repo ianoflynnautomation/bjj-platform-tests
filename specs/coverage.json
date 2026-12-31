@@ -823,11 +823,6 @@
               "test": "tests/features/competitions/competitions-upcoming.api.acceptance.spec.ts"
             },
             {
-              "title": "visitor should see the BJJ Éire logo at the top of each featured competition card",
-              "state": "tested",
-              "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
-            },
-            {
               "title": "visitor should see the featured BJJ Éire competitions fit a phone",
               "state": "tested",
               "test": "tests/features/competitions/competitions-featured-mobile.ui.acceptance.spec.ts"
@@ -3013,7 +3008,7 @@
         },
         {
           "id": "#9101",
-          "ownedBy": null,
+          "ownedBy": "Held below (invitation, passkey and sign-in link need a stack with local sign-in off)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3030,7 +3025,7 @@
         },
         {
           "id": "#9102",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 24, 25 and 26 (the manager's location, the front desk's area, the only owner)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3042,7 +3037,7 @@
         },
         {
           "id": "#9103",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 24, 25 and 26 (the manager's location, the front desk's area, the only owner)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3054,7 +3049,7 @@
         },
         {
           "id": "#9104",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 24, 25 and 26 (the manager's location, the front desk's area, the only owner)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3065,14 +3060,31 @@
           ]
         },
         {
+          "id": "#9105",
+          "ownedBy": "App repo (T2 StaffManagementIT for the first two). See Rejected; no T6 test here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9106",
+          "ownedBy": "App repo (T2 StaffManagementIT for the first two). See Rejected; no T6 test here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
           "id": "#9107",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 30 (the front desk's orders); the coach's sign-ups are held",
           "elsewhere": false,
           "scenarios": [
             {
               "title": "coach should see sign-ups without athletes' contact details",
               "state": "planned",
               "test": null
+            },
+            {
+              "title": "front desk should see an order's delivery details without the shopper's email or phone",
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-front-desk.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -3185,7 +3197,7 @@
         },
         {
           "id": "#9131",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 27 and 28 (the athlete's history, the first owner)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3202,7 +3214,7 @@
         },
         {
           "id": "#9132",
-          "ownedBy": null,
+          "ownedBy": "This suite: UI 27 and 28 (the athlete's history, the first owner)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3211,6 +3223,12 @@
               "test": "tests/features/platform/platform-staff-first-owner.ui.acceptance.spec.ts"
             }
           ]
+        },
+        {
+          "id": "#9133",
+          "ownedBy": "App repo (T2 StaffManagementIT for the first two). See Rejected; no T6 test here",
+          "elsewhere": true,
+          "scenarios": []
         },
         {
           "id": "#9140",
@@ -3237,6 +3255,24 @@
           "scenarios": []
         },
         {
+          "id": "#9150",
+          "ownedBy": "App repo (T2 HoldSweepLockIT, FreshPrivateReadIT, TenantObservabilityIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9151",
+          "ownedBy": "App repo (T2 HoldSweepLockIT, FreshPrivateReadIT, TenantObservabilityIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
+          "id": "#9152",
+          "ownedBy": "App repo (T2 HoldSweepLockIT, FreshPrivateReadIT, TenantObservabilityIT). No scenario here",
+          "elsewhere": true,
+          "scenarios": []
+        },
+        {
           "id": "#9160",
           "ownedBy": "competitions.md (existing journeys unchanged). No scenario here",
           "elsewhere": false,
@@ -3244,7 +3280,7 @@
         },
         {
           "id": "#9163",
-          "ownedBy": "This suite: UI 17 and 18 (/about and the unavailable page)",
+          "ownedBy": "This suite: UI 17, 18 and 29 (/about, the unavailable page, and a switch list that fails to load)",
           "elsewhere": false,
           "scenarios": [
             {
@@ -3254,6 +3290,11 @@
             },
             {
               "title": "visitor should see that the site is unavailable when competitions and the shop are both off",
+              "state": "tested",
+              "test": "tests/features/platform/platform-organisation.ui.acceptance.spec.ts"
+            },
+            {
+              "title": "visitor should see that the site is unavailable when the list of switches cannot be loaded",
               "state": "tested",
               "test": "tests/features/platform/platform-organisation.ui.acceptance.spec.ts"
             }
@@ -4830,41 +4871,6 @@
           ]
         }
       ]
-    },
-    {
-      "feature": "support",
-      "spec": "specs/features/support.md",
-      "slice": "tests/features/support/",
-      "requirements": [
-        {
-          "id": "none",
-          "ownedBy": null,
-          "elsewhere": false,
-          "scenarios": [
-            {
-              "title": "bitcoin support modal should keep its accessible structure",
-              "state": "tested",
-              "test": "tests/features/support/support.snapshot.acceptance.spec.ts"
-            },
-            {
-              "title": "visitor should be able to close the support modal",
-              "state": "tested",
-              "test": "tests/features/support/support.ui.acceptance.spec.ts"
-            },
-            {
-              "title": "visitor should be able to dismiss the support modal with Escape",
-              "state": "tested",
-              "test": "tests/features/support/support.ui.acceptance.spec.ts"
-            },
-            {
-              "title": "visitor should see the bitcoin support modal after selecting the support option",
-              "state": "tested",
-              "test": "tests/features/support/support.ui.acceptance.spec.ts"
-            }
-          ]
-        }
-      ],
-      "gaps": []
     }
   ]
 }

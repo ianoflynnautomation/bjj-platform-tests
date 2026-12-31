@@ -1,6 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import { z } from 'zod';
-import { API_ROUTES, expectSchema, resourcePath } from '@api/support';
+import { API_ROUTES, expectSchema, resourcePath, readAllPages } from '@api/support';
 
 // The organiser's competition routes (bearer = the local organiser token). The shapes are the fields a test reads.
 
@@ -80,15 +80,18 @@ export async function cancelCompetition(request: APIRequestContext, headers: Hea
 /** One row of the organiser's list: it carries no version. */
 const adminCompetitionSummarySchema = z.looseObject({ id: z.string(), slug: z.string(), locationId: z.string() });
 export type AdminCompetitionSummary = z.infer<typeof adminCompetitionSummarySchema>;
+const adminCompetitionsPageSchema = z.looseObject({
+  data: z.array(adminCompetitionSummarySchema),
+  pagination: z.looseObject({ hasNextPage: z.boolean() }),
+});
 
-/** `GET /competition/admin`: every competition the organiser has, one page of up to 100. */
+/** `GET /competition/admin`: every competition the organiser has, read page by page. */
 export async function listAdminCompetitions(
   request: APIRequestContext,
   headers: Headers,
 ): Promise<readonly AdminCompetitionSummary[]> {
-  const response = await request.get(`${API_ROUTES.competition}/admin`, { headers, params: { pageSize: 100 } });
-  return expectSchema(
-    z.looseObject({ data: z.array(adminCompetitionSummarySchema) }),
-    await expectOk('GET admin competitions', response),
-  ).data;
+  return readAllPages(async page => {
+    const response = await request.get(`${API_ROUTES.competition}/admin`, { headers, params: { page, pageSize: 100 } });
+    return expectSchema(adminCompetitionsPageSchema, await expectOk('GET admin competitions', response));
+  });
 }

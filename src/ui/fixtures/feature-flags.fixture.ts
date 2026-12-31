@@ -5,10 +5,13 @@ const TEST_FLAG_OVERRIDES_GLOBAL = '__BJJEIRE_TEST_FLAG_OVERRIDES__';
 // Flag names are the backend's wire contract (`/api/v1/featureflag`) and the
 // app's `FeatureFlagName` union; renaming them here would stop them matching.
 export type FeatureFlagOverrides = {
-  Competitions: boolean;
-  Merch: boolean;
+  /** Unset keeps the server's value, or the app's default when the switch list fails. `{}` overrides nothing. */
+  Competitions?: boolean;
+  Merch?: boolean;
   /** Unset keeps the server's value. A gym spec that mocks the trial page pins it so the page mounts. */
   Booking?: boolean;
+  /** Unset keeps the server's value. A spec that lists the account's sections pins it off with `Booking`. */
+  MemberApp?: boolean;
 };
 
 /**
@@ -17,7 +20,8 @@ export type FeatureFlagOverrides = {
  * `featureFlagOverrides`. The browser pin does not switch the API: `@competitions-on` and `@merch-on` specs still need
  * the environment's flags on. The directory's flags (`Gyms`, `BjjEvents`, `Stores`) are retired (app spec 006).
  */
-export const ALL_FEATURES_ENABLED: FeatureFlagOverrides = {
+export const ALL_FEATURES_ENABLED: FeatureFlagOverrides &
+  Required<Pick<FeatureFlagOverrides, 'Competitions' | 'Merch'>> = {
   Competitions: true,
   Merch: true,
 };

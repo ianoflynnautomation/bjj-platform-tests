@@ -17,6 +17,7 @@ import {
   PLATFORM_SIGN_UP_TEST_IDS,
   PLATFORM_NAME,
   PLATFORM_TEST_IDS,
+  SWITCH_LIST,
 } from './platform.constants';
 import { expectNoError } from '../common/error.page';
 import { LOCAL_ACCOUNT_SESSION_KEY, seedLocalSession } from '@ui/support/local-session';
@@ -52,6 +53,14 @@ export class PlatformPage {
   /** Opens the home address and waits for the app shell, whichever live page the address lands on. */
   async openHome(): Promise<void> {
     await gotoAppShell(this.page, '/');
+  }
+
+  /** Opens the home address, and also waits for the app's request for the switch list to have been answered with an error. */
+  async openHomeWithFailedSwitchList(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(response => response.url().endsWith(SWITCH_LIST.path) && !response.ok()),
+      this.openHome(),
+    ]);
   }
 
   /** The header's page links are exactly `names`, in order. */

@@ -4,7 +4,6 @@ import { buildTraceHeaders, testTraceContext, traceAnnotations } from '@shared/o
 import { annotateMutation, installResponseMutation } from '@ui/mocks/mutation.mock';
 import { FooterSection } from '@ui/pages/sections/footer.section';
 import { HeaderSection } from '@ui/pages/sections/header.section';
-import { SupportModal } from '@ui/pages/support/bitcoin-support.modal';
 import { ALL_FEATURES_ENABLED, stubFeatureFlags, type FeatureFlagOverrides } from './feature-flags.fixture';
 import {
   useLocalAccount,
@@ -39,7 +38,6 @@ export type CoreUiFixtures = LocalSignInUiFixtures &
     responseMutation: void;
     headerSection: HeaderSection;
     footerSection: FooterSection;
-    supportModal: SupportModal;
   };
 
 export const test = base.extend<CoreUiFixtures>({
@@ -88,7 +86,6 @@ export const test = base.extend<CoreUiFixtures>({
 
   headerSection: pageFixture(HeaderSection),
   footerSection: pageFixture(FooterSection),
-  supportModal: pageFixture(SupportModal),
 });
 
 export { expect };

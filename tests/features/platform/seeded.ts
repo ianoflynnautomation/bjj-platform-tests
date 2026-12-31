@@ -67,7 +67,22 @@ export const SEEDED_FRONT_DESK_LOGIN = { email: 'front-desk@bjjeire.test' } as c
  * A seeded paid order that is not yet dispatched (`seeder/data-test/orders/acceptance-order-states.json`, status
  * CONFIRMED, shown as "Paid, to send"). Read only: no platform test dispatches or refunds it.
  */
-export const SEEDED_PAID_ORDER = { number: 'BJE-20261201-SENDAA', statusFilter: 'Paid, to send' } as const;
+export const SEEDED_PAID_ORDER = {
+  number: 'BJE-20261201-SENDAA',
+  status: 'CONFIRMED',
+  statusFilter: 'Paid, to send',
+  item: { productName: 'Logo T-Shirt', sizeId: 'S', quantity: 1 },
+  delivery: {
+    name: 'Niamh Ní Dhónaill',
+    line1: '12 Quay Street',
+    town: 'Galway',
+    county: 'Galway',
+    postcode: 'H91 X2C4',
+    country: 'IE',
+  },
+  /** The shopper's contact details the seed stores, which front desk must not see (`#9107`). */
+  contact: { email: 'buyer@acceptance.bjj-platform.test', phone: '+353 91 555 0100' },
+} as const;
 
 /**
  * The seeded medallist account (`seeder/data-test/accounts/`, spec 007 slice 5 `#9131`): the athlete sign-in and account

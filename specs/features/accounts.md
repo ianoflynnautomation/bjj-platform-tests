@@ -183,7 +183,7 @@ Test design: UI · @acceptance · no data · not mocked · "leads to the account
   - And no visible text calls it a competitor account
 - Why: a section missing, or the old "competitor" wording, tells a shopper the account is not for them.
 
-Test design: UI · @acceptance @local-sign-in @competitions-on @merch-on · fresh account · not mocked · default seed. The Given "the environment reports BJJ Éire competitions and merch on" is real: the test reads both `Competitions` and `Merch` from `/api/v1/featureflag` through the shared `featureSwitchedOnGiven`, which fails, naming `COMPETITIONS_FLAG` or `MERCH_FLAG`, when either is off (the tags exclude the stacks known to disagree; the read covers the rest). The per-flag absence of a section is owned by the app's T4 test; do not repeat it here.
+Test design: UI · @acceptance @local-sign-in @competitions-on @merch-on · fresh account · not mocked · default seed. The Given "the environment reports BJJ Éire competitions and merch on" is real: the test reads both `Competitions` and `Merch` from `/api/v1/featureflag` through the shared `featureSwitchedOnGiven`, which fails, naming `COMPETITIONS_FLAG` or `MERCH_FLAG`, when either is off (the tags exclude the stacks known to disagree; the read covers the rest). The per-flag absence of a section is owned by the app's T4 test; do not repeat it here. `Booking` and `MemberApp` are pinned off in the browser, because each adds a gym section (Bookings, Phone app) where it is on.
 
 #### visitor should be asked only for a name when creating an account
 

@@ -13,7 +13,9 @@ import { CompetitionHostingPage } from '@ui/pages/platform/competition-hosting.p
 import { LocationsAdminPage } from '@ui/pages/platform/locations-admin.page';
 import { PlatformPage } from '@ui/pages/platform/platform.page';
 import { StaffAdminPage } from '@ui/pages/platform/staff-admin.page';
+import { SWITCH_LIST } from '@ui/pages/platform/platform.constants';
 import { test as core } from '@ui/fixtures';
+import { failureMockFixtures, type FailureMocks } from '@ui/fixtures/failure.fixture';
 import { ALL_FEATURES_ENABLED } from '@ui/fixtures/feature-flags.fixture';
 import { pageFixture } from '@ui/fixtures/page-fixture';
 import {
@@ -38,7 +40,8 @@ function requireLogin(who: LocalOrganiser, email: string): LocalOrganiser {
 /** Cancels the competitions a test registered, each on its own, so one failure does not leave the others behind. */
 export type CompetitionCleanup = Readonly<{ track: (id: string) => void }>;
 
-export type PlatformUiFixtures = {
+/** The failure mocks break the switch list, the one request every page load makes. */
+export type PlatformUiFixtures = FailureMocks & {
   platformPage: PlatformPage;
   locationsAdminPage: LocationsAdminPage;
   competitionHostingPage: CompetitionHostingPage;
@@ -66,6 +69,7 @@ export type PlatformUiFixtures = {
 
 export const test = core.extend<PlatformUiFixtures>({
   platformPage: pageFixture(PlatformPage),
+  ...failureMockFixtures(SWITCH_LIST.route),
   locationsAdminPage: pageFixture(LocationsAdminPage),
   competitionHostingPage: pageFixture(CompetitionHostingPage),
   staffAdminPage: pageFixture(StaffAdminPage),

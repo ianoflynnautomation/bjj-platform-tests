@@ -6,7 +6,7 @@
 **Seeded**: none
 **Status**: retired 2026-12-12 · **Reconciled with tests**: 2026-11-10
 
-> **Retired 2026-12-12.** The app removed the Support (Bitcoin donation) button and modal: it belonged to the old design (app platform `#9192` as amended). Scenarios 1 to 4 no longer hold. Delete `tests/features/support/`, `bitcoin-support.modal.ts`, the support section on `@ui/fixtures`, and any header, routing, accessibility or performance check that opens Support. Do not write new tests here.
+> **Retired 2026-12-12**; its tests and page object were deleted 2026-12-31. The app removed the Support (Bitcoin donation) button and modal: it belonged to the old design (app platform `#9192` as amended). Kept for the record only; do not plan new scenarios here.
 
 The support option in the shell opens a modal with a bitcoin address. It is part of the
 shell, so its page object is a cross-cutting section on `@ui/fixtures`, not a feature

@@ -12,7 +12,7 @@ specs/
 └── mutation/                # dated mutation audits. Evidence, not the spec
 ```
 
-The feature specs are `about`, `accessibility`, `authorization`, `competitions`, `events`, `gyms`, `layout`, `performance`, `stores` and `support`.
+The feature specs are `accessibility`, `accounts`, `admin`, `authorization`, `competitions`, `gym`, `insights`, `layout`, `performance`, `platform` and `shop`. Retired ones are kept in `retired/`.
 
 Start with [`docs/spec-guide.md`](../docs/spec-guide.md). The end-to-end loop is the diagram there. The contract, the scenario lifecycle and a filled block are in [`templates/README.md`](templates/README.md). Copy [`templates/feature-spec.md`](templates/feature-spec.md) for a new feature. `npm run spec:check` is the drift check.
 

@@ -39,7 +39,6 @@ export const FEATURED_TEST_IDS = {
   section: 'bjjeire-competitions-featured',
   list: 'bjjeire-competitions-featured-list',
   card: 'bjjeire-competitions-featured-card',
-  cardImage: 'bjjeire-competition-card-image',
 } as const;
 
 /** What Competitions shows when its competitions cannot be loaded; the Retry button sits under it. */
@@ -121,7 +120,7 @@ export const COMPETITION_ADMIN_TEST_IDS = {
 
 export const COMPETITION_ADMIN_COPY = {
   route: '/admin/competitions',
-  signInHeading: 'Organiser sign-in',
+  signInHeading: 'Staff sign-in',
   signInButton: 'Sign in',
 } as const;
 

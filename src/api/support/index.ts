@@ -1,3 +1,4 @@
+export * from './all-pages';
 export * from './client';
 export * from './feature-switched-on';
 export * from './auth';

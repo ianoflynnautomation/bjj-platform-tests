@@ -22,6 +22,8 @@ const THEME_TAG = /@theme/;
  * `Secure` cookie from `http://localhost`, so they can only fail there. The local sign-in exists on no HTTPS environment.
  */
 const DESKTOP_LOCAL_SIGN_IN = /(?=.*@desktop)(?=.*@local-sign-in)/;
+/** The admin's phone tests sign in staff too. A phone test that signs in an account or a member keeps no such cookie and stays. */
+const MOBILE_STAFF_SIGN_IN = /(?=.*@admin)(?=.*@mobile)(?=.*@local-sign-in)/;
 
 export const STRIPE_PAID_UI_PROJECT = 'chromium-desktop-stripe';
 export const BILLING_OFF_UI_PROJECT = 'chromium-desktop-billing-off';
@@ -158,7 +160,7 @@ function mobileProjects(ctx: AuthContext): Project[] {
       name: 'mobile-iphone',
       testMatch: UI_TEST_MATCH,
       grep: MOBILE_TAGS_GREP,
-      grepInvert: excluding(DESKTOP_LOCAL_SIGN_IN),
+      grepInvert: excluding(DESKTOP_LOCAL_SIGN_IN, MOBILE_STAFF_SIGN_IN),
       dependencies: ctx.dependencies,
       use: mobileUse(ctx, devices['iPhone 16']),
     },
