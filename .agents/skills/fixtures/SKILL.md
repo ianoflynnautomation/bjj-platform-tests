@@ -240,7 +240,7 @@ Do not create or delete seeded rows in a fixture, `beforeAll`, or `afterAll`. Th
 
 | Fixture                                                                 | Source                                   | Purpose                                                       |
 | ----------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
-| `headerSection`, `footerSection`, `supportModal`                        | `src/ui/fixtures/base.ts`                | Chrome page objects, via `pageFixture`                        |
+| `headerSection`, `footerSection`                                        | `src/ui/fixtures/base.ts`                | Chrome page objects, via `pageFixture`                        |
 | `featureFlagOverrides`                                                  | `base.ts` option                         | Defaults to `ALL_FEATURES_ENABLED`. Override with `test.use`  |
 | `featureFlags`                                                          | `base.ts`, `auto: true`                  | Writes `__BJJEIRE_TEST_FLAG_OVERRIDES__` before the app boots |
 | `extraHTTPHeaders` (UI)                                                 | `base.ts`                                | Adds `traceparent` on top of the project headers              |

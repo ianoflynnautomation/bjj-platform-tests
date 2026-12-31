@@ -43,14 +43,15 @@ export const test = core.extend<CompetitionsUiFixtures>({
  * Option values every competitions spec runs with — each of them calls
  * `test.use(competitionsTestConfig)`. `Competitions` is pinned on so the featured section, the competition
  * pages and the account entry never depend on the environment's flag fetch; a spec that needs the flag
- * off in the browser sets it to `false` in its own `featureFlagOverrides`.
+ * off in the browser sets it to `false` in its own `featureFlagOverrides`. `Booking` is pinned off because it adds
+ * "Try a class" to the navigation (gym `#9244`) and some environments have it on.
  * Put anything the whole feature needs here (`viewport`, `colorScheme`,
  * `featureFlagOverrides`, `timezoneId`, …) and every competitions spec picks it up
  * without being edited. The type is derived from this feature's own `test`, so
  * it accepts the core options plus any option this file later declares.
  */
 export const competitionsTestConfig: Parameters<typeof test.use>[0] = {
-  featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Competitions: true },
+  featureFlagOverrides: { ...ALL_FEATURES_ENABLED, Competitions: true, Booking: false },
 };
 
 export { expect } from '@ui/fixtures';

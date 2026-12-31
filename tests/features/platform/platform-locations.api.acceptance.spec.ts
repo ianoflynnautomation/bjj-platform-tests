@@ -4,7 +4,13 @@ import { test, expect } from '@api/fixtures';
 import type { APIRequestContext } from '@playwright/test';
 import { listAdminCompetitions } from '@api/features/competitions/competition-admin.service';
 import { getOrganisation, listLocations } from '@api/features/organisation/organisation.service';
-import { API_ROUTES, featureSwitchedOnGiven, newLocalApiContext, signInLocalOrganiser } from '@api/support';
+import {
+  API_ROUTES,
+  featureSwitchedOnGiven,
+  newLocalApiContext,
+  readAllPages,
+  signInLocalOrganiser,
+} from '@api/support';
 import { withPublishedProduct, type PublishedProduct } from '../stores/published-product';
 import {
   SEEDED_BOOTSTRAP_LOCATION,
@@ -32,6 +38,7 @@ async function readJson(
 }
 
 type Named = Readonly<{ name?: string; slug?: string; number?: string; locationId?: string | null }>;
+type NamedPage = Readonly<{ data: Named[]; pagination: { hasNextPage: boolean } }>;
 const dataOf = (body: unknown): readonly Named[] => (body as { data: Named[] }).data;
 
 test.describe('Platform locations API acceptance', { tag: ['@platform', '@api'] }, () => {
@@ -56,7 +63,12 @@ test.describe('Platform locations API acceptance', { tag: ['@platform', '@api'] 
             const competitors = finished
               ? dataOrList(await readJson(api, `${API_ROUTES.competition}/${finished.id}/competitor`))
               : [];
-            const products = dataOf(await readJson(api, `${API_ROUTES.products}/admin`, organiser.authHeaders));
+            const products = await readAllPages(
+              async page =>
+                (await readJson(api, `${API_ROUTES.products}/admin`, organiser.authHeaders, {
+                  page: String(page),
+                })) as NamedPage,
+            );
             const dispatched = dataOf(
               await readJson(api, `${API_ROUTES.order}/admin`, organiser.authHeaders, { status: 'DISPATCHED' }),
             );

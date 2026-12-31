@@ -84,7 +84,8 @@ A 401 with an empty body is the edge or a rejected JWT. A request that sends onl
 | `chromium-desktop-billing-off` (only with `PW_BILLING_OFF=true`) | UI specs, one worker, no other project beside it                | `@billing-off`                              |
 
 The two WebKit projects (`webkit-desktop`, `mobile-iphone`) also exclude `@desktop` tests tagged `@local-sign-in`: the staff
-cookie is always `Secure`, and WebKit does not keep it over `http://localhost`.
+cookie is always `Secure`, and WebKit does not keep it over `http://localhost`. `mobile-iphone` also excludes the
+`@admin` phone tests for the same reason, so they run on `mobile-galaxy` only.
 
 Chromium desktop is the system of record. `perf` measures boot budgets (shell, first
 content, LCP, CLS) per route under desktop and slow-4G throttling via CDP

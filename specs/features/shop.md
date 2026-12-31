@@ -561,7 +561,7 @@ Test design: API · @acceptance · not mocked · default seed. Use `page=10000`,
 Explored live on the Docker stack (all flags on): `GET /api/v1/product` answers a `PagedResponse` of summaries
 (`slug`, `name`, `kind`, `priceCents`, `currency`, `photo`, `soldOut`), kind then name; `GET /api/v1/product/<slug>`
 adds `description`, `photos` and `sizes` (`id`, `available`, `soldOut`); `GET /api/v1/product/photo/<hash>` serves the
-image; `/api/v1/product/admin` answers 401 without a token; `/admin/shop` shows "Organiser sign-in". Seeded data gaps
+image; `/api/v1/product/admin` answers 401 without a token; `/admin/shop` shows "Staff sign-in" ("Organiser sign-in" before app spec 007 slice 5). Seeded data gaps
 are listed in the report that accompanied this plan (no wholly sold-out product, no product with more than one photo).
 
 #### client should receive the merch catalogue ordered by kind and then name
@@ -623,7 +623,7 @@ Test design: API · @acceptance @merch-on · data-driven over `listing the organ
 #### visitor should see the organiser sign-in when opening the shop admin without signing in
 
 - Covers: `#6017`
-- Oracle: the app spec User Story 6 (the organiser signs in to `/admin/shop`) and the observed gate: heading "Organiser sign-in". Not a calculation shared with the app.
+- Oracle: the app spec User Story 6 (the organiser signs in to `/admin/shop`) and the gate, which is the staff sign-in since app spec 007 slice 5 (ADR-0024): heading "Staff sign-in". Not a calculation shared with the app.
 - Steps:
   1. Given the merch shop is switched on
   2. When a signed-out visitor opens the shop admin

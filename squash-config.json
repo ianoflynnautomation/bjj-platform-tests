@@ -6,7 +6,6 @@
     { "path": "accessibility/", "folder": "BjjPlatform/Accessibility" },
     { "path": "layout/", "folder": "BjjPlatform/Layout" },
     { "path": "features/competitions/", "folder": "BjjPlatform/Features/Competitions" },
-    { "path": "features/stores/", "folder": "BjjPlatform/Features/Stores" },
-    { "path": "features/support/", "folder": "BjjPlatform/Features/Support" }
+    { "path": "features/stores/", "folder": "BjjPlatform/Features/Stores" }
   ]
 }

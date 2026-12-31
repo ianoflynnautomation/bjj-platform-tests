@@ -8,7 +8,7 @@ export const TEST_IDS = {
 export const SHOP_ADMIN = {
   route: '/admin/shop',
   signInTestId: 'bjjeire-competition-admin-sign-in',
-  signInHeading: 'Organiser sign-in',
+  signInHeading: 'Staff sign-in',
   signInButton: 'Sign in',
   listTestIds: ['merch-admin-list', 'merch-admin-list-item'],
   controlTestIds: ['merch-admin-product-form', 'merch-admin-product-status'],

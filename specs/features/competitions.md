@@ -78,18 +78,20 @@ with their BJJ Éire account (`accounts.md`), gives competitor details and signs
 45. visitor should find no accessibility violations on a BJJ Éire competition's page · none
 46. competitor should find no accessibility violations on the sign-up page · none
 47. competitor should never see the retired name along the sign-up journey · `#3011`
-48. visitor should see the BJJ Éire logo at the top of each featured competition card · `#3006`
-49. visitor should see that results will follow before any division has finished · `#5034`
-50. visitor should see a division's podium once the organiser records it · `#5028`
-51. visitor should see academies and affiliations ranked by points · `#5029`, `#5040`
-52. visitor should see the winning academy and affiliation once the competition is finished · `#5041`
+48. visitor should see that results will follow before any division has finished · `#5034`
+49. visitor should see a division's podium once the organiser records it · `#5028`
+50. visitor should see academies and affiliations ranked by points · `#5029`, `#5040`
+51. visitor should see the winning academy and affiliation once the competition is finished · `#5041`
 
 Scenarios 1–19, 22 and 24 were withdrawn on 2026-12-11 with their tests (the directory list is retired, app spec 006).
+Scenario 48 (the BJJ Éire logo on each featured card) was withdrawn on 2026-12-31 with its test: `#3006`, as amended by
+platform `#9198`, builds in no organisation's logo. The app's T4 `competitions-page.integration.test.tsx` owns the logo and
+the placeholder; `layout.md` holds the planned placeholder scenario.
 Scenarios 20, 21 and 23 are in `competitions-featured.ui.acceptance.spec.ts` (21 and 23 mocked);
 25–28 in `competitions-address.ui.acceptance.spec.ts`; 29 in
 `competitions-featured-mobile.ui.acceptance.spec.ts` (`@mobile`); 30 in
 `competitions-registration.ui.acceptance.spec.ts` (data-driven over `not open yet` and `closed`); 31 in
-`competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 48 in `competitions-featured.ui.acceptance.spec.ts`; 33, 49, 50, 51 and 52 in `competitions-finished.ui.acceptance.spec.ts`.
+`competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 33, 49, 50, 51 and 52 in `competitions-finished.ui.acceptance.spec.ts`.
 Scenarios 34 to 46 came from the tournaments spec (see [Folded from the tournaments spec](#folded-from-the-tournaments-spec-2026-11-17)):
 34 to 36 are in `competitions-navigation.ui.acceptance.spec.ts` (34 pins the flag off in the browser, so it runs on any
 environment), 37 to 39 in `competitions-detail.ui.acceptance.spec.ts`, 40 to 43 in
@@ -543,7 +545,7 @@ Test design: UI · @acceptance @competitions-on · seeded `acceptance-open` · n
 
 ### Still planned (not yet implemented)
 
-Tests 47 and 48 claim their blocks; the organiser block below has no test yet, and it needs an app change or a stack feature (see Findings). Behaviour with the environment's `Competitions` flag off is owned by the app's API integration tests in `bjj-platform`, not this suite (owner decision 2026-11-17); UI 34 still proves the browser half of the navigation rule by pinning the flag off in the browser.
+Test 47 claims its block; the organiser block below has no test yet, and it needs an app change or a stack feature (see Findings). Behaviour with the environment's `Competitions` flag off is owned by the app's API integration tests in `bjj-platform`, not this suite (owner decision 2026-11-17); UI 34 still proves the browser half of the navigation rule by pinning the flag off in the browser.
 
 #### competitor should never see the retired name along the sign-up journey
 
@@ -573,26 +575,6 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded `accept
 - Why: the organiser's tools moved address; a break leaves no way to publish a competition.
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · creates its own draft with a unique slug, publishes it, and deletes or cancels it afterwards (rule 5 of the data policy; the published draft is featured on Competitions until cancelled, so other scenarios must not count the featured cards) · not mocked · local and docker only. Never edits the three seeded records.
-
-### Featured card logo (planned 2026-11-17, slice 6)
-
-> **Behaviour changed 2026-12-12** (app platform `#9198`, `#3006` amended): no organisation's logo is built in. `/bjjeire-competition.jpg` is gone. A card shows the organisation's `logoUrl` from `/config.json` when set, otherwise a decorative placeholder (`bjjeire-competition-card-placeholder`). Scenario 48 must be rewritten to that rule: with the stack's empty `logoUrl`, expect the placeholder, not the image. See `layout.md` for the planned placeholder scenario.
-
-Behaviour: `bjjeire-java/specs/features/competitions.md` § `#3006`. Each featured BJJ Éire competition card is headed by the BJJ Éire logo, served by the SPA at `/bjjeire-competition.jpg`. The image is decorative (`alt=""`), so it adds nothing to the card's accessible name. Scenario 48 claims this block.
-
-#### visitor should see the BJJ Éire logo at the top of each featured competition card
-
-- Covers: `#3006`
-- Oracle: the seeded acceptance BJJ Éire competitions (`acceptance-open`, `acceptance-opens-later`, `acceptance-closed`), and the product spec's rule that every featured card is headed by the BJJ Éire logo.
-- Steps:
-  1. When a visitor opens Competitions
-- Expected results:
-  - Then each of the three seeded featured cards shows the BJJ Éire logo above its name
-  - And the logo has loaded (it is not a broken image)
-  - And the card's accessible name is still just the competition's name
-- Why: the logo is what marks BJJ Éire's own competitions apart from the directory cards below; a broken image on the featured cards is the first thing a visitor sees on Competitions.
-
-Test design: UI · @acceptance @competitions-on · seeded acceptance BJJ Éire competitions · not mocked · default seed. Find the image by the card test id `bjjeire-competition-card-image` within each featured card (`bjjeire-competitions-featured-card`), never by alt text: the alt is empty on purpose. "Loaded" means the image's `naturalWidth` is greater than 0 after scrolling it into view (it loads lazily). Assert on the three seeded cards by name, not on a total count of featured cards. Leave the `@smoke` featured-section scenario as it is.
 
 ### Results and leaderboard (planned 2026-11-16, slice 5)
 
@@ -920,7 +902,7 @@ Competitor-facing copy is from the app's `config/content/` (`registrations.ts`, 
   - And the navigation has no sign-in or account entry
 - Why: a switched-off feature leaking an account entry into the menu sends every visitor to a sign-in that does not work.
 
-Test design: UI · @acceptance · no data · browser flags pinned `{ ...ALL_FEATURES_ENABLED, Competitions: false, Merch: false }`, with both written out so the test no longer relies on the default pin, so it runs on any environment whatever the API's flags say (no environment tag) · not mocked. Replaces scenario 34 ("…when BJJ Éire competitions are switched off", `competitions-navigation.ui.acceptance.spec.ts`); same body and assertions, new title and Given step. Grandfathered as a T6 check of the header; the app's `use-nav-items` unit test and `app-routes.integration.test.tsx` own the rule at lower tiers.
+Test design: UI · @acceptance · no data · browser flags pinned `{ ...ALL_FEATURES_ENABLED, Competitions: false, Merch: false, Booking: false }` (Booking adds "Try a class", gym `#9244`), with them written out so the test no longer relies on the default pin, so it runs on any environment whatever the API's flags say (no environment tag) · not mocked. Replaces scenario 34 ("…when BJJ Éire competitions are switched off", `competitions-navigation.ui.acceptance.spec.ts`); same body and assertions, new title and Given step. Grandfathered as a T6 check of the header; the app's `use-nav-items` unit test and `app-routes.integration.test.tsx` own the rule at lower tiers.
 
 #### visitor should see no retired-name entry in the navigation when BJJ Éire competitions are switched on
 
@@ -934,12 +916,12 @@ Test design: UI · @acceptance · no data · browser flags pinned `{ ...ALL_FEAT
   - And the navigation has no entry with the retired name
 - Why: a leftover entry leads every visitor to an address that no longer exists.
 
-Test design: UI · @acceptance @competitions-on · no data · not mocked. Rewritten from tournaments UI 3 ("a tournament entry in the navigation when tournaments are switched on"), whose expected entry the merge removed (findings F9, F10). The account icon sits outside the desktop page links, so the list is the same as with the flag off.
+Test design: UI · @acceptance @competitions-on · no data · not mocked. Rewritten from tournaments UI 3 ("a tournament entry in the navigation when tournaments are switched on"), whose expected entry the merge removed (findings F9, F10). `Booking` is pinned off in the browser, because it adds "Try a class" (gym `#9244`). The account icon sits outside the desktop page links.
 
 #### visitor should be asked to sign in as an organiser when opening competition management
 
 - Covers: `#5004`, `#3013`
-- Oracle: the app spec: `/admin/competitions` asks for the organiser's sign-in before loading anything and is not in the site navigation (`AdminSignInGate`: "Organiser sign-in", button "Sign in").
+- Oracle: the app spec: `/admin/competitions` asks for the organiser's sign-in before loading anything and is not in the site navigation (`AdminSignInGate`). The gate is the staff sign-in since app spec 007 slice 5 (ADR-0024): heading "Staff sign-in", button "Sign in".
 - Steps:
   1. Given BJJ Éire competitions are switched on
   2. When a visitor with no organiser sign-in opens competition management

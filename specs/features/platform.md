@@ -2,10 +2,10 @@
 
 **App spec**: `bjjeire-java/specs/features/platform.md` (overlay: `bjjeire-java/specs/stc/platform/spec.md`; design record: `bjjeire-java/specs/006-retire-irish-directory/spec.md`)
 **Requirements**: `bjjeire/requirements` · platform epic (`#9001`–`#9016`, and spec 007 slice 4 `#9110`, `#9111`, `#9113`, `#9130`, `#9050`, and spec 009 `#9180`–`#9188`, and spec 010 features page `#9200`–`#9206`. Provisional: the epic and issues do not exist in GitLab yet; replace these ids when they do)
-**Slice**: `tests/features/platform/` · `src/ui/pages/platform/` (planned)
-**Seeded**: none of its own. Uses the BJJ Éire competition, account and product seed; the directory seed is gone
+**Slice**: `tests/features/platform/` · `src/ui/pages/platform/`
+**Seeded**: `tests/features/platform/seeded.ts`: staff logins, locations, the paid order and the medallist, over the BJJ Éire competition, account and product seed; the directory seed is gone
 **Agent seed**: `tests/agents/seed.spec.ts`
-**Status**: planned · **Written**: 2026-12-03
+**Status**: living · **Written**: 2026-12-03 · **Reconciled with tests**: 2026-12-31
 
 The Irish directory of gyms, events, other organisers' competitions and other stores is retired. Visitors see only
 BJJ Éire's own competitions and merch: the navigation offers Competitions and Shop; old directory links land on
@@ -36,7 +36,13 @@ visitor's journeys through the real stack.
 | `#9140`                                     | This suite: UI 16 (name in the header, contact in the footer)                                                    |
 | `#9141`                                     | App repo (T4 branding). No separate scenario here                                                                |
 | `#9142`                                     | App repo (T3 config parser, T2 startup, T4 error page). No scenario here                                         |
-| `#9163`                                     | This suite: UI 17 and 18 (`/about` and the unavailable page)                                                     |
+| `#9163`                                     | This suite: UI 17, 18 and 29 (`/about`, the unavailable page, and a switch list that fails to load)              |
+| `#9107`                                     | This suite: UI 30 (the front desk's orders); the coach's sign-ups are held                                       |
+| `#9101`                                     | Held below (invitation, passkey and sign-in link need a stack with local sign-in off)                            |
+| `#9102`, `#9103`, `#9104`                   | This suite: UI 24, 25 and 26 (the manager's location, the front desk's area, the only owner)                     |
+| `#9105`, `#9106`, `#9133`                   | App repo (T2 `StaffManagementIT` for the first two). See Rejected; no T6 test here                               |
+| `#9131`, `#9132`                            | This suite: UI 27 and 28 (the athlete's history, the first owner)                                                |
+| `#9150`, `#9151`, `#9152`                   | App repo (T2 `HoldSweepLockIT`, `FreshPrivateReadIT`, `TenantObservabilityIT`). No scenario here                 |
 | `#9110`                                     | This suite: UI 19 (the organiser adds a location)                                                                |
 | `#9111`                                     | This suite: UI 21 (a visitor reads times in the location's zone)                                                 |
 | `#9112`                                     | App repo (T2 `LocationIT`). No scenario here                                                                     |
@@ -90,6 +96,8 @@ visitor's journeys through the real stack.
 26. owner should be refused removing the only owner · `#9104`
 27. account holder should see the same profile, sign-ups and medals after the move · `#9131`
 28. organiser should sign in as the first owner and still run a competition · `#9132`
+29. visitor should see that the site is unavailable when the list of switches cannot be loaded · `#9163`
+30. front desk should see an order's delivery details without the shopper's email or phone · `#9107`
 
 ## Planned
 
@@ -334,6 +342,21 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
 
 Test design: UI · @acceptance · both feature flags off · no data · not mocked · a flag fixture with both off, not the default seed's flag set
 
+#### visitor should see that the site is unavailable when the list of switches cannot be loaded
+
+- Covers: `#9163`
+- Oracle: the app spec `#9163` (when both are off, or the switch list fails to load, the visitor sees a short page that only says the site is unavailable). Not a calculation shared with the app.
+- Steps:
+  1. Given the list of switches cannot be loaded
+  2. When a visitor opens the home page
+- Expected results:
+  - Then the page says the site is unavailable
+  - And the header offers neither Competitions nor Shop
+- Why: a visitor who arrives while the list is failing must get a plain answer, not a blank page or a link to a page that will not load, and the scenario with both switched off never makes the request fail.
+- Status: approved
+
+Test design: UI · @acceptance · no data · mocked: the switch list request fails (error state) · default seed. No browser flag override at all, because an override wins over the request: the spec sets `featureFlagOverrides: {}`, which both flags being optional allows. Automated in `platform-organisation.ui.acceptance.spec.ts` and run against the local stack.
+
 #### organiser should add a location and see it listed
 
 - Covers: `#9110`
@@ -491,6 +514,23 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded sign-up
 
 Test design: UI + API · @acceptance @competitions-on @merch-on @local-sign-in · seeded staff logins · not mocked · default seed
 
+#### front desk should see an order's delivery details without the shopper's email or phone
+
+- Covers: `#9107`
+- Oracle: the seeded paid order `BJE-20261201-SENDAA` (delivery name, address, item, and the email and phone the seed file stores) and the app spec `#9107` (front desk sees an order's delivery name, address and items only, on screen and in the download). Not a calculation shared with the app.
+- Steps:
+  1. Given merch is switched on
+  2. When `front-desk@bjjeire.test` finds the seeded paid order among the shop's orders
+  3. And downloads the order list
+- Expected results:
+  - Then the order shows the delivery name, address and item
+  - And the order shows neither the shopper's email nor the shopper's phone
+  - And the downloaded list holds that order with neither of them
+- Why: a shopper's contact details reaching the desk, on screen or in a file that leaves the building, is a privacy breach nobody would notice, and the front desk's role scenario and the coach's sign-up scenario never look at them.
+- Status: approved
+
+Test design: UI · @acceptance @merch-on @local-sign-in · `SEEDED_FRONT_DESK_LOGIN`, `SEEDED_PAID_ORDER` · not mocked · default seed. Read only: never dispatch or refund the order. Other tests leave paid orders behind, so do not assume the seeded one is on the first page. Find the downloaded row by order number first, so an empty file cannot pass. Seen live on 2026-12-30: the owner's row shows the email and phone, the front desk's row does not. Automated in `platform-staff-front-desk.ui.acceptance.spec.ts`, which opens the download. Amounts are not checked: the app's T2 `StaffScopeIT` owns that part of `#9107`.
+
 #### owner should be refused removing the only owner
 
 - Covers: `#9104`
@@ -579,13 +619,13 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-test · c
 #### coach should not be offered the sales figures or the payment settings
 
 - Covers: `#9124`
-- Oracle: the app spec `#9124` and the FR-001a role table (a coach has no money figures and no settings). Not a calculation shared with the app.
+- Oracle: the app spec `#9124` (the coach sees none of the sales figures) and the FR-001a role table (no settings). The coach's own Dashboard, which has no money figures, is `#9282` (`insights.md`). Not a calculation shared with the app.
 - Steps:
   1. Given competitions and merch are switched on
   2. And `coach@bjjeire.test` is signed in
-  3. When they open the admin area, then the sales dashboard's address, then the payments address
+  3. When they open the admin area, then the sales figures' address, then the payments address
 - Expected results:
-  - Then the admin area offers neither a Dashboard nor a Payments tab
+  - Then the admin area offers neither a Sales nor a Payments tab
   - And each address says the page is not theirs
 
 Test design: UI · @acceptance @competitions-on @merch-on @local-sign-in · seeded staff logins · not mocked · default seed
@@ -681,7 +721,7 @@ Test design: UI · @acceptance @local-sign-in · both features entitled, Billing
   - Then they are shown that future bookings will stop and that the bookings are kept
   - And Booking stays on until they confirm
 
-Test design: UI · @acceptance @local-sign-in · a future booking created in the test · not mocked · feature-settings seed from slice S1. The booking record itself arrives in slice S7; until then the impact is the one the feature contributes.
+Test design: UI · @acceptance @local-sign-in · a future booking created in the test · not mocked · feature-settings seed from slice S1. Booking shipped with slice S7 (gym `#9240`), so the future booking can be created.
 
 #### coach should be refused the features page
 
@@ -707,7 +747,7 @@ Test design: UI · @acceptance @local-sign-in · seeded coach login · not mocke
   - Then Dublin classes can be booked
   - And classes at the other location are shown with no booking
 
-Test design: UI · @acceptance · two locations and the Booking setting created in the test · not mocked · feature-settings seed from slice S1. Booking itself arrives in slice S7; this journey is written then.
+Test design: UI · @acceptance · two locations and the Booking setting created in the test · not mocked · feature-settings seed from slice S1. Booking shipped with slice S7 (gym `#9240`).
 
 #### owner should open the features page when competitions and the shop are both off
 
@@ -727,9 +767,11 @@ Test design: UI · @acceptance @local-sign-in · `SEEDED_OWNER_LOGIN` · not moc
 ## Held for a product decision
 
 - A sign-up payment goes to the competition's location account less the fee (`#9121`) · Answered in part (app spec 007 slice 6, 2026-12-12): the owner tab is Payments; the `#9120` journeys above stop at Stripe's onboarding page. `#9121` still needs a payment the suite cannot complete (`competitions.md` F26) and a connected test account the seed cannot hold, so the app's T2 `ConnectedSignUpIT` owns it. Question left: is a T6 check wanted once the stack can hold a connected test account? · Asked: 2026-12-12 · Owner: Ian
-- Owner, manager and coach each open the sales figures (`#9124`) · Question: on 2026-12-12 the coach has no Dashboard tab (as the spec says), but `manager@bjjeire.test` (location `bbbb…`) sees the same Dashboard totals as the owner (2 paid orders, €63.00, same best sellers). Is the manager's scoping to their own location not yet built, or are all seeded orders at the manager's location? A block needs a seeded order at a second location, which the seed does not hold · Answered (app spec 007 slice 6, 2026-12-12): the scoping is built (slice 5's location filter; app T2 `StaffScopeIT`); every seeded order is at `bbbb…`, the manager's location, so equal totals are right. The coach half is the scenario above. Still held: the manager's own-location check needs a seeded paid order at `cccc…` in the app's test dataset · Asked: 2026-12-12 · Owner: Ian
+- Owner, manager and coach each open the sales figures (`#9124`) · Question: on 2026-12-12 the coach has no Dashboard tab (as the spec says), but `manager@bjjeire.test` (location `bbbb…`) sees the same sales totals (the Dashboard tab then, Sales since spec 010 slice S5) as the owner (2 paid orders, €63.00, same best sellers). Is the manager's scoping to their own location not yet built, or are all seeded orders at the manager's location? A block needs a seeded order at a second location, which the seed does not hold · Answered (app spec 007 slice 6, 2026-12-12): the scoping is built (slice 5's location filter; app T2 `StaffScopeIT`); every seeded order is at `bbbb…`, the manager's location, so equal totals are right. The coach half is the scenario above. Still held: the manager's own-location check needs a seeded paid order at `cccc…` in the app's test dataset · Asked: 2026-12-12 · Owner: Ian
 - `owner should be able to switch a feature the plan includes` · Question: on the local stack (2026-12-14) every Gym and Insights feature is on for every location, marked included in the plan, and also marked read-only until the plan includes it again. The API list agrees: included, and a read-only date about 30 days ahead. The app spec says BJJ Éire's plan includes every feature, nothing is on until the owner switches it, and the read-only window starts only when the plan drops a feature that is still on. The test seed `seeder/data-test/feature-settings/essentials.json` stores four features on and no window. Is the local database stale from a start when the plan was empty, or is this the behaviour? The planned write scenarios (`#9201` to `#9204`) stay as written; do not implement them until this is answered. · Asked: 2026-12-14 · Owner: Ian
 - Features page while competitions and the shop are both off, the Overview tab · Question: the features page is specified to open in that case, but the admin tab bar always offers Overview, and Overview is specified to become the unavailable page when both are off. Should Overview be absent there, or is leaving for the unavailable page acceptable? Not observed with the switches off (the planner's browser had them pinned on). · Asked: 2026-12-14 · Owner: Ian
+- `coach should see sign-ups without athletes' contact details` · Question: the seeded coach works only at New York Open, and every seeded competition and sign-up is at the BJJ Éire location, so the coach reaches none of them. A test may not move a seeded competition or create a sign-up. Will the app's test dataset add a confirmed sign-up at New York Open, or put the coach at both locations? · Asked: 2026-12-30 · Owner: Ian
+- `owner should invite a staff member who signs in with the mailed link and registers a passkey` and `visitor should be answered the same way for any email when asking for a sign-in link` · Question: with local sign-in on (local and docker), the staff sign-in page shows only the local email field, with no passkey button and no emailed-link form. Neither block can be driven as written. Is there to be a stack with local sign-in off, or should the first be narrowed to the invitation link alone and the second left to the app repo? · Asked: 2026-12-30 · Owner: Ian
 
 ## Rejected
 
@@ -749,15 +791,21 @@ Test design: UI · @acceptance @local-sign-in · `SEEDED_OWNER_LOGIN` · not moc
 - A repeated location name, or a country, time zone or currency the location cannot use · T1 · `#9110` · location validators and `LocationIT` · Why not T6: the owner adding one valid location is the journey; the refusal matrix is the app's
 - A role change or removal applies within a minute, and an owner's support grant · T2 · `#9105`, `#9106` · `staff/StaffManagementIT` · Why not T6: they need a moving clock or an operator grant this suite does not hold
 - The features page's catalogue, Essentials preview and dependency offer while competitions and the shop are off · T4 · `#9200`, `#9201`, `#9203` · `pages/__tests__/admin-features-page.integration.test.tsx` (`renderAdminRoute` with both flags off) · Why not T6: that page test already opens the real routes with both off; the new journey only proves the running app does not send the owner to the unavailable page
+- A scheduled job takes effect once when several copies of the app run · T2 · `#9150` · `HoldSweepLockIT` in `src/bjjeire-api` · Why not T6: this stack runs one copy, and no visitor sees which copy did the work
+- A changed sign-up or order is returned by the next admin and account read, never from the cache · T2 · `#9151` · `FreshPrivateReadIT` and `FreshOrderReadIT` · Why not T6: staleness needs several copies to show reliably
+- Logs, metrics and traces carry the organisation's slug · T2 · `#9152` · `TenantObservabilityIT` · Why not T6: operator signals, not visitor behaviour
+- A product's price label names its selling location's currency · T4 · `#9113` · `src/bjjeire-app` `pages/__tests__/admin-shop-products.integration.test.tsx` · Why not T6: the competition journey already proves that the chosen location sets the currency
+- The owner is told when Stripe refuses, or cannot be reached, while connecting an account · T4 · `#9120` · `pages/__tests__/admin-payments-page.integration.test.tsx` · Why not T6: the running stack cannot make Stripe refuse, and T1 and T2 own the two answers
 
 ## Constraints
 
 - **Flags.** Amended by app spec 007 slice 1: the competitions module follows `Competitions` (`FEATURE_COMPETITIONS`) and Shop follows `Merch`. The directory flags (`Gyms`, `BjjEvents`, `Stores`, `GymsMap`, `EventsMap`) no longer exist. The wire key `Competitions` names the module, so the fixtures keep it and pin it off for shared chrome. Remove the directory-only keys from the flag fixtures in the coordinated pull request.
-- **Staff sign-in (app spec 007 slice 5).** `POST /api/v1/local-sign-in` now returns a staff session `{ accessToken, expiresAt, staff }` and sets the `bjj_staff_refresh` cookie (path `/api/v1/staff/session`); with `{ "email" }` it signs in that staff login. The bearer still works for API specs. The SPA no longer reads an organiser session from `sessionStorage`: it keeps the token in memory and restores it through the refresh cookie, so UI specs sign in through the staff sign-in page (local email field) or carry the cookie in the browser context. Update `src/api/support/local-sign-in.ts` and the UI fixture in the same pull request that automates these scenarios.
+- **Staff sign-in (app spec 007 slice 5).** `POST /api/v1/local-sign-in` now returns a staff session `{ accessToken, expiresAt, staff }` and sets the `bjj_staff_refresh` cookie (path `/api/v1/staff/session`); with `{ "email" }` it signs in that staff login. The bearer still works for API specs. The SPA no longer reads an organiser session from `sessionStorage`: it keeps the token in memory and restores it through the refresh cookie, so UI specs sign in through the staff sign-in page (local email field) or carry the cookie in the browser context. `src/api/support/local-sign-in.ts` and the `organiser`, `manager` and `frontDesk` fixtures do this.
 - **Zod.** The published contract drops the directory paths, `academy.gymId` and `targetGymId`, and adds
   `GET /api/v1/competition/academies`. Spec 007 slice 4 adds the organisation and location routes and requires
   `locationId` on competition and product writes. Regenerate the schemas from the new contract.
 
 ## Findings
 
-- **F1 (open)**: the features page tells the owner that every Gym and Insights feature is included in the plan and, on the same row, that it is read-only until the plan includes it again. Every one of those features is on for every location. The app spec says the plan includes them, they stay off until the owner switches them on, and the read-only window starts only after the plan drops a feature that is still on. The test seed stores four features on and no window. Seen on the local stack on 2026-12-14, signed in as the seeded owner. The planned write scenarios stay as written.
+- **F1 (open)**: the features page tells the owner that every Gym and Insights feature is included in the plan and, on the same row, that it is read-only until the plan includes it again. Every one of those features is on for every location. The app spec says the plan includes them, they stay off until the owner switches them on, and the read-only window starts only after the plan drops a feature that is still on. The test seed stores four features on and no window. Seen on the local stack on 2026-12-14, signed in as the seeded owner. The planned write scenarios stay as written. Not seen on 2026-12-30: each feature read "Included in your plan" and "On for every location", with no read-only line (seeded owner, nothing changed).
+- **F2 (open, environment)**: on the local stack on 2026-12-30 the central payment account reads "Connected", while the test seed connects no account. The two `#9120` blocks expect it not connected and offer to connect it, so neither holds on this database until it is reseeded.

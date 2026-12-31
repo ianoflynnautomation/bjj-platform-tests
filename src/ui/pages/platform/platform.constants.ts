@@ -89,6 +89,9 @@ export const UNAVAILABLE = {
 
 export const UNAVAILABLE_TEST_IDS = { page: 'unavailable-page', heading: 'unavailable-heading' } as const;
 
+/** The API's list of feature switches, which the app reads once at boot. The route does not match `…/featureflag/locations`. */
+export const SWITCH_LIST = { path: '/api/v1/featureflag', route: '**/api/v1/featureflag' } as const;
+
 /** The profile (`/account/profile`) and its academy field: the app's copy (`config/content/account.ts`) and test ids. */
 export const PLATFORM_PROFILE = { route: '/account/profile' } as const;
 

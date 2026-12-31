@@ -92,9 +92,8 @@ export class HeaderSection {
   async expectNoAccountEntry(): Promise<void> {
     await expect(this.navigation).toBeVisible();
     await expect(this.navigation.getByRole('link', { name: ACCOUNT_ENTRY_PATTERN })).toHaveCount(0);
-    await expect(this.navigation.getByRole('button')).toHaveCount(2);
+    await expect(this.navigation.getByRole('button')).toHaveCount(1);
     await expect(this.navigation.getByRole('button', { name: HEADER_BUTTON_NAMES.themeToggle })).toHaveCount(1);
-    await expect(this.navigation.getByRole('button', { name: HEADER_BUTTON_NAMES.support })).toHaveCount(1);
   }
 
   /** Whether the logo ends before the leftmost header control (link or button, not the open menu's) begins, right now. */
@@ -219,10 +218,5 @@ export class HeaderSection {
         .getByRole('button', { name: /competition mode/i })
         .or(this.navigation.getByRole('link', { name: /competition mode/i })),
     ).toHaveCount(0);
-  }
-
-  async clickSupportButton(): Promise<void> {
-    await this.page.getByTestId(HEADER_TEST_IDS.supportButton).click();
-    await expect(this.page.getByTestId(HEADER_TEST_IDS.supportModalContent)).toBeVisible();
   }
 }

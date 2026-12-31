@@ -12,6 +12,37 @@ test.use(platformTestConfig);
 
 test.describe('Platform front desk UI acceptance', { tag: ['@platform', '@ui', '@desktop'] }, () => {
   const givenSwitchedOn = featureSwitchedOnGiven('Competitions', 'Merch');
+  const givenMerchOn = featureSwitchedOnGiven('Merch');
+
+  test(
+    "front desk should see an order's delivery details without the shopper's email or phone",
+    { tag: ['@acceptance', '@merch-on', '@local-sign-in'] },
+    async ({ frontDesk: _signedIn, adminRolesPage }) => {
+      const { number, status, delivery, item, contact } = SEEDED_PAID_ORDER;
+
+      await test.step('Given merch is switched on', () => {
+        givenMerchOn();
+      });
+
+      await test.step("When `front-desk@bjjeire.test` finds the seeded paid order among the shop's orders", async () => {
+        await adminRolesPage.findShopOrder(status, number);
+      });
+
+      const downloaded = await test.step('And downloads the order list', () => adminRolesPage.downloadOrderList());
+
+      await test.step('Then the order shows the delivery name, address and item', async () => {
+        await adminRolesPage.expectOrderDelivery(number, delivery, item);
+      });
+
+      await test.step("And the order shows neither the shopper's email nor the shopper's phone", async () => {
+        await adminRolesPage.expectOrderHidesContact(number, contact);
+      });
+
+      await test.step('And the downloaded list holds that order with neither of them', () => {
+        adminRolesPage.expectExportedOrderHidesContact(downloaded, number, contact);
+      });
+    },
+  );
 
   test(
     'front desk should see orders only, and be told the competitions area is not theirs',

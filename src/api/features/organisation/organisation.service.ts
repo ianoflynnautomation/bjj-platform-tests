@@ -1,6 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import { z } from 'zod';
-import { API_BASE_PATH, expectSchema } from '@api/support';
+import { API_BASE_PATH, expectSchema, readAllPages } from '@api/support';
 
 // The organiser's location routes (`/api/v1/organisation/admin/location`, bearer = the local organiser token), spec 007
 // `#9110`. The shapes are the fields a test reads, not the whole DTO.
@@ -21,7 +21,10 @@ export const locationSchema = z.looseObject({
 });
 export type Location = z.infer<typeof locationSchema>;
 
-const locationsPageSchema = z.looseObject({ data: z.array(locationSchema) });
+const locationsPageSchema = z.looseObject({
+  data: z.array(locationSchema),
+  pagination: z.looseObject({ hasNextPage: z.boolean() }),
+});
 
 const organisationSchema = z.looseObject({ name: z.string(), currency: z.string() });
 export type Organisation = z.infer<typeof organisationSchema>;
@@ -36,10 +39,15 @@ export async function getOrganisation(request: APIRequestContext): Promise<Organ
   return expectSchema(organisationSchema, await expectOk('GET organisation', await request.get(ORGANISATION)));
 }
 
-/** `GET /organisation/admin/location`: every location, open and closed. */
+/**
+ * `GET /organisation/admin/location`: every location, open and closed, read page by page. A location cannot be deleted,
+ * so a long-lived stack holds more closed test locations than one page.
+ */
 export async function listLocations(request: APIRequestContext, headers: Headers): Promise<readonly Location[]> {
-  const response = await request.get(ADMIN_LOCATIONS, { headers, params: { pageSize: 100 } });
-  return expectSchema(locationsPageSchema, await expectOk('GET locations', response)).data;
+  return readAllPages(async page => {
+    const response = await request.get(ADMIN_LOCATIONS, { headers, params: { page, pageSize: 100 } });
+    return expectSchema(locationsPageSchema, await expectOk('GET locations', response));
+  });
 }
 
 /** `POST /organisation/admin/location/{id}/close`: a location cannot be deleted, so a test closes the one it added. */

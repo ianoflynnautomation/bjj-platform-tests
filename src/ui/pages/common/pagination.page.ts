@@ -1,7 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 
+export const NEXT_PAGE_TEST_ID = 'pagination-next-button';
+
 const TEST_IDS = {
-  nextButton: 'pagination-next-button',
+  nextButton: NEXT_PAGE_TEST_ID,
   pageIndicator: 'pagination-page-indicator',
   prevButton: 'pagination-prev-button',
   root: 'pagination',
