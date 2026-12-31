@@ -1,5 +1,6 @@
 // spec: specs/features/shop.md
 // seed: tests/agents/seed.spec.ts
+import { faker } from '@faker-js/faker';
 import { test, merchTestConfig } from './fixtures';
 import { merchSwitchedOnGiven } from './merch-switched-on-ui';
 import {
@@ -301,3 +302,68 @@ test.describe('Stores UI acceptance: merch', { tag: ['@stores', '@ui', '@desktop
     );
   });
 });
+
+test.describe(
+  'Stores UI acceptance: merch that is not on sale',
+  { tag: ['@stores', '@ui', '@desktop', '@merch-on', '@squash'] },
+  () => {
+    const givenSwitchedOn = merchSwitchedOnGiven();
+
+    test(
+      'visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale',
+      {
+        tag: ['@acceptance'],
+        annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      },
+      async ({ productPage, storesPage }) => {
+        await test.step('Given the merch shop is switched on', () => {
+          givenSwitchedOn();
+        });
+
+        await test.step('When a visitor opens the address of a product that does not exist', async () => {
+          const token = faker.string.alphanumeric({ length: 12, casing: 'lower' });
+          await productPage.goToUnavailableProduct(`no-such-product-${token}`);
+        });
+
+        await test.step('Then the page says "Product not found"', async () => {
+          await productPage.expectProductNotFound();
+        });
+
+        await test.step('And it offers a link back to Shop, which leads to `/shop`', async () => {
+          await productPage.expectLinkBackToShop();
+          await productPage.followLinkBackToShop();
+          await storesPage.expectHeading();
+        });
+      },
+    );
+
+    test(
+      'visitor should see no merch section on Shop when no product is on sale',
+      {
+        tag: ['@acceptance'],
+        annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      },
+      async ({ storesPage, mockNoProducts }) => {
+        await test.step('Given the merch shop is switched on', () => {
+          givenSwitchedOn();
+        });
+
+        await test.step('And no product is on sale', async () => {
+          await mockNoProducts();
+        });
+
+        await test.step('When a visitor opens Shop', async () => {
+          await storesPage.goToAfterCatalogueAnswers(200);
+        });
+
+        await test.step('Then there is no "BJJ Éire merch" section and no placeholder for one', async () => {
+          await storesPage.expectNoMerchSectionOrPlaceholder();
+        });
+
+        await test.step("And Shop's heading is still shown", async () => {
+          await storesPage.expectHeading();
+        });
+      },
+    );
+  },
+);

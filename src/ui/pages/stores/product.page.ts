@@ -133,6 +133,16 @@ export class ProductPage {
     );
   }
 
+  /** Follows the "not found" page's link back to Shop. */
+  async followLinkBackToShop(): Promise<void> {
+    await this.notFound.getByRole('link', { name: PRODUCT_NOT_FOUND_COPY.backLink }).click();
+  }
+
+  /** The name the open product page shows, once it has loaded. */
+  async readName(): Promise<string> {
+    return this.root.getByTestId(PRODUCT_PAGE_TEST_IDS.name).innerText();
+  }
+
   async reload(): Promise<void> {
     await this.page.reload();
     await expect(this.root).toBeVisible();

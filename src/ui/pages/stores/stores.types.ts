@@ -27,3 +27,15 @@ export type DownloadedFile = Readonly<{ name: string; text: string }>;
 
 /** One size of one product in the dashboard's stock table: what is left to sell and, when asked, its status badge. */
 export type DashboardStockExpectation = Readonly<{ product: string; size: string; left: number; status?: string }>;
+
+/** What the organiser fills in to add a product, as the form names it. */
+export type ProductToAdd = Readonly<{
+  slug: string;
+  name: string;
+  location: string;
+  kind: string;
+  price: string;
+  description: string;
+  /** Stock per size sold, for example `{ M: 5 }`. */
+  stock: Readonly<Record<string, number>>;
+}>;

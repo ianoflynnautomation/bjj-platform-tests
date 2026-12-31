@@ -3679,8 +3679,8 @@
             },
             {
               "title": "client should receive the published merch without stock counts",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
             },
             {
               "title": "visitor should find no accessibility violations on the merch section when opening Shop with merch on",
@@ -3721,8 +3721,8 @@
             },
             {
               "title": "client should receive the published merch without stock counts",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.api.acceptance.spec.ts"
             },
             {
               "title": "visitor should find no accessibility violations on the seeded rashguard's product page",
@@ -3736,8 +3736,8 @@
             },
             {
               "title": "visitor should see \"Product not found\" with a way back to Shop when opening a product that is not on sale",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see a product page fit a phone",
@@ -3768,8 +3768,8 @@
           "scenarios": [
             {
               "title": "visitor should see no merch section on Shop when no product is on sale",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -3949,13 +3949,13 @@
           "scenarios": [
             {
               "title": "organiser should save a new product as a draft that visitors cannot see",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-products.ui.acceptance.spec.ts"
             },
             {
               "title": "organiser should see the hidden and draft products in the products list with their status",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-products.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -3966,13 +3966,13 @@
           "scenarios": [
             {
               "title": "organiser should publish a product so visitors see it, and hide it so they no longer do",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-products.ui.acceptance.spec.ts"
             },
             {
               "title": "organiser should see the hidden and draft products in the products list with their status",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-products.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see \"Product not found\" when opening a hidden product's address",
@@ -3988,8 +3988,8 @@
           "scenarios": [
             {
               "title": "organiser should see a size the shop shows as sold out straight after setting its stock to zero",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-products.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -4386,31 +4386,6 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "client should receive the published merch without stock counts",
-          "state": "planned",
-          "requirements": [
-            "#6001",
-            "#6002"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see \"Product not found\" with a way back to Shop when opening a product that is not on sale",
-          "state": "planned",
-          "requirements": [
-            "#6002"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see no merch section on Shop when no product is on sale",
-          "state": "planned",
-          "requirements": [
-            "#6003"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "visitor should keep seeing the merch while paging the store directory",
           "state": "planned",
           "requirements": [
@@ -4431,39 +4406,6 @@
           "state": "planned",
           "requirements": [
             "#6006"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "organiser should save a new product as a draft that visitors cannot see",
-          "state": "planned",
-          "requirements": [
-            "#6013"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "organiser should see the hidden and draft products in the products list with their status",
-          "state": "planned",
-          "requirements": [
-            "#6013",
-            "#6014"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "organiser should publish a product so visitors see it, and hide it so they no longer do",
-          "state": "planned",
-          "requirements": [
-            "#6014"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "organiser should see a size the shop shows as sold out straight after setting its stock to zero",
-          "state": "planned",
-          "requirements": [
-            "#6016"
           ]
         },
         {

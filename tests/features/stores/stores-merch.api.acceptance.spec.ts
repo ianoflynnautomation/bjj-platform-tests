@@ -9,6 +9,8 @@ import {
   expectListingToInclude,
   expectProblem,
   expectRelativeOrder,
+  expectSchema,
+  get,
   ProblemType,
   resourcePath,
   ValidationErrorCode,
@@ -135,6 +137,42 @@ test.describe('Merch API acceptance', { tag: ['@stores', '@api', '@merch-on', '@
           'slug',
           SEEDED_PRODUCTS_BY_CATALOGUE_ORDER.map(({ slug, priceCents, currency }) => ({ slug, priceCents, currency })),
         );
+      });
+    },
+  );
+
+  test(
+    'client should receive the published merch without stock counts',
+    {
+      tag: '@acceptance',
+      annotation: squash({ weight: 'high', status: 'work in progress', nature: 'functional', type: 'regression' }),
+    },
+    async ({ request }) => {
+      await test.step('Given the merch shop is switched on', merchSwitchedOn);
+
+      // Raw bodies: parsing with the schema would strip a leaked field.
+      const { catalogue, rashguard } =
+        await test.step("When a client requests the merch catalogue and the seeded rashguard's page", async () => ({
+          catalogue: await get(request, API_ROUTES.products, { params: { page: 1, pageSize: FULL_PAGE_SIZE } }),
+          rashguard: await get(request, resourcePath(API_ROUTES.products, SEEDED_PRODUCT_HARP_RASHGUARD.slug)),
+        }));
+
+      await test.step('Then the catalogue includes the three seeded products with their kind and price', () => {
+        expectListingToInclude(
+          expectSchema(productsPageSchema, catalogue).data,
+          'slug',
+          SEEDED_PRODUCTS_BY_CATALOGUE_ORDER.map(({ slug, kind, priceCents }) => ({ slug, kind, priceCents })),
+        );
+      });
+
+      await test.step("And the rashguard's sizes are S, M, L and XL, with XL sold out", () => {
+        const { sizes } = expectSchema(productSchema, rashguard);
+        expect(sizes.map(({ id }) => id)).toEqual(['S', 'M', 'L', 'XL']);
+        expect(sizes.find(({ id }) => id === 'XL')?.soldOut).toBe(true);
+      });
+
+      await test.step('And no size carries a stock count or a held count', () => {
+        expect(JSON.stringify([catalogue, rashguard])).not.toMatch(/"(?:stock|held)":/);
       });
     },
   );

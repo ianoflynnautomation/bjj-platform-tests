@@ -1,6 +1,6 @@
 import type { APIRequestContext } from '@playwright/test';
 import { z } from 'zod';
-import { API_ROUTES, expectSchema, resourcePath } from '@api/support';
+import { API_ROUTES, expectSchema, readAllPages, resourcePath } from '@api/support';
 import type { ProductKind } from './products.types';
 
 // The organiser's product routes (`/api/v1/product/admin`, bearer = the local organiser token). They are in the app's
@@ -28,10 +28,17 @@ const adminProductSchema = z.looseObject({
 });
 export type AdminProduct = z.infer<typeof adminProductSchema>;
 
+const adminProductsPageSchema = z.looseObject({
+  data: z.array(adminProductSchema),
+  pagination: z.looseObject({ hasNextPage: z.boolean() }),
+});
+
+const FULL_PAGE_SIZE = 100;
+
 const photoSchema = z.object({ sha256: z.string().regex(/^[0-9a-f]{64}$/) });
 
 /** A 1x1 PNG: the smallest photo the API accepts (it checks the first bytes), so a product can be published. */
-const ONE_PIXEL_PNG = Buffer.from(
+export const ONE_PIXEL_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
   'base64',
 );
@@ -105,4 +112,25 @@ export async function deleteDraftProduct(
   const response = await request.delete(resourcePath(ADMIN_PRODUCTS, id), { headers });
   if (response.ok() || response.status() === 404) return;
   throw new Error(`DELETE product draft → ${response.status()}\n${await response.text()}`);
+}
+
+/** Every product in the organiser's list, whatever its status. */
+export async function listEveryAdminProduct(
+  request: APIRequestContext,
+  headers: Readonly<Record<string, string>>,
+): Promise<readonly AdminProduct[]> {
+  return readAllPages(async page => {
+    const response = await request.get(ADMIN_PRODUCTS, { headers, params: { page, pageSize: FULL_PAGE_SIZE } });
+    return expectSchema(adminProductsPageSchema, await expectOk('GET product admin', response));
+  });
+}
+
+/** `GET /product/admin/{id}`. */
+export async function getAdminProduct(
+  request: APIRequestContext,
+  headers: Readonly<Record<string, string>>,
+  id: string,
+): Promise<AdminProduct> {
+  const response = await request.get(resourcePath(ADMIN_PRODUCTS, id), { headers });
+  return expectSchema(adminProductSchema, await expectOk('GET product', response));
 }

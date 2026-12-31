@@ -1,21 +1,26 @@
-type SeededProduct = Readonly<{ slug: string; name: string; priceCents: number; currency: string }>;
+import type { ProductKind } from '@api/features/stores/products.types';
+
+type SeededProduct = Readonly<{ slug: string; name: string; kind: ProductKind; priceCents: number; currency: string }>;
 
 /** The merch catalogue seed, in catalogue order (kind: rashguard, shorts, t-shirt). The environment may hold more products. */
 export const SEEDED_PRODUCT_HARP_RASHGUARD: SeededProduct = {
   slug: 'harp-rashguard',
   name: 'Harp Rashguard',
+  kind: 'RASHGUARD',
   priceCents: 4500,
   currency: 'EUR',
 };
 export const SEEDED_PRODUCT_COMPETITION_SHORTS: SeededProduct = {
   slug: 'competition-shorts',
   name: 'Competition Shorts',
+  kind: 'SHORTS',
   priceCents: 3500,
   currency: 'EUR',
 };
 export const SEEDED_PRODUCT_LOGO_T_SHIRT: SeededProduct = {
   slug: 'logo-t-shirt',
   name: 'Logo T-Shirt',
+  kind: 'T_SHIRT',
   priceCents: 2500,
   currency: 'EUR',
 };
@@ -33,6 +38,7 @@ export const SEEDED_PRODUCT_WOMENS_HARP_RASHGUARD = {
 export const SEEDED_PRODUCT_FOUNDERS_T_SHIRT: SeededProduct = {
   slug: 'founders-t-shirt',
   name: 'Founders T-Shirt',
+  kind: 'T_SHIRT',
   priceCents: 3000,
   currency: 'EUR',
 };

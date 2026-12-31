@@ -93,13 +93,20 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 64. organiser should see the units and money of each size among the best sellers · `#6023`
 65. organiser should see every admin tab on a phone · `#6022`, `#8005`
 66. visitor should see the organiser sign-in when opening the dashboard without signing in · `#6025`
+67. organiser should save a new product as a draft that visitors cannot see · `#6013`
+68. organiser should publish a product so visitors see it, and hide it so they no longer do · `#6014`
+69. organiser should see a size the shop shows as sold out straight after setting its stock to zero · `#6016`
+70. organiser should see the hidden and draft products in the products list with their status · `#6013`, `#6014`
+71. visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale · `#6002`
+72. visitor should see no merch section on Shop when no product is on sale · `#6003`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
-spec 006). 20, 24, 25, 28, 29, 32, 33, 34 and 35 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
+spec 006). 20, 24, 25, 28, 29, 32, 33, 34, 35, 71 and 72 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
 `stores-merch-admin.ui.acceptance.spec.ts`; 22, 23 and 44 in `stores-merch-phone.ui.acceptance.spec.ts`; 26 and 27 in
 `stores-merch.a11y.acceptance.spec.ts`; 42, 43 and 52 in `stores-merch-checkout.ui.acceptance.spec.ts`; 45 to 51
 in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders.ui.acceptance.spec.ts`; 65 in
-`stores-merch-admin-phone.ui.acceptance.spec.ts`; 61 to 64 and 66 in `stores-merch-dashboard.ui.acceptance.spec.ts`.
+`stores-merch-admin-phone.ui.acceptance.spec.ts`; 61 to 64 and 66 in `stores-merch-dashboard.ui.acceptance.spec.ts`;
+67 to 70 in `stores-merch-products.ui.acceptance.spec.ts`.
 
 ### API
 
@@ -126,9 +133,10 @@ in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders
 20. client should receive dashboard totals that match the orders list for the same day · `#6022`
 21. client should get a validation error for a custom period <case> · `#6022`
 22. client should be refused the sales dashboard without signing in · `#6025`
+23. client should receive the published merch without stock counts · `#6001`, `#6002`
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
-site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15 and 17 in
+site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15, 17 and 23 in
 `stores-merch.api.acceptance.spec.ts`; 18 and 19 in `stores-merch-orders.api.acceptance.spec.ts`;
 20 to 22 in `stores-merch-dashboard.api.acceptance.spec.ts`. Errors are asserted as RFC 9457 problem documents (`expectProblem`): status,
 `type`, and `field` + `errorCode`.
@@ -402,10 +410,10 @@ Test design: UI · @acceptance @merch-on · no data (a slug that is never seeded
   3. When a visitor opens Shop
 - Expected results:
   - Then there is no "BJJ Éire merch" section and no placeholder for one
-  - And a seeded store's card is listed
+  - And Shop's heading is still shown
 - Why: an empty "BJJ Éire merch" heading would look like the shop is broken rather than not yet stocked.
 
-Test design: UI · @acceptance @merch-on · mocked catalogue (route `GET /api/v1/product` answered with an empty page), because the test dataset always seeds products and the suite never hides the seeded ones · directory not mocked · default seed. The API half (an empty page) is owned at T2 by the app's `ProductIT`.
+Test design: UI · @acceptance @merch-on · mocked catalogue (route `GET /api/v1/product` answered with an empty page), because the test dataset always seeds products and the suite never hides the seeded ones · default seed. Until 2026-12-31 the last result was "a seeded store's card is listed"; the store directory is retired (app spec 006), and the app's spec now says an empty Shop shows its heading only. The API half (an empty page) is owned at T2 by the app's `ProductIT`.
 
 #### visitor should keep seeing the merch while searching the store directory
 
@@ -458,7 +466,7 @@ Behaviour: `bjjeire-java/specs/features/shop.md` Part 2 (User Story 6). The orga
 organiser sign-in and manages products at `/admin/shop` and `/admin/shop/products/<id>`. No navigation entry leads
 there. Test ids: `merch-admin-*`. Every block here creates its own product with a unique slug and deletes or hides
 it afterwards (only a draft can be deleted; a published one is hidden). They never edit the three seeded products.
-No test claims these blocks yet.
+Automated 2026-12-31.
 
 #### organiser should save a new product as a draft that visitors cannot see
 
@@ -1193,7 +1201,7 @@ Test design: UI · @acceptance @merch-on · seeded product · not mocked · defa
   - And Women's Harp Rashguard is listed as a draft
 - Why: the organiser manages every product from this list; one missing from it is stock they cannot sell or remove.
 
-Test design: UI · @acceptance @merch-on @local-sign-in · seeded products · not mocked · default seed. Read only: do not publish or show either product.
+Test design: UI · @acceptance @merch-on @local-sign-in · seeded products · not mocked · default seed. Read only: do not publish or show either product. The way to show a product again is the "Show again" button in its editor, which the row's "Manage" link opens; the row has no button of its own. The app's list shows only the first 100 products, by kind and then name, with no pager.
 
 #### organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list
 
