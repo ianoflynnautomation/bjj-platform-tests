@@ -24,3 +24,15 @@ export type NewOrder = Readonly<{
   deliveryCents: number;
   acceptTerms: true;
 }>;
+
+/** One currency's sales in a period (the app's `DashboardCurrencyDto`, the fields a test reads). */
+export type SalesTotalsDto = Readonly<{
+  currency: string;
+  orders: number;
+  takenCents: number;
+  refundedCents: number;
+  netCents: number;
+}>;
+
+/** The organiser's sales dashboard (the app's `DashboardDto`, the fields a test reads). Cents of two currencies are never summed. */
+export type SalesDashboardDto = Readonly<{ from: string; to: string; byCurrency: readonly SalesTotalsDto[] }>;

@@ -23,13 +23,26 @@ export class StoresPage {
     await gotoRoute(this.page, SHOP_ROUTE, this.header);
   }
 
-  /** Opens Shop and waits until the merch catalogue answered with `status`. */
+  /**
+   * Opens Shop, waits until the merch catalogue answered with `status`, and lets the page draw it. Shop shows nothing
+   * while the catalogue loads, so "no merch" means something only after that.
+   */
   async goToAfterCatalogueAnswers(status: number): Promise<void> {
     const answered = this.page.waitForResponse(
       response => PRODUCTS_ROUTE.test(response.url()) && response.status() === status,
     );
     await this.goTo();
-    await answered;
+    await (await answered).finished();
+    await this.page.evaluate(
+      () =>
+        new Promise<void>(resolve => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              resolve();
+            });
+          });
+        }),
+    );
   }
 
   private get merchSection(): Locator {
@@ -38,6 +51,17 @@ export class StoresPage {
 
   async expectMerchSection(): Promise<void> {
     await expect(this.merchSection.getByRole('heading', { name: MERCH_SECTION.heading })).toBeVisible();
+  }
+
+  async expectNoMerchSectionOrPlaceholder(): Promise<void> {
+    await expect(this.merchSection).toHaveCount(0);
+    await expect(this.page.getByTestId(MERCH_CARD_TEST_IDS.card)).toHaveCount(0);
+    await expect(this.page.getByRole('heading', { name: MERCH_SECTION.heading })).toHaveCount(0);
+  }
+
+  async expectHeading(): Promise<void> {
+    await expect(this.page).toHaveURL(url => url.pathname === SHOP_ROUTE);
+    await expect(this.header.getByTestId(TEST_IDS.headerTitle)).toBeVisible();
   }
 
   private merchCard(name: string): Locator {

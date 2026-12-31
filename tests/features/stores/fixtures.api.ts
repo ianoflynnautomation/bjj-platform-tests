@@ -2,11 +2,13 @@ import { releaseCheckoutHold, checkoutSessionIdOf, newLocalApiContext } from '@a
 import { test as base } from '@api/fixtures';
 import { requireStripeTestKeys } from '@shared/config';
 import { useShopOrders, type ShopOrders } from './shop-orders';
-import { withPublishedProduct, type PublishedProduct } from './published-product';
+import { DEFAULT_SIZES, withPublishedProduct, type PublishedProduct, type SizeStock } from './published-product';
 
 export type StoresApiFixtures = {
   /** A product the test creates and publishes as the organiser, hidden again afterwards. */
   publishedProduct: PublishedProduct;
+  /** The sizes and stock of `publishedProduct`. */
+  productStock: SizeStock;
   /**
    * For `@stripe-paid` specs: call it with each started order's payment page address. In teardown every one is expired
    * at Stripe and its signed expired event sent, so no unpaid order keeps holding stock or an unpaid slot.
@@ -17,7 +19,9 @@ export type StoresApiFixtures = {
 };
 
 export const test = base.extend<StoresApiFixtures>({
-  publishedProduct: ({ playwright }, use) => withPublishedProduct(playwright, use),
+  productStock: [DEFAULT_SIZES, { option: true }],
+  publishedProduct: ({ playwright, productStock }, use) =>
+    withPublishedProduct(playwright, use, undefined, productStock),
   shopOrders: ({ playwright, publishedProduct }, use) => useShopOrders(playwright, publishedProduct, use),
   holdUntilTeardown: async ({ playwright }, use) => {
     const keys = requireStripeTestKeys();
