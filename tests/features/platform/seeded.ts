@@ -60,6 +60,30 @@ export const SEEDED_OWNER_LOGIN = { email: 'owner@bjjeire.test', displayName: 'A
 /** The seeded manager, at the bootstrap location only (`acceptance-staff.json`). */
 export const SEEDED_MANAGER_LOGIN = { email: 'manager@bjjeire.test' } as const;
 
+/** The seeded coach, at New York Open only (`acceptance-staff.json`). */
+export const SEEDED_COACH_LOGIN = { email: 'coach@bjjeire.test' } as const;
+
+/**
+ * Every Gym and Insights feature and what it needs, from the app's product spec (`specs/010-gym-management-insights`,
+ * FR-001 and FR-004), not from the page or the API. `name` is the name the site gives it.
+ */
+export const GYM_AND_INSIGHTS_FEATURES = [
+  { key: 'Members', name: 'Members and plans', needs: 'None' },
+  { key: 'Timetable', name: 'Timetable', needs: 'None' },
+  { key: 'Attendance', name: 'Attendance', needs: 'None' },
+  { key: 'BeltTracking', name: 'Belt tracking', needs: 'None' },
+  { key: 'Billing', name: 'Billing', needs: 'None' },
+  { key: 'Booking', name: 'Booking', needs: 'Timetable' },
+  { key: 'PointOfSale', name: 'Point of sale', needs: 'Billing' },
+  { key: 'FacilityAccess', name: 'Facility access', needs: 'Attendance' },
+  { key: 'MemberApp', name: 'Mobile app', needs: 'None' },
+  { key: 'Dashboard', name: 'Dashboard', needs: 'None' },
+  { key: 'Reporting', name: 'Reporting', needs: 'None' },
+  { key: 'AttendanceAnalytics', name: 'Attendance analytics', needs: 'Attendance' },
+  { key: 'RevenueForecasting', name: 'Revenue forecasting', needs: 'Billing' },
+  { key: 'MemberInsights', name: 'Member insights', needs: 'Attendance' },
+] as const;
+
 /** The seeded front desk, at the bootstrap location only (`acceptance-staff.json`). */
 export const SEEDED_FRONT_DESK_LOGIN = { email: 'front-desk@bjjeire.test' } as const;
 

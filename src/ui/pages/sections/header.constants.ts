@@ -5,6 +5,7 @@ export const HEADER_TEST_IDS = {
   navigation: 'navigation',
   desktopLinks: 'navigation-desktop-links',
   accountLink: 'competitor-account-link',
+  basketLink: 'basket-badge',
 } as const;
 
 export const Theme = {
@@ -34,6 +35,9 @@ export const SHOP_NAV_LINK = { name: 'Shop', path: '/shop' } as const;
 /** The organiser's Admin entry, shown in the navigation only while the organiser is signed in (`#8002`). */
 export const ADMIN_NAV_LINK = { name: 'Admin', path: '/admin' } as const;
 
+/** Where the header's basket link goes (`#9199`). */
+export const BASKET_PATH = '/shop/basket';
+
 /** Competitions in the navigation, shown while the `Competitions` flag is on. */
 export const COMPETITIONS_NAV_LINK = { name: 'Competitions', path: '/competitions' } as const;
 
@@ -47,6 +51,9 @@ export const HEADER_NAV_LINKS = [COMPETITIONS_NAV_LINK, SHOP_NAV_LINK] as const;
 export const RETIRED_NAME_ENTRY_PATTERN = /tournament/i;
 export const ACCOUNT_ENTRY_PATTERN =
   /sign[ -]?in|sign[ -]?up|log[ -]?in|log[ -]?out|register|registration|account|profile|competitor|my |user menu/i;
+
+/** The retired donation button (platform `#9192`): no header control may be named like it. */
+export const SUPPORT_CONTROL_PATTERN = /support|donat|bitcoin/i;
 
 /** The navigation buttons a visitor sees on desktop: the theme toggle alone (Support was retired 2026-12-12, platform `#9192`). */
 export const HEADER_BUTTON_NAMES = { themeToggle: /^Switch to \w+ mode$/ } as const;

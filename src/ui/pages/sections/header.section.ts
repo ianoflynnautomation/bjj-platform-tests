@@ -2,9 +2,11 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import {
   ACCOUNT_ENTRY_PATTERN,
   ADMIN_NAV_LINK,
+  BASKET_PATH,
   HEADER_BUTTON_NAMES,
   HEADER_TEST_IDS,
   RETIRED_NAME_ENTRY_PATTERN,
+  SUPPORT_CONTROL_PATTERN,
   THEME_STORAGE_KEY,
   THEME_SWITCH_LABELS,
   Theme,
@@ -65,6 +67,12 @@ export class HeaderSection {
     await expect(this.navigation.getByRole('link', { name: ADMIN_NAV_LINK.name, exact: true })).toHaveCount(0);
   }
 
+  /** No navigation entry leads to an address starting with `prefix`. Waits for a page link first, so an empty header cannot pass. */
+  async expectNoEntryUnder(prefix: string): Promise<void> {
+    await expect(this.pageLinks.first()).toBeVisible();
+    await expect(this.navigation.locator(`a[href^="${prefix}"]`)).toHaveCount(0);
+  }
+
   /** The navigation shows the Admin link, leading to `/admin`. */
   async expectAdminLink(): Promise<void> {
     await this.expectPageLink(ADMIN_NAV_LINK.name, ADMIN_NAV_LINK.path);
@@ -116,6 +124,26 @@ export class HeaderSection {
   /** Polls until the logo is clear of the controls, so a header still laying out is not read too early. */
   async expectLogoClearOfControls(): Promise<void> {
     await expect.poll(() => this.logoIsClearOfControls()).toBe(true);
+  }
+
+  /** The basket link is on screen in the header bar while the menu is closed. */
+  async expectBasketInBar(): Promise<void> {
+    await expect(this.page.getByTestId(HEADER_TEST_IDS.mobileToggle)).toBeVisible();
+    await expect(this.page.getByTestId(HEADER_TEST_IDS.mobilePanel)).toBeHidden();
+    const basket = this.navigation.getByTestId(HEADER_TEST_IDS.basketLink);
+    await expect(basket).toBeVisible();
+    await expect(basket).toBeInViewport({ ratio: 1 });
+    await expect(basket).toHaveAttribute('href', BASKET_PATH);
+  }
+
+  /** No button or link in the navigation is the retired Support button. */
+  async expectNoSupportControl(): Promise<void> {
+    await expect(this.navigation).toBeVisible();
+    await expect(
+      this.navigation
+        .getByRole('button', { name: SUPPORT_CONTROL_PATTERN })
+        .or(this.navigation.getByRole('link', { name: SUPPORT_CONTROL_PATTERN })),
+    ).toHaveCount(0);
   }
 
   /** Opens the menu the navigation collapses into below desktop width. */

@@ -5,10 +5,34 @@ import { featureSwitchedOnGiven } from '@api/support';
 import { gotoAppShell } from '@ui/support';
 import { squash } from '@squash/annotations';
 import { ADMIN_COUNTS, ADMIN_ROUTES, type AdminCountKey } from '@ui/pages/admin/admin.constants';
+import type { AdminPage } from '@ui/pages/admin/admin.page';
 import { SEEDED_OPEN_COMPETITION } from './seeded';
 import type { AdminListTotals } from '@api/features/admin/admin-totals.service';
 
 test.use(adminTestConfig);
+
+const MAX_READS = 10;
+
+/**
+ * The overview's counts, and the lists' totals while they stood still. Another test may start, pay or end a sign-up or an
+ * order meanwhile, so the totals are read on both sides of the page and the page is opened again if they moved. The
+ * counts and the totals are never compared here: a page that disagrees with still lists fails the test at once.
+ */
+async function readCountsWithTotals(
+  adminPage: AdminPage,
+  readAdminTotals: () => Promise<AdminListTotals>,
+): Promise<Readonly<{ counts: Awaited<ReturnType<AdminPage['readCounts']>>; totals: AdminListTotals }>> {
+  for (let read = 1; read <= MAX_READS; read += 1) {
+    const before = await readAdminTotals();
+    await adminPage.navigate();
+    await adminPage.verifyIsLoaded();
+    await adminPage.waitUntilCountsShown();
+    const counts = await adminPage.readCounts();
+    const totals = await readAdminTotals();
+    if (JSON.stringify(before) === JSON.stringify(totals)) return { counts, totals };
+  }
+  throw new Error(`The organiser's lists kept changing while the overview was read, ${MAX_READS} times in a row.`);
+}
 
 // The admin area has no seed of its own: it reads the competition and shop seed. Its tabs' own
 // screens stay owned by the competitions and stores slices. A block that starts signed out signs in through the
@@ -91,12 +115,7 @@ test.describe('Admin UI acceptance', { tag: ['@admin', '@ui', '@desktop', '@squa
         });
 
         await test.step('When the organiser opens `/admin`', async () => {
-          await adminPage.navigate();
-          await adminPage.verifyIsLoaded();
-          // The totals are read the moment every figure shows: no earlier, no loop, no retry.
-          await adminPage.waitUntilCountsShown();
-          counts = await adminPage.readCounts();
-          totals = await readAdminTotals();
+          ({ counts, totals } = await readCountsWithTotals(adminPage, readAdminTotals));
         });
 
         await test.step('Then the admin area shows the tabs Overview, Competitions and Shop', async () => {

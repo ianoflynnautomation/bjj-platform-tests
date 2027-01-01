@@ -344,3 +344,9 @@ export const SEEDED_FINISHED_LEADERBOARD = {
 } as const satisfies Pick<Leaderboard, 'academyRanking' | 'affiliationRanking' | 'winners'> & {
   pointsAwardedByDivision: readonly (readonly [string, boolean])[];
 };
+
+/** The seeded coach (`acceptance-staff.json`) and the only location they work at, which hosts no seeded competition. */
+export const SEEDED_COACH = { email: 'coach@bjjeire.test', locationId: 'cccccccccccccccccccccccc' } as const;
+
+/** The seeded location that hosts the seeded competitions; a test hosts its own competition there too. */
+export const SEEDED_HOME_LOCATION = { id: 'bbbbbbbbbbbbbbbbbbbbbbbb', name: 'BJJ Éire' } as const;

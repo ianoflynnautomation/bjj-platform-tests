@@ -10,6 +10,8 @@ export const ProblemType = {
   NotFound: 'urn:bjjeire:not-found',
   MethodNotAllowed: 'urn:bjjeire:method-not-allowed',
   Conflict: 'urn:bjjeire:conflict',
+  AlreadyRegistered: 'urn:bjjeire:already-registered',
+  TooManyUnpaid: 'urn:bjjeire:too-many-unpaid',
   BasketTooLarge: 'urn:bjjeire:basket-too-large',
   OrderNotConfirmed: 'urn:bjjeire:order-not-confirmed',
   OrderNotRefundable: 'urn:bjjeire:order-not-refundable',

@@ -98,6 +98,10 @@ visitor's journeys through the real stack.
 28. organiser should sign in as the first owner and still run a competition · `#9132`
 29. visitor should see that the site is unavailable when the list of switches cannot be loaded · `#9163`
 30. front desk should see an order's delivery details without the shopper's email or phone · `#9107`
+31. owner should see each feature and whether the plan includes it · `#9200`
+32. coach should be refused the features page · `#9205`
+33. coach should not be offered the sales figures or the payment settings · `#9124`
+34. client should be refused the staff profile with an account holder's token · `#9131`
 
 ## Planned
 
@@ -142,7 +146,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
   - And there is no search box
   - And no card links to another organiser's website
 
-Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire competitions (seeded) · not mocked · default seed
+Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire competitions (seeded) · not mocked · default seed. Competition tests publish their own for a few seconds, so check the seeded names and their order, and that every card is a BJJ Éire one, never the exact list.
 
 #### visitor should still sign up for a BJJ Éire competition from Competitions
 
@@ -482,21 +486,6 @@ Test design: UI · @acceptance · seeded staff logins · not mocked · default s
 
 Test design: UI + API · @acceptance @competitions-on @local-sign-in · seeded locations, competitions created at two locations · not mocked · default seed
 
-#### coach should see sign-ups without athletes' contact details
-
-- Covers: `#9107`
-- Oracle: the app spec `#9107` (a coach sees no email, phone or date of birth). Not a calculation shared with the app.
-- Steps:
-  1. Given competitions are switched on
-  2. And the seeded finished competition has sign-ups
-  3. When `coach@bjjeire.test` reads its sign-ups and their CSV
-- Expected results:
-  - Then each sign-up shows the athlete's name, division and academy
-  - And no email, phone or date of birth appears in the page or the CSV
-  - And the competition offers no edit form, cancel, move or refund, and the competitions list offers no create form
-
-Test design: UI · @acceptance @competitions-on @local-sign-in · seeded sign-ups (the coach's location must host the finished competition, or the test moves one there first) · not mocked · default seed
-
 #### front desk should see orders only, and be told the competitions area is not theirs
 
 - Covers: `#9103`
@@ -770,7 +759,7 @@ Test design: UI · @acceptance @local-sign-in · `SEEDED_OWNER_LOGIN` · not moc
 - Owner, manager and coach each open the sales figures (`#9124`) · Question: on 2026-12-12 the coach has no Dashboard tab (as the spec says), but `manager@bjjeire.test` (location `bbbb…`) sees the same sales totals (the Dashboard tab then, Sales since spec 010 slice S5) as the owner (2 paid orders, €63.00, same best sellers). Is the manager's scoping to their own location not yet built, or are all seeded orders at the manager's location? A block needs a seeded order at a second location, which the seed does not hold · Answered (app spec 007 slice 6, 2026-12-12): the scoping is built (slice 5's location filter; app T2 `StaffScopeIT`); every seeded order is at `bbbb…`, the manager's location, so equal totals are right. The coach half is the scenario above. Still held: the manager's own-location check needs a seeded paid order at `cccc…` in the app's test dataset · Asked: 2026-12-12 · Owner: Ian
 - `owner should be able to switch a feature the plan includes` · Question: on the local stack (2026-12-14) every Gym and Insights feature is on for every location, marked included in the plan, and also marked read-only until the plan includes it again. The API list agrees: included, and a read-only date about 30 days ahead. The app spec says BJJ Éire's plan includes every feature, nothing is on until the owner switches it, and the read-only window starts only when the plan drops a feature that is still on. The test seed `seeder/data-test/feature-settings/essentials.json` stores four features on and no window. Is the local database stale from a start when the plan was empty, or is this the behaviour? The planned write scenarios (`#9201` to `#9204`) stay as written; do not implement them until this is answered. · Asked: 2026-12-14 · Owner: Ian
 - Features page while competitions and the shop are both off, the Overview tab · Question: the features page is specified to open in that case, but the admin tab bar always offers Overview, and Overview is specified to become the unavailable page when both are off. Should Overview be absent there, or is leaving for the unavailable page acceptable? Not observed with the switches off (the planner's browser had them pinned on). · Asked: 2026-12-14 · Owner: Ian
-- `coach should see sign-ups without athletes' contact details` · Question: the seeded coach works only at New York Open, and every seeded competition and sign-up is at the BJJ Éire location, so the coach reaches none of them. A test may not move a seeded competition or create a sign-up. Will the app's test dataset add a confirmed sign-up at New York Open, or put the coach at both locations? · Asked: 2026-12-30 · Owner: Ian
+- _Moved to `competitions.md` 2027-01-01:_ the coach reading sign-ups without contact details (`#9107`). The test hosts its own competition at the coach's location, so no seed change is needed.
 - `owner should invite a staff member who signs in with the mailed link and registers a passkey` and `visitor should be answered the same way for any email when asking for a sign-in link` · Question: with local sign-in on (local and docker), the staff sign-in page shows only the local email field, with no passkey button and no emailed-link form. Neither block can be driven as written. Is there to be a stack with local sign-in off, or should the first be narrowed to the invitation link alone and the second left to the app repo? · Asked: 2026-12-30 · Owner: Ian
 
 ## Rejected

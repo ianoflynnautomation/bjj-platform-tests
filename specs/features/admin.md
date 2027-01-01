@@ -124,7 +124,7 @@ Test design: UI · @acceptance @local-sign-in @mobile · no data · not mocked �
   - And the competitions open for sign-up count is at least one, because `acceptance-open` is seeded open
 - Why: a count that disagrees with its list sends the organiser looking for work that is not there, or hides work that is.
 
-Test design: UI + API · @acceptance @local-sign-in @competitions-on @merch-on · no data · not mocked · default seed. Read each total just after the page shows its counts. Excluded by config, through the tags, where either flag is off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
+Test design: UI + API · @acceptance @local-sign-in @competitions-on @merch-on · no data · not mocked · default seed. Read the totals on both sides of opening the page, and open it again only if they moved, because tests running at the same time start and end sign-ups and orders. Excluded by config, through the tags, where either flag is off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
 #### organiser should land on competitions open for sign-up when following that count
 

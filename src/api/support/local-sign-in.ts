@@ -54,6 +54,8 @@ export type AccountProfileOptions = Readonly<{
   /** A typed academy name; null or absent means none. Never a seeded gym name. */
   academy?: string;
   affiliation?: string;
+  /** A private contact number; absent means none. */
+  phone?: string;
 }>;
 
 /** An account the test owns. `email` and `displayName` are built from a faker token, never a seeded name. */
@@ -105,6 +107,7 @@ export function accountBody(
       belt: profile.belt,
       academy: profile.academy ? { name: profile.academy } : null,
       ...(profile.affiliation ? { affiliation: profile.affiliation } : {}),
+      ...(profile.phone ? { phone: profile.phone } : {}),
       ...change.details,
     },
   };

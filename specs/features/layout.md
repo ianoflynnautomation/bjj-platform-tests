@@ -45,9 +45,13 @@ requirements (`#9190`, `#9191`, `#9196`) that the theme scenarios cite. The olde
 21. footer copyright should keep its accessible structure · none (aria baseline)
 22. visitor should switch between light and dark with the theme control · `#9190`, `#9196`
 23. visitor who chose competition mode should see dark mode after the change · `#9191`
+24. visitor should keep their theme when moving between public, account and admin pages · `#9195`
+25. visitor should get the site's fonts from the site itself · `#9193`
+26. visitor on a phone should reach the basket from the header · `#9199`, `#9192`
+27. visitor should see a neutral placeholder on a competition card when the organisation has no logo · `#9198`, `#3006`
 
-Files: 1 `header.ui`, 2 `footer.ui`, 3–4 `mobile-nav.ui`, 5–6 `routing.ui`, 7–8 `seo.ui`,
-9, 11, 13, 22–23 `theme.ui`, 14–16 `page-structure.ui`, 17–18 `feature-flags.ui` (file-scoped
+Files: 1 `header.ui`, 2 `footer.ui`, 3–4 and 26 `mobile-nav.ui`, 5–6 `routing.ui`, 7–8 `seo.ui`,
+9, 11, 13, 22–24 `theme.ui`, 25 and 27 `assets.ui`, 14–16 `page-structure.ui`, 17–18 `feature-flags.ui` (file-scoped
 `featureFlagOverrides` with `Merch: false`; the directory's `Stores` flag is retired), 19 `header.snapshot`, 20–21 `footer.snapshot`,
 all `*.acceptance.spec.ts` under `tests/layout/`.
 
@@ -62,6 +66,8 @@ all `*.acceptance.spec.ts` under `tests/layout/`.
 - Reflow is asserted with `expectNoSidewaysScroll`; a long seeded name that breaks a card
   is a feature finding (see `specs/exploration/2026-10-31-stores-review.md` F2, F3).
 - Aria snapshots are platform-independent; screenshots, where added, are per platform.
+- Scenario 21 pins the browser's date to 2026, the year its baseline was taken; the app's footer unit test owns showing the
+  current year.
 
 ## Planned
 
@@ -131,7 +137,7 @@ on 2026-12-12: the site used to save the device setting on the first visit.
 - Expected results:
   - Then each page is in light mode
 
-Test design: UI · @acceptance · signed in as the organiser · not mocked · default seed.
+Test design: UI · @acceptance · signed in to an account and as the organiser, so the real account and admin pages open · not mocked · default seed.
 
 #### visitor should get the site's fonts from the site itself
 
@@ -174,7 +180,8 @@ Test design: UI · @acceptance · no data · not mocked · default seed.
 
 Test design: UI · @acceptance · no data · not mocked · default seed. The card image test
 id `bjjeire-competition-card-image` now appears only when a logo is set; the placeholder is
-`bjjeire-competition-card-placeholder`.
+`bjjeire-competition-card-placeholder`. Check that both files answer with an image type: the
+site answers an unknown file with its HTML page and 200.
 
 The axe sweep in light and dark for `#9194` belongs in `accessibility.md`, which already
 runs per theme, light and dark.

@@ -5,12 +5,10 @@
 **Slice**: `tests/features/competitions/` · `src/ui/pages/competitions/` · `src/api/features/competitions/`
 **Agent seed**: `tests/agents/seed.spec.ts` (project `agent-seed`: signed in, flags pinned on, shell mounted)
 **Seeded**: `tests/features/competitions/seeded.ts`. Directory competitions from `bjjeire-java/seeder/data-test/competitions/`; four acceptance BJJ Éire competitions from `bjjeire-java/seeder/data-test/bjjeire-competitions/`: `acceptance-open` (registration open, limit 200), `acceptance-opens-later` (a fixed window in 2035: opens 1 May, closes 25 May), `acceptance-closed` (closed the day before the seed run), each with five divisions, and the finished `acceptance-finished` with recorded results. `acceptance-open` and `acceptance-opens-later` share 2 June 2035, a €25.00 fee and the National Indoor Arena; `acceptance-closed` has its own day (14 July 2035), fee (€30.00) and venue (UL Sport Arena). Only two windows are relative to the seed run: `acceptance-open` (opens 7 days before it, closes 30 days after it, so Open for about 30 days after a seed) and `acceptance-closed` (closed the day before it, so Closed from then on). `acceptance-opens-later` is fixed in 2035 and stays Not open yet until 1 May 2035.
-**Status**: living · **Directory withdrawn by app spec 006 (2026-12-03)**: Competitions now shows BJJ Éire competitions only, with no list of other organisers' competitions and no search (`#9006`). The directory scenarios (`#3001`–`#3005`, and the parts of `#3006`–`#3008` about the list, search and paging) and the planned directory blocks are withdrawn, ids kept; remove their tests and the directory seed in the coordinated pull request. `#3016`'s retired-route API scenario expected 410 at `/api/v1/competition` for the directory's one release (`platform.md`). Spec 007 slice 1 serves the competitions feature there; `/api/v1/bjjeire-competition` answers as an address that never existed (`#9161`), owned by the app's API integration tests. New scenarios are in `platform.md`. · **Reconciled with tests**: 2026-11-17 · **Account scenarios moved to `accounts.md`**: 2026-12-03 (app task T061)
+**Status**: living · **Directory withdrawn by app spec 006 (2026-12-03)**: Competitions now shows BJJ Éire competitions only, with no list of other organisers' competitions and no search (`#9006`). The directory scenarios (`#3001`–`#3005`, and the parts of `#3006`–`#3008` about the list, search and paging) and the planned directory blocks are withdrawn, ids kept; their tests went on 2026-12-11 and their planned blocks on 2027-01-01. `#3016`'s retired-route API scenario expected 410 at `/api/v1/competition` for the directory's one release (`platform.md`). Spec 007 slice 1 serves the competitions feature there; `/api/v1/bjjeire-competition` answers as an address that never existed (`#9161`), owned by the app's API integration tests. New scenarios are in `platform.md`. · **Reconciled with tests**: 2026-11-17 · **Account scenarios moved to `accounts.md`**: 2026-12-03 (app task T061)
 
-A visitor opens Competitions and scans, searches and pages a list of upcoming
-competitions, each card linking to the organiser's website and registration. There is no
-county filter. Search matches the name only, on the loaded page. Finished competitions
-are excluded unless a client asks for inactive ones.
+A visitor opens Competitions and sees the upcoming BJJ Éire competitions. The list of other organisers' competitions, its
+search and its paging are retired (app spec 006).
 
 The competitions BJJ Éire runs itself are **BJJ Éire competitions** (ADR-0015; formerly the
 separate Tournaments feature, whose spec folded into this one on 2026-11-17). Upcoming ones are
@@ -82,16 +80,29 @@ with their BJJ Éire account (`accounts.md`), gives competitor details and signs
 49. visitor should see a division's podium once the organiser records it · `#5028`
 50. visitor should see academies and affiliations ranked by points · `#5029`, `#5040`
 51. visitor should see the winning academy and affiliation once the competition is finished · `#5041`
+52. competitor should be signed up and listed after paying for a division · `#5015`
+53. competitor should be charged nothing and able to try again after leaving the payment page · `#5016`
+54. competitor should see each sign-up with its competition, division, amount and status · `#5021`
+55. competitor should be refunded in full and leave the competitor list when cancelling before registration closes · `#5022`
+56. organiser should manage BJJ Éire competitions at the competitions admin address · `#3013`
+57. competitor should sign up separately for a gi and a no-gi division · `#5018`
+58. competitor should be told the competition is full and not be charged when it has reached its limit · `#5020`
+59. competitor should be warned that no refund is due before cancelling after registration closes · `#5023`
+60. competitor should move to another division at no extra charge while registration is open · `#5024`
+61. coach should see sign-ups without athletes' contact details · `#9107`
 
 Scenarios 1–19, 22 and 24 were withdrawn on 2026-12-11 with their tests (the directory list is retired, app spec 006).
-Scenario 48 (the BJJ Éire logo on each featured card) was withdrawn on 2026-12-31 with its test: `#3006`, as amended by
+The scenario for the BJJ Éire logo on each featured card was withdrawn on 2026-12-31 with its test: `#3006`, as amended by
 platform `#9198`, builds in no organisation's logo. The app's T4 `competitions-page.integration.test.tsx` owns the logo and
 the placeholder; `layout.md` holds the planned placeholder scenario.
 Scenarios 20, 21 and 23 are in `competitions-featured.ui.acceptance.spec.ts` (21 and 23 mocked);
 25–28 in `competitions-address.ui.acceptance.spec.ts`; 29 in
 `competitions-featured-mobile.ui.acceptance.spec.ts` (`@mobile`); 30 in
 `competitions-registration.ui.acceptance.spec.ts` (data-driven over `not open yet` and `closed`); 31 in
-`competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 33, 49, 50, 51 and 52 in `competitions-finished.ui.acceptance.spec.ts`.
+`competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 33 and 48 to 51 in `competitions-finished.ui.acceptance.spec.ts`; 52 to 55 in
+`competitions-paid.ui.acceptance.spec.ts` (`@stripe-paid`); 56 in `competitions-admin.ui.acceptance.spec.ts`; 57 to 60 in
+`competitions-paid-changes.ui.acceptance.spec.ts` (`@stripe-paid`); 61 in
+`competitions-coach.ui.acceptance.spec.ts` (`@stripe-paid`).
 Scenarios 34 to 46 came from the tournaments spec (see [Folded from the tournaments spec](#folded-from-the-tournaments-spec-2026-11-17)):
 34 to 36 are in `competitions-navigation.ui.acceptance.spec.ts` (34 pins the flag off in the browser, so it runs on any
 environment), 37 to 39 in `competitions-detail.ui.acceptance.spec.ts`, 40 to 43 in
@@ -134,6 +145,10 @@ environment), 37 to 39 in `competitions-detail.ui.acceptance.spec.ts`, 40 to 43 
 31. client should get not found or bad request when cancelling a sign-up that is <kind> · none
 32. client should get not found or bad request when moving a sign-up to another division and the request is <kind> · none
 33. client should receive every division of a competition with no confirmed competitors as an empty list · `#5015`
+34. client should be refused a second sign-up in a division the competitor already holds · `#5017`
+35. client should be refused a third unpaid sign-up in one competition · `#5042`
+36. client should be refused cancelling another competitor's sign-up · none
+37. client should be refused cancelling an unpaid sign-up · none
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the directory listing is retired, app spec 006);
 9 is in `competitions.api.acceptance.spec.ts`. Scenarios 10 to 13 are in
@@ -142,15 +157,14 @@ problem documents (`expectProblem`).
 
 Scenarios 21 to 32 came from the tournaments spec: 21 to 25 are in `competitions-access.api.acceptance.spec.ts`; 26 to 30 in
 `competitions-sign-up.api.acceptance.spec.ts`; 31 and 32 in `competitions-sign-up-changes.api.acceptance.spec.ts`. The
-account-token refusal of organiser-only routes (once 33 and 34) moved to accounts API 3.
+account-token refusal of organiser-only routes moved to accounts API 3. Scenarios 34 to 37 are in
+`competitions-paid.api.acceptance.spec.ts` (`@stripe-paid`).
 They need the environment's flag on (`@competitions-on`); 26 to 32 are `@local-sign-in`. The switched-off API
 scenario (tournaments API 1) was deleted on 2026-11-17: flag-off behaviour is owned by the app's API integration tests.
 Data-driven rows are listed in each block's Test design.
 
 ## Constraints
 
-- No county filter (aggregate has no county).
-- Search is client-side and matches the name only; unique search → `expectResultCount(1)`.
 - Dates are shown in Irish time, wherever the visitor is.
 - `slug` uniqueness is an API/index concern — do not assert it only in UI.
 - **`Competitions` flag.** Amended by app spec 007 slice 1. Off by default in the app (`FEATURE_COMPETITIONS`). `ALL_FEATURES_ENABLED` pins `Competitions` off, so shared chrome is the
@@ -173,8 +187,9 @@ Data-driven rows are listed in each block's Test design.
   `pw-<token>@example.test` account, optionally with competitor details, and delete it after the test. The
   competitions slice keeps only a thin `competitor` alias of `account` (`fixtures.ts` for UI, `fixtures.api.ts` for
   API). The account's own routes are `/api/v1/account/me` and `/api/v1/account/me/competitions`. It never creates a
-  sign-up: a sign-up takes a seeded place that cannot be given back and blocks deleting the account. The UI fixture
-  aborts any POST to the sign-up and checkout routes and fails the test if the page sent one.
+  sign-up: a sign-up takes a seeded place and blocks deleting the account. The UI fixture
+  aborts any POST to the sign-up and checkout routes and fails the test if the page sent one. Only the `signUps` fixture
+  lets sign-ups through, and only for the test's own competition.
 - Registration times are shown in Irish time whatever the browser's time zone. `acceptance-open`'s and
   `acceptance-closed`'s windows are relative to the seed run, so oracles read the instants from the API and render them with the suite's own `dublin-time.ts`.
 - **Paying in a test (`@stripe-paid`, planned 2026-12-07).** The suite never drives Stripe's hosted Checkout page:
@@ -192,10 +207,10 @@ Data-driven rows are listed in each block's Test design.
 
   Leaving payment is the same, with `checkout.session.expired`: the test expires the session at Stripe
   (`POST /v1/checkout/sessions/{id}/expire`) and sends the signed event, so the hold ends without waiting 30 minutes or
-  depending on a forwarder. A test owns every sign-up and order it makes (data policy rule 5). In teardown it cancels a
-  paid sign-up (a real test refund) or expires an unpaid one, which gives the seeded place back, before deleting the
-  account. The paying fixture is not the `competitor` fixture, which aborts every sign-up POST: it is a separate fixture
-  that lifts that guard for its own competition only.
+  depending on a forwarder. A test owns every sign-up and order it makes (data policy rule 5). A competition test signs up
+  only for a competition it created (`ownCompetition`): in teardown the `signUps` fixture expires each Stripe session, then
+  the competition is cancelled, which refunds its paid sign-ups (real test refunds) and ends its unpaid ones, then the
+  account is deleted.
 
   What this proves: the app's answer to a correctly signed Stripe event, the page the visitor returns to, and real
   refunds. What it does not: Stripe's delivery to the stack. The forwarder in the deploy repo
@@ -206,8 +221,7 @@ Data-driven rows are listed in each block's Test design.
   `STRIPE_TEST_WEBHOOK_SECRET` (the stack's `whsec_`), and is excluded unless both are set. The runner refuses a key
   that does not start `sk_test_` or `rk_test_`, so a live key can never pay. Local, docker and minikube only, never dev
   or staging. `@stripe-test` (already used by `shop.md` and `accounts.md`) is the weaker tag: the stack has test keys,
-  so checkout can start, and the test stops at Stripe's page. Neither tag is in the suite's config yet: adding both, and
-  the paying fixture, is the first task of this block.
+  so checkout can start, and the test stops at Stripe's page.
 
 - A draft is never visible to a visitor (`#5001`). The app's API integration tests own that rule; the test dataset
   seeds no drafts.
@@ -216,163 +230,14 @@ Data-driven rows are listed in each block's Test design.
 
 ## Planned
 
-UI scenarios 9–19 and API 5–6 were accepted from
-`specs/exploration/2026-10-31-competitions-review.md` and implemented on 2026-10-31; their
-blocks stay as the design notes. Scenarios 1–8 and API 1–4 predate the convention. Phone
-reflow and page titles belong to `specs/features/layout.md`.
-
-#### visitor should reach a competition's website and registration from its card
-
-- Layer: UI · Tags: @acceptance · Data: `SEEDED_COMPETITION_DONEGAL_GI_CLASSIC` (seeded) · Mocked: no
-- Covers: none (exploration 2026-10-31)
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Competitions
-  2. And the visitor searches for <name>
-- Expected results:
-  - Then the card links to its website and registration
-- Why: reaching the organiser is the point of the page. High impact, and no test checks the targets.
-
-#### visitor should see a competition's dates on its card
-
-- Layer: UI · Tags: @acceptance · Data: one competition each for a single day, days in one month, and days across months · Mocked: yes (seeded dates roll, and `seeded.ts` holds none)
-- Covers: none (exploration 2026-10-31)
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given competitions run on one day, within a month and across months
-  2. When a visitor opens Competitions
-- Expected results:
-  - Then each card shows its dates in full
-- Why: three date formats had no coverage.
-
-#### visitor should see the competition list after retrying when competitions failed to load
-
-- Layer: UI · Tags: @acceptance · Data: `competitions-pagination-page-1.json` · Mocked: yes
-- Covers: `#3004`
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given the competition service is briefly unavailable
-  2. When a visitor opens Competitions
-  3. Then a server error message is displayed
-  4. When the visitor retries
-- Expected results:
-  - Then the competition list is displayed
-- Why: the existing error scenarios stop at the message. Gyms already has this one.
-
-#### visitor should see website unavailable when a competition has no safe links
-
-- Layer: UI · Tags: @acceptance · Data: a competition with unsafe website and registration addresses · Mocked: yes
-- Covers: none (exploration 2026-10-31)
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given a competition has only unsafe links
-  2. When a visitor opens Competitions
-- Expected results:
-  - Then its card offers no link and says the website is unavailable
-- Why: guards link blocking, which seed data cannot exercise.
-
-#### visitor should see the same page of competitions after reloading
-
-- Layer: UI · Tags: @acceptance · Data: `paginatePages` over the existing fixture · Mocked: yes
-- Covers: `#3004`
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given the competition list has two pages
-  2. When a visitor opens Competitions
-  3. And the visitor opens the next page
-  4. And the visitor reloads the page
-- Expected results:
-  - Then the second page is still shown
-- Why: page state is shared, but Competitions only covers moving between pages.
-
-#### visitor should see the shared search when opening a search link
-
-- Layer: UI · Tags: @acceptance · Data: `SEEDED_COMPETITION_DONEGAL_GI_CLASSIC_PARTIAL_NAME` (seeded) · Mocked: no
-- Covers: none (exploration 2026-10-31)
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens a link to a search for "<name>"
-- Expected results:
-  - Then the search is filled in
-  - And only that competition is listed
-- Why: shared links are a visitor-facing promise of URL state, and untested here.
-
-#### visitor should see every competition again after clearing the search
-
-- Layer: UI · Tags: @acceptance · Data: `SEEDED_COMPETITION_DONEGAL_GI_CLASSIC_PARTIAL_NAME` (seeded) · Mocked: no
-- Covers: `#3003`
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. Given a visitor has searched for "<name>"
-  2. When the visitor clears the search
-- Expected results:
-  - Then other competitions are listed again
-- Why: a stuck filter would hide the directory. Proves a second card returns, not a total, because environments hold full datasets.
-
-#### client should receive finished competitions when asking to include inactive ones
-
-- Layer: API · Tags: @acceptance · Data: `SEEDED_COMPETITION_FINISHED_KERRY_COAST` (seeded) · Mocked: no
-- Covers: `#3002`
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. When a client requests the listing including inactive competitions
-- Expected results:
-  - Then the finished competition "<name>" is listed
-- Why: only malformed values of this option are tested. Page size must be large enough to reach the record.
-
-#### client should receive an empty page with valid pagination for a page beyond the last
-
-- Layer: API · Tags: @acceptance · Data: seeded listing · Mocked: no
-- Covers: `#3004`
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. When a client requests a page beyond the last page of the listing
-- Expected results:
-  - Then the page is empty and its pagination points back, not forward
-- Why: Gyms has this bound and Competitions does not.
-
-#### visitor should see how many competitions were found
-
-- Layer: UI · Tags: @acceptance · Data: `SEEDED_COMPETITION_DONEGAL_GI_CLASSIC_PARTIAL_NAME` (seeded) · Mocked: no · Needs: F2 fixed
-- Covers: none (decided 2026-10-31)
-- Oracle: the seeded record named on the test-design line, as the visitor sees it. Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Competitions
-  2. And the visitor searches for <name>
-- Expected results:
-  - Then the page says one competition was found
-- Why: decided 2026-10-31. A search narrows the count to one, so it holds on a full dataset.
-
-#### visitor should not find a competition by anything other than its name
-
-- Layer: UI · Tags: @acceptance · Data: seeded DTOs; terms for description, organisation, country and tag · Mocked: yes (a real dataset may have "Ireland" in a name) · Needs: F3 fixed
-- Covers: `#3003`
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given a competition with a description, an organisation, a country and tags
-  2. When a visitor opens Competitions
-  3. And the visitor searches for a word only in its <field>
-- Expected results:
-  - Then no competitions are listed
-- Why: decided 2026-10-31, and matches the product spec. Same rule as Stores.
-
-#### visitor should see a competition's dates in Irish time wherever they are
-
-- Layer: UI · Tags: @acceptance · Data: one competition with fixed dates · Mocked: yes · Timezone: America/New_York, set with `test.use` · Needs: F1 fixed
-- Covers: none (decided 2026-10-31)
-- Oracle: the fixed mock body named on the test-design line. The expected value is that body, not a calculation shared with the app.
-- Steps:
-  1. Given a competition running on two days in Ireland
-  2. When a visitor behind Ireland opens Competitions
-- Expected results:
-  - Then its dates are those of the event in Ireland
-- Why: decided 2026-10-31. Fails today, showing the day before.
+The blocks of the retired directory (UI 1–19, 22 and 24, API 1–8) were removed on 2027-01-01; their titles and the reason stay
+under Scenarios. Phone reflow and page titles belong to `specs/features/layout.md`.
 
 ### BJJ Éire competitions on Competitions (implemented 2026-11-16)
 
 From `bjjeire-java/specs/002-merge-tournaments-competitions/spec.md` (ADR-0015). The
 competitions BJJ Éire runs itself are now **BJJ Éire competitions** inside this feature:
-upcoming ones are featured above the directory, their pages live at `/competitions/{slug}`
+upcoming ones are featured on Competitions, their pages live at `/competitions/{slug}`
 (`/signup`, `/signup/complete`) and `/admin/competitions[/{id}]`, the API is
 `/api/v1/competition`, the flag is `Competitions`, and the full-competition
 problem is `urn:bjjeire:competition-full`. The scenarios of the retired tournaments spec were folded into this
@@ -414,22 +279,6 @@ Test design: UI · @smoke @acceptance @competitions-on · seeded acceptance BJJ 
 - Why: with the directory gone, an empty page with no message reads as broken.
 
 Test design: UI · @acceptance @competitions-on · mocked empty page from `/api/v1/competition` (the query asks for page 1, size 100) · mocked. Changed 2026-12-11: the page used to show the directory under no featured section; it now shows its own empty state (observed on the local stack).
-
-#### visitor should keep the featured BJJ Éire competitions while searching the competition list
-
-Withdrawn 2026-12-11 with its test: Competitions has no search since the directory was retired (app spec 006).
-
-- Covers: `#3008`
-- Oracle: a random 12-character search term that matches no directory competition name, and the seeded acceptance BJJ Éire competitions.
-- Steps:
-  1. When a visitor opens Competitions
-  2. And the visitor searches for a name that matches no directory competition
-- Expected results:
-  - Then the list shows its no-results message
-  - And the three featured BJJ Éire competitions are still shown
-- Why: search must filter the directory only; hiding the featured section on a search loses the sign-up path.
-
-Test design: UI · @acceptance @competitions-on · a random non-matching search term and the seeded BJJ Éire competitions (`SEEDED_FEATURED_COMPETITIONS`) · not mocked · default seed. Search for a string no directory name contains; the featured cards are not part of the search, so assert them by name.
 
 #### visitor should see an error with a way to retry when BJJ Éire competitions cannot be loaded
 
@@ -498,24 +347,6 @@ Test design: UI · @acceptance @competitions-on · observed 2026-12-11: `/tourna
 
 Test design: API · @acceptance · no data · not mocked · observed 2026-11-16: both answer 401 with no token. Limit: with no token the security catch-all answers 401 before routing, so this cannot show that the retired route is gone, only that it is not open and not distinguishable from an unknown one. The signed-in organiser's 404 is not covered here (no organiser token in the API project). The retired route is `RETIRED_API_ROUTE` in the spec file (the old `/api/v1/tournament` prefix; `API_ROUTES` no longer carries it), the unknown one `API_ROUTES.noSuchFeature`.
 
-#### visitor should keep the featured BJJ Éire competitions while paging the competition list
-
-Withdrawn 2026-12-11 with its test: Competitions has no paged list since the directory was retired (app spec 006).
-
-- Covers: `#3008`
-- Oracle: a fixed mock body: two pages of the directory, from the existing pagination fixtures, and one featured competition.
-- Steps:
-  1. Given the competition list has two pages and a BJJ Éire competition is upcoming
-  2. When a visitor opens Competitions
-  3. And the visitor opens the next page
-- Expected results:
-  - Then the second page of the list is shown
-  - And the featured BJJ Éire competition is still shown
-  - And the featured BJJ Éire competitions are not loaded again
-- Why: the product spec says paging touches the list alone; a refetch that clears the featured block would lose the sign-up path.
-
-Test design: UI · @acceptance @competitions-on · `paginatePages` over the existing fixture plus a fixed featured body · mocked
-
 #### visitor should see the featured BJJ Éire competitions fit a phone
 
 - Covers: `#3006`
@@ -543,9 +374,9 @@ Test design: UI · @mobile @acceptance @competitions-on · seeded `acceptance-op
 
 Test design: UI · @acceptance @competitions-on · seeded `acceptance-open` · not mocked · competition mode is retired (app ADR-0031); the suite defaults to dark, so choose light with "Switch to light mode" in the header and assert on the toggle's name ("Switch to dark mode"), not a colour
 
-### Still planned (not yet implemented)
+### The sign-up journey's wording and the organiser's screens
 
-Test 47 claims its block; the organiser block below has no test yet, and it needs an app change or a stack feature (see Findings). Behaviour with the environment's `Competitions` flag off is owned by the app's API integration tests in `bjj-platform`, not this suite (owner decision 2026-11-17); UI 34 still proves the browser half of the navigation rule by pinning the flag off in the browser.
+Tests 47 and 56 claim these blocks. Behaviour with the environment's `Competitions` flag off is owned by the app's API integration tests in `bjj-platform`, not this suite (owner decision 2026-11-17); UI 34 still proves the browser half of the navigation rule by pinning the flag off in the browser.
 
 #### competitor should never see the retired name along the sign-up journey
 
@@ -569,12 +400,12 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded `accept
   2. When the organiser opens `/admin/competitions`
   3. And creates a draft and publishes it
 - Expected results:
-  - Then the list shows every BJJ Éire competition with its status, the new one included
+  - Then the list shows each seeded upcoming competition and the new one as published
   - And the published one appears in the featured section on Competitions
-  - And no navigation entry leads to the admin screens
+  - And no navigation entry leads straight to the competition management screens
 - Why: the organiser's tools moved address; a break leaves no way to publish a competition.
 
-Test design: UI · @acceptance @competitions-on @local-sign-in · creates its own draft with a unique slug, publishes it, and deletes or cancels it afterwards (rule 5 of the data policy; the published draft is featured on Competitions until cancelled, so other scenarios must not count the featured cards) · not mocked · local and docker only. Never edits the three seeded records.
+Test design: UI · @acceptance @competitions-on @local-sign-in · creates its own draft with a unique slug, publishes it, and cancels it afterwards (rule 5 of the data policy; it is featured on Competitions until cancelled, so other scenarios must not count the featured cards) · not mocked · local and docker only. Never edits the seeded records. Two expected results were reworded on 2027-01-01. The list shows the latest 100 competitions by day with no way to the rest (F27), so the finished seeded one can be out of reach. The header has had an "Admin" link for a signed-in organiser since admin `#8002`, so the check is that no entry leads to `/admin/competitions` itself (`#3013`: the screens are not in the navigation).
 
 ### Results and leaderboard (planned 2026-11-16, slice 5)
 
@@ -1248,26 +1079,27 @@ Test design: API · @acceptance @competitions-on @local-sign-in · data-driven o
 ### Paid sign-ups (planned 2026-12-07)
 
 Moved from Held: each needed a payment the suite could not make. They pay as Constraints § "Paying in a test" says,
-on `acceptance-open` (the only seeded competition open for sign-up). The test's competitor is a fresh account, and
-every sign-up it makes is cancelled or expired in teardown, so the seeded place comes back. Never assert the
-division's place count, which other workers move: assert the test's own competitor.
+on a competition each test creates and publishes (`ownCompetition`: open for sign-up, €25.00, three divisions one adult male
+white belt may enter), cancelled in teardown. Changed on 2027-01-01 from the seeded `acceptance-open`: API 33 reads its
+competitor lists as empty, so a paid sign-up there would break it, and no competitor may enter two of its divisions.
+"The open competition" below is the test's own.
 
 #### competitor should be signed up and listed after paying for a division
 
 - Covers: `#5015`
-- Oracle: the seeded `acceptance-open` division and its fee; the competitor's own name, which the test chose.
+- Oracle: the division and fee the test gave its competition; the competitor's own name, which the test chose.
 - Steps:
   1. Given a signed-in competitor with their details saved (setup)
   2. When the competitor signs up for a division of the open competition
   3. And Stripe confirms the payment
   4. And the competitor returns from payment
 - Expected results:
-  - Then the page says the sign-up is confirmed, for that competition and division
+  - Then the page says the sign-up is confirmed, with a way back to that competition
   - And the competitor's name is in that division's public competitor list
   - And "My sign-ups" lists it as confirmed, with the division's fee
 - Why: a paid competitor missing from the list, or still shown as awaiting payment, is the failure the whole payment exists to prevent.
 
-Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `acceptance-open` (seeded), fresh account · the payment is a signed `checkout.session.completed` and a real test PaymentIntent, nothing mocked · teardown cancels the sign-up (refund) and deletes the account · local, docker and minikube. Find the competitor by name; never assert a count.
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · the payment is a signed `checkout.session.completed` and a real test PaymentIntent, nothing mocked · local, docker and minikube. The return page names no division (app spec: it shows "You are signed up"); the competitor list and "My sign-ups" prove which one. Reworded 2027-01-01.
 
 #### competitor should be charged nothing and able to try again after leaving the payment page
 
@@ -1283,12 +1115,12 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `
   - And returning to payment leads to the same payment page
 - Why: a competitor who backs out must know they were not charged and must not lose the place they are holding.
 
-Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · opens the session's `cancel_url` (what leaving Stripe's page does); "the same payment page" is the same session id at the `checkout.stripe.com` navigation, which the test stops · teardown expires the session at Stripe and sends the signed `checkout.session.expired`, which ends the hold · not mocked. Replaces Held `#3010` (the cancel return address) as well.
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · opens the session's `cancel_url` (what leaving Stripe's page does); "the same payment page" is the same session id at the `checkout.stripe.com` navigation, which the test stops · teardown expires the session at Stripe and sends the signed `checkout.session.expired`, which ends the hold · not mocked. Replaces Held `#3010` (the cancel return address) as well.
 
 #### competitor should see each sign-up with its competition, division, amount and status
 
 - Covers: `#5021`
-- Oracle: the seeded `acceptance-open` competition, the division the test chose and its fee; "Awaiting payment" and "Confirmed" from the app spec.
+- Oracle: the name, divisions and fee the test gave its competition; "Awaiting payment" and "Confirmed" from the app spec.
 - Steps:
   1. Given a competitor holding an unpaid sign-up in one division of the open competition (setup)
   2. And a paid sign-up in another division (setup)
@@ -1298,7 +1130,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `
   - And the paid one shows its competition, division, fee and "Confirmed", with no "Pay now"
 - Why: the sign-ups page is where a competitor checks they are entered and what they paid.
 
-Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `acceptance-open` needs two divisions one fresh competitor may enter (gi and no-gi of the same belt and weight). If the seed has none, this block waits on the app seeder (as Held `#5018` and `#5024` do) · both sign-ups made through the API; one paid as Constraints says · teardown cancels the paid one and expires the unpaid one · not mocked.
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition · both sign-ups made through the API; one paid as Constraints says · not mocked.
 
 #### client should be refused a second sign-up in a division the competitor already holds
 
@@ -1312,7 +1144,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `
   - And no second payment page is returned
 - Why: a second sign-up in one division charges the competitor twice for one place.
 
-Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · teardown cancels the paid sign-up · not mocked · `expectProblem`.
+Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · not mocked · `expectProblem`.
 
 #### client should be refused a third unpaid sign-up in one competition
 
@@ -1326,12 +1158,12 @@ Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · 
   - And no payment page is returned
 - Why: unpaid holds take places nobody pays for, so one competitor may not block a division by holding many.
 
-Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · needs three divisions one competitor may enter on `acceptance-open` (gap for the app seeder if not) · teardown expires both holds at Stripe with signed `checkout.session.expired` events · not mocked · `expectProblem`.
+Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition · not mocked · `expectProblem`.
 
 #### competitor should be refunded in full and leave the competitor list when cancelling before registration closes
 
 - Covers: `#5022`
-- Oracle: the app spec's copy, "You will be refunded €25.00 in full to your original payment method." and "Your sign-up is cancelled. A refund of €25.00 is on its way.", with the fee read from the seeded division; the refund as Stripe holds it (`GET /v1/refunds?payment_intent=`).
+- Oracle: the app spec's copy, "You will be refunded €25.00 in full to your original payment method." and "Your sign-up is cancelled. A refund of €25.00 is on its way.", with the fee the test gave its competition; the refund as Stripe holds it (`GET /v1/refunds?payment_intent=`).
 - Steps:
   1. Given a competitor with a paid sign-up in a division of the open competition (setup)
   2. When the competitor cancels it
@@ -1342,7 +1174,7 @@ Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · 
   - And the competitor's name is no longer in the division's public competitor list
 - Why: a competitor who cancels in time is owed their money back and must not stay on the list.
 
-Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `acceptance-open`, fresh account · the refund is real (test mode refunds a `pm_card_visa` payment at once) · the test cancels, so teardown only deletes the account · not mocked.
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · the refund is real (test mode refunds a `pm_card_visa` payment at once) · not mocked.
 
 #### client should be refused cancelling another competitor's sign-up
 
@@ -1357,7 +1189,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · `
   - And the first competitor's sign-up is still confirmed
 - Why: anyone who guessed a sign-up id could cancel somebody else's entry and trigger their refund.
 
-Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · two fresh accounts · teardown cancels the first sign-up as its owner · not mocked · `expectProblem`.
+Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, two fresh accounts · not mocked · `expectProblem`.
 
 #### client should be refused cancelling an unpaid sign-up
 
@@ -1371,7 +1203,94 @@ Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · 
   - And the sign-up is still awaiting payment
 - Why: a "cancel" of an unpaid hold would promise a refund for money never taken.
 
-Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · fresh account · teardown expires the hold (signed `checkout.session.expired`) · not mocked · `expectProblem`. Uses `@stripe-paid` only for that teardown.
+Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · not mocked · `expectProblem`. Uses `@stripe-paid` only because teardown expires the Stripe session.
+
+### Further paid sign-up journeys (approved 2027-01-01)
+
+Held until a test could create its own competition. Set up and cleaned as "Paid sign-ups" above.
+
+#### competitor should sign up separately for a gi and a no-gi division
+
+- Covers: `#5018`
+- Oracle: the two divisions and the €25.00 fee the test gave its competition; the amount Stripe took for each payment.
+- Steps:
+  1. Given a signed-in competitor with their details saved (setup)
+  2. When the competitor signs up and pays for a gi division of the open competition
+  3. And signs up and pays for a no-gi division of it
+- Expected results:
+  - Then each sign-up has its own payment page and its own fee
+  - And "My sign-ups" lists both as confirmed, each with the fee
+  - And the competitor's name is in both divisions' public competitor lists
+- Why: most competitors enter both; a second entry that replaces or blocks the first loses a paid place.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · both sign-ups started on the sign-up page · not mocked.
+
+#### competitor should be told the competition is full and not be charged when it has reached its limit
+
+- Covers: `#5020`
+- Oracle: the app's copy, "This competition is full. You have not been charged."; the limit of one place the test set.
+- Steps:
+  1. Given a signed-in competitor ready to continue to payment for a competition with one place left (setup)
+  2. And another competitor takes that place (setup)
+  3. When the competitor continues to payment
+- Expected results:
+  - Then they are told the competition is full and they have not been charged
+  - And "My sign-ups" lists nothing
+- Why: the place goes while the form is open; a competitor sent on to pay for a place that is gone needs a refund.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account with one place (`competitionPlaces: 1`) · a second account holds the place with an unpaid sign-up (`rivalTakesPlace`), released in teardown · not mocked. The race for the last place and the late payment stay at T2.
+
+#### competitor should be warned that no refund is due before cancelling after registration closes
+
+- Covers: `#5023`
+- Oracle: the app's copy, "Registration has closed, so no refund is due. You will be removed from the competitor list."; the refunds Stripe holds for the payment (none).
+- Steps:
+  1. Given a competitor with a paid sign-up in a competition whose registration has closed (setup)
+  2. When the competitor asks to cancel it
+- Expected results:
+  - Then they are warned that no refund is due before they confirm
+  - And after confirming, the sign-up shows as cancelled with no refund
+  - And Stripe holds no refund for that payment
+  - And the competitor's name is no longer in the public competitor list
+- Why: a competitor who cancels expecting their money back, and is not told, loses the fee by surprise.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · the organiser closes registration through the API after the payment (`ownCompetition.closeRegistration`) · not mocked.
+
+#### competitor should move to another division at no extra charge while registration is open
+
+- Covers: `#5024`
+- Oracle: the app's copy, "Your sign-up was moved. There is no extra charge."; the divisions and fee the test gave its competition.
+- Steps:
+  1. Given a competitor with a paid sign-up in a division of the open competition (setup)
+  2. When the competitor moves it to another division they may enter
+- Expected results:
+  - Then they are told it was moved at no extra charge
+  - And "My sign-ups" lists only the new division, confirmed, at the fee already paid
+  - And the competitor's name is in the new division's public competitor list only
+- Why: a move that leaves the competitor in the old bracket, or asks for a second payment, breaks the draw or costs them money.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · moves between two gi weight classes · not mocked. Refusals (not eligible, already held) stay at T2.
+
+#### coach should see sign-ups without athletes' contact details
+
+- Covers: `#9107`
+- Oracle: the app spec `#9107` (a coach sees no email, phone or date of birth) and FR-001b (name, division, academy and team only). The private details are the ones the test gave its athlete.
+- Steps:
+  1. Given competitions are switched on
+  2. And a competition at the coach's location has a paid sign-up with an email, phone and date of birth (setup)
+  3. When `coach@bjjeire.test` reads its sign-ups and their CSV
+- Expected results:
+  - Then each sign-up shows the athlete's name, division and academy
+  - And no email, phone or date of birth appears in the page or the CSV
+  - And the competition offers no edit form, cancel, move or refund, and the competitions list offers no create form
+- Why: an athlete's contact details and birthday must not reach staff who do not need them.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition at New York Open, the seeded coach's only location (`competitionLocationId`), one paid sign-up · not mocked. Moved from `platform.md` on 2027-01-01: it was held because no seeded sign-up is at that location. The setup reads the sign-up as an owner first, so the details are there to hide.
 
 ## Held for a product decision
 
@@ -1387,11 +1306,7 @@ that only the 30-minute hold sweep, a paid cancel or a reseed gives back (data p
 Unblock with a paid sign-up the fixture can cancel in teardown, a test-only way to remove a sign-up, or a throwaway
 competition the test creates and publishes as the organiser (the `organiser` fixture signs in locally, F13).
 
-- **competitor should be told the competition is full and not be charged when it has reached its limit** (`#5020`, `#3012` at T2): needs a competition at its limit; `acceptance-open` holds 200 places. The problem is `urn:bjjeire:competition-full`. Still held after 2026-12-07: paying is no longer the blocker, filling 200 places is. Unblock with a throwaway competition of one place that the `organiser` fixture creates and publishes.
-- **competitor should sign up separately for a gi and a no-gi division** (`#5018`): two held places. Still held: needs two divisions one competitor may enter on `acceptance-open` (gap for the app seeder).
 - **competitor should be told Stripe is unavailable when payment cannot start** (none): needs a stack with a placeholder Stripe secret (503) or an unreachable Stripe (502).
-- **competitor should be warned that no refund is due before cancelling after registration closes** (`#5023`): Still held: a sign-up can only be paid while registration is open, so this needs a throwaway competition the organiser closes after the test pays. needs a confirmed sign-up on a closed competition. Oracle: "Registration has closed, so no refund is due. You will be removed from the competitor list."
-- **competitor should move to another division at no extra charge while registration is open** (`#5024`): needs a confirmed sign-up and two divisions one competitor may enter (gap for the app seeder). Still held after 2026-12-07 for the seeder gap only; the payment is no longer a blocker. Oracle: "Your sign-up was moved. There is no extra charge."
 - **competitor should be told to wait when returning to the payment of a sign-up Stripe has already taken** (none): Still held after 2026-12-07: the signed test event confirms the sign-up but leaves the session open at Stripe, so the app's "Stripe has the money" check cannot be reached this way. 409 `payment-received`, `hold-expired` and 403 for another competitor's sign-up need a real sign-up; the app's integration tests with the recording Stripe fake own them.
 - _Moved to Planned 2026-12-07 ("Paid sign-ups")_: `#5015`, `#5016`, `#5017`, `#5021`, `#5022`, `#5042`, and the refusals to cancel an unpaid sign-up or another competitor's (two blocks there).
 - _Moved to `accounts.md` 2026-12-03 (app task T061):_ the account scenarios `#5006` (signing in by email and a code, and the signed-out account page), `#5010` (no second account for one email), `#5012` (creating the account again after deleting it) and `#5039` (medals on the account). Their issues stay theirs; `accounts.md` holds the blocks, and the two Held ones are in its Held section.
@@ -1404,6 +1319,9 @@ Decided on 2026-10-31 and made in the app the same day (nothing else is open for
 - **Noun: competitions, route still `/competitions`.** Count reads `Found 1 competition.` / `Found 9 competitions.` Title: `BJJ Competitions | BJJ Éire` (wording assumed).
 - **Search: names only.** Placeholder: `Search by name`, the same as Stores.
 - **Dates: always Irish time** (`Europe/Dublin`).
+
+_Moved to Planned 2027-01-01 ("Further paid sign-up journeys")_: `#5018`, `#5020`, `#5023` and `#5024`, now that `ownCompetition` creates a throwaway
+competition.
 
 ## Rejected
 
@@ -1487,6 +1405,10 @@ before the fold and are not carried over; its F9 and F10 are F26 and F22 here, n
 - **F24 (app, open, 2026-11-16)**: signing in again in the same second as deleting the account leaves the competitor stuck on "Failed to load your profile" with only Retry: the API refuses a token whose whole-second `iat` is not later than the deletion, but the SPA treats the sign-in as successful. The accounts scenario `account holder should be able to create an account again with the same email after deleting their account` waits for the API to accept a fresh sign-in; it does not encode the dead end.
 - **F25 (stack data, open)**: `acceptance-open` carries one confirmed competitor on the Docker stack (`placesTaken: 1`, the owner's manual Stripe test-mode run, observed 2026-11-16), so no scenario asserts "0 of 200 taken" on it. A reseed removes it. Paid scenarios (2026-12-07) never assert a place count, so F25 does not block them.
 - **F26 (resolved 2026-12-07)**: Stripe test-mode checkout works on the Docker stack (F25 is a paid sign-up), but the suite cannot drive Stripe's hosted page, so no scenario depends on a paid sign-up. Resolved by paying without the hosted page: Constraints § "Paying in a test" (`@stripe-paid`), which follows Stripe's guidance to test at the API and webhook level.
+
+- **F27 (app, open, 2027-01-01)**: the organiser's competition list asks for the first 100 competitions only, latest day first,
+  with no pager and no notice. Cancelled competitions cannot be deleted, so they use up the 100. Same fault as the shop's product list
+  ([bjj-platform#446](https://github.com/ianoflynnautomation/bjj-platform/issues/446)).
 
 ## Out of scope
 

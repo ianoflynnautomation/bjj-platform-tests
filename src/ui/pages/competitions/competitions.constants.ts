@@ -61,6 +61,7 @@ export const COMPETITION_COPY = {
   competitorsTitle: 'Competitors',
   windowSeparator: 'to',
   signUp: 'Sign up',
+  noCompetitors: 'No confirmed competitors yet.',
   resultsEmpty: 'No results yet. Results will appear here as divisions finish.',
 } as const;
 
@@ -98,6 +99,7 @@ export const COMPETITION_TEST_IDS = {
   competitors: 'bjjeire-competition-competitors',
   competitorsDivision: 'bjjeire-competition-competitors-division',
   competitorsRow: 'bjjeire-competition-competitors-row',
+  competitorsEmpty: 'bjjeire-competition-competitors-empty',
   signUpLink: 'bjjeire-competition-sign-up-link',
 } as const;
 
@@ -116,11 +118,30 @@ export const COMPETITION_ADMIN_TEST_IDS = {
   signInButton: 'bjjeire-competition-admin-sign-in-button',
   list: 'bjjeire-competition-admin-list',
   listItem: 'bjjeire-competition-admin-list-item',
+  listItemStatus: 'bjjeire-competition-admin-list-item-status',
+  form: 'bjjeire-competition-admin-form',
+  formNotice: 'bjjeire-competition-admin-form-notice',
+  hostingLocation: 'competition-hosting-location',
+  submit: 'bjjeire-competition-admin-submit',
+  generator: 'bjjeire-competition-admin-division-generator',
+  generate: 'bjjeire-competition-admin-division-generate',
+  divisionRow: 'bjjeire-competition-admin-division-row',
+  publish: 'bjjeire-competition-admin-publish',
+  status: 'bjjeire-competition-admin-status',
+  cancel: 'bjjeire-competition-admin-cancel',
+  signUps: 'bjjeire-competition-admin-sign-ups',
+  signUpRow: 'bjjeire-competition-admin-sign-ups-row',
+  signUpDivision: 'bjjeire-competition-admin-sign-ups-row-division',
+  signUpMove: 'bjjeire-competition-admin-sign-ups-row-move',
+  signUpCancel: 'bjjeire-competition-admin-sign-ups-row-cancel',
+  signUpsExport: 'bjjeire-competition-admin-sign-ups-export',
 } as const;
 
 export const COMPETITION_ADMIN_COPY = {
   route: '/admin/competitions',
   signInHeading: 'Staff sign-in',
+  draft: 'Draft',
+  published: 'Published',
   signInButton: 'Sign in',
 } as const;
 
@@ -142,11 +163,56 @@ export const SIGN_UP_PAGE_TEST_IDS = {
   fee: 'sign-up-page-fee',
   under18: 'sign-up-page-under-18',
   submit: 'sign-up-page-submit',
+  acceptListing: 'sign-up-page-accept-listing',
+  acceptTerms: 'sign-up-page-accept-terms',
+  abandoned: 'sign-up-page-abandoned',
+  formError: 'sign-up-page-form-error',
+  resume: 'sign-up-page-resume',
 } as const;
 
 export const SIGN_UP_PAGE_COPY = {
   headingPrefix: 'Sign up for',
+  abandoned: 'Your payment was not completed and nothing was charged. Your place is still held for a short while.',
+  resume: 'Return to payment',
+  full: 'This competition is full. You have not been charged.',
   underEighteen: 'You must be 18 or over on the competition day to compete in this competition.',
+} as const;
+
+export const SIGN_UP_COMPLETE = {
+  confirmedTestId: 'sign-up-complete-confirmed',
+  rootTestId: 'sign-up-complete-page',
+  confirmedHeading: 'You are signed up',
+  competitionLink: 'Back to the competition',
+} as const;
+
+/** One row of "My sign-ups" and its cancel dialog. */
+export const MY_SIGN_UPS_TEST_IDS = {
+  row: 'my-sign-ups-row',
+  competition: 'my-sign-ups-row-bjjeire-competition',
+  division: 'my-sign-ups-row-division',
+  amount: 'my-sign-ups-row-amount',
+  status: 'my-sign-ups-row-status',
+  resume: 'my-sign-ups-row-resume',
+  cancel: 'my-sign-ups-row-cancel',
+  cancelWarning: 'my-sign-ups-cancel-warning',
+  cancelConfirm: 'my-sign-ups-cancel-confirm',
+  change: 'my-sign-ups-row-change-division',
+  changeSelect: 'my-sign-ups-change-division-select',
+  changeSave: 'my-sign-ups-change-division-save',
+  notice: 'my-sign-ups-notice',
+  empty: 'my-sign-ups-empty',
+} as const;
+
+export const MY_SIGN_UPS_COPY = {
+  awaitingPayment: 'Awaiting payment',
+  confirmed: 'Confirmed',
+  cancelled: 'Cancelled',
+  payNow: 'Pay now',
+  refundWarning: (fee: string): string => `You will be refunded ${fee} in full to your original payment method.`,
+  noRefundWarning: 'Registration has closed, so no refund is due. You will be removed from the competitor list.',
+  cancelledNoRefund: 'Your sign-up is cancelled. No refund was due.',
+  moved: 'Your sign-up was moved. There is no extra charge.',
+  cancelledNotice: (fee: string): string => `Your sign-up is cancelled. A refund of ${fee} is on its way.`,
 } as const;
 
 /** Where the signed-in competitor's own pages live (the account area), and the roots that show them mounted. */

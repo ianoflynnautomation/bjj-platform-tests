@@ -10,6 +10,7 @@ import {
 import { AccountHolderPage } from '@ui/pages/platform/account-holder.page';
 import { AdminRolesPage } from '@ui/pages/platform/admin-roles.page';
 import { CompetitionHostingPage } from '@ui/pages/platform/competition-hosting.page';
+import { FeaturesAdminPage } from '@ui/pages/platform/features-admin.page';
 import { LocationsAdminPage } from '@ui/pages/platform/locations-admin.page';
 import { PlatformPage } from '@ui/pages/platform/platform.page';
 import { StaffAdminPage } from '@ui/pages/platform/staff-admin.page';
@@ -25,6 +26,7 @@ import {
 } from '@api/features/platform/platform-competitions.service';
 import {
   SEEDED_BOOTSTRAP_LOCATION,
+  SEEDED_COACH_LOGIN,
   SEEDED_FRONT_DESK_LOGIN,
   SEEDED_MANAGER_LOGIN,
   SEEDED_MEDALLIST,
@@ -46,6 +48,7 @@ export type PlatformUiFixtures = FailureMocks & {
   locationsAdminPage: LocationsAdminPage;
   competitionHostingPage: CompetitionHostingPage;
   staffAdminPage: StaffAdminPage;
+  featuresAdminPage: FeaturesAdminPage;
   adminRolesPage: AdminRolesPage;
   accountHolderPage: AccountHolderPage;
   /** A session for the seeded medallist (the athlete sign-in). Read-only: no platform test saves or deletes that account. */
@@ -56,11 +59,13 @@ export type PlatformUiFixtures = FailureMocks & {
   competitionCleanup: CompetitionCleanup;
   /**
    * The seeded manager, signed in on the browser context (their refresh cookie is in the browser). Owns no record.
-   * `organiser`, `manager` and `frontDesk` share the browser's one cookie jar, so a test uses only one of them.
+   * `organiser`, `manager`, `coach` and `frontDesk` share the browser's one cookie jar, so a test uses only one of them.
    */
   manager: LocalOrganiser;
   /** The seeded front desk, signed in on the browser context (their refresh cookie is in the browser). Owns no record. Mutually exclusive with `organiser` and `manager`. */
   frontDesk: LocalOrganiser;
+  /** The seeded coach, signed in on the browser context. Owns no record. Mutually exclusive with the other browser logins. */
+  coach: LocalOrganiser;
   /** A draft competition at the bootstrap location, created by the owner and cancelled afterwards. */
   draftCompetition: StaffTestCompetition;
   /** The earliest-created non-removed owner (the seeded owner: the fixture fails otherwise), signed in on a separate API context only: the browser stays as it is. For setup and reading back. */
@@ -73,6 +78,7 @@ export const test = core.extend<PlatformUiFixtures>({
   locationsAdminPage: pageFixture(LocationsAdminPage),
   competitionHostingPage: pageFixture(CompetitionHostingPage),
   staffAdminPage: pageFixture(StaffAdminPage),
+  featuresAdminPage: pageFixture(FeaturesAdminPage),
   adminRolesPage: pageFixture(AdminRolesPage),
   accountHolderPage: pageFixture(AccountHolderPage),
   medallistSession: async ({ playwright }, use) => {
@@ -96,6 +102,14 @@ export const test = core.extend<PlatformUiFixtures>({
       requireLogin(
         await signInLocalOrganiser(page.context().request, SEEDED_FRONT_DESK_LOGIN.email),
         SEEDED_FRONT_DESK_LOGIN.email,
+      ),
+    );
+  },
+  coach: async ({ page }, use) => {
+    await use(
+      requireLogin(
+        await signInLocalOrganiser(page.context().request, SEEDED_COACH_LOGIN.email),
+        SEEDED_COACH_LOGIN.email,
       ),
     );
   },

@@ -11,6 +11,9 @@ export type OrderItem = Readonly<{ productName: string; sizeId: string; quantity
 export const ADMIN_ROLES = {
   overviewRoute: '/admin',
   competitionsRoute: '/admin/competitions',
+  salesRoute: '/admin/shop/dashboard',
+  paymentsRoute: '/admin/payments',
+  featuresRoute: '/admin/features',
   shopOrdersRoute: '/admin/shop',
   ordersExportTestId: 'merch-admin-orders-export',
   orderShopperTestId: 'merch-admin-order-shopper',
@@ -21,6 +24,10 @@ export const ADMIN_ROLES = {
   shopTab: 'Shop',
   competitionsTab: 'Competitions',
   staffTab: 'Staff',
+  overviewTab: 'Overview',
+  salesTab: 'Sales',
+  paymentsTab: 'Payments',
+  featuresTab: 'Features',
   ordersStatusFilterTestId: 'merch-admin-orders-filter',
   orderRowTestId: 'merch-admin-order-row',
   orderNumberTestId: 'merch-admin-order-number',
@@ -29,7 +36,7 @@ export const ADMIN_ROLES = {
 } as const;
 
 export class AdminRolesPage {
-  private addressPage: Page | undefined;
+  private readonly addressPages = new Map<string, Page>();
 
   constructor(private readonly page: Page) {}
 
@@ -116,20 +123,18 @@ export class AdminRolesPage {
     await expect(row.getByRole('button', { name: ADMIN_ROLES.refundButton })).toHaveCount(0);
   }
 
-  /** Opens the admin competitions address directly, in a second tab so the orders stay on screen. */
-  async openCompetitionsAddress(): Promise<void> {
-    this.addressPage = await this.page.context().newPage();
-    await gotoRoute(
-      this.addressPage,
-      ADMIN_ROLES.competitionsRoute,
-      this.addressPage.getByTestId(ADMIN_ROLES.tabsTestId),
-    );
+  /** Opens an admin address directly, in a tab of its own so the first page stays as it is. */
+  async openAddress(route: string): Promise<void> {
+    const addressPage = await this.page.context().newPage();
+    this.addressPages.set(route, addressPage);
+    await gotoRoute(addressPage, route, addressPage.getByTestId(ADMIN_ROLES.tabsTestId));
   }
 
-  /** The screen says this part of the admin area is not the role's. */
-  async expectNotAllowed(): Promise<void> {
-    if (!this.addressPage) throw new Error('Open the competitions address first');
-    const notice = this.addressPage.getByTestId(ADMIN_ROLES.notAllowedTestId);
+  /** The screen at an address opened with `openAddress` says this part of the admin area is not the role's. */
+  async expectNotAllowed(route: string): Promise<void> {
+    const addressPage = this.addressPages.get(route);
+    if (!addressPage) throw new Error(`Open ${route} first`);
+    const notice = addressPage.getByTestId(ADMIN_ROLES.notAllowedTestId);
     await expect(notice).toBeVisible();
     await expect(notice.getByRole('heading', { name: ADMIN_ROLES.notAllowedHeading })).toBeVisible();
   }

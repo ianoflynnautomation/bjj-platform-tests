@@ -135,7 +135,7 @@ export class CompetitionPage {
     await expect(this.signUpLink).toHaveAttribute('href', competitionSignUpPath(slug));
   }
 
-  /** Chooses "Sign up". Only navigates: the sign-up itself is made on the next page, which no test submits. */
+  /** Chooses "Sign up". Only navigates: the sign-up itself is made on the next page. */
   async chooseSignUp(): Promise<void> {
     await this.signUpLink.click();
   }
@@ -247,6 +247,18 @@ export class CompetitionPage {
       .getByTestId(IDS.competitors)
       .getByTestId(IDS.competitorsDivision)
       .filter({ has: this.page.getByRole('heading', { level: 3, name: heading, exact: true }) });
+  }
+
+  /** How many competitors the page lists over all divisions. */
+  async expectCompetitorTotal(total: number): Promise<void> {
+    await expect(this.page.getByTestId(IDS.competitors).getByTestId(IDS.competitorsRow)).toHaveCount(total);
+  }
+
+  /** The Competitors section has loaded and says nobody is confirmed yet. */
+  async expectNoCompetitors(): Promise<void> {
+    const section = this.page.getByTestId(IDS.competitors);
+    await expect(section.getByTestId(IDS.competitorsEmpty)).toHaveText(COMPETITION_COPY.noCompetitors);
+    await expect(section.getByTestId(IDS.competitorsRow)).toHaveCount(0);
   }
 
   /** Exactly these competitors, in the listed order, each with its academy line (`academy · affiliation`, or "No academy"). */

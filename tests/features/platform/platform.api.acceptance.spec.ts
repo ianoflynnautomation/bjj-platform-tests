@@ -2,7 +2,9 @@
 // seed: tests/agents/seed.spec.ts
 import { test, expect } from '@api/fixtures';
 import { getAppPage } from '@api/features/platform/platform.service';
-import { getSitemapPaths } from '@api/support';
+import { requestStaffProfile } from '@api/features/platform/staff-profile.service';
+import { expectProblem, getSitemapPaths, ProblemType, signInLocalAccount } from '@api/support';
+import { SEEDED_MEDALLIST } from './seeded';
 
 const LIVE_PAGES = ['/', '/competitions', '/shop'];
 const UNLISTED_ADDRESS_PREFIXES = ['/about', '/unavailable', '/gyms', '/events', '/stores', '/directory-closed'];
@@ -35,4 +37,25 @@ test.describe('Platform API acceptance', { tag: ['@platform', '@api'] }, () => {
       });
     },
   );
+
+  test.describe('with the athlete sign-in', () => {
+    test.use({ requestAuth: 'none' });
+
+    test(
+      "client should be refused the staff profile with an account holder's token",
+      { tag: ['@acceptance', '@local-sign-in'] },
+      async ({ request }) => {
+        const { accessToken } =
+          await test.step('Given the seeded medallist account is signed in with the athlete sign-in', () =>
+            signInLocalAccount(request, SEEDED_MEDALLIST.email));
+
+        const response = await test.step('When a client with their token calls `GET /api/v1/staff/me`', () =>
+          requestStaffProfile(request, accessToken));
+
+        await test.step('Then the call is refused 403 as a problem response', async () => {
+          await expectProblem(response, 403, ProblemType.Forbidden);
+        });
+      },
+    );
+  });
 });
