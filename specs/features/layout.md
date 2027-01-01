@@ -179,7 +179,35 @@ site answers an unknown file with its HTML page and 200.
 The axe sweep in light and dark for `#9194` belongs in `accessibility.md`, which already
 runs per theme, light and dark.
 
+### Moving between pages
+
+#### UI-28 · visitor should see a page from its start when opening it from the footer
+
+- Covers: none, the shell has no requirement issue; the risk is a visitor left at the bottom of the page they asked for
+- Oracle: ordinary web navigation, where a link to a different page shows that page from its start, so its main heading is on screen. Not read from the app.
+- Steps:
+  1. Given a visitor has reached the footer of Competitions
+  2. When they select "Shop" in the footer
+- Expected results:
+  - Then the shop's products are listed
+  - And the Shop page's main heading is on screen
+- Why: The footer is used from the bottom of a page, so a visitor who stays there sees the end of the next page and may think nothing opened, while the footer link scenario checks only the address and still passes.
+
+Test design: UI · @acceptance @competitions-on @merch-on · seeded competitions and published products · not mocked ·
+default seed · desktop viewport. Read only. The Given step also checks that the Competitions main heading is off screen,
+so a page too short to scroll cannot pass. Wait for the products before checking the heading, because a page still
+loading can be short enough to show it. Assert that the heading is in the viewport, not a scroll offset. Seen live on the
+local stack on 2027-01-01 at 1440×900: Shop opened from the Competitions footer, and Competitions opened from the Shop
+footer, both stayed scrolled down with the main heading off screen, so this scenario is expected to fail until the app
+changes. No app spec states the behaviour: approving this block is the decision that it is required.
+
 ## Rejected
 
 - `visitor should see the About page when opening it` here · Why not: About is retired (platform `#9163`,
   `specs/retired/about.md`); `/about` is an unknown address, platform UI 17.
+- The theme switch in the phone menu is shown below 360px, where the header bar hides its own · T5 · `#9196` ·
+  `src/bjjeire-app` `components/layout/__tests__/navigation-fit.browser.test.tsx` · Why not T6: the switch itself is
+  proven (app navigation unit test, UI-22 here); only its visibility at a width is unproven, and that is a header layout rule
+- A page whose code fails to load, for example after a redeploy, shows a message and not a blank site · T4 · none ·
+  `src/bjjeire-app` route-level integration test · Why not T6: the failure is forced at the route loader. From reading
+  the code on 2027-01-01, no error boundary wraps the routes; not observed running

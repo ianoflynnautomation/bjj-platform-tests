@@ -27,6 +27,11 @@ export class CompetitionsPage {
     await gotoRoute(this.page, '/competitions', this.header);
   }
 
+  /** The visitor has scrolled past the page's main heading. */
+  async expectMainHeadingOffScreen(): Promise<void> {
+    await expect(this.page.getByRole('main').getByRole('heading', { level: 1 })).not.toBeInViewport();
+  }
+
   /** Opens the card and waits for the competition's own page address, so the next step starts on that page. */
   async openFeaturedCompetition(name: string): Promise<void> {
     await this.featuredCard(name)

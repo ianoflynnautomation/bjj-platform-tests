@@ -8,6 +8,7 @@
     "UI-24": { "hash": "d18f4004649d8281", "at": "2027-01-01", "migrated": true },
     "UI-25": { "hash": "1c37550b01d09000", "at": "2027-01-01", "migrated": true },
     "UI-26": { "hash": "14f3afa127e71128", "at": "2027-01-01", "migrated": true },
-    "UI-27": { "hash": "99ede79b4ada27e5", "at": "2027-01-01", "migrated": true }
+    "UI-27": { "hash": "99ede79b4ada27e5", "at": "2027-01-01", "migrated": true },
+    "UI-28": { "hash": "fd487ec8b62bf3c1", "at": "2027-01-01" }
   }
 }

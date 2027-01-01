@@ -69,6 +69,11 @@ export class StoresPage {
     await expect(this.header.getByTestId(TEST_IDS.headerTitle)).toBeVisible();
   }
 
+  /** Shop's main heading is within what the visitor can see, without scrolling. */
+  async expectMainHeadingOnScreen(): Promise<void> {
+    await expect(this.page.getByRole('main').getByRole('heading', { level: 1, name: 'Shop' })).toBeInViewport();
+  }
+
   private merchCard(name: string): Locator {
     return this.merchSection.getByTestId(MERCH_CARD_TEST_IDS.card).filter({
       has: this.page.getByTestId(MERCH_CARD_TEST_IDS.name).getByText(name, { exact: true }),

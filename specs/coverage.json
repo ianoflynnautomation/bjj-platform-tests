@@ -2369,6 +2369,11 @@
               "test": "tests/layout/header.ui.acceptance.spec.ts"
             },
             {
+              "title": "visitor should see a page from its start when opening it from the footer",
+              "state": "tested",
+              "test": "tests/layout/footer.ui.acceptance.spec.ts"
+            },
+            {
               "title": "visitor should see every section link after opening the mobile menu",
               "state": "tested",
               "test": "tests/layout/mobile-nav.ui.acceptance.spec.ts"
