@@ -29,21 +29,21 @@ proves the organiser's journey through the real stack.
 
 ### UI
 
-1. organiser should see the Admin link in the header once signed in · `#8002`
-2. organiser should reach the admin area from the menu on a phone, with the header still fitting · `#8002`
-3. organiser should see what needs doing, each count linking to the list it counts · `#8001`, `#8003`
-4. organiser should land on competitions open for sign-up when following that count · `#8003`
-5. organiser should open the Shop tab from the overview without signing in again · `#8004`
-6. organiser should open the Competitions tab from the overview without signing in again · `#8004`
-7. organiser should return to the overview from a tab without signing in again · `#8004`
-8. organiser should stay signed in when opening a tab by its address and reloading · `#8004`
-9. organiser should be asked to sign in again on the overview after signing out · `#8004`
-10. organiser should be asked to sign in again on the Shop tab after signing out · `#8004`
-11. organiser should be asked to sign in again on the Competitions tab after signing out · `#8004`
-12. account holder should see only the organiser sign-in when opening the admin area · `#8006`
-13. visitor should see only the organiser sign-in when opening the admin area · `#8006`
-14. organiser should see the admin overview and its tabs fit a phone screen · `#8003`
-15. organiser should find no accessibility violations on the admin overview · `#8003`
+- UI-1 · organiser should see the Admin link in the header once signed in · `#8002`
+- UI-2 · organiser should reach the admin area from the menu on a phone, with the header still fitting · `#8002`
+- UI-3 · organiser should see what needs doing, each count linking to the list it counts · `#8001`, `#8003`
+- UI-4 · organiser should land on competitions open for sign-up when following that count · `#8003`
+- UI-5 · organiser should open the Shop tab from the overview without signing in again · `#8004`
+- UI-6 · organiser should open the Competitions tab from the overview without signing in again · `#8004`
+- UI-7 · organiser should return to the overview from a tab without signing in again · `#8004`
+- UI-8 · organiser should stay signed in when opening a tab by its address and reloading · `#8004`
+- UI-9 · organiser should be asked to sign in again on the overview after signing out · `#8004`
+- UI-10 · organiser should be asked to sign in again on the Shop tab after signing out · `#8004`
+- UI-11 · organiser should be asked to sign in again on the Competitions tab after signing out · `#8004`
+- UI-12 · account holder should see only the organiser sign-in when opening the admin area · `#8006`
+- UI-13 · visitor should see only the organiser sign-in when opening the admin area · `#8006`
+- UI-14 · organiser should see the admin overview and its tabs fit a phone screen · `#8003`
+- UI-15 · organiser should find no accessibility violations on the admin overview · `#8003`
 
 ## Constraints
 
@@ -77,7 +77,7 @@ proves the organiser's journey through the real stack.
 
 Behaviour: `bjjeire-java/specs/features/admin.md` User Story 1 and `bjjeire-java/specs/stc/admin/spec.md`.
 
-#### organiser should see the Admin link in the header once signed in
+#### UI-1 · organiser should see the Admin link in the header once signed in
 
 - Covers: `#8002`
 - Oracle: the app spec (`#8002`): an "Admin" link to `/admin` appears where the organiser is signed in, beside the account entry point.
@@ -93,7 +93,7 @@ Behaviour: `bjjeire-java/specs/features/admin.md` User Story 1 and `bjjeire-java
 
 Test design: UI · @acceptance @local-sign-in · no data · not mocked · default seed. Check the visitor half before signing in, in the same context.
 
-#### organiser should reach the admin area from the menu on a phone, with the header still fitting
+#### UI-2 · organiser should reach the admin area from the menu on a phone, with the header still fitting
 
 - Covers: `#8002`
 - Oracle: the app spec (`#8002`, "Header link"): below desktop width the Admin link is in the menu, and the header neither overlaps nor scrolls sideways.
@@ -109,7 +109,7 @@ Test design: UI · @acceptance @local-sign-in · no data · not mocked · defaul
 
 Test design: UI · @acceptance @local-sign-in @mobile · no data · not mocked · default seed. Describe tags `@admin @ui @mobile` so it runs on the phone projects, as `stores-merch-phone.ui.acceptance.spec.ts` does; `@layout` would select the wide project, which has no phone viewport. Run at the phone project's own viewport: no `setViewportSize`, no resize, and open the menu at that width, so the Admin entry is checked where the phone shows it. Check the header fit with the shared polling helpers `expectNoSidewaysScroll` and `expectLogoClearOfControls`, not one-shot measurements, after the menu opens (the open menu must not push the page sideways).
 
-#### organiser should see what needs doing, each count linking to the list it counts
+#### UI-3 · organiser should see what needs doing, each count linking to the list it counts
 
 - Covers: `#8001`, `#8003`
 - Oracle: the organiser's own admin lists, read through the API in the same test: each overview count equals the `pagination.totalItems` of the list it links to (`GET /api/v1/order/admin?status=CONFIRMED`, `?refundStatus=PENDING&refundStatus=FAILED`, `GET /api/v1/competition/admin?openForSignUp=true`, `GET /api/v1/competition/admin/registration?status=AWAITING_PAYMENT`). The organiser token comes from `POST /api/v1/local-sign-in` (no body). The link addresses the test reads from each count come from the Constraints section ("Addresses").
@@ -126,7 +126,7 @@ Test design: UI · @acceptance @local-sign-in @mobile · no data · not mocked �
 
 Test design: UI + API · @acceptance @local-sign-in @competitions-on @merch-on · no data · not mocked · default seed. Read the totals on both sides of opening the page, and open it again only if they moved, because tests running at the same time start and end sign-ups and orders. Excluded by config, through the tags, where either flag is off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
-#### organiser should land on competitions open for sign-up when following that count
+#### UI-4 · organiser should land on competitions open for sign-up when following that count
 
 - Covers: `#8003`
 - Oracle: the seeded open competition `acceptance-open`.
@@ -143,7 +143,7 @@ Test design: UI + API · @acceptance @local-sign-in @competitions-on @merch-on �
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. `acceptance-open` is open only for about 30 days after the seed run, so a stale seed fails this block and the overview block's "at least one": reseed, do not loosen the assertion.
 
-#### organiser should open the Shop tab from the overview without signing in again
+#### UI-5 · organiser should open the Shop tab from the overview without signing in again
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): one sign-in serves the whole area.
@@ -160,7 +160,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not
 
 Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked · default seed. Shared `organiser` fixture (`@ui/fixtures`) with `seedLocalSession`, `adminTestConfig` pins both flags on. Screen `ADMIN_TAB_SCREENS.Shop`; absent gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. Open the tab by clicking it, not by address.
 
-#### organiser should open the Competitions tab from the overview without signing in again
+#### UI-6 · organiser should open the Competitions tab from the overview without signing in again
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): one sign-in serves the whole area.
@@ -177,7 +177,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Screen `ADMIN_TAB_SCREENS.Competitions`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. Click the tab, not the address. The block "land on competitions open for sign-up" ends on this tab through a count link and does not check the marked tab or the gate, so this is not a repeat.
 
-#### organiser should return to the overview from a tab without signing in again
+#### UI-7 · organiser should return to the overview from a tab without signing in again
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): one sign-in serves the whole area.
@@ -194,7 +194,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not
 
 Test design: UI · @acceptance @local-sign-in · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`; `adminTestConfig` pins both flags on. Pick the tab from the flag endpoint (Shop `ADMIN_TAB_SCREENS.Shop` if merch is on, else Competitions). The final screen is `ADMIN_TAB_SCREENS.Overview`; gate `ADMIN_SIGN_IN.testId`; tab bar `ADMIN_TEST_IDS.tabs`. The tag `@competitions-or-merch-on` excludes the test through config where both flags are off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
-#### organiser should stay signed in when opening a tab by its address and reloading
+#### UI-8 · organiser should stay signed in when opening a tab by its address and reloading
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): today's addresses still work and open inside the admin area.
@@ -211,7 +211,7 @@ Test design: UI · @acceptance @local-sign-in · no data · not mocked · defaul
 
 Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Open with `gotoRoute` (`ADMIN_ROUTES.shop`), reload in the same page so `sessionStorage` survives. Screen `ADMIN_TAB_SCREENS.Shop`; "inside the admin area" is the tab bar `ADMIN_TEST_IDS.tabs`; gate `ADMIN_SIGN_IN.testId`.
 
-#### organiser should be asked to sign in again on the overview after signing out
+#### UI-9 · organiser should be asked to sign in again on the overview after signing out
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): signing out from the admin area signs the organiser out of every address in it.
@@ -227,7 +227,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
 
 Test design: UI · @acceptance @local-sign-in @competitions-or-merch-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then visit with `gotoRoute` in the same page that signed out: the session is in that page's `sessionStorage`, so a fresh page would show the gate anyway. The red run is skipping the sign-out click. Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then: gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Overview` absent; no Admin link in the navigation. Each Then can fail on its own. The tag excludes the test through config where both flags are off; the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees.
 
-#### organiser should be asked to sign in again on the Shop tab after signing out
+#### UI-10 · organiser should be asked to sign in again on the Shop tab after signing out
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): signing out from the admin area signs the organiser out of every address in it.
@@ -242,7 +242,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-or-merch-on · no da
 
 Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then `gotoRoute` to `ADMIN_ROUTES.shop` in the same page that signed out (a fresh page would show the gate anyway; the red run is skipping the sign-out click). Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then. Gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Shop` absent. Each Then can fail on its own.
 
-#### organiser should be asked to sign in again on the Competitions tab after signing out
+#### UI-11 · organiser should be asked to sign in again on the Competitions tab after signing out
 
 - Covers: `#8004`
 - Oracle: the app spec (`#8004`): signing out from the admin area signs the organiser out of every address in it.
@@ -257,7 +257,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · no data · not mocked
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not mocked · default seed. Shared `organiser` fixture, `seedLocalSession`. Sign out by clicking `admin-sign-out`, then `gotoRoute` to `ADMIN_ROUTES.competitions` in the same page that signed out (the red run is skipping the sign-out click). Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then. Gate `ADMIN_SIGN_IN.testId` visible; `ADMIN_TAB_SCREENS.Competitions` absent. Each Then can fail on its own.
 
-#### account holder should see only the organiser sign-in when opening the admin area
+#### UI-12 · account holder should see only the organiser sign-in when opening the admin area
 
 - Covers: `#8006`
 - Oracle: the app spec (`#8006`): an account holder's sign-in never opens the admin area.
@@ -274,7 +274,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · no data · not
 
 Test design: UI · @acceptance @local-sign-in · fresh `pw-<token>@example.test` account signed in through `POST /api/v1/local-sign-in/account`, its session seeded in `sessionStorage` under `bjjeire.localCompetitorSession`, removed afterwards through the account's own delete route if the sign-in created a record · not mocked · default seed. Use the shared `account` fixture (`@ui/fixtures`), which creates and deletes the account, and `seedLocalSession` (`@ui/support`) to seed its session; no admin-slice helper. Record requests with a `page.on('request')` listener, attached before the visit. Anchor the visit on a neutral mount (`main` or the route mounted), not on the gate, so the gate check lives only in the Then. Each Then (gate shown, no tabs or data, no Admin link, no admin request) is its own assertion and can fail on its own.
 
-#### visitor should see only the organiser sign-in when opening the admin area
+#### UI-13 · visitor should see only the organiser sign-in when opening the admin area
 
 - Covers: `#8006`
 - Oracle: the app spec (`#8006`).
@@ -288,7 +288,7 @@ Test design: UI · @acceptance @local-sign-in · fresh `pw-<token>@example.test`
 
 Test design: UI · @acceptance · no data · not mocked · default seed. Needs no sign-in, but the admin area exists only while a flag is on: the tag `@competitions-or-merch-on` excludes the test through config where both are off, as dev and staging are today, and the Given fails, naming `COMPETITIONS_FLAG` and `MERCH_FLAG`, if the flag endpoint disagrees. Open `/admin` with `gotoRoute` anchored on a neutral mount (`main` or the route mounted), not on the sign-in prompt, so the gate check lives only in the Then. The shop and competitions slices already prove the gate on their own addresses; assert here that no tab bar or count appears.
 
-#### organiser should see the admin overview and its tabs fit a phone screen
+#### UI-14 · organiser should see the admin overview and its tabs fit a phone screen
 
 - Covers: `#8003`
 - Oracle: the app spec ("Themes and phones": the admin area and its tab bar work at phone width) and the three tabs the flags allow.
@@ -304,7 +304,7 @@ Test design: UI · @acceptance · no data · not mocked · default seed. Needs n
 
 Test design: UI · @acceptance @local-sign-in @mobile @competitions-on @merch-on · no data · not mocked · default seed. Describe tags `@admin @ui @mobile`. Reuse `expectNoSidewaysScroll` for the sideways scroll. "Fit" means inside the viewport: also assert `toBeInViewport` for each of the three tab links and for each count's name and figure. Do not assert a count value.
 
-#### organiser should find no accessibility violations on the admin overview
+#### UI-15 · organiser should find no accessibility violations on the admin overview
 
 - Covers: `#8003`
 - Oracle: the WCAG 2.1 A and AA rules axe checks. Not a calculation shared with the app.

@@ -1,1 +1,0 @@
-../agentic-kit/plugins/pw-agentic-core/skills/agentic-testing/references/handoff-contract.md

@@ -20,10 +20,6 @@ src/api/generated/zod.gen.ts
 # Helm templates (Go templating is not valid YAML)
 .github/k8s/
 
-# The agentic-kit submodule is formatted and checked in its own repository
-# (`npm run check` there); this suite never edits it.
-agentic-kit/
-
 # Compiled by `gh aw compile`; never formatted or hand-edited.
 .github/workflows/*.lock.yml
 

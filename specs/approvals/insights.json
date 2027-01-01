@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "feature": "insights",
+  "scenarios": {
+    "UI-1": { "hash": "fa2230fc99721380", "at": "2027-01-01", "migrated": true },
+    "UI-2": { "hash": "834b0f9c6e7054a9", "at": "2027-01-01", "migrated": true },
+    "UI-3": { "hash": "9414a2075b7253b3", "at": "2027-01-01", "migrated": true },
+    "UI-4": { "hash": "a21c5940dd217739", "at": "2027-01-01", "migrated": true },
+    "UI-5": { "hash": "589c12597635067e", "at": "2027-01-01", "migrated": true },
+    "UI-6": { "hash": "57a1d3c1118189ba", "at": "2027-01-01", "migrated": true },
+    "UI-7": { "hash": "a33dd63feadc3b35", "at": "2027-01-01", "migrated": true },
+    "UI-8": { "hash": "2009c7ca58ac250e", "at": "2027-01-01", "migrated": true },
+    "UI-9": { "hash": "8a8ff0ad4caafcb6", "at": "2027-01-01", "migrated": true },
+    "UI-10": { "hash": "e1c62a2060b57124", "at": "2027-01-01", "migrated": true },
+    "UI-11": { "hash": "ba5b540855665cbd", "at": "2027-01-01", "migrated": true },
+    "UI-12": { "hash": "b01cfbbc6bb38b68", "at": "2027-01-01", "migrated": true },
+    "UI-13": { "hash": "f4884a3203bbacde", "at": "2027-01-01", "migrated": true },
+    "UI-14": { "hash": "4ca1b7d585b601ad", "at": "2027-01-01", "migrated": true }
+  }
+}

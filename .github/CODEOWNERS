@@ -1,0 +1,15 @@
+# What decides whether a test is right. Review a change here as a decision, not as code.
+# GitHub asks for this review only when the "Protect main" ruleset requires code owner review.
+
+# Which scenarios are approved, and which weakened tests were accepted.
+/specs/approvals/     @ianoflynnautomation
+
+# What the gate, spec:check and the hooks look at, and the code that runs them.
+/agentic.config.json  @ianoflynnautomation
+/scripts/             @ianoflynnautomation
+/.claude/             @ianoflynnautomation
+/package.json         @ianoflynnautomation
+/package-lock.json    @ianoflynnautomation
+/.npmrc               @ianoflynnautomation
+/.grok/               @ianoflynnautomation
+/.github/             @ianoflynnautomation

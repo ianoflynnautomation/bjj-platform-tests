@@ -38,7 +38,7 @@ Recommendation line, one per rule, under `## Rejected`:
 - <what to prove> · T2 · #142 · `GymMongoRepositoryIT` · Why not T6: the visitor journey already filters one seeded county
 ```
 
-Use the tier, the requirement id or `none`, and the test class or file to add. Existing numbered scenarios stay. Do not delete one to enforce this rule, and do not add another like it.
+Use the tier, the requirement id or `none`, and the test class or file to add. Existing scenarios stay. Do not delete one to enforce this rule, and do not add another like it.
 
 ### File naming
 

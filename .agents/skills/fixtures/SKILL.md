@@ -258,6 +258,6 @@ API specs take `request` from the test argument and pass it to the feature clien
 
 - `api-testing` skill, Phase 3 and Phase 8 — `request` goes into the feature client. No fixture performs the call under test. The rule 5 fixture only creates and deletes the record that test acts on.
 - `selectors` skill — explore the live app before writing the page object this fixture wraps.
-- `.agents/skills/playwright-cli/SKILL.md` — `npx playwright cli` from the repo root.
+- the kit's `playwright-cli` skill — `npx playwright cli` from the repo root.
 - `enums` skill — constants the page object reads.
 - `AGENTS.md` and the `suite-conventions` skill — slice layout, `gotoRoute` / `gotoAppShell`, and the rule that a feature is three directories.

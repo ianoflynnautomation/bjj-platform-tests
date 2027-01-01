@@ -65,49 +65,49 @@ visitor's journeys through the real stack.
 
 ### UI
 
-1. visitor should see Competitions and Shop in the navigation and no Gyms, Events or About (`@smoke`) · `#9001`
-2. visitor should land on Competitions when opening the home page · `#9008`
-3. visitor should see only BJJ Éire competitions on Competitions, with no search · `#9003`, `#9006`
-4. visitor should still sign up for a BJJ Éire competition from Competitions · `#9003`
-5. visitor should see only BJJ Éire merch on Shop, with no store list or search · `#9003`, `#9007`
-6. visitor should land on the closure page when following an old directory link <label> · `#9002`
-7. visitor should reach Competitions and Shop from the closure page · `#9002`
-8. visitor should return to the page before an old directory link when going back · `#9002`
-9. visitor should see Shop without the old search when following an old Shop search link · `#9009`
-10. visitor should read the closure page on a phone · `#9010`
-11. visitor should find no accessibility violations on the closure page · `#9010`
-12. account holder should be offered academy names other competitors used, and save one · `#9013`
-13. account holder should save an academy name of their own that nobody has used · `#9013`
-14. visitor should still see BJJ Éire as the organisation after the platform rename (`@smoke`) · `#9186`
+- UI-1 · visitor should see Competitions and Shop in the navigation and no Gyms, Events or About (`@smoke`) · `#9001`
+- UI-2 · visitor should land on Competitions when opening the home page · `#9008`
+- UI-3 · visitor should see only BJJ Éire competitions on Competitions, with no search · `#9003`, `#9006`
+- UI-4 · visitor should still sign up for a BJJ Éire competition from Competitions · `#9003`
+- UI-5 · visitor should see only BJJ Éire merch on Shop, with no store list or search · `#9003`, `#9007`
+- UI-6 · visitor should land on the closure page when following an old directory link <label> · `#9002`
+- UI-7 · visitor should reach Competitions and Shop from the closure page · `#9002`
+- UI-8 · visitor should return to the page before an old directory link when going back · `#9002`
+- UI-9 · visitor should see Shop without the old search when following an old Shop search link · `#9009`
+- UI-10 · visitor should read the closure page on a phone · `#9010`
+- UI-11 · visitor should find no accessibility violations on the closure page · `#9010`
+- UI-12 · account holder should be offered academy names other competitors used, and save one · `#9013`
+- UI-13 · account holder should save an academy name of their own that nobody has used · `#9013`
+- UI-14 · visitor should still see BJJ Éire as the organisation after the platform rename (`@smoke`) · `#9186`
 
 ### API and later UI
 
-15. client should find only live pages in the site map and noindex on the closure page · `#9005`
-16. visitor should see the organisation's name in the header and its contact email in the footer · `#9140`
-17. visitor should leave `/about` the same way as an unknown address · `#9163`
-18. visitor should see that the site is unavailable when competitions and the shop are both off · `#9163`
-19. organiser should add a location and see it listed · `#9110`
-20. organiser should host a competition at a chosen location · `#9113`
-21. visitor should see a competition's sign-up times in its location's time zone · `#9111`
-22. client should find the seeded records present after start-up, each naming a location · `#9130`
-23. client should be refused a checkout that spans two locations · `#9050`
-24. manager should see only their own location's competitions and be refused another location's · `#9102`
-25. front desk should see orders only, and be told the competitions area is not theirs · `#9103`
-26. owner should be refused removing the only owner · `#9104`
-27. account holder should see the same profile, sign-ups and medals after the move · `#9131`
-28. organiser should sign in as the first owner and still run a competition · `#9132`
-29. visitor should see that the site is unavailable when the list of switches cannot be loaded · `#9163`
-30. front desk should see an order's delivery details without the shopper's email or phone · `#9107`
-31. owner should see each feature and whether the plan includes it · `#9200`
-32. coach should be refused the features page · `#9205`
-33. coach should not be offered the sales figures or the payment settings · `#9124`
-34. client should be refused the staff profile with an account holder's token · `#9131`
+- API-15 · client should find only live pages in the site map and noindex on the closure page · `#9005`
+- API-16 · visitor should see the organisation's name in the header and its contact email in the footer · `#9140`
+- API-17 · visitor should leave `/about` the same way as an unknown address · `#9163`
+- API-18 · visitor should see that the site is unavailable when competitions and the shop are both off · `#9163`
+- API-19 · organiser should add a location and see it listed · `#9110`
+- API-20 · organiser should host a competition at a chosen location · `#9113`
+- API-21 · visitor should see a competition's sign-up times in its location's time zone · `#9111`
+- API-22 · client should find the seeded records present after start-up, each naming a location · `#9130`
+- API-23 · client should be refused a checkout that spans two locations · `#9050`
+- API-24 · manager should see only their own location's competitions and be refused another location's · `#9102`
+- API-25 · front desk should see orders only, and be told the competitions area is not theirs · `#9103`
+- API-26 · owner should be refused removing the only owner · `#9104`
+- API-27 · account holder should see the same profile, sign-ups and medals after the move · `#9131`
+- API-28 · organiser should sign in as the first owner and still run a competition · `#9132`
+- API-29 · visitor should see that the site is unavailable when the list of switches cannot be loaded · `#9163`
+- API-30 · front desk should see an order's delivery details without the shopper's email or phone · `#9107`
+- API-31 · owner should see each feature and whether the plan includes it · `#9200`
+- API-32 · coach should be refused the features page · `#9205`
+- API-33 · coach should not be offered the sales figures or the payment settings · `#9124`
+- API-34 · client should be refused the staff profile with an account holder's token · `#9131`
 
 ## Planned
 
 ### The site without the directory (`#9001`, `#9003`, `#9006`–`#9008`)
 
-#### visitor should see Competitions and Shop in the navigation and no Gyms, Events or About
+#### UI-1 · visitor should see Competitions and Shop in the navigation and no Gyms, Events or About
 
 - Covers: `#9001`
 - Oracle: the app spec `specs/features/platform.md` User Story 1 (no Gyms, Events or About entry). Not a calculation shared with the app.
@@ -121,7 +121,7 @@ visitor's journeys through the real stack.
 
 Test design: UI · @acceptance @smoke @competitions-on @merch-on · no data · not mocked · default seed
 
-#### visitor should land on Competitions when opening the home page
+#### UI-2 · visitor should land on Competitions when opening the home page
 
 - Covers: `#9008`
 - Oracle: the app spec `#9008` (the first of Competitions or Shop that is on). Not a calculation shared with the app.
@@ -134,7 +134,7 @@ Test design: UI · @acceptance @smoke @competitions-on @merch-on · no data · n
 
 Test design: UI · @acceptance @competitions-on · no data · not mocked · default seed
 
-#### visitor should see only BJJ Éire competitions on Competitions, with no search
+#### UI-3 · visitor should see only BJJ Éire competitions on Competitions, with no search
 
 - Covers: `#9003`, `#9006`
 - Oracle: the seeded BJJ Éire competitions `acceptance-open`, `acceptance-opens-later` and `acceptance-closed` (published, upcoming). Not a calculation shared with the app.
@@ -148,7 +148,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
 
 Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire competitions (seeded) · not mocked · default seed. Competition tests publish their own for a few seconds, so check the seeded names and their order, and that every card is a BJJ Éire one, never the exact list.
 
-#### visitor should still sign up for a BJJ Éire competition from Competitions
+#### UI-4 · visitor should still sign up for a BJJ Éire competition from Competitions
 
 - Covers: `#9003`
 - Oracle: the competitions spec's sign-up journey, unchanged. Not a calculation shared with the app.
@@ -162,7 +162,7 @@ Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire comp
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · `acceptance-open` (seeded) · not mocked · default seed. Stop before Stripe: the payment half is the competitions spec's.
 
-#### visitor should see only BJJ Éire merch on Shop, with no store list or search
+#### UI-5 · visitor should see only BJJ Éire merch on Shop, with no store list or search
 
 - Covers: `#9003`, `#9007`
 - Oracle: the seeded published products. Not a calculation shared with the app.
@@ -178,7 +178,7 @@ Test design: UI · @acceptance @merch-on · seeded products · not mocked · def
 
 ### Old links (`#9002`, `#9005`, `#9009`, `#9010`)
 
-#### visitor should land on the closure page when following an old directory link <label>
+#### UI-6 · visitor should land on the closure page when following an old directory link <label>
 
 - Covers: `#9002`
 - Oracle: the app spec User Story 2 (`/gyms/*`, `/events/*`, `/stores/*` lead to `/directory-closed`). Not a calculation shared with the app.
@@ -192,7 +192,7 @@ Test design: UI · @acceptance @merch-on · seeded products · not mocked · def
 
 Test design: UI · @acceptance @competitions-on @merch-on · data-driven over one address per retired area: `to a gym` (`/gyms/some-old-gym`), `to Events` (`/events`) and `to a store` (`/stores/some-old-store`). The other addresses are a T4 recommendation below · not mocked · default seed
 
-#### visitor should reach Competitions and Shop from the closure page
+#### UI-7 · visitor should reach Competitions and Shop from the closure page
 
 - Covers: `#9002`
 - Oracle: the app spec User Story 2. Not a calculation shared with the app.
@@ -207,7 +207,7 @@ Test design: UI · @acceptance @competitions-on @merch-on · data-driven over on
 
 Test design: UI · @acceptance @competitions-on @merch-on · no data · not mocked · default seed
 
-#### visitor should return to the page before an old directory link when going back
+#### UI-8 · visitor should return to the page before an old directory link when going back
 
 - Covers: `#9002`
 - Oracle: the app spec User Story 2 (the redirect replaces the history entry). Not a calculation shared with the app.
@@ -220,7 +220,7 @@ Test design: UI · @acceptance @competitions-on @merch-on · no data · not mock
 
 Test design: UI · @acceptance · no data · not mocked · default seed
 
-#### visitor should see Shop without the old search when following an old Shop search link
+#### UI-9 · visitor should see Shop without the old search when following an old Shop search link
 
 - Covers: `#9009`
 - Oracle: the app spec User Story 2 (a stale query on `/shop` is dropped). Not a calculation shared with the app.
@@ -234,7 +234,7 @@ Test design: UI · @acceptance · no data · not mocked · default seed
 
 Test design: UI · @acceptance @merch-on · no data · not mocked · default seed
 
-#### client should find only live pages in the site map and noindex on the closure page
+#### API-15 · client should find only live pages in the site map and noindex on the closure page
 
 - Covers: `#9005`
 - Oracle: the app spec User Story 2 (site map: `/`, `/competitions`, `/shop`; no `/about` and no `/unavailable`; `X-Robots-Tag: noindex` on the closure page and old addresses). Not a calculation shared with the app.
@@ -248,7 +248,7 @@ Test design: UI · @acceptance @merch-on · no data · not mocked · default see
 
 Test design: API (static files on the app host) · @acceptance · not mocked. Caddy sets the header, so it runs where the frontend image serves the app (docker, dev), not against the Vite dev server.
 
-#### visitor should read the closure page on a phone
+#### UI-10 · visitor should read the closure page on a phone
 
 - Covers: `#9010`
 - Oracle: the app spec User Story 2. Not a calculation shared with the app.
@@ -260,7 +260,7 @@ Test design: API (static files on the app host) · @acceptance · not mocked. Ca
 
 Test design: UI · @acceptance @mobile · no data · not mocked · default seed. Describe tags `@platform @ui @mobile`. Use the shared `expectNoSidewaysScroll` helper.
 
-#### visitor should find no accessibility violations on the closure page
+#### UI-11 · visitor should find no accessibility violations on the closure page
 
 - Covers: `#9010`
 - Oracle: axe WCAG 2.1 A/AA. Not a calculation shared with the app.
@@ -273,7 +273,7 @@ Test design: UI · @acceptance @a11y · no data · not mocked · default seed
 
 ### Academies (`#9013`)
 
-#### account holder should be offered academy names other competitors used, and save one
+#### UI-12 · account holder should be offered academy names other competitors used, and save one
 
 - Covers: `#9013`
 - Oracle: the seeded confirmed sign-ups' academy names (seed files). Not a calculation shared with the app.
@@ -289,7 +289,7 @@ Test design: UI · @acceptance @a11y · no data · not mocked · default seed
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · seeded confirmed sign-ups · not mocked · default seed
 
-#### account holder should save an academy name of their own that nobody has used
+#### UI-13 · account holder should save an academy name of their own that nobody has used
 
 - Covers: `#9013`
 - Oracle: the app spec User Story 4 (free text is kept). Not a calculation shared with the app.
@@ -303,7 +303,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded confirm
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · a run-unique name · not mocked · default seed. Restore the account's academy afterwards.
 
-#### visitor should see the organisation's name in the header and its contact email in the footer
+#### API-16 · visitor should see the organisation's name in the header and its contact email in the footer
 
 - Covers: `#9140`
 - Oracle: the organisation name and contact email served in `/config.json` for this stack (the placeholder organisation until a new name is set). Not a calculation shared with the app.
@@ -318,7 +318,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · a run-unique n
 
 Test design: UI · @acceptance @competitions-on · no data · not mocked · default seed. Read the expected name and email from `/config.json`, do not hard-code them.
 
-#### visitor should leave `/about` the same way as an unknown address
+#### API-17 · visitor should leave `/about` the same way as an unknown address
 
 - Covers: `#9163`
 - Oracle: the app spec `#9163` (`/about` is an unknown address). Not a calculation shared with the app.
@@ -331,7 +331,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
 
 Test design: UI · @acceptance @competitions-on · no data · not mocked · default seed
 
-#### visitor should see that the site is unavailable when competitions and the shop are both off
+#### API-18 · visitor should see that the site is unavailable when competitions and the shop are both off
 
 - Covers: `#9163`
 - Oracle: the app spec `#9163` (the unavailable page only says the site is unavailable). Not a calculation shared with the app.
@@ -346,7 +346,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
 
 Test design: UI · @acceptance · both feature flags off · no data · not mocked · a flag fixture with both off, not the default seed's flag set
 
-#### visitor should see that the site is unavailable when the list of switches cannot be loaded
+#### API-29 · visitor should see that the site is unavailable when the list of switches cannot be loaded
 
 - Covers: `#9163`
 - Oracle: the app spec `#9163` (when both are off, or the switch list fails to load, the visitor sees a short page that only says the site is unavailable). Not a calculation shared with the app.
@@ -357,11 +357,10 @@ Test design: UI · @acceptance · both feature flags off · no data · not mocke
   - Then the page says the site is unavailable
   - And the header offers neither Competitions nor Shop
 - Why: a visitor who arrives while the list is failing must get a plain answer, not a blank page or a link to a page that will not load, and the scenario with both switched off never makes the request fail.
-- Status: approved
 
 Test design: UI · @acceptance · no data · mocked: the switch list request fails (error state) · default seed. No browser flag override at all, because an override wins over the request: the spec sets `featureFlagOverrides: {}`, which both flags being optional allows. Automated in `platform-organisation.ui.acceptance.spec.ts` and run against the local stack.
 
-#### organiser should add a location and see it listed
+#### API-19 · organiser should add a location and see it listed
 
 - Covers: `#9110`
 - Oracle: the app spec `#9110` (a location with a name, address, country, time zone and currency is listed). Not a calculation shared with the app.
@@ -375,7 +374,7 @@ Test design: UI · @acceptance · no data · mocked: the switch list request fai
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · the seeded locations · not mocked · default seed
 
-#### organiser should host a competition at a chosen location
+#### API-20 · organiser should host a competition at a chosen location
 
 - Covers: `#9113`
 - Oracle: the app spec `#9113` (the competition belongs to the chosen location and uses its currency). Not a calculation shared with the app.
@@ -390,7 +389,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · the seeded loc
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · seeded locations · not mocked · default seed. Remove the competition afterwards.
 
-#### visitor should see a competition's sign-up times in its location's time zone
+#### API-21 · visitor should see a competition's sign-up times in its location's time zone
 
 - Covers: `#9111`
 - Oracle: the app spec `#9111` (a date that belongs to the location is shown in that zone and labelled with the zone id). The expected clock is that instant in `America/New_York`, worked out by the test. Not a calculation shared with the app.
@@ -405,7 +404,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded locatio
 
 Test design: UI · @acceptance @competitions-on · a competition created at the seeded New York location · not mocked · default seed
 
-#### client should find the seeded records present after start-up, each naming a location
+#### API-22 · client should find the seeded records present after start-up, each naming a location
 
 - Covers: `#9130`
 - Oracle: the app spec `#9130` (the move keeps every seeded competition, sign-up, product and order, and each names a location). Not a calculation shared with the app.
@@ -419,7 +418,7 @@ Test design: UI · @acceptance @competitions-on · a competition created at the 
 
 Test design: API · @acceptance @local-sign-in · seeded competitions, sign-ups, products, orders, organisation and locations · not mocked · default seed. Changed 2026-12-11 when automated: the API shows a location on competitions and products only, so sign-ups (the finished competition's competitors) and orders (the seeded dispatched and refunded ones) are checked as present; the location they carry is the app's T2 migration test's. The organisation is read from `GET /organisation`; "not duplicated" means exactly one location named "BJJ Éire", with the seeded id.
 
-#### client should be refused a checkout that spans two locations
+#### API-23 · client should be refused a checkout that spans two locations
 
 - Covers: `#9050`
 - Oracle: the app spec `#9050` (a basket that names two locations is refused, and a published product still appears on the shop). Not a calculation shared with the app.
@@ -439,7 +438,7 @@ Test design: API · @acceptance @merch-on · two products at two seeded location
 
 The test seed has one active login per role (`bjjeire-java/seeder/data-test/staff-logins/acceptance-staff.json`): `owner@bjjeire.test` (every location), `manager@bjjeire.test` and `front-desk@bjjeire.test` (location `bbbb…`), `coach@bjjeire.test` (location `cccc…`). On the local stack, `POST /api/v1/local-sign-in` with `{ "email" }` signs a login in without a passkey (ADR-0014); with no email it signs in the first active owner.
 
-#### owner should invite a staff member who signs in with the mailed link and registers a passkey
+#### UI-15 · owner should invite a staff member who signs in with the mailed link and registers a passkey
 
 - Covers: `#9101`
 - Oracle: the app spec `#9101` (the invitation link works once; redeeming it signs the person in; a passkey registered then signs them in). Not a calculation shared with the app.
@@ -457,7 +456,7 @@ The test seed has one active login per role (`bjjeire-java/seeder/data-test/staf
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · a unique invitee email per run · not mocked · default seed · CDP `WebAuthn.addVirtualAuthenticator` (ctap2, internal, resident keys, user verification). Remove the login afterwards.
 
-#### visitor should be answered the same way for any email when asking for a sign-in link
+#### UI-16 · visitor should be answered the same way for any email when asking for a sign-in link
 
 - Covers: `#9101`
 - Oracle: the app spec `#9101` (a link request is always accepted; only an active login is mailed). Not a calculation shared with the app.
@@ -470,7 +469,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · a unique invit
 
 Test design: UI · @acceptance · seeded staff logins · not mocked · default seed
 
-#### manager should see only their own location's competitions and be refused another location's
+#### API-24 · manager should see only their own location's competitions and be refused another location's
 
 - Covers: `#9102`
 - Oracle: the app spec `#9102` (lists hold only the staff member's locations; a record elsewhere is refused with reason `location`). Not a calculation shared with the app.
@@ -486,7 +485,7 @@ Test design: UI · @acceptance · seeded staff logins · not mocked · default s
 
 Test design: UI + API · @acceptance @competitions-on @local-sign-in · seeded locations, competitions created at two locations · not mocked · default seed
 
-#### front desk should see orders only, and be told the competitions area is not theirs
+#### API-25 · front desk should see orders only, and be told the competitions area is not theirs
 
 - Covers: `#9103`
 - Oracle: the app spec `#9103` (a role is refused what FR-001a does not allow, and nothing changes). Not a calculation shared with the app.
@@ -503,7 +502,7 @@ Test design: UI + API · @acceptance @competitions-on @local-sign-in · seeded l
 
 Test design: UI + API · @acceptance @competitions-on @merch-on @local-sign-in · seeded staff logins · not mocked · default seed
 
-#### front desk should see an order's delivery details without the shopper's email or phone
+#### API-30 · front desk should see an order's delivery details without the shopper's email or phone
 
 - Covers: `#9107`
 - Oracle: the seeded paid order `BJE-20261201-SENDAA` (delivery name, address, item, and the email and phone the seed file stores) and the app spec `#9107` (front desk sees an order's delivery name, address and items only, on screen and in the download). Not a calculation shared with the app.
@@ -516,11 +515,10 @@ Test design: UI + API · @acceptance @competitions-on @merch-on @local-sign-in �
   - And the order shows neither the shopper's email nor the shopper's phone
   - And the downloaded list holds that order with neither of them
 - Why: a shopper's contact details reaching the desk, on screen or in a file that leaves the building, is a privacy breach nobody would notice, and the front desk's role scenario and the coach's sign-up scenario never look at them.
-- Status: approved
 
 Test design: UI · @acceptance @merch-on @local-sign-in · `SEEDED_FRONT_DESK_LOGIN`, `SEEDED_PAID_ORDER` · not mocked · default seed. Read only: never dispatch or refund the order. Other tests leave paid orders behind, so do not assume the seeded one is on the first page. Find the downloaded row by order number first, so an empty file cannot pass. Seen live on 2026-12-30: the owner's row shows the email and phone, the front desk's row does not. Automated in `platform-staff-front-desk.ui.acceptance.spec.ts`, which opens the download. Amounts are not checked: the app's T2 `StaffScopeIT` owns that part of `#9107`.
 
-#### owner should be refused removing the only owner
+#### API-26 · owner should be refused removing the only owner
 
 - Covers: `#9104`
 - Oracle: the app spec `#9104` (the last active owner cannot be demoted or removed: 409 `urn:bjjeire:last-owner`). Not a calculation shared with the app.
@@ -533,7 +531,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · `SEEDED_FRONT_DESK_LO
 
 Test design: UI · @acceptance @local-sign-in · seeded staff logins · not mocked · default seed. Precondition: no other active owner exists (a run that invited one removes it first).
 
-#### account holder should see the same profile, sign-ups and medals after the move
+#### API-27 · account holder should see the same profile, sign-ups and medals after the move
 
 - Covers: `#9131`
 - Oracle: the app spec `#9131` (the athlete sign-in and account are unchanged). Not a calculation shared with the app.
@@ -546,7 +544,7 @@ Test design: UI · @acceptance @local-sign-in · seeded staff logins · not mock
 Test design: UI · @acceptance @local-sign-in · seeded accounts and sign-ups · not mocked · default seed. The staff
 API's refusal is the API scenario below.
 
-#### client should be refused the staff profile with an account holder's token
+#### API-34 · client should be refused the staff profile with an account holder's token
 
 - Covers: `#9131`
 - Oracle: the app spec `#9131` (an athlete's sign-in grants no staff access). Not a calculation shared with the app.
@@ -559,7 +557,7 @@ API's refusal is the API scenario below.
 Test design: API · @acceptance @local-sign-in · seeded medallist account · not mocked · default seed. Split from
 the UI scenario above so each scenario proves one behaviour at one layer.
 
-#### organiser should sign in as the first owner and still run a competition
+#### API-28 · organiser should sign in as the first owner and still run a competition
 
 - Covers: `#9132`
 - Oracle: the app spec `#9132` (the bootstrap owner signs in as owner and every admin task still works). Not a calculation shared with the app.
@@ -577,7 +575,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · a competition 
 
 The owner's **Payments** tab (`/admin/payments`) shows the platform fee, where takings are paid (one central account, or one per location) and each account's state: not connected, waiting for Stripe, connected. The test seed connects no account, so central payments are still taken on the platform's own account. Only an owner has the tab.
 
-#### owner should see the platform fee before anything is sold
+#### UI-17 · owner should see the platform fee before anything is sold
 
 - Covers: `#9120`
 - Oracle: the app spec `#9120` and the clarification of 2026-12-04 (one fee rule for every organisation, 0% for now). Not a calculation shared with the app.
@@ -592,7 +590,7 @@ The owner's **Payments** tab (`/admin/payments`) shows the platform fee, where t
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · no data · not mocked · default seed. No Stripe call: reading the page asks Stripe nothing while no account is waiting. Run it before the onboarding scenario, or accept "waiting for Stripe" as the state once that scenario has run on the same database.
 
-#### owner should be taken to Stripe to connect the organisation's payment account
+#### UI-18 · owner should be taken to Stripe to connect the organisation's payment account
 
 - Covers: `#9120`
 - Oracle: Stripe Connect's onboarding origin (`connect.stripe.com`).
@@ -605,7 +603,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · no data · not
 
 Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-test · creates one Stripe test connected account per database (the API reuses it on every later run, and the button then reads "Continue with Stripe") · not mocked · local and docker only, with Stripe test keys. Stop at the `connect.stripe.com` navigation; do not interact with Stripe's page. The connection completing is the app's T2 (`PaymentSettingsIT`, `ConnectEventIT`).
 
-#### coach should not be offered the sales figures or the payment settings
+#### API-33 · coach should not be offered the sales figures or the payment settings
 
 - Covers: `#9124`
 - Oracle: the app spec `#9124` (the coach sees none of the sales figures) and the FR-001a role table (no settings). The coach's own Dashboard, which has no money figures, is `#9282` (`insights.md`). Not a calculation shared with the app.
@@ -626,7 +624,7 @@ organisation stays BJJ Éire. `#9182` and `#9187` are proven by the existing smo
 run against each environment after it moves. A move that loses a journey fails them. One scenario is added, for
 `#9186`.
 
-#### visitor should still see BJJ Éire as the organisation after the platform rename
+#### UI-14 · visitor should still see BJJ Éire as the organisation after the platform rename
 
 - Covers: `#9186`
 - Oracle: the BJJ Éire organisation values in the environment's gitops overlay (name "BJJ Éire", its public address
@@ -647,7 +645,7 @@ Test design: UI · @smoke @acceptance · no flag tag: the header, footer and tit
 
 The plan decides what the organisation may use. The owner switches Gym features per location and Insights features for the whole organisation. The features page is built. These blocks are not automated yet. The role matrix for every staff role is the app repo's.
 
-#### owner should see each feature and whether the plan includes it
+#### API-31 · owner should see each feature and whether the plan includes it
 
 - Covers: `#9200`
 - Oracle: the app spec `#9200` (every Gym and Insights feature is listed with a one-line description, whether the plan includes it, whether it is on, and which features it needs). The list is that spec's feature set, not the page's own catalogue copy.
@@ -660,7 +658,7 @@ The plan decides what the organisation may use. The owner switches Gym features 
 
 Test design: UI · @acceptance @local-sign-in · entitlements for every feature · not mocked · feature-settings seed from slice S1
 
-#### owner should see only the simple gym after applying Essentials
+#### UI-19 · owner should see only the simple gym after applying Essentials
 
 - Covers: `#9201`
 - Oracle: the app spec `#9201` and FR-005 (Essentials is members, plans, timetable, attendance, belt tracking and the dashboard). Anything else in that list is absent.
@@ -673,7 +671,7 @@ Test design: UI · @acceptance @local-sign-in · entitlements for every feature 
 
 Test design: UI · @acceptance @local-sign-in · a second organisation or a setting this test applies and restores · not mocked · feature-settings seed from slice S1
 
-#### owner should be told a feature is not in the organisation's plan
+#### UI-20 · owner should be told a feature is not in the organisation's plan
 
 - Covers: `#9202`
 - Oracle: the entitlement for this scenario (the feature is not in the plan) and the app spec `#9202` (the owner is told the feature is not included in this organisation's plan, and the setting does not change). This slice has no named sellable plan.
@@ -686,7 +684,7 @@ Test design: UI · @acceptance @local-sign-in · a second organisation or a sett
 
 Test design: UI · @acceptance @local-sign-in · entitlement without Booking · not mocked · feature-settings seed from slice S1
 
-#### owner should be offered the feature a new one needs
+#### UI-21 · owner should be offered the feature a new one needs
 
 - Covers: `#9203`
 - Oracle: the app spec `#9203` and FR-004 (Revenue forecasting needs Billing). The offer names Billing.
@@ -699,7 +697,7 @@ Test design: UI · @acceptance @local-sign-in · entitlement without Booking · 
 
 Test design: UI · @acceptance @local-sign-in · both features entitled, Billing off · not mocked · feature-settings seed from slice S1
 
-#### owner should see what stops before switching a feature off
+#### UI-22 · owner should see what stops before switching a feature off
 
 - Covers: `#9204`
 - Oracle: the live obligation this scenario creates (a future booking) and the app spec `#9204` (the owner sees what stops and what is kept, and must confirm; the data is kept).
@@ -712,7 +710,7 @@ Test design: UI · @acceptance @local-sign-in · both features entitled, Billing
 
 Test design: UI · @acceptance @local-sign-in · a future booking created in the test · not mocked · feature-settings seed from slice S1. Booking shipped with slice S7 (gym `#9240`), so the future booking can be created.
 
-#### coach should be refused the features page
+#### API-32 · coach should be refused the features page
 
 - Covers: `#9205`
 - Oracle: the app spec `#9205` (only owners switch features). A coach is refused. The same refusal for a manager and for front desk is the app repo's role test.
@@ -725,7 +723,7 @@ Test design: UI · @acceptance @local-sign-in · a future booking created in the
 
 Test design: UI · @acceptance @local-sign-in · seeded coach login · not mocked · feature-settings seed from slice S1
 
-#### member should book only at a location where booking is on
+#### UI-23 · member should book only at a location where booking is on
 
 - Covers: `#9206`
 - Oracle: the owner setting for this scenario (Booking on at Dublin only) and the app spec `#9206` (Dublin classes can be booked; other locations are shown without booking).
@@ -738,7 +736,7 @@ Test design: UI · @acceptance @local-sign-in · seeded coach login · not mocke
 
 Test design: UI · @acceptance · two locations and the Booking setting created in the test · not mocked · feature-settings seed from slice S1. Booking shipped with slice S7 (gym `#9240`).
 
-#### owner should open the features page when competitions and the shop are both off
+#### UI-24 · owner should open the features page when competitions and the shop are both off
 
 - Covers: `#9200`
 - Oracle: the app spec `#9200` (the features page is there while Competitions and Merch are off). The unavailable page is `#9163`. Not a calculation shared with the app.

@@ -3,7 +3,7 @@
 #
 #   .github/aw/start-app.sh <app checkout dir>
 #
-# Contract (agentic-kit/workflows/playwright-fix.md): start the app, wait until it is
+# Contract (node_modules/playwright-agentic-kit/workflows/playwright-fix.md): start the app, wait until it is
 # healthy, seed it, and append only non-secret values to $GITHUB_ENV. The agent job can
 # read $GITHUB_ENV, so secrets (the generated Mongo password) never go there.
 set -euo pipefail

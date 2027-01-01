@@ -32,6 +32,7 @@ token ^\.devcontainer/devcontainer\.json:[0-9]+: +"bjjeire",$
 # `zBjjEire*` schema names went with the contract regenerated on 2026-12-11.)
 token urn:bjjeire:
 token ['`"]bjjeire-competitions?(-[a-z]+)*\*?['`"]
+token 'my-sign-ups-row-bjjeire-competition'
 token bjjeire-(theme|basket)
 token bjjeire\.local(Competitor|Organiser)Session
 token __BJJEIRE_TEST_FLAG_OVERRIDES__
@@ -84,9 +85,6 @@ token bjjeire_(spa_msal_tenant_id|tests_client_id|tests_client_secret|api_audien
 token the bjjeire-api app registration
 token BjjEire(/Features/[A-Za-z]+)?$
 token squash-config\.json \(BjjEire\)
-
-# The shared kit's own check, which lists the name so the kit never contains it.
-file ^agentic-kit/scripts/check-terms\.mjs$
 
 # The flag setting's retired name, read only so the runner refuses to start when
 # it is still set (spec 009 FR-013): a stale setting would otherwise skip specs.

@@ -1,21 +1,23 @@
 # Spec templates
 
-Copy a template, fill it, and delete the HTML comments. The agents in `.claude/agents/` read these files as they are. The Grok adapters in `.grok/agents/` point at those same agents. There is one filled block below. Do not copy a living feature spec as the pattern. Several of them predate this shape.
+Copy a template, fill it, and delete the HTML comments. The kit's agents read these files as they are. There is one filled block below. Do not copy a living feature spec as the pattern. Several of them predate this shape.
 
 | Template                                         | Produces                                | Written by                              |
 | ------------------------------------------------ | --------------------------------------- | --------------------------------------- |
 | [`feature-spec.md`](feature-spec.md)             | `specs/features/<feature>.md`           | You, or `playwright-test-planner`       |
 | [`exploration-report.md`](exploration-report.md) | `specs/exploration/<date>-<charter>.md` | `playwright-exploratory-tester`, or you |
-| [`mutation-report.md`](mutation-report.md)       | `specs/mutation/<date>-<feature>.md`    | `playwright-mutation-auditor`           |
+| [`mutation-report.md`](mutation-report.md)       | `specs/mutation/<date>-<feature>.md`    | `playwright-test-investigator`          |
 
-`exploration-report.md` is a symlink to the exploratory-testing skill, so there is one copy.
+`exploration-report.md` is a symlink to the kit's exploratory-testing skill, so there is one copy. It resolves after `npm ci`.
 
 ## The contract
 
 A feature spec is the visitor-observable behaviour and the index of the tests that prove it.
 
-- The numbered titles under `## Scenarios` are the Playwright `test()` titles. A title is listed only when its test exists, in that same change.
-- A `####` block under `## Planned` with no numbered title is work not yet done. Keep the block after the test exists. The healer and the reviewer read it.
+- Every scenario has an id and a title: `UI-14 · visitor should …`. The id never changes and is never reused, so a withdrawn scenario keeps its line (`- UI-9 withdrawn YYYY-MM-DD: "title" (why)`).
+- The title, without the id, is the Playwright `test()` title. That links the two.
+- A line under `## Scenarios` (`- UI-14 · title · #142`) is an optional index entry. List a title only when its test exists.
+- A `####` block under `## Planned` with no test is work not yet done. Keep the block after the test exists. The investigator and the reviewer read it.
 - `Covers:` is the GitLab requirement issue (`#142` in `bjjeire/requirements`), or `none` with the reason. The epic (`&<n>`) stays on the **Requirements** line. Never cite an epic, and never invent an id. CI for this repo stays on GitHub.
 - `Oracle:` says where the expected value comes from, independently of the app. The seeded record, a rule in the app spec, or a fixed mock body. A calculation shared with the app is not an oracle. Events finding F1 is the case: a per-day price was multiplied by the number of days and still labelled per day, and a mapper that did the same multiplication would have passed.
 - `Steps:` are Given, When and And. `Expected results:` are Then and And. Each line is one `test.step` and one assertion. Three to six steps.
@@ -27,7 +29,7 @@ The issue numbers in the living specs are placeholders until those GitLab issues
 ## A filled block
 
 ```markdown
-#### visitor should find a gym by part of its name
+#### UI-3 · visitor should find a gym by part of its name
 
 - Covers: `#142`
 - Oracle: the seeded gym's name. The search term is that gym's seeded partial name.
@@ -45,14 +47,15 @@ Test design: UI · @acceptance · `SEEDED_GYM_*_PARTIAL_NAME` · not mocked · d
 
 ```text
 exploration report (candidate)  ──┐
-GitLab requirement issue        ──┼──▶  ## Planned block  ──▶  numbered title + test
+GitLab requirement issue        ──┼──▶  ## Planned block  ──▶  approval  ──▶  test
 risk the planner found          ──┘           │
                                               ├──▶  ## Held (product question open)
                                               └──▶  ## Rejected (with the reason)
 ```
 
-- **Planned.** The block exists. The title is not in the numbered list. The planner writes this and stops.
-- **Implemented.** The generator, the API tester, or you add the test and the numbered title together. The block stays.
+- **Planned.** The block exists, with no approval. The planner writes this and stops.
+- **Approved.** `npm run agentic -- approve` recorded a hash of the title, `Covers:`, oracle, steps and expected results in `specs/approvals/`. `/cover-spec` and `/test-tasks` run it when you accept the scenario. Editing any of those parts ends the approval; editing `Why:` or `Test design:` does not.
+- **Implemented.** The generator, the API tester, or you add the test. The block stays.
 - **Held.** A product decision is required. Name the question and the owner. Do not implement it.
 - **Rejected.** Say why, so the next planner does not propose it again.
 
@@ -62,12 +65,15 @@ That is the life of one block. The full loop is the [diagram in the spec guide](
 
 `npm run spec:check` (lint-staged and CI) fails when:
 
-- a numbered title and a `test()` title differ, a `*.spec.ts` has no spec, or `// spec:` names the wrong file
+- a `test()` title is in no spec, a title under `## Scenarios` has no test, a `*.spec.ts` has no spec, or `// spec:` names the wrong file
 - a `####` block has no `Covers:` or `Oracle:`, or `Covers:` is not a GitLab issue id (`#142`) or `none`
 - an expected result is a visitor action (`goes`, `searches`, `filters`, `chooses`, and the same class of verb)
 - a block and a test both exist and their step titles differ
+- a scenario has no id, two scenarios share one, or a scenario has one id in the list and another on its block
+- a block that has a test has no approval, or was edited after it was approved
+- an approval has no block
 
-A numbered scenario with no block is grandfathered. 133 scenarios predate the convention. New scenarios get a block first. The reviewer rejects a changed test that has no block.
+A listed scenario with no block is grandfathered: it predates the convention. New scenarios get a block first. The reviewer rejects a changed test that has no block.
 
 The reviewer, not the script, judges oracle quality, declarative wording, and whether the scenario is T6. A rule below T6 is a recommendation for `bjj-platform`.
 

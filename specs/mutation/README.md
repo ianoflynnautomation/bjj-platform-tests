@@ -1,6 +1,6 @@
 # Mutation audits
 
-One triaged report per audit, written by the `playwright-mutation-auditor` agent:
+One triaged report per audit, written by the `playwright-test-investigator` agent (`/audit`):
 `<YYYY-MM-DD>-<feature>.md`. The raw runner output (`npm run mutation:audit`) stays in
 the gitignored `playwright/.cache/mutation/`.
 

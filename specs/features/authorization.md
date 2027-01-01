@@ -14,7 +14,7 @@ is the one place a conditional `test.skip` is allowed.
 
 ### API
 
-1. client should be rejected when calling a protected environment without a bearer token · none
+- API-1 · client should be rejected when calling a protected environment without a bearer token · none
 
 ## Constraints
 

@@ -2,7 +2,7 @@
 
 ## Canonical contract
 
-The canonical format lives at `.claude/agent-handoff-contract.md`. All eight
+The canonical format lives at `node_modules/playwright-agentic-kit/plugins/pw-agentic-core/skills/agentic-testing/references/handoff-contract.md`. All six
 specialist agents should finish with these sections:
 
 1. Status
@@ -39,8 +39,7 @@ The orchestrator—not the specialist—owns the overall workflow:
 - Obtain user approval before generation where the workflow requires it.
 - Run specialists sequentially when their changes or findings depend on one another.
 - Verify changed paths and reported commands rather than trusting status labels.
-- Route UI test failures to the healer only when deterministic and test-owned.
-- Route API acceptance failures back to the API tester.
+- Send a failing or flaky test to the investigator first. Give its diagnosis to the generator (UI) or the API tester (API) only when the test is at fault.
 - Stop and seek a decision when evidence points to an application defect or spec conflict.
 - Require explicit approval before quarantine, assertion weakening, commits or pushes.
 - Update `.agentic/state.md` after each handoff and approval.

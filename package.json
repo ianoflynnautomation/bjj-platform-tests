@@ -12,14 +12,15 @@
       "prettier --write",
       "oxlint --fix"
     ],
-    "{specs/features/*.md,tests/**/*.spec.ts}": [
-      "node scripts/spec-check.mjs"
+    "{specs/features/*.md,specs/approvals/*.json,tests/**/*.spec.ts}": [
+      "agentic-spec-check"
     ]
   },
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "spec:check": "node scripts/spec-check.mjs",
+    "spec:check": "agentic-spec-check",
+    "agentic": "agentic",
     "check:platform-name": "scripts/check-platform-name.sh",
     "contract:pull": "scripts/pull-openapi-contract.sh",
     "gen:api-schemas": "node scripts/gen-api-schemas.mjs",
@@ -41,8 +42,8 @@
     "test:mobile": "playwright test -c playwright.ui.config.ts --grep @mobile",
     "test:desktop": "playwright test -c playwright.ui.config.ts --grep @desktop",
     "test:shard": "playwright test -c playwright.ui.config.ts --shard",
-    "trace:correlate": "node scripts/trace-correlate.mjs",
-    "mutation:audit": "node scripts/mutation-audit.mjs",
+    "trace:correlate": "agentic-trace-correlate",
+    "mutation:audit": "agentic-mutation-audit",
     "squash:sync": "playwright test -c playwright.acceptance.config.ts --list --reporter=@playwright-squash/playwright-squash/sync",
     "squash:run": "playwright-squash",
     "squash:prune": "playwright-squash-prune",
@@ -98,6 +99,7 @@
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2007",
     "playwright": "^1.65.1",
+    "playwright-agentic-kit": "github:ianoflynnautomation/playwright-agentic-kit#v3.0.0",
     "prettier": "^3.10.1",
     "tslib": "^2.8.1",
     "typescript": "^7.0.2"

@@ -4,14 +4,14 @@
 **Slice**: `tests/performance/boot.perf.acceptance.spec.ts` (project `perf`, opt-in with `PW_PERF=true`)
 **Agent seed**: none (budgets are measured by the perf project, not explored)
 **Support**: `src/ui/support/performance.ts`
-**Diagnosis**: `.agents/skills/devtools/` (`boot-profile.js` shows the chain behind a miss)
+**Diagnosis**: the kit's `devtools` skill (`boot-profile.js` shows the chain behind a miss)
 **Status**: living · **Reconciled with tests**: 2026-11-10
 
 ## Scenarios (must match test titles)
 
 ### UI
 
-1. visitor should see <Route> load within budget on <profile> · none (budgets below)
+- UI-1 · visitor should see <Route> load within budget on <profile> · none (budgets below)
 
 One test per header route (Competitions and Shop since the directory and About were retired) and per profile
 (desktop broadband; slow 4G phone at 150 ms RTT, 1.6 Mbit/s, 4x CPU), cold cache. The

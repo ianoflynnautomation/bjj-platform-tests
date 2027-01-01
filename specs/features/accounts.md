@@ -47,55 +47,53 @@ combination and the save rules; this suite proves the visitor sees the account, 
 
 ### UI
 
-1. visitor should be offered to sign in or create an account when opening their account · `#5006`
-2. account holder should see the details they changed, with an academy typed by hand, after signing back in · `#5007`, `#5008`
-
-- 3 withdrawn 2026-12-11: "account holder should be saved with a gym from the directory as their academy". The gym directory is retired (app spec 006); an academy is typed or picked from names other competitors used, covered by platform `#9013`.
-
-4. account holder should be able to create an account again with the same email after deleting their account · `#5012`
-5. account holder should see no medals and no competitions entered before any results · `#5039`, `#3011`
-6. account holder should see their medals once results are recorded · `#5039`
-7. account holder should see no sign-ups before signing up for a competition · `#5021`, `#3011`
-8. account holder should find no accessibility violations on their details · none
-9. visitor should see one account entry when only merch is switched on · `#7001`
-10. account holder should see Details, Sign-ups and Orders when both features are on · `#7002`
-11. visitor should be asked only for a name when creating an account · `#7003`
-12. account holder should be asked for competitor details before choosing a division at their first sign-up · `#7004`
-13. account holder should see their name and account email filled in at checkout · `#7006`
-14. account holder should see their order listed with its number, date, items, total and status · `#7008`
-15. account holder should see a linked order's items, amounts, delivery details and status · `#7009`
-16. visitor should be told a checkout was not found and see no order details when Stripe returns with an unknown session · `#7011`
-17. account holder should see their saved competitor details and no incomplete notice on Details · `#7004`
-18. account holder should find no accessibility violations on the orders list when opening Orders · `#7008`
-19. account holder should find no accessibility violations on the seeded order's page · `#7009`
-20. visitor should have their account saved with their name and be told competitor details come later when creating it · `#7003`
-21. account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up · `#7004`
-22. account holder should see their order after signing in from its order link · `#7018`
-23. visitor should be asked to sign in and see no order details when opening an order link signed out · `#7018`
-24. account holder should be told an order is not in their account and offered another sign-in when opening another email's order link · `#7018`
-25. account holder should be asked to sign in again on the same order address when choosing to sign in with another email · `#7018`
-26. account holder should see a dispatched order with its tracking reference · `#7009`
-27. account holder should see a refunded order as refunded in full · `#7009`
-28. account holder should be offered Return to payment for an order awaiting payment and leave for the same payment page · `#7008`
-29. account holder should see an order that was not paid in time as not paid · `#7009`
-30. account holder should be signed out and their earlier session refused after deleting their account · `#7022`
-31. account holder should see no order from before deleting their account after creating it again with the same email · `#7024`
-32. organiser should delete an account on request and find it no longer exists · `#7031`
-33. account holder should see the guest order placed with their email before they had an account · `#7012`
-34. account holder should see a guest order whose refund is still with Stripe as refund issued · `#7009`, `#7012`
-35. account holder should not see another shopper's orders · `#7009`
-36. organiser should see an account's details and linked orders when searching its exact email · `#7030`
-37. account holder should download a file with their details and medals when choosing Download my data · `#7028`
-38. account holder should place an order signed in and see it in Orders, owned by their account · `#7007`
+- UI-1 · visitor should be offered to sign in or create an account when opening their account · `#5006`
+- UI-2 · account holder should see the details they changed, with an academy typed by hand, after signing back in · `#5007`, `#5008`
+- UI-3 withdrawn 2026-12-11: "account holder should be saved with a gym from the directory as their academy". The gym directory is retired (app spec 006); an academy is typed or picked from names other competitors used, covered by platform `#9013`.
+- UI-4 · account holder should be able to create an account again with the same email after deleting their account · `#5012`
+- UI-5 · account holder should see no medals and no competitions entered before any results · `#5039`, `#3011`
+- UI-6 · account holder should see their medals once results are recorded · `#5039`
+- UI-7 · account holder should see no sign-ups before signing up for a competition · `#5021`, `#3011`
+- UI-8 · account holder should find no accessibility violations on their details · none
+- UI-9 · visitor should see one account entry when only merch is switched on · `#7001`
+- UI-10 · account holder should see Details, Sign-ups and Orders when both features are on · `#7002`
+- UI-11 · visitor should be asked only for a name when creating an account · `#7003`
+- UI-12 · account holder should be asked for competitor details before choosing a division at their first sign-up · `#7004`
+- UI-13 · account holder should see their name and account email filled in at checkout · `#7006`
+- UI-14 · account holder should see their order listed with its number, date, items, total and status · `#7008`
+- UI-15 · account holder should see a linked order's items, amounts, delivery details and status · `#7009`
+- UI-16 · visitor should be told a checkout was not found and see no order details when Stripe returns with an unknown session · `#7011`
+- UI-17 · account holder should see their saved competitor details and no incomplete notice on Details · `#7004`
+- UI-18 · account holder should find no accessibility violations on the orders list when opening Orders · `#7008`
+- UI-19 · account holder should find no accessibility violations on the seeded order's page · `#7009`
+- UI-20 · visitor should have their account saved with their name and be told competitor details come later when creating it · `#7003`
+- UI-21 · account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up · `#7004`
+- UI-22 · account holder should see their order after signing in from its order link · `#7018`
+- UI-23 · visitor should be asked to sign in and see no order details when opening an order link signed out · `#7018`
+- UI-24 · account holder should be told an order is not in their account and offered another sign-in when opening another email's order link · `#7018`
+- UI-25 · account holder should be asked to sign in again on the same order address when choosing to sign in with another email · `#7018`
+- UI-26 · account holder should see a dispatched order with its tracking reference · `#7009`
+- UI-27 · account holder should see a refunded order as refunded in full · `#7009`
+- UI-28 · account holder should be offered Return to payment for an order awaiting payment and leave for the same payment page · `#7008`
+- UI-29 · account holder should see an order that was not paid in time as not paid · `#7009`
+- UI-30 · account holder should be signed out and their earlier session refused after deleting their account · `#7022`
+- UI-31 · account holder should see no order from before deleting their account after creating it again with the same email · `#7024`
+- UI-32 · organiser should delete an account on request and find it no longer exists · `#7031`
+- UI-33 · account holder should see the guest order placed with their email before they had an account · `#7012`
+- UI-34 · account holder should see a guest order whose refund is still with Stripe as refund issued · `#7009`, `#7012`
+- UI-35 · account holder should not see another shopper's orders · `#7009`
+- UI-36 · organiser should see an account's details and linked orders when searching its exact email · `#7030`
+- UI-37 · account holder should download a file with their details and medals when choosing Download my data · `#7028`
+- UI-38 · account holder should place an order signed in and see it in Orders, owned by their account · `#7007`
 
 File layout (2026-11-30). `accounts.ui.acceptance.spec.ts` holds the entry, sign-in and sections: scenarios 1, 9 and 10 (9 has browser flags pinned, reads no environment flag and has no environment tag). `accounts-details.ui.acceptance.spec.ts` holds create, edit, delete and the empty medals: scenarios 2 to 5, 11 and 20. `accounts-sign-ups.ui.acceptance.spec.ts` holds the sign-ups: scenarios 7, 12 and 21. Scenarios 13 to 16 are in `accounts-orders.ui.acceptance.spec.ts` (merch only, no competitions tag). Scenarios 22 to 25 are also in `accounts-orders.ui.acceptance.spec.ts` (merch only, no competitions tag). Scenario 26 is in `accounts-orders.ui.acceptance.spec.ts`, scenarios 28, 29 and 38 in `accounts-orders-payment.ui.acceptance.spec.ts` (`@stripe-paid`: project `chromium-desktop-stripe`) and scenario 35 in `accounts-orders-guest.ui.acceptance.spec.ts` (read-only buyer), scenarios 27 and 34 in `accounts-orders-refund.ui.acceptance.spec.ts` (merch only, no competitions tag, read-only buyer). Scenario 30 is in `accounts-deletion.ui.acceptance.spec.ts` (competitions tag on the test, deletes its fresh account); scenario 31 is in the same file (`@stripe-paid`: project `chromium-desktop-stripe`; deletes and re-creates its account). Scenario 32 is in `accounts-admin.ui.acceptance.spec.ts` (organiser; fresh account, deleted by the scenario). The deletion-confirmation copy block (`#7021`) was removed as below T6, see Rejected. Scenarios 8, 18 and 19 are in `accounts.a11y.acceptance.spec.ts` (project `a11y`; 18 and 19 are merch only, no competitions tag, read-only shopper; moved from the planned competitions block "competitor should find no accessibility violations on the profile form"). Scenarios 6, 17 and 37 (the seeded medallist, read-only) are in `accounts-medallist.ui.acceptance.spec.ts`. Scenarios 20 and 21 are new (split 2026-11-30 from 11 and 12, which keep their titles and now describe exactly what their steps read). Scenarios 7 and 12 moved from `accounts-details.ui`, and 11 from `accounts.ui`. Scenario 7 moved from the competitions scenario "competitor should see no sign-ups before signing up for a competition"; 6 from the planned competitions block "competitor should see their medals on their profile once results are recorded"; 5 from "competitor should see no medals and no competitions entered before any results"; 1 from "visitor should be offered competitor sign-in or registration when opening their account"; 3 from the competitions scenario of the same subject, "competitor should be saved with a gym from the directory as their academy"; 4 from "competitor should be able to sign up again with the same email after deleting their account"; 2 merges the two competitions scenarios "competitor should see their saved profile again after signing back in" and "competitor should be saved with an academy typed by hand when theirs is not listed".
 
 ### API
 
-1. client should be refused an account save when the date of birth is in the future · none · moved from competitions "client should be refused a profile save with an invalid value when <field> is <value>" (`competitions-profile.api.acceptance.spec.ts`, removed 2026-11-30), narrowed from nine rows to the one that crosses the `competitorDetails` nesting
-2. account holder should keep one account when saving it twice and signing in again with the same email · `#5007` · moved from competitions "competitor should keep one profile when saving it twice and signing in again with the same email" (`competitions-profile.api.acceptance.spec.ts`, removed 2026-11-30); the body nests the competitor fields under `competitorDetails` and the second save sends them again
-3. client should be refused organiser-only routes with an account token when requesting <route> · `#5037`, `#5004`, `#3013` · merged from competitions "client should be refused changing a directory section with a competitor token when requesting <route>" and "client should be refused the organiser competition routes with a competitor token when requesting <route>" (`competitions-competitor-access.api.acceptance.spec.ts`, removed 2026-11-30), narrowed from thirteen rows to four
-4. client should be refused the account routes without a token when requesting <route> · `#5009` · moved from competitions "client should be refused the competitor routes without a token when requesting <route>" (`competitions-access.api.acceptance.spec.ts`, retitled "…the registration routes…"): the four account rows; the `/api/v1/registration/me` row stays in competitions
+- API-1 · client should be refused an account save when the date of birth is in the future · none · moved from competitions "client should be refused a profile save with an invalid value when <field> is <value>" (`competitions-profile.api.acceptance.spec.ts`, removed 2026-11-30), narrowed from nine rows to the one that crosses the `competitorDetails` nesting
+- API-2 · account holder should keep one account when saving it twice and signing in again with the same email · `#5007` · moved from competitions "competitor should keep one profile when saving it twice and signing in again with the same email" (`competitions-profile.api.acceptance.spec.ts`, removed 2026-11-30); the body nests the competitor fields under `competitorDetails` and the second save sends them again
+- API-3 · client should be refused organiser-only routes with an account token when requesting <route> · `#5037`, `#5004`, `#3013` · merged from competitions "client should be refused changing a directory section with a competitor token when requesting <route>" and "client should be refused the organiser competition routes with a competitor token when requesting <route>" (`competitions-competitor-access.api.acceptance.spec.ts`, removed 2026-11-30), narrowed from thirteen rows to four
+- API-4 · client should be refused the account routes without a token when requesting <route> · `#5009` · moved from competitions "client should be refused the competitor routes without a token when requesting <route>" (`competitions-access.api.acceptance.spec.ts`, retitled "…the registration routes…"): the four account rows; the `/api/v1/registration/me` row stays in competitions
 
 Scenarios 1 to 4 are in `accounts.api.acceptance.spec.ts`. The app names the failing field `CompetitorDetails.DateOfBirth` (its Java path), not `competitorDetails.dateOfBirth`; the test asserts what the app returns.
 
@@ -155,7 +153,7 @@ Scenarios 1 to 4 are in `accounts.api.acceptance.spec.ts`. The app names the fai
 
 Behaviour: `bjjeire-java/specs/features/accounts.md` User Story 1 and `bjjeire-java/specs/stc/accounts/spec.md`.
 
-#### visitor should see one account entry when only merch is switched on
+#### UI-9 · visitor should see one account entry when only merch is switched on
 
 - Covers: `#7001`
 - Oracle: the app spec (`#7001`): one account entry point while BJJ Éire competitions or merch is on. Not a calculation shared with the app.
@@ -170,7 +168,7 @@ Behaviour: `bjjeire-java/specs/features/accounts.md` User Story 1 and `bjjeire-j
 
 Test design: UI · @acceptance · no data · not mocked · "leads to the account" is proven by opening it: the test chooses the entry and the page that opens shows the account sign-in (its heading), with only merch pinned on in the browser, so the account page opens with merch alone and not merely a link to it · browser flags pinned `{ ...ALL_FEATURES_ENABLED, Merch: true, Competitions: false }`, so it runs on any environment whatever the API's flags say (no environment tag, like the competitions block "visitor should see no account entry when BJJ Éire competitions are switched off"). The entry and the signed-out account page read the browser's flags and call no account route. When generating, confirm that: if the signed-out page makes a call the environment's flags refuse, restore the skip on the flag endpoint instead. This is the either-flag half of the rule; the both-off half is the competitions spec's no-entry scenario.
 
-#### account holder should see Details, Sign-ups and Orders when both features are on
+#### UI-10 · account holder should see Details, Sign-ups and Orders when both features are on
 
 - Covers: `#7002`
 - Oracle: the app spec (`#7002`): Details always, Sign-ups while BJJ Éire competitions are on, Orders while merch is on.
@@ -185,7 +183,7 @@ Test design: UI · @acceptance · no data · not mocked · "leads to the account
 
 Test design: UI · @acceptance @local-sign-in @competitions-on @merch-on · fresh account · not mocked · default seed. The Given "the environment reports BJJ Éire competitions and merch on" is real: the test reads both `Competitions` and `Merch` from `/api/v1/featureflag` through the shared `featureSwitchedOnGiven`, which fails, naming `COMPETITIONS_FLAG` or `MERCH_FLAG`, when either is off (the tags exclude the stacks known to disagree; the read covers the rest). The per-flag absence of a section is owned by the app's T4 test; do not repeat it here. `Booking` and `MemberApp` are pinned off in the browser, because each adds a gym section (Bookings, Phone app) where it is on.
 
-#### visitor should be asked only for a name when creating an account
+#### UI-11 · visitor should be asked only for a name when creating an account
 
 - Covers: `#7003`
 - Oracle: the app spec (`#7003`): creating an account asks only for basic details. The create form holds a first and a last name and no other field.
@@ -199,7 +197,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on @merch-on · fres
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · fresh account, deleted afterwards if it was created · not mocked · default seed. Checks the create form itself, before anything is saved: the fields it holds are the two name inputs, and no date, belt, gender or nationality control is present. Never submit the form here; saving is the next block. Split 2026-11-30 from one journey that checked the saved view, so a create form that asked for those fields would still have passed. The title is unchanged because it now describes this block exactly.
 
-#### visitor should have their account saved with their name and be told competitor details come later when creating it
+#### UI-20 · visitor should have their account saved with their name and be told competitor details come later when creating it
 
 - Covers: `#7003`
 - Oracle: the values the test types itself: a first and a last name. The app spec (`#7003`): the account exists without competitor details, and says they are asked for at the first competition sign-up.
@@ -214,7 +212,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · fresh account,
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · split 2026-11-30 from "visitor should be asked only for a name when creating an account" · fresh account, deleted afterwards · typed name `PW <token>` · not mocked · default seed. The reload is a step, so the Expected results read the saved account and not the form's local state. The second expectation needs BJJ Éire competitions on; with only merch on it does not show, which the app's T4 test owns. Not a repeat of the create-form block above: that one asserts what the form asks, this one what is saved.
 
-#### account holder should be asked for competitor details before choosing a division at their first sign-up
+#### UI-12 · account holder should be asked for competitor details before choosing a division at their first sign-up
 
 - Covers: `#7004`
 - Oracle: the app spec (`#7004`) and the seeded open competition `acceptance-open`: an account without competitor details is asked for them in place of the divisions.
@@ -228,7 +226,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · split 2026-11-
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · fresh account, `acceptance-open` · not mocked · default seed. Reads the state straight after the sign-up opens, before anything is typed, so "before any division was offered" is an observation of the page and not a value captured during an action. Never submit a sign-up: it takes a seeded place and blocks deleting the account. Split 2026-11-30: the old single journey (details, then divisions) read "no division offered" once, as a side effect of giving the details. The title is unchanged because it describes this block.
 
-#### account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up
+#### UI-21 · account holder should be offered the divisions they may enter once they give their competitor details at their first sign-up
 
 - Covers: `#7004`
 - Oracle: the seed file `bjjeire-java/seeder/data-test/bjjeire-competitions/acceptance-open.json` (competition date 2035-06-02) and fixed competitor details: male, blue belt, born 1990-01-01 (45 on the competition day, so Adult, Master 1 and Master 2 are open to them). The recorded expected division list, read from the seed file, is exactly one: `acce99000000000000000102`, Gi, Male, Adult, Blue, -82.3 kg. The seed's other four divisions differ in gender, belt or age category.
@@ -250,7 +248,7 @@ Behaviour: `bjjeire-java/specs/features/accounts.md` User Story 2 and `bjjeire-j
 use the seeded order or stop before payment. Since 2026-12-07 a block may pay without Stripe's page
 (`competitions.md` Constraints § "Paying in a test", `@stripe-paid`); the one that does is below.
 
-#### account holder should place an order signed in and see it in Orders, owned by their account
+#### UI-38 · account holder should place an order signed in and see it in Orders, owned by their account
 
 - Covers: `#7007`
 - Oracle: the product the test creates and the quantity it buys; the order number the thank-you page shows; the fresh account's email, which the test chose.
@@ -267,7 +265,7 @@ use the seeded order or stop before payment. Since 2026-12-07 a block may pay wi
 
 Test design: UI · @acceptance @local-sign-in @merch-on @stripe-paid · own product (hidden afterwards) and two fresh accounts · payment by the signed `checkout.session.completed` to the shop's webhook · not mocked · local and docker (minikube is the local stack); never a remote environment, and only with both Stripe test secrets set. The second account is checked through the API (`GET /api/v1/account/orders` does not list it). A paid order belongs to the account; teardown hides the product and deletes both accounts, and the deleted account's order is released (`#7024`) as designed. The order stays confirmed with a made-up payment intent, so it must never be refunded or counted by another test.
 
-#### account holder should see their name and account email filled in at checkout
+#### UI-13 · account holder should see their name and account email filled in at checkout
 
 - Covers: `#7006`
 - Oracle: the app spec (`#7006`): signed in, the name and verified email are filled in, and the email cannot be changed.
@@ -283,7 +281,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on @stripe-paid · own prod
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and seeded rashguard · not mocked · default seed. Stop before paying: do not submit the form.
 
-#### account holder should see their order listed with its number, date, items, total and status
+#### UI-14 · account holder should see their order listed with its number, date, items, total and status
 
 - Covers: `#7008`
 - Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260121-ACCNT1`, one Harp Rashguard size M, €51.50, confirmed). Narrowed 2026-11-30 from "…their orders newest first…": one seeded order cannot show an order of two, so the title claims only what the steps prove.
@@ -298,7 +296,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and se
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and order · not mocked · default seed. The environment may hold more of this account's orders placed by other runs: assert the seeded one is present, not that it is the only one, and assert no order of them. Newest-first ordering, the 100-per-page paging and the empty message are owned by T2 `AccountOrderIT` and T4 `account-orders-page.integration.test.tsx` (see Rejected).
 
-#### account holder should see a linked order's items, amounts, delivery details and status
+#### UI-15 · account holder should see a linked order's items, amounts, delivery details and status
 
 - Covers: `#7009`
 - Oracle: the seed file `acceptance-orders.json` (lines, €45.00 items, €6.50 delivery, €51.50 paid, delivering to Seán Ó Briain, 1 Shop Street, Galway, H91 E2K3).
@@ -314,7 +312,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and or
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded shopper and order · not mocked · default seed
 
-#### visitor should be told a checkout was not found and see no order details when Stripe returns with an unknown session
+#### UI-16 · visitor should be told a checkout was not found and see no order details when Stripe returns with an unknown session
 
 - Covers: `#7011`
 - Oracle: the app spec (`#7011`, FR-014a): an unknown checkout session reads "We could not find this checkout" and shows no order details. Narrowed 2026-11-30 from "…only the order number and payment state…": the steps reach only the not-found state, so the title claims only that.
@@ -335,7 +333,7 @@ local sign-in issues the email claim directly, so it counts as a verified email 
 case and `+` tags, and a changed email are owned by the app's T2 `GuestOrderLinkIT` and T4
 `account-orders-page.integration.test.tsx`: the local sign-in cannot issue a token without an email or change one.
 
-#### account holder should see the guest order placed with their email before they had an account
+#### UI-33 · account holder should see the guest order placed with their email before they had an account
 
 - Covers: `#7012`
 - Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260110-GUEST1`: no `accountId`, email `shopper@acceptance.bjj-platform.test`, two Harp Rashguards size M, €96.50, confirmed, placed 10 January 2026) and `seeder/data-test/accounts/acceptance-shopper.json` (created 20 January 2026).
@@ -360,7 +358,7 @@ full) and `BJE-20261201-SENDAA` (paid, waiting to be sent), and matches the gues
 failed at Stripe) by email. The shopper's account (`SEEDED_ACCOUNT_SHOPPER`) is unchanged. Add `SEEDED_ACCOUNT_BUYER` and
 the four orders to `seeded.ts` as the blocks are automated. Shared by every run: assert them, never change them.
 
-#### account holder should see a dispatched order with its tracking reference
+#### UI-26 · account holder should see a dispatched order with its tracking reference
 
 - Covers: `#7009`
 - Oracle: the seed file (`BJE-20261201-DSPTCH`: two Logo T-Shirts size M and one Competition Shorts size M, €91.50 with €6.50 delivery, tracking `AN123456789IE`).
@@ -374,7 +372,7 @@ the four orders to `seeded.ts` as the blocks are automated. Shared by every run:
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and order · not mocked · re-seeded stack.
 
-#### account holder should see a refunded order as refunded in full
+#### UI-27 · account holder should see a refunded order as refunded in full
 
 - Covers: `#7009`
 - Oracle: the seed file (`BJE-20261201-RFNDED`: refund completed, €51.50).
@@ -388,7 +386,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and orde
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and order · not mocked · re-seeded stack.
 
-#### account holder should see a guest order whose refund is still with Stripe as refund issued
+#### UI-34 · account holder should see a guest order whose refund is still with Stripe as refund issued
 
 - Covers: `#7009`, `#7012`
 - Oracle: the seed file (`BJE-20261201-RFFAIL`: no `accountId`, the buyer's email, a Belfast address, refund `FAILED`) and the app's `AccountOrderPage` rule (a refund not yet completed reads as issued, never as failed).
@@ -402,7 +400,7 @@ Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and orde
 
 Test design: UI · @acceptance @local-sign-in @merch-on · seeded buyer and guest order · not mocked · re-seeded stack. Assert presence, not position.
 
-#### account holder should not see another shopper's orders
+#### UI-35 · account holder should not see another shopper's orders
 
 - Covers: `#7009`
 - Oracle: the seed files (the shopper's `BJE-20260121-ACCNT1` and `BJE-20260110-GUEST1`; the buyer's orders above).
@@ -424,7 +422,7 @@ account's token through the API and, for the second block, ends the hold the way
 slug, hidden afterwards) and fresh account are deleted afterwards; the started session is always expired in teardown, so no
 hold outlives the test and the per-email limit of three unpaid orders is not met.
 
-#### account holder should be offered Return to payment for an order awaiting payment and leave for the same payment page
+#### UI-28 · account holder should be offered Return to payment for an order awaiting payment and leave for the same payment page
 
 - Covers: `#7008`
 - Oracle: the order the test starts (its number and its Stripe payment address, as the order request answered it) and the app's copy: status "Waiting for payment", button "Return to payment".
@@ -440,7 +438,7 @@ hold outlives the test and the per-email limit of three unpaid orders is not met
 
 Test design: UI · @acceptance @local-sign-in @merch-on @stripe-paid · own product (hidden afterwards) and fresh account (deleted afterwards) · order placed with the account's token through `POST /api/v1/order`, the session ended in teardown through the shop's `releaseCheckoutHold` · not mocked · local, docker and minikube. Stop the navigation to `checkout.stripe.com` with the shop's `shopPayment` route (a 204) and compare the address it was sent to with the order request's `checkoutUrl`; never open Stripe's page. Find the row by the order number; the environment may hold other orders for no other account because the account is fresh, but still never assert the list's length. Written to be read before the hold ends (30 minutes), so the test never waits. Not a repeat of the shop's guest block "visitor should return to the same payment page from the basket while the order is held": that one starts from the basket's session storage, this one from the account's Orders (`POST /api/v1/account/orders/{id}/checkout`).
 
-#### account holder should see an order that was not paid in time as not paid
+#### UI-29 · account holder should see an order that was not paid in time as not paid
 
 - Covers: `#7009`
 - Oracle: the order the test starts and the app's copy "Not paid" and "This order was not paid in time, so its items went back on sale. Nothing was charged."
@@ -465,7 +463,7 @@ scenarios run against the local sign-in, and the code itself (`#7017`, wrong, ex
 check in the app's `docs/account-operations.md`, not a test here. The order link is the address every order mail's
 "View your order" points to, `/account/orders/{id}`; reading the mail itself stays Held below.
 
-#### account holder should see their order after signing in from its order link
+#### UI-22 · account holder should see their order after signing in from its order link
 
 - Covers: `#7018`
 - Oracle: the seed file `seeder/data-test/orders/acceptance-orders.json` (`BJE-20260121-ACCNT1`, id `acce77000000000000000001`, owned by `shopper@acceptance.bjj-platform.test`).
@@ -481,7 +479,7 @@ check in the app's `docs/account-operations.md`, not a test here. The order link
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded shopper's order `acce77000000000000000001` (read only) · not mocked · default seed. The seeded shopper is never written to (the `guardedShopper` guard stays). Start with no session (do not use `seedLocalSession`). The When step ends with a readiness wait that the sign-in has gone (the sign-in is no longer visible), so "on the order's own address" is checked after sign-in: the sign-in shows on the same route, so the URL alone proves nothing. The order showing and reading "Confirmed" are one `test.step` line each.
 
-#### visitor should be asked to sign in and see no order details when opening an order link signed out
+#### UI-23 · visitor should be asked to sign in and see no order details when opening an order link signed out
 
 - Covers: `#7018`
 - Oracle: the app spec (`#7018`, `bjjeire-java/specs/stc/accounts/spec.md`): an order link opened signed out brings the sign-in first, before the order. The order is `BJE-20260121-ACCNT1`, id `acce77000000000000000001`.
@@ -495,7 +493,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded shopper's orde
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded shopper's order `acce77000000000000000001` (read only) · not mocked · default seed. No session and no sign-in step. Anchor the absence on the sign-in: wait for the sign-in to be visible, then assert the order number, items, total and address locators are not visible (web-first, never before the sign-in shows). Nothing is written, no fixture needed.
 
-#### account holder should be told an order is not in their account and offered another sign-in when opening another email's order link
+#### UI-24 · account holder should be told an order is not in their account and offered another sign-in when opening another email's order link
 
 - Covers: `#7018`
 - Oracle: the app spec (`#7018`, `#7010`): an order not linked to the account reads "This order is not in this account", names the email signed in, and offers "Sign in with another email".
@@ -511,7 +509,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded shopper's orde
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded shopper's order `acce77000000000000000001` (read only) · a `namedAccount` fixture (an `account` with a name saved) for the other-email holder (unique email per run, deleted afterwards) · not mocked · default seed. The seeded shopper is never written to. Offering is asserted visible, not clicked. "It names the email they are signed in with" asserts the email only, not the full sentence. The copy source is `bjjeire-java/specs/features/accounts.md` (line ~128, "You are signed in as <email>. …").
 
-#### account holder should be asked to sign in again on the same order address when choosing to sign in with another email
+#### UI-25 · account holder should be asked to sign in again on the same order address when choosing to sign in with another email
 
 - Covers: `#7018`
 - Oracle: the app spec (`bjjeire-java/specs/stc/accounts/spec.md`): "Sign in with another email" signs out and brings the sign-in back on the same address. The order is `BJE-20260121-ACCNT1`, id `acce77000000000000000001`.
@@ -536,7 +534,7 @@ and its mails without an account link (`#7025`, T2), retention (`#7026`, T2), th
 order that does not block (`#7027`, T2 `AccountDeletionIT`, `OrderReleaseIT`, and T4), and the inactivity warning and
 deletion (`#7033`, `#7034`, T2 `AccountInactivitySweepIT` with a fixed clock).
 
-#### account holder should be signed out and their earlier session refused after deleting their account
+#### UI-30 · account holder should be signed out and their earlier session refused after deleting their account
 
 - Covers: `#7022`
 - Oracle: the app spec (`#7022`, FR-017): deleting erases the account, signs the holder out and refuses earlier sessions.
@@ -551,7 +549,7 @@ deletion (`#7033`, `#7034`, T2 `AccountInactivitySweepIT` with a fixed clock).
 
 Test design: UI with one API step · @acceptance @local-sign-in @competitions-on · fresh account, deleted by the scenario · not mocked. Keep the account token the local sign-in issued before the deletion, and send it to `GET /api/v1/account/me` after; expect `expectProblem` 401 `urn:bjjeire:unauthorized`. Not a repeat of the `#5012` re-create block: that one proves a later sign-in works, this one that the earlier session does not.
 
-#### account holder should see no order from before deleting their account after creating it again with the same email
+#### UI-31 · account holder should see no order from before deleting their account after creating it again with the same email
 
 - Covers: `#7024`
 - Oracle: the app spec (`#7024`, FR-019): released orders never appear in an account created later with the same email. The order the test places itself, and its number.
@@ -578,7 +576,7 @@ the undispatched order that does not block, the released orders and the `ORGANIS
 `AccountAdminIT`, T4); every refusal of an account token, a reader token or no token, and the absence of any PUT,
 PATCH or POST route and of any edit control (`#7032`, T2 `AccountAdminIT`, T4 `admin-accounts.integration.test.tsx`).
 
-#### organiser should see an account's details and linked orders when searching its exact email
+#### UI-36 · organiser should see an account's details and linked orders when searching its exact email
 
 - Covers: `#7030`
 - Oracle: the seed (`shopper@acceptance.bjj-platform.test`: a name and no competitor details; its owned order
@@ -604,7 +602,7 @@ number, never by position. "No way to change" is the account section holding no 
 account"; assert it inside `account-admin-account` only. Read the seed's names from the shared seed constants, not a
 literal.
 
-#### organiser should delete an account on request and find it no longer exists
+#### UI-32 · organiser should delete an account on request and find it no longer exists
 
 - Covers: `#7031`
 - Oracle: the app spec (`#7031`, FR-029): the organiser's deletion has the result of self-service deletion; the app's
@@ -638,7 +636,7 @@ of the file, the orders it holds and leaves out, the audit record and the limit 
 `AccountExportIT`); the file saved unchanged and the limit message (`#7028`, T4 `profile-page.integration.test.tsx`);
 nothing about anyone else (`#7029`, T2 `AccountExportIT`).
 
-#### account holder should download a file with their details and medals when choosing Download my data
+#### UI-37 · account holder should download a file with their details and medals when choosing Download my data
 
 - Covers: `#7028`
 - Oracle: `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain, `medallist@acceptance.bjj-platform.test`, Blue belt): gold in the Gi
@@ -669,7 +667,7 @@ merch orders in the file are owned by T2; the medallist owns none.
 
 Behaviour: `bjjeire-java/specs/features/accounts.md` User Stories 1 and 2.
 
-#### account holder should see their saved competitor details and no incomplete notice on Details
+#### UI-17 · account holder should see their saved competitor details and no incomplete notice on Details
 
 - Covers: `#7004`
 - Oracle: `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain, Blue belt, Liffey BJJ, Atlantic Alliance, complete competitor details).
@@ -684,7 +682,7 @@ Behaviour: `bjjeire-java/specs/features/accounts.md` User Stories 1 and 2.
 
 Test design: UI · @acceptance @local-sign-in @competitions-on · seeded medallist · not mocked · default seed. Read-only: never press save. Nationality, date of birth and gender are part of this block (values from `SEEDED_ACCOUNT_MEDALLIST`: `IE`, `1994-08-21`, `FEMALE`); assert each and not only belt, academy and affiliation. Decision: the date of birth is asserted as the date control's ISO value `1994-08-21`; the browser draws the display text, and the step's "21 August 1994" is the same date. The "not complete enough to sign up" notice is the app's wording; read it from `specs/004-accounts-order-history/` or the app's `config/content/account.ts`, and assert its absence only.
 
-#### account holder should find no accessibility violations on the orders list when opening Orders
+#### UI-18 · account holder should find no accessibility violations on the orders list when opening Orders
 
 - Covers: `#7008`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the seeded shopper's Orders list with `BJE-20260121-ACCNT1` listed. Not a calculation shared with the app.
@@ -697,7 +695,7 @@ Test design: UI · @acceptance @local-sign-in @competitions-on · seeded medalli
 
 Test design: A11y · @acceptance @merch-on @local-sign-in · seeded shopper and order `BJE-20260121-ACCNT1` · read-only `shopperSession` · not mocked · default seed · in `tests/features/accounts/accounts.a11y.acceptance.spec.ts`, in a describe with no competitions tag (the file's Details scan carries `@competitions-on`; see Constraints, "Flag tags are per test"). Scan after the seeded order's card is visible (filters and content load first). The scan runs before leaving Orders.
 
-#### account holder should find no accessibility violations on the seeded order's page
+#### UI-19 · account holder should find no accessibility violations on the seeded order's page
 
 - Covers: `#7009`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the page of order `BJE-20260121-ACCNT1`. Not a calculation shared with the app.
@@ -719,7 +717,7 @@ Journey rules for this section:
 - Details given at the first sign-up step are owned by the `#7004` block above. The blocks here never repeat that journey; they start from an account created with details through the API and edit it in the UI, or from a name-only account.
 - No block creates a sign-up. A sign-up takes a seeded place and blocks deleting the account.
 
-#### visitor should be offered to sign in or create an account when opening their account
+#### UI-1 · visitor should be offered to sign in or create an account when opening their account
 
 - Covers: `#5006`
 - Oracle: the app spec (accounts User Story 1 and competitions BE2, "Signing in"): signed out, the account page offers sign-in or account creation in one place and loads nothing of the account. The app's copy: heading "Sign in to your account", button "Sign in or create an account".
@@ -734,7 +732,7 @@ Journey rules for this section:
 
 Test design: UI · @acceptance @competitions-on · no data · not mocked · empty `storageState` · starts on Competitions and follows the header's account entry. Checks only the signed-out page, so it is not `@local-sign-in`. Moved from competitions: `competitions-account.ui.acceptance.spec.ts`, "visitor should be offered competitor sign-in or registration when opening their account" (removed 2026-11-30). Changed: wording only ("competitor" is "account"; the sign-in heading no longer says competitor). The merch-only entry is the `#7001` block, so this one does not repeat the flags.
 
-#### account holder should see the details they changed, with an academy typed by hand, after signing back in
+#### UI-2 · account holder should see the details they changed, with an academy typed by hand, after signing back in
 
 - Covers: `#5007`, `#5008`
 - Oracle: the values the test sets itself: an account created with competitor details (male, blue belt, born 1990-05-15, no academy), a changed belt (Purple) and a typed academy `PW <token> Academy`. The expected values are those, not read from the app. The app spec: saved details are shown back, and the email shown is the one signed in with.
@@ -752,7 +750,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · empt
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · own account created with `accountProfile` `{ gender: 'MALE', belt: 'BLUE', dateOfBirth: '1990-05-15' }` (competitor details exist, so Details shows the full form), deleted afterwards · typed academy `PW <token> Academy`, so it does not depend on the gym seed · not mocked. Moved from competitions and merged: `competitions-account.ui.acceptance.spec.ts`, "competitor should see their saved profile again after signing back in" and "competitor should be saved with an academy typed by hand when theirs is not listed" (both removed 2026-11-30). Changed: both filled the whole form on a new account's create form, which now asks for names only, so the account starts with details through the API and the test edits them. They also proved the same thing, that a typed academy is saved and shown back, so one journey ends after signing back in. The sign-out and sign-in again are the visitor's own steps, not setup. Never press save on the seeded accounts.
 
-#### account holder should see no medals and no competitions entered before any results
+#### UI-5 · account holder should see no medals and no competitions entered before any results
 
 - Covers: `#5039`, `#3011`
 - Oracle: the app spec ("Medals"): totals and competitions entered come from recorded results, which a fresh account has none of. The empty copy is the app's: "You have not entered a competition yet. Your medals will appear here."
@@ -767,7 +765,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · own account cr
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · own account with a name (the medals show on Details whenever competitions are on, with or without competitor details; the app's `ProfilePage` renders them for any loaded account) · deleted afterwards · not mocked. Moved from competitions: `competitions-account.ui.acceptance.spec.ts`, "competitor should see no medals and no competitions entered before any results" (removed 2026-11-30). Changed: the account no longer needs competitor details (the old step "saved a profile" is "a name"); the seeded medallist's history is the next block.
 
-#### account holder should see their medals once results are recorded
+#### UI-6 · account holder should see their medals once results are recorded
 
 - Covers: `#5039`
 - Oracle: the seeded account `SEEDED_ACCOUNT_MEDALLIST` (Aoife Ní Bhriain): gold in the Gi female adult blue -64 kg division and silver in the No-Gi one of `acceptance-finished`.
@@ -781,7 +779,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · own account wi
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · seeded medallist and competition · not mocked · local and docker only. Never save or delete the seeded account: deleting it would anonymise the seeded medals until the next reseed. The empty-history block above stays. It shares a page with the `#7004` saved-details block, but proves a different rule, so they stay two blocks. Moved from competitions: the planned block "competitor should see their medals on their profile once results are recorded" (no test yet). Changed: "profile" is the account's Details; the sign-in is the account sign-in on the seeded email.
 
-#### account holder should see no sign-ups before signing up for a competition
+#### UI-7 · account holder should see no sign-ups before signing up for a competition
 
 - Covers: `#5021`, `#3011`
 - Oracle: the app's copy for an empty Sign-ups page ("You have not signed up for a competition yet.") and the rule that the page lists only the signed-in account's own sign-ups; a fresh account has none.
@@ -796,7 +794,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · seeded medalli
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · own account with a name, deleted afterwards · not mocked · reached through the account's Sign-ups tab, which every account page shows while competitions are on. Moved from competitions: `competitions-sign-up.ui.acceptance.spec.ts`, "competitor should see no sign-ups before signing up for a competition" (removed 2026-11-30). Changed: the old test reached the list through the competition page's "My sign-ups" link because nothing else led there (competitions finding F23); the Sign-ups tab now does, so the journey starts in the account. It needs no competitor details. If the page turns out to need them, start from `accountProfile` instead. The `#7002` block proves the tab is shown; this one proves what it holds.
 
-#### account holder should be able to create an account again with the same email after deleting their account
+#### UI-4 · account holder should be able to create an account again with the same email after deleting their account
 
 - Covers: `#5012`
 - Oracle: the owner's defect report (2026-11-15) and the app spec (competitions BE2, "Deleting the account"): deletion removes the account and ends the session; signing in again with the same email starts a new, empty account, which asks for names only. The deleted account held competitor details, so "none of its details" is not vacuous.
@@ -815,7 +813,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · own account wi
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · creates and deletes an account (`accountProfile`) · not mocked. As setup, the test waits until the API accepts a fresh sign-in for the email (the helper beside the spec, a bounded poll that writes nothing): a token issued in the deletion's own second is refused (competitions finding F24), which this scenario does not cover. Moved from competitions: `competitions-account.ui.acceptance.spec.ts`, "competitor should be able to sign up again with the same email after deleting their account" (removed 2026-11-30). Changed: the title says "create an account again", because the recreated account has no date of birth or affiliation and its form is names only (the old test expected the full competitor form, and fails). "None of the deleted account's details" is checked as four things, each an observable of the page: the create form is shown with empty first and last names; no competitor-details control is offered (date of birth, belt, gender, nationality, academy); no saved-details summary, incomplete notice or "Saved." notice is shown (absence only); and the deleted account's belt and academy text do not appear on the page. The date of birth is not checked as page text, because a date input's value is not text and a check for the ISO date could never fail; its absence is covered by the control being absent. Do not rely on the `#7003` block for the create form: that block signs in a never-seen email, this one proves a deleted one is released.
 
-#### account holder should find no accessibility violations on their details
+#### UI-8 · account holder should find no accessibility violations on their details
 
 - Covers: none, a cross-cutting accessibility sweep; no requirement issue names it
 - Oracle: WCAG 2.1 A and AA as run by the suite's axe sweep. The Details form holds the names, the nationality, date and belt inputs, the academy picker, the affiliation and contact fields, the medals and the delete action.
@@ -829,7 +827,7 @@ Test design: UI · @acceptance @competitions-on @local-sign-in · creates and de
 
 Test design: UI · @acceptance @a11y @competitions-on @local-sign-in · `accounts.a11y.acceptance.spec.ts` (project `a11y`) · own account created with `accountProfile`, deleted afterwards · not mocked · scan after the form and the medals have loaded. Moved from competitions: the planned block "competitor should find no accessibility violations on the profile form" (`competitions.a11y.acceptance.spec.ts`, removed 2026-11-30). Changed: the old scan was of the create form that held the picker, date, gender and belt inputs. A new account's create form is now two name inputs, so those controls are scanned on Details of an account that has details. The names-only create form is not scanned; it reuses the same labelled field component, so its violations would show here as well.
 
-#### client should be refused an account save when the date of birth is in the future
+#### API-1 · client should be refused an account save when the date of birth is in the future
 
 - Covers: none, validation bounds from the app's `SaveCompetitorDetailsCommand` with no requirement issue of their own
 - Oracle: the app's rule (`bjjeire-java/specs/database-contracts/account.md`): the date of birth is required and in the past; a refusal is a 400 validation problem on the field. The date is computed by the test, two days after today, so the clock boundary cannot flip it.
@@ -844,7 +842,7 @@ Test design: UI · @acceptance @a11y @competitions-on @local-sign-in · `account
 
 Test design: API · @acceptance @competitions-on @local-sign-in · own account with no save, deleted afterwards · not mocked · the last step reads the account back and requires `saved` is still false. Body built with `accountBody(…, { details: { dateOfBirth } })`; the problem's field path is `CompetitorDetails.DateOfBirth` with error code `Past`, as observed on the live response (the app's Java path, not the camel-case `competitorDetails.dateOfBirth` of the request body). Moved from competitions: `competitions-profile.api.acceptance.spec.ts`, "client should be refused a profile save with an invalid value when <field> is <value>" (removed 2026-11-30). Changed: the loop had nine rows; one stays, and it is the one that now crosses the `competitorDetails` nesting. The other rows are in Rejected.
 
-#### account holder should keep one account when saving it twice and signing in again with the same email
+#### API-2 · account holder should keep one account when saving it twice and signing in again with the same email
 
 - Covers: `#5007`
 - Oracle: the app spec (competitions BE2): the account holder's identity is the sign-in; two saves update one account, never create two; the second save's values win.
@@ -860,7 +858,7 @@ Test design: API · @acceptance @competitions-on @local-sign-in · own account w
 
 Test design: API · @acceptance @competitions-on @local-sign-in · own account created with `accountProfile`, deleted afterwards (also through the second sign-in's token) · not mocked. Moved from competitions: `competitions-profile.api.acceptance.spec.ts`, "competitor should keep one profile when saving it twice and signing in again with the same email" (removed 2026-11-30). Changed: "profile" is "account", the body nests the competitor fields under `competitorDetails`, and the second save sends them again. A save with no competitor details keeps the stored ones; that rule is owned by T2 `AccountIT` (see Rejected), so it is not asserted here. The `#7003` UI block proves the visitor sees one account; this owns update-not-duplicate.
 
-#### client should be refused organiser-only routes with an account token when requesting <route>
+#### API-3 · client should be refused organiser-only routes with an account token when requesting <route>
 
 - Covers: `#5037`, `#5004`, `#3013`
 - Oracle: the app spec (accounts FR-006, competitions `#5037` and `#5004`): an account grants nothing the organiser's sign-in grants. An account's valid token is refused on writes to the directory and on the organiser's competition routes, as a 403 forbidden problem document: not accepted, not 401.
@@ -874,7 +872,7 @@ Test design: API · @acceptance @competitions-on @local-sign-in · own account c
 
 Test design: API · @acceptance @competitions-on @local-sign-in · data-driven over four rows: a new location (`POST /api/v1/organisation/admin/location`, empty body), a new product (`POST /api/v1/product/admin`, empty body; the gym and store rows went with the directory on 2026-12-11), the organiser competition list (`GET /api/v1/competition/admin`), a competition's sign-up list (`GET …/<id>/registration`, an id that exists nowhere, never a seeded one) · account token only, nothing created or removed even if the rule regressed · `expectProblem` 403 `urn:bjjeire:forbidden` · not mocked · raw requests, because a feature never imports another feature's client. Moved from competitions and merged: `competitions-competitor-access.api.acceptance.spec.ts`, "client should be refused changing a directory section with a competitor token when requesting <route>" (eight rows) and "client should be refused the organiser competition routes with a competitor token when requesting <route>" (five rows), both removed 2026-11-30. Changed: both proved one rule, that an account token is not an organiser token, so they are one block; the thirteen rows are cut to a thin environment check of one directory write, one directory delete, and the two organiser reads that expose other people's data. The other rows are in Rejected.
 
-#### client should be refused the account routes without a token when requesting <route>
+#### API-4 · client should be refused the account routes without a token when requesting <route>
 
 - Covers: `#5009`
 - Oracle: the app spec's access rules (competitions BE2 and accounts User Story 1): the account's own details and competition history need the account's token; a request with none is refused as an unauthorised problem document. There is no public account page.

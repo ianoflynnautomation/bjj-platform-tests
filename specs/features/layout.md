@@ -18,37 +18,33 @@ requirements (`#9190`, `#9191`, `#9196`) that the theme scenarios cite. The olde
 
 ### UI
 
-1. visitor should open <path> by selecting "<name>" in the header · none (one test per header link)
-2. visitor should open <path> by selecting "<name>" in the footer · none (one test per footer quick link)
-3. visitor should see every section link after opening the mobile menu · none
-4. visitor should open <path> and close the menu by selecting "<name>" in the mobile menu · none (one test per header link)
-5. visitor should be redirected to the default page from an unknown URL · none
-6. visitor should see the default page when opening the root URL · none
-7. <Route> page should have a document title and description · none (one test per route)
-8. visitor should see the tab title change when moving to another page · none
-9. visitor should see the site in dark mode by default · none
-
-- 10 withdrawn 2026-12-22: "visitor should keep competition mode after reloading the page" (the app removed competition mode; replaced by "visitor who chose competition mode should see dark mode after the change").
-
-11. visitor should keep light mode after reloading the page · none
-
-- 12 withdrawn 2026-12-22: "visitor should return to dark mode after cycling through every theme" (the app removed competition mode; replaced by "visitor should switch between light and dark with the theme control").
-
-13. visitor who never chose a theme should keep following their device · `#9191`
-14. <Route> page should have one main heading · none (one test per route)
-15. visitor should not need to scroll <Route> sideways on the narrowest phone · none (one test per route, 320px)
-16. visitor should not need to scroll sideways at common screen widths · none
-17. visitor should land on Competitions when opening Shop while merch is switched off · none (flag fail-closed)
-18. visitor should not be offered Shop in the header while merch is switched off · none
-19. header logo link should keep its accessible structure (`@smoke`) · none (aria baseline)
-20. footer quick links should keep their accessible structure (`@smoke`) · none (aria baseline)
-21. footer copyright should keep its accessible structure · none (aria baseline)
-22. visitor should switch between light and dark with the theme control · `#9190`, `#9196`
-23. visitor who chose competition mode should see dark mode after the change · `#9191`
-24. visitor should keep their theme when moving between public, account and admin pages · `#9195`
-25. visitor should get the site's fonts from the site itself · `#9193`
-26. visitor on a phone should reach the basket from the header · `#9199`, `#9192`
-27. visitor should see a neutral placeholder on a competition card when the organisation has no logo · `#9198`, `#3006`
+- UI-1 · visitor should open <path> by selecting "<name>" in the header · none (one test per header link)
+- UI-2 · visitor should open <path> by selecting "<name>" in the footer · none (one test per footer quick link)
+- UI-3 · visitor should see every section link after opening the mobile menu · none
+- UI-4 · visitor should open <path> and close the menu by selecting "<name>" in the mobile menu · none (one test per header link)
+- UI-5 · visitor should be redirected to the default page from an unknown URL · none
+- UI-6 · visitor should see the default page when opening the root URL · none
+- UI-7 · <Route> page should have a document title and description · none (one test per route)
+- UI-8 · visitor should see the tab title change when moving to another page · none
+- UI-9 · visitor should see the site in dark mode by default · none
+- UI-10 withdrawn 2026-12-22: "visitor should keep competition mode after reloading the page" (the app removed competition mode; replaced by "visitor who chose competition mode should see dark mode after the change").
+- UI-11 · visitor should keep light mode after reloading the page · none
+- UI-12 withdrawn 2026-12-22: "visitor should return to dark mode after cycling through every theme" (the app removed competition mode; replaced by "visitor should switch between light and dark with the theme control").
+- UI-13 · visitor who never chose a theme should keep following their device · `#9191`
+- UI-14 · <Route> page should have one main heading · none (one test per route)
+- UI-15 · visitor should not need to scroll <Route> sideways on the narrowest phone · none (one test per route, 320px)
+- UI-16 · visitor should not need to scroll sideways at common screen widths · none
+- UI-17 · visitor should land on Competitions when opening Shop while merch is switched off · none (flag fail-closed)
+- UI-18 · visitor should not be offered Shop in the header while merch is switched off · none
+- UI-19 · header logo link should keep its accessible structure (`@smoke`) · none (aria baseline)
+- UI-20 · footer quick links should keep their accessible structure (`@smoke`) · none (aria baseline)
+- UI-21 · footer copyright should keep its accessible structure · none (aria baseline)
+- UI-22 · visitor should switch between light and dark with the theme control · `#9190`, `#9196`
+- UI-23 · visitor who chose competition mode should see dark mode after the change · `#9191`
+- UI-24 · visitor should keep their theme when moving between public, account and admin pages · `#9195`
+- UI-25 · visitor should get the site's fonts from the site itself · `#9193`
+- UI-26 · visitor on a phone should reach the basket from the header · `#9199`, `#9192`
+- UI-27 · visitor should see a neutral placeholder on a competition card when the organisation has no logo · `#9198`, `#3006`
 
 Files: 1 `header.ui`, 2 `footer.ui`, 3–4 and 26 `mobile-nav.ui`, 5–6 `routing.ui`, 7–8 `seo.ui`,
 9, 11, 13, 22–24 `theme.ui`, 25 and 27 `assets.ui`, 14–16 `page-structure.ui`, 17–18 `feature-flags.ui` (file-scoped
@@ -79,7 +75,7 @@ Competition mode is retired. The app shipped the change (confirmed by the user o
 scenarios 10 and 12 are withdrawn, replaced by 23 and 22, and `Theme.Competition` and the
 three-step cycle are removed from `header.constants.ts` and `header.section.ts`.
 
-#### visitor should switch between light and dark with the theme control
+#### UI-22 · visitor should switch between light and dark with the theme control
 
 - Covers: `#9190`, `#9196`
 - Oracle: the app spec `#9190` and `#9196`. Not a calculation shared with the app.
@@ -91,12 +87,11 @@ three-step cycle are removed from `header.constants.ts` and `header.section.ts`.
   - Then the page is in light mode and the control reads "Switch to dark mode"
   - And then the page is back in dark mode and the control reads "Switch to light mode"
   - And no control offers competition mode
-- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · default seed. Assert on the
 `<html>` class and the control's name, not on a colour. Replaces scenario 12.
 
-#### visitor who chose competition mode should see dark mode after the change
+#### UI-23 · visitor who chose competition mode should see dark mode after the change
 
 - Covers: `#9191`
 - Oracle: the app spec `#9191`. Not a calculation shared with the app.
@@ -106,12 +101,11 @@ Test design: UI · @acceptance · no data · not mocked · default seed. Assert 
 - Expected results:
   - Then the page is in dark mode and no competition class is set
   - And after a reload it is still dark mode
-- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · set the saved value before
 navigation with an init script. Replaces scenario 10.
 
-#### visitor who never chose a theme should keep following their device
+#### UI-13 · visitor who never chose a theme should keep following their device
 
 - Covers: `#9191`
 - Oracle: the app spec `#9191`: with no saved choice the site follows the device's light or dark setting. Not a calculation shared with the app.
@@ -121,13 +115,12 @@ navigation with an init script. Replaces scenario 10.
 - Expected results:
   - Then the first visit is in dark mode
   - And the second visit is in light mode
-- Status: approved
 
 Test design: UI · @acceptance · no data · not mocked · switch `colorScheme` with
 `page.emulateMedia` between the two loads; never touch the theme control. Found by QA
 on 2026-12-12: the site used to save the device setting on the first visit.
 
-#### visitor should keep their theme when moving between public, account and admin pages
+#### UI-24 · visitor should keep their theme when moving between public, account and admin pages
 
 - Covers: `#9195`
 - Oracle: the app spec `#9195`. Not a calculation shared with the app.
@@ -139,7 +132,7 @@ on 2026-12-12: the site used to save the device setting on the first visit.
 
 Test design: UI · @acceptance · signed in to an account and as the organiser, so the real account and admin pages open · not mocked · default seed.
 
-#### visitor should get the site's fonts from the site itself
+#### UI-25 · visitor should get the site's fonts from the site itself
 
 - Covers: `#9193`
 - Oracle: the app spec `#9193`: fonts are served by the site, never by a third-party font host. Not a calculation shared with the app.
@@ -154,7 +147,7 @@ Test design: UI · @acceptance · no data · not mocked · default seed. Record 
 whose resource type is `font`; assert on their origin, not on file names, which carry
 build hashes.
 
-#### visitor on a phone should reach the basket from the header
+#### UI-26 · visitor on a phone should reach the basket from the header
 
 - Covers: `#9199`, `#9192`
 - Oracle: the app spec `#9199`: on a phone the basket is in the header; `#9192` (amended 2026-12-12): the header has no Support button.
@@ -167,7 +160,7 @@ build hashes.
 
 Test design: UI · @acceptance · no data · not mocked · default seed.
 
-#### visitor should see a neutral placeholder on a competition card when the organisation has no logo
+#### UI-27 · visitor should see a neutral placeholder on a competition card when the organisation has no logo
 
 - Covers: `#9198`, `#3006`
 - Oracle: the app spec `#9198` (`#3006` as amended): with no logo set, each card is headed by a decorative placeholder; the default favicon and share image are the site's own.

@@ -1,1 +1,1 @@
-../../.agents/skills/exploratory-testing/references/report-template.md
+../../node_modules/playwright-agentic-kit/plugins/pw-agentic-explore/skills/exploratory-testing/references/report-template.md

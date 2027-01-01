@@ -17,7 +17,7 @@ contrast over map tiles, which axe cannot judge.
 
 ### UI
 
-1. <Route> page should have no WCAG 2.1 A/AA violations · none (one test per route)
+- UI-1 · <Route> page should have no WCAG 2.1 A/AA violations · none (one test per route)
 
 ## Constraints
 
