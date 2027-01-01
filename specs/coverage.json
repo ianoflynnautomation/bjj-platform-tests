@@ -1083,6 +1083,18 @@
           ]
         },
         {
+          "id": "#5018",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should sign up separately for a gi and a no-gi division",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid-changes.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
           "id": "#5019",
           "ownedBy": null,
           "elsewhere": false,
@@ -1096,6 +1108,18 @@
               "title": "competitor should be told they cannot enter when they are 17 on the competition day",
               "state": "tested",
               "test": "tests/features/competitions/competitions-sign-up.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5020",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be told the competition is full and not be charged when it has reached its limit",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid-changes.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1120,6 +1144,30 @@
               "title": "competitor should be refunded in full and leave the competitor list when cancelling before registration closes",
               "state": "tested",
               "test": "tests/features/competitions/competitions-paid.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5023",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should be warned that no refund is due before cancelling after registration closes",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid-changes.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
+          "id": "#5024",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "competitor should move to another division at no extra charge while registration is open",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid-changes.ui.acceptance.spec.ts"
             }
           ]
         },

@@ -25,6 +25,8 @@ export type NewCompetition = Readonly<{
   entryFeeCents: number;
   registrationOpensAt: string;
   registrationClosesAt: string;
+  /** Places in all; none means no limit. */
+  competitorLimit?: number;
   divisions: readonly NewDivision[];
 }>;
 
@@ -70,6 +72,21 @@ export async function publishCompetition(request: APIRequestContext, headers: He
     'POST publish',
     await request.post(`${resourcePath(API_ROUTES.competition, id)}/publish`, { headers }),
   );
+}
+
+/** `PUT /competition/{id}` with every detail as it stands, except that registration closed at `closedAt`. */
+export async function closeRegistration(
+  request: APIRequestContext,
+  headers: Headers,
+  id: string,
+  closedAt: Date,
+): Promise<void> {
+  const current = await getAdminCompetition(request, headers, id);
+  const response = await request.put(resourcePath(API_ROUTES.competition, id), {
+    headers,
+    data: { ...current, registrationClosesAt: closedAt.toISOString() },
+  });
+  await expectOk('PUT competition', response);
 }
 
 /** `POST /competition/{id}/cancel`: takes a test's competition off the site again (there is no delete). */

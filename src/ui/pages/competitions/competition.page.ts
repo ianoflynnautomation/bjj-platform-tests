@@ -249,6 +249,11 @@ export class CompetitionPage {
       .filter({ has: this.page.getByRole('heading', { level: 3, name: heading, exact: true }) });
   }
 
+  /** How many competitors the page lists over all divisions. */
+  async expectCompetitorTotal(total: number): Promise<void> {
+    await expect(this.page.getByTestId(IDS.competitors).getByTestId(IDS.competitorsRow)).toHaveCount(total);
+  }
+
   /** The Competitors section has loaded and says nobody is confirmed yet. */
   async expectNoCompetitors(): Promise<void> {
     const section = this.page.getByTestId(IDS.competitors);

@@ -159,6 +159,7 @@ export const SIGN_UP_PAGE_TEST_IDS = {
   acceptListing: 'sign-up-page-accept-listing',
   acceptTerms: 'sign-up-page-accept-terms',
   abandoned: 'sign-up-page-abandoned',
+  formError: 'sign-up-page-form-error',
   resume: 'sign-up-page-resume',
 } as const;
 
@@ -166,6 +167,7 @@ export const SIGN_UP_PAGE_COPY = {
   headingPrefix: 'Sign up for',
   abandoned: 'Your payment was not completed and nothing was charged. Your place is still held for a short while.',
   resume: 'Return to payment',
+  full: 'This competition is full. You have not been charged.',
   underEighteen: 'You must be 18 or over on the competition day to compete in this competition.',
 } as const;
 
@@ -187,7 +189,11 @@ export const MY_SIGN_UPS_TEST_IDS = {
   cancel: 'my-sign-ups-row-cancel',
   cancelWarning: 'my-sign-ups-cancel-warning',
   cancelConfirm: 'my-sign-ups-cancel-confirm',
+  change: 'my-sign-ups-row-change-division',
+  changeSelect: 'my-sign-ups-change-division-select',
+  changeSave: 'my-sign-ups-change-division-save',
   notice: 'my-sign-ups-notice',
+  empty: 'my-sign-ups-empty',
 } as const;
 
 export const MY_SIGN_UPS_COPY = {
@@ -196,6 +202,9 @@ export const MY_SIGN_UPS_COPY = {
   cancelled: 'Cancelled',
   payNow: 'Pay now',
   refundWarning: (fee: string): string => `You will be refunded ${fee} in full to your original payment method.`,
+  noRefundWarning: 'Registration has closed, so no refund is due. You will be removed from the competitor list.',
+  cancelledNoRefund: 'Your sign-up is cancelled. No refund was due.',
+  moved: 'Your sign-up was moved. There is no extra charge.',
   cancelledNotice: (fee: string): string => `Your sign-up is cancelled. A refund of ${fee} is on its way.`,
 } as const;
 

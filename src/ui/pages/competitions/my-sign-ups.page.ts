@@ -61,4 +61,36 @@ export class MySignUpsPage {
     await expect(this.page.getByTestId(IDS.notice)).toHaveText(COPY.cancelledNotice(fee));
     await expect(this.status(division, COPY.cancelled)).toBeVisible();
   }
+
+  async expectNoRefundWarning(division: string): Promise<void> {
+    await expect(this.row(division).getByTestId(IDS.cancelWarning)).toHaveText(COPY.noRefundWarning);
+  }
+
+  async expectCancelledWithoutRefund(division: string): Promise<void> {
+    await expect(this.page.getByTestId(IDS.notice)).toHaveText(COPY.cancelledNoRefund);
+    await expect(this.status(division, COPY.cancelled)).toBeVisible();
+  }
+
+  /** Moves the sign-up from one division to another with "Change division". */
+  async moveToDivision(from: string, to: string): Promise<void> {
+    const row = this.row(from);
+    await row.getByTestId(IDS.change).click();
+    await row.getByTestId(IDS.changeSelect).selectOption({ label: to });
+    await row.getByTestId(IDS.changeSave).click();
+  }
+
+  async expectMovedAtNoCharge(): Promise<void> {
+    await expect(this.page.getByTestId(IDS.notice)).toHaveText(COPY.moved);
+  }
+
+  /** The page has loaded and says there is no sign-up. */
+  async expectEmpty(): Promise<void> {
+    await expect(this.page.getByTestId(IDS.empty)).toBeVisible();
+    await this.expectSignUpTotal(0);
+  }
+
+  /** How many sign-ups the page lists. */
+  async expectSignUpTotal(total: number): Promise<void> {
+    await expect(this.page.getByTestId(IDS.row)).toHaveCount(total);
+  }
 }

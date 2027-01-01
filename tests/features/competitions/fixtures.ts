@@ -1,7 +1,8 @@
 import { mockCompetitionSummaries, mockCompetitionSummariesServerError } from './mocks';
-import { withOwnCompetition, type OwnCompetition } from './own-competition';
+import { OWN_COMPETITION_ENTRANT, withOwnCompetition, type OwnCompetition } from './own-competition';
 import { useSignUpsInBrowser, type SignUpsInBrowser } from './sign-ups-ui';
-import type { LocalAccount } from '@api/support';
+import { useSignUps } from './sign-ups';
+import { withLocalAccount, type LocalAccount } from '@api/support';
 import { CompetitionCopyPage } from '@ui/pages/competitions/competition-copy.page';
 import { CompetitionAdminPage } from '@ui/pages/competitions/competition-admin.page';
 import { CompetitionPage } from '@ui/pages/competitions/competition.page';
@@ -31,10 +32,14 @@ export type CompetitionsUiFixtures = {
    * competitor is the account the test owns, signed in, with `accountProfile` saved, deleted afterwards.
    */
   competitor: LocalAccount;
+  /** How many places `ownCompetition` has; no limit unless set. */
+  competitionPlaces: number | undefined;
   /** A published competition the test made, open for sign-up; cancelled afterwards, which refunds its paid sign-ups. */
   ownCompetition: OwnCompetition;
   /** For `@stripe-paid` specs: the competitor's sign-ups on `ownCompetition`, started in the page or the API and paid at Stripe. */
   signUps: SignUpsInBrowser;
+  /** For `@stripe-paid` specs: another competitor takes a place in `ownCompetition` and holds it, unpaid, until teardown. */
+  rivalTakesPlace: () => Promise<void>;
 };
 
 export const test = core.extend<CompetitionsUiFixtures>({
@@ -48,9 +53,20 @@ export const test = core.extend<CompetitionsUiFixtures>({
   signUpCompletePage: pageFixture(SignUpCompletePage),
   mySignUpsPage: pageFixture(MySignUpsPage),
   // After `competitor`, so the competition is cancelled before the account is deleted (an active sign-up blocks that).
-  ownCompetition: ({ playwright, competitor: _competitor }, use) => withOwnCompetition(playwright, use),
+  competitionPlaces: [undefined, { option: true }],
+  ownCompetition: ({ playwright, competitionPlaces, competitor: _competitor }, use) =>
+    withOwnCompetition(playwright, use, competitionPlaces),
   signUps: ({ page, playwright, ownCompetition, competitor }, use) =>
     useSignUpsInBrowser({ page, playwright, competition: ownCompetition, competitor }, use),
+  // The rival's hold is released before their account is deleted, and both before the competition is cancelled.
+  rivalTakesPlace: ({ playwright, ownCompetition }, use) =>
+    withLocalAccount(playwright, OWN_COMPETITION_ENTRANT, rival =>
+      useSignUps(playwright, ownCompetition, rival, signUps =>
+        use(async () => {
+          await signUps.start(ownCompetition.divisions[1]);
+        }),
+      ),
+    ),
   mockCompetitionSummaries: mockFixture(mockCompetitionSummaries),
   mockCompetitionSummariesServerError: mockFixture(mockCompetitionSummariesServerError),
 });

@@ -31,10 +31,24 @@ export class SignUpPage {
 
   /** Chooses the division, accepts both consents and continues to payment. */
   async signUpFor(division: string): Promise<void> {
+    await this.fillIn(division);
+    await this.submit();
+  }
+
+  async submit(): Promise<void> {
+    await this.page.getByTestId(IDS.submit).click();
+  }
+
+  /** The sign-up was refused because every place is taken, and nothing was charged. */
+  async expectToldCompetitionIsFull(): Promise<void> {
+    await expect(this.page.getByTestId(IDS.formError)).toHaveText(SIGN_UP_PAGE_COPY.full);
+  }
+
+  /** Chooses the division and accepts both consents, without continuing. */
+  async fillIn(division: string): Promise<void> {
     await this.page.getByTestId(IDS.divisionOption).getByRole('radio', { name: division, exact: true }).check();
     await this.page.getByTestId(IDS.acceptListing).check();
     await this.page.getByTestId(IDS.acceptTerms).check();
-    await this.page.getByTestId(IDS.submit).click();
   }
 
   /** Opens the address Stripe sends a competitor to when they leave without paying. */

@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import {
   cancelCompetition,
+  closeRegistration,
   createCompetition,
   publishCompetition,
   type NewDivision,
@@ -14,6 +15,7 @@ type PlaywrightApi = Parameters<typeof newLocalApiContext>[0];
 
 const TOKEN_LENGTH = 10;
 const DAY_MS = 86_400_000;
+const MINUTE_MS = 60_000;
 const WHITE_BELT_ADULT_MAN = { gender: 'MALE', ageCategory: 'ADULT', belt: 'WHITE' } as const;
 
 /** Three divisions one adult male white belt may enter, with the name the site prints for each. */
@@ -46,6 +48,8 @@ export type OwnCompetition = Readonly<{
   /** The fee as the site prints it. */
   fee: string;
   divisions: readonly [OwnDivision, OwnDivision, OwnDivision];
+  /** The organiser closes registration, as of a minute ago so that no clock difference matters. */
+  closeRegistration: () => Promise<void>;
 }>;
 
 /** A unique name and address for a competition a test creates. */
@@ -64,6 +68,7 @@ export function newCompetitionIdentity(prefix = 'PW'): Readonly<{ name: string; 
 export async function withOwnCompetition(
   playwright: PlaywrightApi,
   use: (competition: OwnCompetition) => Promise<void>,
+  places?: number,
 ): Promise<void> {
   const api = await newLocalApiContext(playwright);
   try {
@@ -80,6 +85,7 @@ export async function withOwnCompetition(
       entryFeeCents: feeCents,
       registrationOpensAt: new Date(Date.now() - DAY_MS).toISOString(),
       registrationClosesAt: new Date(Date.now() + DAY_MS).toISOString(),
+      ...(places === undefined ? {} : { competitorLimit: places }),
       divisions: DIVISIONS.map(({ division }) => division),
     });
     try {
@@ -93,7 +99,15 @@ export async function withOwnCompetition(
         if (!found) throw new Error(`The test's competition has no division "${label}".`);
         return { id: found.id, label };
       };
-      await use({ id: created.id, slug, name, feeCents, fee: '€25.00', divisions: [own(0), own(1), own(2)] });
+      await use({
+        id: created.id,
+        slug,
+        name,
+        feeCents,
+        fee: '€25.00',
+        divisions: [own(0), own(1), own(2)],
+        closeRegistration: () => closeRegistration(api, authHeaders, created.id, new Date(Date.now() - MINUTE_MS)),
+      });
     } finally {
       await cancelCompetition(api, authHeaders, created.id);
     }

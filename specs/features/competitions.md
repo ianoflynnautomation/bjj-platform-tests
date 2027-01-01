@@ -85,6 +85,10 @@ with their BJJ Éire account (`accounts.md`), gives competitor details and signs
 54. competitor should see each sign-up with its competition, division, amount and status · `#5021`
 55. competitor should be refunded in full and leave the competitor list when cancelling before registration closes · `#5022`
 56. organiser should manage BJJ Éire competitions at the competitions admin address · `#3013`
+57. competitor should sign up separately for a gi and a no-gi division · `#5018`
+58. competitor should be told the competition is full and not be charged when it has reached its limit · `#5020`
+59. competitor should be warned that no refund is due before cancelling after registration closes · `#5023`
+60. competitor should move to another division at no extra charge while registration is open · `#5024`
 
 Scenarios 1–19, 22 and 24 were withdrawn on 2026-12-11 with their tests (the directory list is retired, app spec 006).
 The scenario for the BJJ Éire logo on each featured card was withdrawn on 2026-12-31 with its test: `#3006`, as amended by
@@ -95,7 +99,8 @@ Scenarios 20, 21 and 23 are in `competitions-featured.ui.acceptance.spec.ts` (21
 `competitions-featured-mobile.ui.acceptance.spec.ts` (`@mobile`); 30 in
 `competitions-registration.ui.acceptance.spec.ts` (data-driven over `not open yet` and `closed`); 31 in
 `competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 33 and 48 to 51 in `competitions-finished.ui.acceptance.spec.ts`; 52 to 55 in
-`competitions-paid.ui.acceptance.spec.ts` (`@stripe-paid`); 56 in `competitions-admin.ui.acceptance.spec.ts`.
+`competitions-paid.ui.acceptance.spec.ts` (`@stripe-paid`); 56 in `competitions-admin.ui.acceptance.spec.ts`; 57 to 60 in
+`competitions-paid-changes.ui.acceptance.spec.ts` (`@stripe-paid`).
 Scenarios 34 to 46 came from the tournaments spec (see [Folded from the tournaments spec](#folded-from-the-tournaments-spec-2026-11-17)):
 34 to 36 are in `competitions-navigation.ui.acceptance.spec.ts` (34 pins the flag off in the browser, so it runs on any
 environment), 37 to 39 in `competitions-detail.ui.acceptance.spec.ts`, 40 to 43 in
@@ -1198,6 +1203,76 @@ Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · 
 
 Test design: API · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · not mocked · `expectProblem`. Uses `@stripe-paid` only because teardown expires the Stripe session.
 
+### Further paid sign-up journeys (approved 2027-01-01)
+
+Held until a test could create its own competition. Set up and cleaned as "Paid sign-ups" above.
+
+#### competitor should sign up separately for a gi and a no-gi division
+
+- Covers: `#5018`
+- Oracle: the two divisions and the €25.00 fee the test gave its competition; the amount Stripe took for each payment.
+- Steps:
+  1. Given a signed-in competitor with their details saved (setup)
+  2. When the competitor signs up and pays for a gi division of the open competition
+  3. And signs up and pays for a no-gi division of it
+- Expected results:
+  - Then each sign-up has its own payment page and its own fee
+  - And "My sign-ups" lists both as confirmed, each with the fee
+  - And the competitor's name is in both divisions' public competitor lists
+- Why: most competitors enter both; a second entry that replaces or blocks the first loses a paid place.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · both sign-ups started on the sign-up page · not mocked.
+
+#### competitor should be told the competition is full and not be charged when it has reached its limit
+
+- Covers: `#5020`
+- Oracle: the app's copy, "This competition is full. You have not been charged."; the limit of one place the test set.
+- Steps:
+  1. Given a signed-in competitor ready to continue to payment for a competition with one place left (setup)
+  2. And another competitor takes that place (setup)
+  3. When the competitor continues to payment
+- Expected results:
+  - Then they are told the competition is full and they have not been charged
+  - And "My sign-ups" lists nothing
+- Why: the place goes while the form is open; a competitor sent on to pay for a place that is gone needs a refund.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account with one place (`competitionPlaces: 1`) · a second account holds the place with an unpaid sign-up (`rivalTakesPlace`), released in teardown · not mocked. The race for the last place and the late payment stay at T2.
+
+#### competitor should be warned that no refund is due before cancelling after registration closes
+
+- Covers: `#5023`
+- Oracle: the app's copy, "Registration has closed, so no refund is due. You will be removed from the competitor list."; the refunds Stripe holds for the payment (none).
+- Steps:
+  1. Given a competitor with a paid sign-up in a competition whose registration has closed (setup)
+  2. When the competitor asks to cancel it
+- Expected results:
+  - Then they are warned that no refund is due before they confirm
+  - And after confirming, the sign-up shows as cancelled with no refund
+  - And Stripe holds no refund for that payment
+  - And the competitor's name is no longer in the public competitor list
+- Why: a competitor who cancels expecting their money back, and is not told, loses the fee by surprise.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · the organiser closes registration through the API after the payment (`ownCompetition.closeRegistration`) · not mocked.
+
+#### competitor should move to another division at no extra charge while registration is open
+
+- Covers: `#5024`
+- Oracle: the app's copy, "Your sign-up was moved. There is no extra charge."; the divisions and fee the test gave its competition.
+- Steps:
+  1. Given a competitor with a paid sign-up in a division of the open competition (setup)
+  2. When the competitor moves it to another division they may enter
+- Expected results:
+  - Then they are told it was moved at no extra charge
+  - And "My sign-ups" lists only the new division, confirmed, at the fee already paid
+  - And the competitor's name is in the new division's public competitor list only
+- Why: a move that leaves the competitor in the old bracket, or asks for a second payment, breaks the draw or costs them money.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · moves between two gi weight classes · not mocked. Refusals (not eligible, already held) stay at T2.
+
 ## Held for a product decision
 
 - _Moved to Planned 2026-12-07 ("Paid sign-ups")_: **competitor should return to the competitions sign-up address after leaving payment** (`#3010`). The test now opens the session's own return address (Constraints § "Paying in a test"), inside the `#5016` block.
@@ -1212,11 +1287,7 @@ that only the 30-minute hold sweep, a paid cancel or a reseed gives back (data p
 Unblock with a paid sign-up the fixture can cancel in teardown, a test-only way to remove a sign-up, or a throwaway
 competition the test creates and publishes as the organiser (the `organiser` fixture signs in locally, F13).
 
-- **competitor should be told the competition is full and not be charged when it has reached its limit** (`#5020`, `#3012` at T2): needs a competition at its limit; `acceptance-open` holds 200 places. The problem is `urn:bjjeire:competition-full`. Still held after 2026-12-07: paying is no longer the blocker, filling 200 places is. Unblock with a throwaway competition of one place that the `organiser` fixture creates and publishes.
-- **competitor should sign up separately for a gi and a no-gi division** (`#5018`): two held places. Still held: needs two divisions one competitor may enter on `acceptance-open` (gap for the app seeder).
 - **competitor should be told Stripe is unavailable when payment cannot start** (none): needs a stack with a placeholder Stripe secret (503) or an unreachable Stripe (502).
-- **competitor should be warned that no refund is due before cancelling after registration closes** (`#5023`): Still held: a sign-up can only be paid while registration is open, so this needs a throwaway competition the organiser closes after the test pays. needs a confirmed sign-up on a closed competition. Oracle: "Registration has closed, so no refund is due. You will be removed from the competitor list."
-- **competitor should move to another division at no extra charge while registration is open** (`#5024`): needs a confirmed sign-up and two divisions one competitor may enter (gap for the app seeder). Still held after 2026-12-07 for the seeder gap only; the payment is no longer a blocker. Oracle: "Your sign-up was moved. There is no extra charge."
 - **competitor should be told to wait when returning to the payment of a sign-up Stripe has already taken** (none): Still held after 2026-12-07: the signed test event confirms the sign-up but leaves the session open at Stripe, so the app's "Stripe has the money" check cannot be reached this way. 409 `payment-received`, `hold-expired` and 403 for another competitor's sign-up need a real sign-up; the app's integration tests with the recording Stripe fake own them.
 - _Moved to Planned 2026-12-07 ("Paid sign-ups")_: `#5015`, `#5016`, `#5017`, `#5021`, `#5022`, `#5042`, and the refusals to cancel an unpaid sign-up or another competitor's (two blocks there).
 - _Moved to `accounts.md` 2026-12-03 (app task T061):_ the account scenarios `#5006` (signing in by email and a code, and the signed-out account page), `#5010` (no second account for one email), `#5012` (creating the account again after deleting it) and `#5039` (medals on the account). Their issues stay theirs; `accounts.md` holds the blocks, and the two Held ones are in its Held section.
@@ -1230,8 +1301,8 @@ Decided on 2026-10-31 and made in the app the same day (nothing else is open for
 - **Search: names only.** Placeholder: `Search by name`, the same as Stores.
 - **Dates: always Irish time** (`Europe/Dublin`).
 
-Since 2027-01-01 the `ownCompetition` fixture creates and publishes a throwaway competition with three divisions, so `#5018`,
-`#5020`, `#5023` and `#5024` above are no longer blocked. They wait for approval.
+_Moved to Planned 2027-01-01 ("Further paid sign-up journeys")_: `#5018`, `#5020`, `#5023` and `#5024`, now that `ownCompetition` creates a throwaway
+competition.
 
 ## Rejected
 
