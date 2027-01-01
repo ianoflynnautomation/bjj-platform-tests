@@ -5,16 +5,11 @@
 **Slice**: `tests/features/stores/` · `src/ui/pages/stores/` · `src/api/features/stores/`
 **Agent seed**: `tests/agents/seed.spec.ts` (project `agent-seed`: signed in, flags pinned on, shell mounted)
 **Seeded**: `tests/features/stores/seeded.ts`
-**Status**: living · **Store directory withdrawn by app spec 006 (2026-12-03)**: Shop now shows BJJ Éire merch only (`#9007`); old `/stores` links land on the closure page, not `/shop` (`#9002`). The directory scenarios (`#4001`–`#4004`, `#4006`, `#4007`, `#6028`, and the planned directory blocks) are withdrawn, ids kept; remove their tests and the store seed in the coordinated pull request. `#4005` (the name Shop) stands. New scenarios are in `platform.md`. · **Reconciled with tests**: 2026-11-23
+**Status**: living · **Store directory withdrawn by app spec 006 (2026-12-03)**: Shop now shows BJJ Éire merch only (`#9007`); old `/stores` links land on the closure page, not `/shop` (`#9002`). The directory scenarios (`#4001`–`#4004`, `#4006`, `#4007`, `#6028`, and the planned directory blocks) are withdrawn, ids kept; their tests went on 2026-12-11 and their planned blocks on 2027-01-01. `#4005` (the name Shop) stands. New scenarios are in `platform.md`. · **Reconciled with tests**: 2026-11-23
 
-A visitor opens Shop (called Stores until the merch shop's slice 1) at `/shop` and scans,
-searches and pages a directory of published BJJ equipment stores. The old `/stores`
-address redirects to `/shop`. Only the visible name and the address changed: the API
-(`/api/v1/store`), the `Stores` flag and the `stores-*` / `store-card-*` test ids keep their
-names. BJJ Éire's own merch sits above the directory, behind the `Merch` flag (app slice 2: the
-catalogue, product pages and the organiser's product admin). There is no county and no type: search matches the name only, on the
-loaded page. The app repo's page integration tests own the search-to-cards mechanics
-once (`#4002` T4); this suite proves the visitor sees it against real data.
+A visitor opens Shop at `/shop` and sees BJJ Éire's own merch: the catalogue, product pages, basket and guest
+checkout. The organiser runs it at `/admin/shop`. Everything is behind the `Merch` flag. The store directory that Shop
+used to hold is retired (app spec 006); the `stores-*` test ids and this slice's folder names are left over from it.
 
 ## Scenarios (must match test titles)
 
@@ -146,184 +141,18 @@ site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.accep
 
 ## Constraints
 
-- No county filter and no type filter. Search matches the name only and is client-side:
-  after `searchFor`, assert `expectResultCount(1)`.
-- Partial name is `SEEDED_STORE_*_PARTIAL_NAME`, never `name.slice`.
-- Environments hold full datasets. Assert that a seeded store is _included_ in the
-  listing, never that page 1 equals the fixtures.
-- Store cards show name, description and a website link. `status` and `isActive` are on
-  the wire but never shown, so no scenario asserts them.
+- Environments hold full datasets and other tests add products. Assert that a seeded product is _included_ in the
+  catalogue, never that the list equals the fixtures.
 
 ## Planned
 
 Scenarios 1–9 predate the Planned convention; the test is their design note. New
 scenarios get a block here first (see `specs/templates/feature-spec.md`).
 
-### Stores becomes Shop (`#4005`–`#4007`)
-
-The app now serves the directory at `/shop`. When these blocks were automated, the stores
-page object's route became `/shop`, UI scenario 1's title became "visitor should see the
-store list when opening Shop", and scenarios 1–9 then proved `#4006` on the new address.
-The heading and tab title say "Shop"; the directory's own copy (search label, counts, the
-"No Stores Found" empty state) is unchanged, because it names the stores, not the section.
-
-#### visitor should see Shop in the navigation instead of Stores
-
-- Covers: `#4005`
-- Oracle: the app spec `specs/features/shop.md` (the section is called Shop at `/shop`). Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens the home page
-- Expected results:
-  - Then the header offers a Shop link to `/shop`
-  - And the header offers no Stores link
-  - And the footer quick links offer a Shop link to `/shop`
-
-Test design: UI · @acceptance · flags pinned on · not mocked · default seed
-
-#### visitor should land on the Shop page when choosing Shop in the navigation
-
-- Covers: `#4005`, `#4006`
-- Oracle: the seeded stores, and the app spec's page name "Shop". Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens the home page
-  2. And the visitor chooses Shop in the header
-- Expected results:
-  - Then the address is `/shop`
-  - And the main heading is "Shop"
-  - And the tab title is "Shop | BJJ Éire"
-  - And a seeded store's card is listed
-
-Test design: UI · @acceptance · `SEEDED_STORE_*` (seeded) · not mocked · default seed
-
-#### visitor should land on the Shop page when following an old Stores link <label>
-
-- Covers: `#4007`
-- Oracle: the app spec `specs/features/shop.md` FR-004 (`/stores/*` redirects to `/shop` with replace). Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens <address>
-- Expected results:
-  - Then the address is `/shop`
-  - And the main heading is "Shop"
-  - And a seeded store's card is listed
-
-Test design: UI · @acceptance · data-driven over `to the directory` (`/stores`) and `to a page under it` (`/stores/some-old-page`) · not mocked · default seed
-
-#### visitor should return to the page before the old Stores link when going back
-
-- Covers: `#4007`
-- Oracle: the app spec FR-004 (the redirect replaces the history entry, so `/stores` is not left in history). Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Gyms
-  2. And the visitor opens `/stores`
-  3. And the visitor goes back
-- Expected results:
-  - Then the address is `/gyms`
-
-Test design: UI · @acceptance · not mocked · default seed
-
-#### client should find the Shop address and no Stores address in the site map
-
-- Covers: `#4007`
-- Oracle: the app spec FR-004 (the site map lists `/shop` and not `/stores`). Not a calculation shared with the app.
-- Steps:
-  1. When a client requests the site map from the app
-- Expected results:
-  - Then it lists the Shop address
-  - And it lists no address under the old Stores one
-
-Test design: API (static file on the app host) · @acceptance · not mocked
-
-### Directory seed cases (`#4001`, planned 2026-11-19)
-
-The app's test dataset seeds `Fastnet Grappling Co` (`acce77500000000000000004`, `isActive: false`) and `Burren Mats`
-(`acce77500000000000000005`, no description, no logo) for these blocks, and `Celtic Grappling Supply` (`acce77500000000000000002`) carries the one seeded logo (`/bjjeire.svg`); all are in `tests/features/stores/seeded.ts`, with Fastnet outside `SEEDED_STORES_BY_NAME`.
-
-#### client should not receive an unpublished store in the directory
-
-- Covers: `#4001`
-- Oracle: the app's STC overlay `#4001` (inactive stores are excluded) and the seed file's `isActive: false`. Not a calculation shared with the app.
-- Steps:
-  1. When a client requests the store directory, page by page to the end
-- Expected results:
-  - Then no store has the unpublished store id
-  - And no store has the unpublished store name
-  - And every store the directory reported was received
-  - And the published store seeded alongside it is listed
-- Why: an unpublished store is one the owner took down; listing it would send visitors to a shop BJJ Éire no longer vouches for.
-
-Test design: API · @acceptance · seeded (`Fastnet Grappling Co`, `Burren Mats` as control) · not mocked · default seed. The API has no name filter (`GET /api/v1/store` takes only `page` and `pageSize`, 1 to 100), so absence is proved by walking every page: start at `page=1`, `pageSize=100`, follow `hasNextPage` until false, and collect every `id` and `name`. Do not stop at page 1: environments hold full datasets. Assert the walk collected as many stores as the first page's `totalItems`, so a walk cut short cannot pass. Also assert the published store seeded alongside it (`SEEDED_STORE_BURREN_MATS`) is listed, so the test cannot pass on an environment that lacks the new seed. Add a loop bound to the walk and fail with a message if it is exceeded.
-
-#### visitor should see a store with no description or logo as a card with its name and website link
-
-- Covers: `#4001`, `#4006`
-- Oracle: the seed file (`description: null`, `logoUrl: null`) and the app spec (cards show name, description and a website link; both description and logo are optional). Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Shop
-  2. And the visitor searches for the seeded store's name
-- Expected results:
-  - Then one card is shown, named as the seeded store
-  - And it links to the store's website
-  - And it shows no description
-  - And it shows the logo fallback in place of a logo image
-- Why: the card is the only place a missing field can render as an empty box or a broken image.
-
-Test design: UI · @acceptance · seeded (`Burren Mats`) · not mocked · default seed. Search by name, then `expectResultCount(1)`. Explored 2026-11-19: the card renders a heading "Burren Mats", a placeholder shopping-bag tile in the logo area (`store-card-logo-fallback`), and one link "Visit Website" (accessible name "Visit Website for Burren Mats") to `https://burren-mats.example.ie/`. No `store-card-description` and no `store-card-logo` image exist. Assert absence of those two and visibility of the fallback and link, rather than asserting on empty text.
-
-#### visitor should see a store's logo on its card when the store has one
-
-- Covers: `#4001`
-- Oracle: the seed file `celtic-grappling-supply.json` (`logoUrl: "/bjjeire.svg"`, seeded 2026-11-28 for mutation gap G5) and the app spec (a card shows the store's logo when it has one). Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Shop
-  2. And the visitor searches for the seeded store's name
-- Expected results:
-  - Then one card is shown, named as the seeded store
-  - And it shows the store's logo, loaded from the seeded address
-  - And it shows no logo fallback
-- Why: a logo shown on the wrong store, or swapped for the placeholder, tells the visitor the directory is careless with the shops it lists.
-
-Test design: UI · @acceptance · seeded (`Celtic Grappling Supply`, `acce77500000000000000002`) · not mocked · default seed · in `stores-seed-cases.ui.acceptance.spec.ts`. Add `logoUrl: '/bjjeire.svg'` to `SEEDED_STORE_CELTIC_GRAPPLING_SUPPLY` in `tests/features/stores/seeded.ts`, and an `expectCardLogo(name, logoUrl)` reader in `stores.page.ts` that asserts the `store-card-logo` image's `src` ends with the seeded address, that it loaded (`naturalWidth > 0`, so a broken address cannot pass) and that `store-card-logo-fallback` is absent. Its alt text is `uiContent.shop.card.logoAlt` plus the store name. The logo is the site's own `/bjjeire.svg`, which every web image serves, so the fixture needs no image of its own. It differs in shape from the real stores' `/images/stores/<id>/<id>-lg.webp`, which is fine because the card does not care about the shape. Kills `store:rotate:logoUrl` (another store's logo or a null lands on this card) and `store:mangle:logoUrl`.
-
-#### visitor should see no match when searching for an unpublished store by its exact name
-
-- Covers: `#4001`
-- Oracle: the seed file `fastnet-grappling-co.json` (`isActive: false`) and the app's STC overlay `#4001`. Not a calculation shared with the app.
-- Steps:
-  1. When a visitor opens Shop
-  2. And the visitor searches for the published seed store and sees it listed
-  3. And the visitor searches for the unpublished store's exact name
-- Expected results:
-  - Then the no-match message is shown
-  - And no store is listed
-- Why: a store the owner took down that still turns up when a visitor searches for it by name sends them to a shop BJJ Éire no longer vouches for.
-
-Test design: UI · @acceptance · seeded (`Fastnet Grappling Co`, name from `SEEDED_STORE_FASTNET_GRAPPLING_CO`) · not mocked · default seed. Explored: the page shows "Showing 0 stores" and the "No Results Found" state; the existing empty-state expectation for scenario UI 2 can be reused. Search is client-side over the loaded set (the page fetches `pageSize=100` when a term is entered), so the absence is proved by the API walk; this block only proves the visitor sees it. Step 2 is a positive control (`SEEDED_STORE_BURREN_MATS`, `expectResultCount(1)`), so the test cannot pass on an environment where the seed was never loaded.
-
-Paging needs no more seeded stores. API scenario 3 already pages the seed in distinct slices with a small `pageSize`. The UI pager is owned at T4 by the app's `shop-page.integration.test.tsx` (`#4003`, `seedStoresPaged`). Seeding 21 stores only to page the UI at the fixed size of 20 would be data for its own sake. _Superseded 2026-12-02_: the owner asked for the seed to support end-to-end journeys at the top of the pyramid, and the app seed now has 21 published stores; see "Seeded shop states".
-
-### Directory retry (`#4003`, planned 2026-12-02)
-
-Accepted from `specs/exploration/2026-10-31-stores-review.md` (candidate "see the store list after retrying", session note 6: a 500 shows the error with Retry, and Retry recovers). Gyms, Events and Competitions each have the retry journey; the directory stops at the error message (UI 7 and 8).
-
-#### visitor should see the store list after retrying when stores failed to load
-
-- Covers: `#4003`
-- Oracle: a fixed mock (one server error, then the real directory) and a seeded store.
-- Steps:
-  1. Given the store service is briefly unavailable
-  2. When a visitor opens Shop
-  3. And the visitor retries the request
-- Expected results:
-  - Then stores are listed
-  - And no error message is shown
-- Why: a visitor who hits one failed request must be able to recover without reloading the page.
-
-Test design: UI · @acceptance · `SEEDED_STORE_ARAN_FIGHT_GEAR` · mocked failure only (`mockServerErrorOnce` from the core fixtures answers the first `GET /api/v1/store` with a 500 and lets the next one through to the real backend) · default seed. Mirrors `visitor should see the gym list after retrying when gyms failed to load`: reuse `retryAfterError()`. Do not search before the recovery check: a search sends a fresh request that would succeed on its own and hide a broken Retry. Prove recovery from the retry alone (the list is not empty, then `expectNoError()`). Scenario 8 owns the error message itself, so this block does not assert it. Only after the list is proven rendered may the test search by the seeded name and `expectResultCount(1)`, to show the real store came back.
-
 ### BJJ Éire merch on Shop (`#6001`–`#6004`, `#6026`, planned 2026-11-19, slice 2)
 
 Behaviour: `bjjeire-java/specs/features/shop.md` Part 2 (User Story 5) and `specs/stc/shop/spec.md` § `#6001`–`#6004`.
-With the `Merch` switch on, Shop shows a "BJJ Éire merch" section above the directory search, and each product has a
+With the `Merch` switch on, Shop shows a "BJJ Éire merch" section, and each product has a
 page at `/shop/products/<slug>`. The app's test dataset (`seeder/data-test/products/`) seeds three published products
 with one photo each: `Harp Rashguard` (`harp-rashguard`, €45.00; S, M, L in stock, XL `stock: 0`), `Competition Shorts`
 (`competition-shorts`, €35.00; M only, 4 in stock) and `Logo T-Shirt` (`logo-t-shirt`, €25.00; S, M, L). No seeded
@@ -393,21 +222,6 @@ Test design: UI · @acceptance @merch-on · no data (a slug that is never seeded
 - Why: an empty "BJJ Éire merch" heading would look like the shop is broken rather than not yet stocked.
 
 Test design: UI · @acceptance @merch-on · mocked catalogue (route `GET /api/v1/product` answered with an empty page), because the test dataset always seeds products and the suite never hides the seeded ones · default seed. Until 2026-12-31 the last result was "a seeded store's card is listed"; the store directory is retired (app spec 006), and the app's spec now says an empty Shop shows its heading only. The API half (an empty page) is owned at T2 by the app's `ProductIT`.
-
-#### visitor should keep seeing the merch while searching the store directory
-
-- Covers: `#6004`
-- Oracle: the seeded rashguard and a store name that matches nothing.
-- Steps:
-  1. Given the merch shop is switched on
-  2. When a visitor opens Shop
-  3. And the visitor searches the directory for a name no store has
-- Expected results:
-  - Then the directory shows its no-match message
-  - And the "BJJ Éire merch" section still lists the seeded rashguard
-- Why: search belongs to the directory; a merch section that vanished while searching would look like the shop closed.
-
-Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Use a unique nonsense term. The app's page test owns the "fetched once" half (`#6004` T4).
 
 #### client should receive the published merch without stock counts
 
@@ -494,84 +308,6 @@ Test design: UI · @acceptance @merch-on @local-sign-in · creates its own produ
 
 Test design: UI · @acceptance @merch-on @local-sign-in · creates its own product, hides it at the end · not mocked · local and docker only. Same caching note as the block above.
 
-### Directory search behaviour (planned 2026-11-18)
-
-Explored live: the search box is case-insensitive, updates the "Found N store(s)" count, keeps the term in the
-address as `?q=`, and a "Clear search" button restores the full list. None of this has a scenario yet.
-
-#### visitor should find a store when searching in a different letter case
-
-- Covers: `#4002`
-- Oracle: the seeded store `SEEDED_STORE_ARAN_FIGHT_GEAR`. The name is matched whatever the case typed.
-- Steps:
-  1. When a visitor opens Shop
-  2. And the visitor searches for the seeded store's name in upper case
-- Expected results:
-  - Then only that store is listed
-- Why: a case-sensitive match would send visitors who type "aran" to an empty state although the store exists.
-
-Test design: UI · @acceptance · `SEEDED_STORE_ARAN_FIGHT_GEAR` · not mocked · default seed. Use `name.toUpperCase()`; assert `expectResultCount(1)` then `expectCardData`.
-
-#### visitor should see the full list again when clearing the search
-
-- Covers: `#4002`
-- Oracle: the seeded store `SEEDED_STORE_ARAN_FIGHT_GEAR` narrows the list to one card; clearing the search widens it again.
-- Steps:
-  1. When a visitor opens Shop
-  2. And the visitor searches for the seeded store's name
-  3. And only that store is listed
-  4. And the visitor clears the search
-- Expected results:
-  - Then the search box is empty
-  - And more than one store is listed
-  - And the address carries no search term
-- Why: a visitor stuck on a one-store result with no way back would think the directory is nearly empty.
-
-Test design: UI · @acceptance · `SEEDED_STORE_ARAN_FIGHT_GEAR` · not mocked · default seed. Use the existing `clearSearchWithButton()`. After clearing, assert `expectMoreThanOneResult()` (more than one card, never a named second store or the unfiltered count: the environment holds a full dataset).
-
-#### visitor should see the search applied when opening a Shop link that carries a search term
-
-- Covers: `#4002`
-- Oracle: the seeded store `SEEDED_STORE_ARAN_FIGHT_GEAR`; a shared link `/shop?q=<name>` shows only that store.
-- Steps:
-  1. When a visitor opens a Shop link that already searches for the seeded store's name
-- Expected results:
-  - Then the search box holds that name
-  - And only that store is listed
-- Why: a shared or bookmarked search that loads the full list instead misleads the person who opens it.
-
-Test design: UI · @acceptance · `SEEDED_STORE_ARAN_FIGHT_GEAR` · not mocked · default seed. Open `/shop?q=<encoded name>` through `gotoRoute`; the term travels in the address as `q`. Also check the search box, so this is not satisfied by a filtered list with an empty box.
-
-#### visitor should see the store list on a phone
-
-- Covers: `#4001`
-- Oracle: the seeded store `SEEDED_STORE_ARAN_FIGHT_GEAR`: its card shows name, description and a website link.
-- Steps:
-  1. When a visitor opens Shop on a phone
-  2. And the visitor searches for the seeded store's name
-- Expected results:
-  - Then the store list is displayed
-  - And only that store is listed
-  - And the seeded store's card shows its name, description and website link
-  - And the page fits the screen
-- Why: a phone card that drops its details or a page that scrolls sideways makes the directory unusable for most visitors; the only other phone check uses a mocked long description.
-
-Test design: UI · `@mobile` · `@acceptance` (not `@smoke`: smoke scenario 1 already runs on the mobile projects) · `SEEDED_STORE_ARAN_FIGHT_GEAR` · not mocked · searched by name so the card does not depend on page 1 of the unfiltered list · phone viewport (mobile-iphone and mobile-galaxy projects), in its own `@mobile` describe.
-
-#### client should receive an empty page when asking past the last page of the directory
-
-- Covers: `#4003`
-- Oracle: the app spec FR-001 (`PagedResponse<StoreDto>`) and the observed contract: `data` empty, no next page, a previous page link.
-- Steps:
-  1. When a client requests a page far past the last one
-- Expected results:
-  - Then the page has no stores
-  - And it reports no next page
-  - And it reports a previous page
-- Why: a client paging with a stale total that got an error or repeated entries would loop or crash instead of stopping.
-
-Test design: API · @acceptance · not mocked · default seed. Use `page=10000`, `pageSize=20`; parse with the stores page schema and assert `data` length 0, `hasNextPage` false, `hasPreviousPage` true. Do not assert `totalItems` (the environment holds a full dataset).
-
 ### Merch catalogue contract, access and resilience (planned 2026-11-21)
 
 Explored live on the Docker stack (all flags on): `GET /api/v1/product` answers a `PagedResponse` of summaries
@@ -650,22 +386,6 @@ Test design: API · @acceptance @merch-on · data-driven over `listing the organ
 - Why: the product admin must not render its controls, even disabled, to someone who is not the organiser.
 
 Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked · local and docker only (the `@local-sign-in` tag stays for now; the gate's Sign in button renders on every environment and only its message changes with the local sign-in). Use a signed-out context (no storage state from the agent seed). The admin address is `/admin/shop`, opened with `gotoRoute`.
-
-#### visitor should still see the store directory when the merch cannot be loaded
-
-- Covers: none (the app spec's Part 2 prose says Shop shows the directory without the section and without an error when products cannot be loaded; no requirement issue states it)
-- Oracle: a fixed mock body (a server problem document on the catalogue) and a seeded store.
-- Steps:
-  1. Given the merch shop is switched on
-  2. And the merch catalogue answers with a server error
-  3. When a visitor opens Shop
-- Expected results:
-  - Then there is no "BJJ Éire merch" section
-  - And no error message is shown
-  - And a seeded store's card is listed
-- Why: a failing optional merch feed must not take down the directory the visitor came for.
-
-Test design: UI · @acceptance @merch-on · mocked (route `GET /api/v1/product` answered with a 500 problem document built with `parseMockBody`; the directory is not mocked) · default seed. This is one of the empty, error and retry states the data policy allows to be mocked. Assert the absence of the error alert by role, not a particular copy, since the directory's own error copy is separate.
 
 #### visitor should see the merch section fit a phone
 
@@ -1090,11 +810,10 @@ Test design: API · @acceptance @merch-on · `GET /api/v1/order/admin/dashboard?
 
 Test design: UI · @acceptance @merch-on · no data · not mocked. Assert that no request to `/api/v1/order/admin/dashboard` is made (`page.on('request')`).
 
-### Seeded shop states (`#4003`, `#6001`, `#6002`, `#6004`, `#6014`, `#6018`, `#6021`, `#6024`, planned 2026-12-02)
+### Seeded shop states (`#6001`, `#6002`, `#6014`, `#6018`, `#6021`, `#6024`, planned 2026-12-02)
 
 The app repo's test dataset gained these on 2026-12-02 (`bjjeire-java/seeder/data-test/`; `SeederIT.shouldSeedEveryShopStateTheAcceptanceSuiteCannotCreate` pins them). Add each to `seeded.ts` as it is automated:
 
-- **Stores:** 17 more published stores (`acce77500000000000000006`–`…022`), 21 seeded in all, every new name sorting after "Emerald Kimonos". A stack also holds the real directory stores (27 on the local stack), so the totals vary. "Youghal Gi Works" (`acce77500000000000000022`) sorts last by name and lands on the last page of the directory. The page size is baked into each image (`VITE_APP_PAGE_SIZE`), so find the last page from the pager, never assume its number or how many stores share it.
 - **Products:**
   - "Founders T-Shirt" (`founders-t-shirt`, published, S, M and L all 0): wholly sold out.
   - "Grappling Shorts" (`grappling-shorts`, published, three distinct photos; XS 1, S 8, M 15, L 15, XL 6, XXL 5): either side of the low-stock line.
@@ -1227,49 +946,6 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded orders · not 
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded products · not mocked · default seed. An unpaid checkout another test left may hold seeded stock; Grappling Shorts and Founders T-Shirt are not used by any checkout block, so keep it that way.
 
-#### visitor should find the store that sorts last on the last page of the directory
-
-- Covers: `#4003`
-- Oracle: the seed's store names (Youghal Gi Works sorts last of the seeded stores) and the app spec (stores ordered by name, paged).
-- Steps:
-  1. Given the directory has more stores than one page holds (setup)
-  2. When a visitor opens Shop and goes to the last page of the directory
-- Expected results:
-  - Then the page count shows more than one page
-  - And Youghal Gi Works is listed on the last page
-  - And Youghal Gi Works is not listed on the first page
-- Why: a pager that drops the last page hides stores from visitors.
-
-Test design: UI · @acceptance · seeded stores · not mocked · default seed. Assert Youghal on the last page first, then return to the first page (a pager control, not a reload) and assert it is absent there; the absence check is the last expected result so it runs after paging. Read the page count from the pager, never assume 2. Another store added on an environment can sort after Youghal; if so, assert it is on the last page or the one before. Replaces the Rejected note "the directory pager needs more than 20 stores".
-
-#### visitor should stay on the same page of stores after reloading
-
-- Covers: `#4003`
-- Oracle: the store the test saw on the page it opened.
-- Steps:
-  1. Given the directory has more than one page (setup)
-  2. When a visitor goes to the second page of the directory
-  3. And reloads the page
-- Expected results:
-  - Then the address still names page 2
-  - And the same stores are shown as before the reload
-- Why: a shared or reloaded link that falls back to page 1 loses the visitor's place.
-
-Test design: UI · @acceptance · seeded stores · not mocked · default seed. The app's `shop-page.integration.test.tsx` owns the query-string mechanics; this block proves it end to end once.
-
-#### visitor should keep seeing the merch while paging the store directory
-
-- Covers: `#6004`
-- Oracle: the seeded products.
-- Steps:
-  1. Given merch is switched on and the directory has more than one page (setup)
-  2. When a visitor goes to the next page of the directory
-- Expected results:
-  - Then the merch section still shows the seeded products above the directory
-- Why: paging the directory must not take the shop's own goods away.
-
-Test design: UI · @acceptance @merch-on · seeded products and stores · not mocked · default seed. Was Rejected for lack of a second page; the seed now has one.
-
 ### Basket limits, persistence and delivery contract (planned 2026-11-23, slice 3)
 
 Probed on the Docker stack with every flag on: `GET /api/v1/order/delivery` answers 200 with no token, body
@@ -1367,14 +1043,10 @@ Test design: API · @acceptance @merch-on · no data · not mocked · default se
 
 Test design: API · @acceptance @merch-on · seeded `harp-rashguard` (hash taken from `photos[0]` of `GET /api/v1/product/harp-rashguard`, never hard-coded) · not mocked · default seed. Observed: 200, `content-type: image/png`, `cache-control: max-age=31536000, public, immutable`. Assert `content-type` starts `image/` and `cache-control` contains `immutable` and `max-age=31536000`; do not pin the byte length. The not-found photo case is owned by the existing "client should get not found for <resource>" block.
 
-### Merch and the directory switched apart (`#6026`, `#6028`, planned 2026-11-28, US7)
+### Shop admin while merch is switched off (`#6026`, planned 2026-11-28, US7)
 
-Behaviour: `bjjeire-java/specs/features/shop.md` User Story 9 and `specs/stc/shop/spec.md` § `#6026`, `#6028`.
-Shop and its navigation entry are there while either the `Stores` or the `Merch` switch is on. With only `Merch` on,
-Shop shows the merch section with no directory; this deliberately differs from Competitions (`#3015`). The
-merch-off basket and product blocks above already cover the rest of `#6026`'s visitor half. `#6027` (nothing a
-browsing visitor did changed) gets no block here: the existing gyms, events, competitions, store directory and
-registration suites own it, and run unchanged with `Merch` on or off. No test claims this block yet.
+Behaviour: `bjjeire-java/specs/features/shop.md` User Story 9 and `specs/stc/shop/spec.md` § `#6026`. The merch-off
+basket and product blocks above cover the rest of `#6026`'s visitor half. `#6028` is withdrawn (see Rejected).
 
 #### visitor should not reach the shop admin while merch is switched off
 
@@ -1389,52 +1061,6 @@ registration suites own it, and run unchanged with `Merch` on or off. No test cl
 - Why: an organiser screen that rendered, or asked for sign-in, before launch would tell anyone that the shop exists and where its back office is.
 
 Test design: UI · @acceptance · `Merch` pinned off in the browser · not mocked · creates nothing. Same flag handling as "visitor should not see a product while merch is switched off". Assert the admin tabs are absent and no sign-in prompt appears, not a particular landing page.
-
-#### visitor should see Shop with only BJJ Éire merch while the store directory is switched off
-
-- Covers: `#6028`
-- Oracle: the app's STC overlay `#6028`. Not a calculation shared with the app.
-- Steps:
-  1. Given the store directory is switched off and the merch shop is switched on
-  2. When a visitor chooses Shop in the navigation
-- Expected results:
-  - Then the Shop page shows the "BJJ Éire merch" section with the seeded products
-  - And there is no store directory and no store search
-  - And the address is `/shop`
-- Why: the owner can retire the directory without taking the shop down; a Shop entry that vanished with the directory would hide the merch too.
-
-Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Needs a stack started with `FEATURE_STORES=false` and `FEATURE_MERCH=true`: read `/api/v1/featureflag` first and skip, with the reason, unless it reports `Stores: false` and `Merch: true`. Prove the directory is absent with the store search's test id, and the merch section with a seeded product name as the positive control.
-
-#### visitor should land on Shop from an old Stores link while only merch is switched on
-
-- Covers: `#6028`
-- Oracle: the app's STC overlay `#6028` (an old `/stores` link still reaches Shop).
-- Steps:
-  1. Given the store directory is switched off and the merch shop is switched on
-  2. When a visitor follows an old Stores link
-- Expected results:
-  - Then they land on the Shop page at `/shop`
-  - And it shows the "BJJ Éire merch" section
-- Why: bookmarks and old links to Stores keep working however the switches are set.
-
-Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Same flag handling as the scenario above.
-
-#### visitor should not load the store directory while pointing at Shop with only merch switched on
-
-- Covers: `#6028`
-- Oracle: the app's STC overlay `#6028` (no `GET /api/v1/store` request, even when the Shop entry is hovered or focused).
-- Steps:
-  1. Given the store directory is switched off and the merch shop is switched on
-  2. When a visitor points at, or tabs to, Shop in the navigation, on a wide screen and in the phone menu
-  3. And points at Competitions in the navigation
-  4. And opens Shop
-- Expected results:
-  - Then no request is made for the store directory
-  - And pointing at Competitions still loads the competitions list ahead of the click
-  - And Shop shows the "BJJ Éire merch" section
-- Why: a switched-off directory that still loads in the background costs the visitor data and keeps serving stores the owner took off the site.
-
-Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Same flag handling as the scenario above. Record requests with `page.on('request')` and assert none matches `/api/v1/store`. The Competitions step is the positive control: it must see `GET /api/v1/competition`, so the test cannot pass on a build whose nav prefetches nothing at all. Start each case from a fresh load: a prefetched list is cached for 30 s, so a hover followed by a Tab in one load proves nothing about the Tab. Found by app-repo QA on 2026-11-28 (the nav's hover and focus prefetch requested stores) and confirmed fixed in the browser the same day; the app's `route-prefetch.unit.test.ts` owns the rule.
 
 ### Merch accessibility (`#6001`, `#6002`, planned 2026-11-28)
 
@@ -1658,8 +1284,15 @@ tiers own them: the app's `OrderAdminIT`, `OrderRefundWebhookIT` and `admin-shop
 
 ## Rejected
 
-- `visitor should see stores ordered by name` · Why not: API scenario 2 owns ordering;
-  the UI renders API order.
+- **Store directory blocks withdrawn 2027-01-01** (23): the app withdrew `#4001`–`#4004`, `#4006`, `#4007` and `#6028`
+  (app spec 006) and Shop has no directory, search or paging. 19 have a withdrawn entry, with its replacement, under
+  "Scenarios". The other four never had a number:
+  - `visitor should keep seeing the merch while searching the store directory` (`#6004`): there is no search; platform UI 5 proves it.
+  - `visitor should see Shop with only BJJ Éire merch while the store directory is switched off` (`#6028`): that is now the only state; platform UI 5.
+  - `visitor should land on Shop from an old Stores link while only merch is switched on` (`#6028`): old links lead to the closure page; platform UI 6.
+  - `visitor should not load the store directory while pointing at Shop with only merch switched on` (`#6028`): there is no directory to load; the app's T4 `shop-page-merch.integration.test.tsx` checks that no store is requested.
+
+  Shop when the merch cannot be loaded (UI 21, no requirement) stays with the same T4 test: the section is left out with no error.
 
 - `client should not reach the merch shop while merch is switched off <route>` (`#6026`) · T2 `MerchFeatureOffIT` · Why not T6:
   the app's test already calls every product and order route with the switch off, before sign-in. This suite keeps no
@@ -1674,11 +1307,6 @@ Recommendations for `bjj-platform` (not T6; planned 2026-11-28):
 - `#6013` field rules (name up to 80 characters, address name 3 to 60 characters and not `admin` or `photo`, price between €1 and €1,000, description up to 2,000, photos JPEG/PNG/WebP up to 5 MB and six per product) · T1 `ProductRulesTest`, T3 `product-form.unit.test.ts`, T2 `ProductAdminIT`, `ProductPhotoUploadIT` · Why not T6: every boundary and every refused value is a validation rule, not a journey; the T6 block saves one valid draft.
 - `#6016` stock guards (`stock-below-held`, `size-has-holds`, a write from a stale version) · T2 `ProductAdminIT` · Why not T6: they need unpaid holds and concurrent edits; the T6 block proves only that zero stock reads as sold out.
 - `#6009` simultaneous last-item purchases and `#6021` refund failure · T2 `OrderConcurrencyIT`, `StockLedgerIT`, `OrderRefundWebhookIT` · Why not T6: a concurrency rule and a stubbed payment provider; the app's own list marks both lower tiers only.
-- `#6004` "move between its pages" half (paging the directory leaves the merch section as it is) · T4 `shop-page-merch.integration.test.tsx` · Why not T6: the directory pager needs more than 20 stores, and seeding them only to page the UI is data for its own sake (see the paging note under "Directory seed cases"); the search half is already a T6 block. _Superseded 2026-12-02_: the seed now has a second page; planned under "Seeded shop states".
-- Exploration candidates rejected 2026-12-02 (`specs/exploration/2026-10-31-stores-review.md`):
-  - A store with no safe website shows "Website Unavailable" (`javascript:` and `data:` blocked, bare domain gets `https://`) · T3 `StoreCard` unit test · none · Why not T6: field-by-field card rendering of hostile DTO values; no seeded store has one, and a mock would test the component, not the journey.
-  - The same page of stores after reloading · T4 `shop-page.integration.test.tsx` · `#4003` · Why not T6: the directory has one page on every environment's seed, so there is no second page to reload on; query-string mechanics are T4. _Superseded 2026-12-02_: the seed now has a second page; the T4 test exists and one T6 journey is planned under "Seeded shop states".
-  - A store's description on its card, and reaching a store's website from its card · none · none · Already asserted by UI 1 and the phone block (name, description, website link) and by the Burren Mats block (link target); a further block would repeat them.
 - Basket caps of 20 lines and of 10 per line · T3 `basket.unit.test.ts`, T2 `OrderIT` · Why not T6: arithmetic at a boundary; the T6 blocks prove the available-stock cap once and the server refusal once.
 
 Recommendations for `bjj-platform` (not T6; planned 2026-12-09):
@@ -1695,6 +1323,6 @@ Recommendations for `bjj-platform` (not T6; planned 2026-12-09):
 
 - **2026-12-09, planner seed cannot reach merch**: `tests/agents/seed.spec.ts` pins `Merch` off in the browser (`src/ui/fixtures/feature-flags.fixture.ts`), so `/shop` and every merch address redirect to `/unavailable` while the real flag is on. The 2026-12-09 blocks use the app's source copy and are unrehearsed.
 - **F2 (guarded)**: one long unbroken word pushed the whole page sideways on a phone.
-  Source: `specs/exploration/2026-10-31-stores-review.md`. Guarded by scenario UI 9.
+  Source: `specs/exploration/2026-10-31-stores-review.md`. Was guarded by scenario UI 9, withdrawn with the directory.
 - **F1, F3–F5**: see the same report (F1 resolved 2026-10-31; F3 is the shared header,
   tracked in the gyms report; F4 and F5 are copy and heading findings for the app repo).
