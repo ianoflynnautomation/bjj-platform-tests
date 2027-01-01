@@ -184,6 +184,7 @@ runs per theme, light and dark.
 #### UI-28 · visitor should see a page from its start when opening it from the footer
 
 - Covers: none, the shell has no requirement issue; the risk is a visitor left at the bottom of the page they asked for
+- Status: held · Shop opens scrolled down (bjj-platform#447)
 - Oracle: ordinary web navigation, where a link to a different page shows that page from its start, so its main heading is on screen. Not read from the app.
 - Steps:
   1. Given a visitor has reached the footer of Competitions
