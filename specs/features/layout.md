@@ -66,6 +66,8 @@ all `*.acceptance.spec.ts` under `tests/layout/`.
 - Reflow is asserted with `expectNoSidewaysScroll`; a long seeded name that breaks a card
   is a feature finding (see `specs/exploration/2026-10-31-stores-review.md` F2, F3).
 - Aria snapshots are platform-independent; screenshots, where added, are per platform.
+- Scenario 21 pins the browser's date to 2026, the year its baseline was taken; the app's footer unit test owns showing the
+  current year.
 
 ## Planned
 

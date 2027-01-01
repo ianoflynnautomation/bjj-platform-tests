@@ -2776,8 +2776,8 @@
           "scenarios": [
             {
               "title": "coach should not be offered the sales figures or the payment settings",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-coach.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2976,8 +2976,8 @@
             },
             {
               "title": "owner should see each feature and whether the plan includes it",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/platform/platform-features.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -3036,8 +3036,8 @@
           "scenarios": [
             {
               "title": "coach should be refused the features page",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/platform/platform-staff-coach.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -3157,14 +3157,6 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "coach should not be offered the sales figures or the payment settings",
-          "state": "planned",
-          "requirements": [
-            "#9124"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "client should be refused the staff profile with an account holder's token",
           "state": "planned",
           "requirements": [
@@ -3174,14 +3166,6 @@
         {
           "kind": "scenario-without-test",
           "title": "owner should open the features page when competitions and the shop are both off",
-          "state": "planned",
-          "requirements": [
-            "#9200"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "owner should see each feature and whether the plan includes it",
           "state": "planned",
           "requirements": [
             "#9200"
@@ -3217,14 +3201,6 @@
           "state": "planned",
           "requirements": [
             "#9204"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "coach should be refused the features page",
-          "state": "planned",
-          "requirements": [
-            "#9205"
           ]
         },
         {

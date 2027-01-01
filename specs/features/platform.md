@@ -98,6 +98,9 @@ visitor's journeys through the real stack.
 28. organiser should sign in as the first owner and still run a competition · `#9132`
 29. visitor should see that the site is unavailable when the list of switches cannot be loaded · `#9163`
 30. front desk should see an order's delivery details without the shopper's email or phone · `#9107`
+31. owner should see each feature and whether the plan includes it · `#9200`
+32. coach should be refused the features page · `#9205`
+33. coach should not be offered the sales figures or the payment settings · `#9124`
 
 ## Planned
 

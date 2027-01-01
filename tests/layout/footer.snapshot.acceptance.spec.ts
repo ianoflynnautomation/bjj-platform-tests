@@ -25,6 +25,8 @@ test.describe('Footer snapshot acceptance', { tag: ['@layout', '@footer', '@snap
       annotation: squash({ weight: 'medium', status: 'approved', nature: 'non functional', type: 'regression' }),
     },
     async ({ page }) => {
+      // The line shows the current year, and the saved structure was taken in 2026. Which year it is belongs to the app's own test.
+      await page.clock.setFixedTime(new Date('2026-06-15T12:00:00Z'));
       await page.goto('/competitions');
 
       await expect(page.getByTestId('footer-copyright')).toBeVisible();

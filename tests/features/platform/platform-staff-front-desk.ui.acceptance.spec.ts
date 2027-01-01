@@ -58,7 +58,7 @@ test.describe('Platform front desk UI acceptance', { tag: ['@platform', '@ui', '
       });
 
       await test.step('And opens the admin competitions address directly', async () => {
-        await adminRolesPage.openCompetitionsAddress();
+        await adminRolesPage.openAddress(ADMIN_ROLES.competitionsRoute);
       });
 
       const refusal = await test.step('And a client with the same token tries to edit a competition', () =>
@@ -78,7 +78,7 @@ test.describe('Platform front desk UI acceptance', { tag: ['@platform', '@ui', '
       });
 
       await test.step('And the competitions address says the area is not theirs', async () => {
-        await adminRolesPage.expectNotAllowed();
+        await adminRolesPage.expectNotAllowed(ADMIN_ROLES.competitionsRoute);
       });
 
       await test.step('And the edit is refused 403 with `reason` `role`, and the competition is unchanged', async () => {
