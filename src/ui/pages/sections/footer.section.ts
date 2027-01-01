@@ -12,6 +12,11 @@ export class FooterSection {
     return this.section.getByRole('link', { name, exact: true });
   }
 
+  /** Scrolls down to the footer's last line, as a visitor who reads to the bottom of a page does. */
+  async scrollToEnd(): Promise<void> {
+    await this.page.getByTestId('footer-copyright').scrollIntoViewIfNeeded();
+  }
+
   /** The quick links offer a link named `name` that goes to `path`. */
   async expectQuickLink(name: FooterQuickLinkName, path: string): Promise<void> {
     await expect(this.quickLink(name)).toHaveAttribute('href', path);
