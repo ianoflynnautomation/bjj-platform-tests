@@ -213,17 +213,17 @@ The planner and generator started from Playwright's own agents
 [playwright.dev/docs/test-agents](https://playwright.dev/docs/test-agents)). The plan
 shape is theirs; the wording and the guardrails are this suite's.
 
-| Playwright recommends                                                           | Here                                                                                                                       |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| A Markdown plan per area with an application overview                           | The living spec `specs/features/<feature>.md`; the overview is the paragraph under the header                              |
-| Per scenario: **Seed**, numbered **Steps**, bulleted **Expected Results**       | Per `####` block: `Seed:` (default `tests/agents/seed.spec.ts`), `Steps:` (Given/When/And), `Expected results:` (Then/And) |
-| A seed test that runs the project's fixtures so agents start in the right state | `tests/agents/seed.spec.ts` on project `agent-seed`: signed in, flags pinned on, shell mounted                             |
-| Generated tests begin with `// spec:` and `// seed:` comments                   | Every `*.spec.ts` starts with them; `npm run spec:check` fails if the `// spec:` line names the wrong spec                 |
-| One comment per plan step, one `expect` per expected result                     | One `test.step` per step and per expected result, with one assertion in that step                                          |
-| Imperative steps ("click the input, type, press Enter")                         | Declarative steps ("the visitor searches for a gym"): a product owner reads them, and Squash publishes them                |
-| Role and text locators                                                          | The same, scoped to a section or card, held by the page object (the `selectors` skill)                                     |
-| The healer may skip a test it believes is broken functionality                  | Never. The investigator reports an app bug and leaves the test red; quarantine is a human decision                         |
-| Regenerate the agent definitions whenever Playwright is updated                 | Compare, do not overwrite: `docs/agents.md`, "Updating the agents"                                                         |
+| Playwright recommends                                                             | Here                                                                                                                       |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| A Markdown plan per area with an application overview                             | The living spec `specs/features/<feature>.md`; the overview is the paragraph under the header                              |
+| Per scenario: **Seed**, numbered **Steps**, bulleted **Expected Results**         | Per `####` block: `Seed:` (default `tests/agents/seed.spec.ts`), `Steps:` (Given/When/And), `Expected results:` (Then/And) |
+| A seed test that runs the project's fixtures so agents start in the right state   | `tests/agents/seed.spec.ts` on project `agent-seed`: signed in, flags pinned on, shell mounted                             |
+| Generated tests begin with `// spec:` and `// seed:` comments                     | Every `*.spec.ts` starts with them; `npm run spec:check` fails if the `// spec:` line names the wrong spec                 |
+| One comment per plan step, one `expect` per expected result                       | One `test.step` per step and per expected result, with one assertion in that step                                          |
+| Imperative steps ("click the input, type, press Enter")                           | Declarative steps ("the visitor searches for a gym"): a product owner reads them, and Squash publishes them                |
+| Role and text locators                                                            | The same, scoped to a section or card, held by the page object (the `selectors` skill)                                     |
+| Playwright's own healer agent may skip a test it believes is broken functionality | Never. The investigator reports an app bug and leaves the test red; quarantine is a human decision                         |
+| Regenerate the agent definitions whenever Playwright is updated                   | Compare, do not overwrite: `docs/agents.md`, "Updating the agents"                                                         |
 
 The two deliberate deviations are the declarative wording and the no-skip rule. Both
 exist so that a spec stays readable by someone who never opens the code, and so that a

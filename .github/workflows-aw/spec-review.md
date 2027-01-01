@@ -45,7 +45,7 @@ Read, in this order:
    (`references/policy.md` in the `agentic-testing` skill).
 2. `AGENTS.md`, then the shared agent policy.
 3. `.github/aw/instructions.md`, if present: this repository's extra review rules.
-4. The `{conventionsSkill}` skill and the `playwright-bdd` skill.
+4. The `{conventionsSkill}` skill and the `{scenarioStyle}` skill.
 5. `{featureSpecs}/<feature>.md` for each touched feature, and its tests under
    `{featureTests}/<feature>/`.
 
@@ -54,8 +54,10 @@ Read, in this order:
 Comment once, listing each problem with `file:line`, when:
 
 - A test title does not use `<actor> should <outcome> [when <context>]` domain language.
-- A test is added without its numbered title in `{featureSpecs}/<feature>.md`, or a
-  listed title has no test.
+- A test is added without its scenario in `{featureSpecs}/<feature>.md`, or a listed title
+  has no test.
+- A scenario's oracle, steps or expected results changed, or a file under `paths.approvals` did.
+  Say what changed, so that a person confirms it.
 - A `####` block lacks `Covers:` or `Oracle:`, or its steps disagree with the test's
   `test.step` titles.
 - An expected value comes from the app's own calculation instead of an independent

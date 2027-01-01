@@ -12,7 +12,7 @@ on:
         description: Artifact that contains results.json or other test evidence
         required: false
       reproduce:
-        description: Start the app so the healer can re-run and debug the failing tests
+        description: Start the app so the agents can re-run and debug the failing tests
         type: boolean
         default: true
       app_ref:
@@ -53,6 +53,12 @@ tools:
     - 'npx oxlint:*'
     - 'npx prettier:*'
     - 'npm run trace:correlate:*'
+    # Not every subcommand: an agent may not approve a scenario or accept a finding.
+    - 'npm run agentic -- status:*'
+    - 'npm run agentic -- show:*'
+    - 'npm run agentic -- measure:*'
+    - 'npm run agentic -- classify:*'
+    - 'npm run agentic -- gate:*'
     - 'curl:*'
     - 'kill:*'
     - 'unzip:*'
@@ -95,11 +101,11 @@ safe-outputs:
   create-pull-request:
     title-prefix: 'fix(test): '
     labels: [playwright-heal]
+    # Never the feature specs: a repair may not change what judges the test.
     allowed-files:
       - 'tests/**'
       - 'src/ui/**'
       - 'src/api/**'
-      - 'specs/features/**'
   create-issue:
     title-prefix: 'fix: '
     labels: [type/fix]
@@ -147,22 +153,22 @@ the job has already started and seeded the app and installed Chromium. Confirm t
 answers (the health check in `{environmentsSkill}`) before anything else; if it does
 not, fall back to the evidence only and say so.
 
-Hand each failing **UI** test to the `playwright-test-healer` agent with its evidence. It
-re-runs only that test, debugs it with `npx playwright cli`, and returns a root cause, a
-fix and a passing run repeated `project.repeatEach` times, or an app finding. Hand
-**API** failures to `playwright-api-tester` the same way. Never run more than the
-failing tests. A test that passes here but failed upstream is environment or flake
+Hand each failing test to the `playwright-test-investigator` agent with its evidence. It
+re-runs only that test, debugs a UI test with `npx playwright cli`, and returns a class, a
+cause and the repair to make. It changes nothing. When the class is `test` or
+`intermittent`, hand its whole diagnosis to `playwright-test-generator` (UI) or
+`playwright-api-tester` (API), which makes the repair and a passing run repeated
+`project.repeatEach` times. Never run more than the failing tests. A test that passes here but failed upstream is environment or flake
 evidence, not proof that the test is fine; report it that way.
 
-The `playwright-test` MCP server is not available in this job; the healer's CLI flow is
-the only browser access. Close every browser and stop every background run before you
+The `playwright-test` MCP server is not available in this job; the investigator's CLI flow is
+the only browser access, and the generator repairs from the diagnosis without it. Close every browser and stop every background run before you
 finish.
 
 ## Allowed repairs
 
 - A locator that drifted (test id, role, page-object method).
 - A missing navigation helper or web-first assertion in place of a timeout.
-- A title or spec mapping, only when the scenario was already specified.
 - A page-object helper that still asserts the same business outcome.
 
 ## Forbidden
@@ -174,6 +180,7 @@ finish.
 - Opening a pull request against, or editing, the app repository. A reproduced app
   defect is an issue there, through `create_issue` or `add_comment` only.
 - Introducing `waitForTimeout`.
+- Editing a feature spec. A spec that looks wrong is a finding: report it with `noop`.
 
 ## Required effects
 
