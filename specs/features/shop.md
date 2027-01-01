@@ -15,88 +15,81 @@ used to hold is retired (app spec 006); the `stores-*` test ids and this slice's
 
 ### UI
 
-- 1 withdrawn 2026-12-11: "visitor should see the store list when opening Shop" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 2 withdrawn 2026-12-11: "visitor should see an empty state when no store matches the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 3 withdrawn 2026-12-11: "visitor should find only the store searched for by name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 4 withdrawn 2026-12-11: "visitor should find a store by part of its name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 5 withdrawn 2026-12-11: "visitor should not find a store by a word only in its description" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 6 withdrawn 2026-12-11: "visitor should see the no-data message when there are no stores to show" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 7 withdrawn 2026-12-11: "visitor should see a network error message when stores cannot be loaded because the connection fails" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 8 withdrawn 2026-12-11: "visitor should see a server error message when stores cannot be loaded because of a server problem" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 9 withdrawn 2026-12-11: "visitor should see a long unbroken description stay inside its card on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 10 withdrawn 2026-12-11: "visitor should see Shop in the navigation instead of Stores" (Shop in the header and footer: layout UI 1 and 2, platform UI 1).
-- 11 withdrawn 2026-12-11: "visitor should land on the Shop page when choosing Shop in the navigation" (choosing Shop: layout UI 1; Shop's heading and merch: platform UI 5).
-- 12 withdrawn 2026-12-11: "visitor should land on the Shop page when following an old Stores link <label>" (old `/stores` addresses lead to the closure page: platform UI 6).
-- 13 withdrawn 2026-12-11: "visitor should return to the page before the old Stores link when going back" (going back past an old directory link: platform UI 8).
-- 14 withdrawn 2026-12-11: "visitor should find a store when searching in a different letter case" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 15 withdrawn 2026-12-11: "visitor should see the full list again when clearing the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 16 withdrawn 2026-12-11: "visitor should see the search applied when opening a Shop link that carries a search term" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 17 withdrawn 2026-12-11: "visitor should see the store list on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 18 withdrawn 2026-12-11: "visitor should see a store with no description or logo as a card with its name and website link" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 19 withdrawn 2026-12-11: "visitor should see no match when searching for an unpublished store by its exact name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-
-20. visitor should see the organiser sign-in when opening the shop admin without signing in · `#6017`
-
-- 21 withdrawn 2026-12-11: "visitor should still see the store directory when the merch cannot be loaded" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-
-22. visitor should see the merch section fit a phone · `#6001`
-23. visitor should see a product page fit a phone · `#6002`
-24. visitor should still have their basket after reloading the page · `#6005`
-25. visitor should see an empty basket with a way back to Shop when nothing has been added · `#6005`
-26. visitor should find no accessibility violations on the merch section when opening Shop with merch on · `#6001`
-27. visitor should find no accessibility violations on the seeded rashguard's product page · `#6002`
-28. visitor should see BJJ Éire merch when opening Shop · `#6001`
-29. visitor should see a product's photos, description, price and sizes with sold-out sizes marked · `#6002`
-
-- 30 withdrawn 2026-12-11: "visitor should see a store's logo on its card when the store has one" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 31 withdrawn 2026-12-11: "visitor should see the store list after retrying when stores failed to load" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-
-32. visitor should see a product marked "Out of stock" on Shop when none of its sizes can be bought · `#6001`
-33. visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket · `#6002`
-34. visitor should see each of a product's photos on its page · `#6002`
-35. visitor should see "Product not found" when opening a hidden product's address · `#6002`, `#6014`
-36. organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list · `#6018`
-37. organiser should see a refund Stripe could not complete as "refund pending" and a late payment as "Paid late" · `#6021`
-38. organiser should see seeded stock either side of the low-stock line, including hidden and draft products · `#6024`
-
-- 39 withdrawn 2026-12-11: "visitor should find the store that sorts last on the last page of the directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 40 withdrawn 2026-12-11: "visitor should stay on the same page of stores after reloading" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-- 41 withdrawn 2026-12-11: "visitor should keep seeing the merch while paging the store directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
-
-42. visitor should return to the same payment page from the basket while the order is held · `#6008`
-43. visitor should be told a price changed before paying and see the basket updated · `#6010`
-44. visitor should see checkout fit a phone · `#6006`
-45. visitor should see the size they chose in the basket with its price and a running total · `#6005`
-46. visitor should see the basket total follow a change of quantity · `#6005`
-47. visitor should see an item leave the basket when removing it · `#6005`
-48. visitor should not be able to put more of a size in the basket than is available · `#6005`
-49. visitor should be told an item sold out before paying · `#6010`
-50. visitor should see the items, the delivery fee and the full amount before paying · `#6006`
-51. visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland · `#6006`
-52. visitor should leave for the payment page without being asked to sign in · `#6012`, `#6006`
-53. organiser should see a started order in the orders list with its items, amount and shopper · `#6018`
-54. organiser should see only the orders of the status they filter by · `#6018`
-55. organiser should download the orders as a CSV file that lists the started order · `#6018`
-56. shopper should get a confirmed order after paying, with the stock of each size reduced · `#6007`
-57. shopper should be charged nothing and see the stock back on sale after leaving the payment page · `#6008`
-58. organiser should mark a paid order dispatched with a tracking reference · `#6019`
-59. organiser should cancel a paid order with a full refund and see its stock back on sale · `#6020`
-60. organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out · `#6020`
-61. organiser should see the dates of the period they pick · `#6022`
-62. organiser should see the stock left of each size with low and sold-out sizes marked · `#6024`
-63. organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard · `#6024`
-64. organiser should see the units and money of each size among the best sellers · `#6023`
-65. organiser should see every admin tab on a phone · `#6022`, `#8005`
-66. visitor should see the organiser sign-in when opening the dashboard without signing in · `#6025`
-67. organiser should save a new product as a draft that visitors cannot see · `#6013`
-68. organiser should publish a product so visitors see it, and hide it so they no longer do · `#6014`
-69. organiser should see a size the shop shows as sold out straight after setting its stock to zero · `#6016`
-70. organiser should see the hidden and draft products in the products list with their status · `#6013`, `#6014`
-71. visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale · `#6002`
-72. visitor should see no merch section on Shop when no product is on sale · `#6003`
-73. visitor should not see a product while merch is switched off · `#6026`
-74. visitor should see no basket while merch is switched off · `#6026`
-75. visitor should not reach the shop admin while merch is switched off · `#6026`
+- UI-1 withdrawn 2026-12-11: "visitor should see the store list when opening Shop" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-2 withdrawn 2026-12-11: "visitor should see an empty state when no store matches the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-3 withdrawn 2026-12-11: "visitor should find only the store searched for by name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-4 withdrawn 2026-12-11: "visitor should find a store by part of its name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-5 withdrawn 2026-12-11: "visitor should not find a store by a word only in its description" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-6 withdrawn 2026-12-11: "visitor should see the no-data message when there are no stores to show" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-7 withdrawn 2026-12-11: "visitor should see a network error message when stores cannot be loaded because the connection fails" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-8 withdrawn 2026-12-11: "visitor should see a server error message when stores cannot be loaded because of a server problem" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-9 withdrawn 2026-12-11: "visitor should see a long unbroken description stay inside its card on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-10 withdrawn 2026-12-11: "visitor should see Shop in the navigation instead of Stores" (Shop in the header and footer: layout UI 1 and 2, platform UI 1).
+- UI-11 withdrawn 2026-12-11: "visitor should land on the Shop page when choosing Shop in the navigation" (choosing Shop: layout UI 1; Shop's heading and merch: platform UI 5).
+- UI-12 withdrawn 2026-12-11: "visitor should land on the Shop page when following an old Stores link <label>" (old `/stores` addresses lead to the closure page: platform UI 6).
+- UI-13 withdrawn 2026-12-11: "visitor should return to the page before the old Stores link when going back" (going back past an old directory link: platform UI 8).
+- UI-14 withdrawn 2026-12-11: "visitor should find a store when searching in a different letter case" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-15 withdrawn 2026-12-11: "visitor should see the full list again when clearing the search" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-16 withdrawn 2026-12-11: "visitor should see the search applied when opening a Shop link that carries a search term" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-17 withdrawn 2026-12-11: "visitor should see the store list on a phone" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-18 withdrawn 2026-12-11: "visitor should see a store with no description or logo as a card with its name and website link" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-19 withdrawn 2026-12-11: "visitor should see no match when searching for an unpublished store by its exact name" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-20 · visitor should see the organiser sign-in when opening the shop admin without signing in · `#6017`
+- UI-21 withdrawn 2026-12-11: "visitor should still see the store directory when the merch cannot be loaded" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-22 · visitor should see the merch section fit a phone · `#6001`
+- UI-23 · visitor should see a product page fit a phone · `#6002`
+- UI-24 · visitor should still have their basket after reloading the page · `#6005`
+- UI-25 · visitor should see an empty basket with a way back to Shop when nothing has been added · `#6005`
+- UI-26 · visitor should find no accessibility violations on the merch section when opening Shop with merch on · `#6001`
+- UI-27 · visitor should find no accessibility violations on the seeded rashguard's product page · `#6002`
+- UI-28 · visitor should see BJJ Éire merch when opening Shop · `#6001`
+- UI-29 · visitor should see a product's photos, description, price and sizes with sold-out sizes marked · `#6002`
+- UI-30 withdrawn 2026-12-11: "visitor should see a store's logo on its card when the store has one" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-31 withdrawn 2026-12-11: "visitor should see the store list after retrying when stores failed to load" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-32 · visitor should see a product marked "Out of stock" on Shop when none of its sizes can be bought · `#6001`
+- UI-33 · visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket · `#6002`
+- UI-34 · visitor should see each of a product's photos on its page · `#6002`
+- UI-35 · visitor should see "Product not found" when opening a hidden product's address · `#6002`, `#6014`
+- UI-36 · organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list · `#6018`
+- UI-37 · organiser should see a refund Stripe could not complete as "refund pending" and a late payment as "Paid late" · `#6021`
+- UI-38 · organiser should see seeded stock either side of the low-stock line, including hidden and draft products · `#6024`
+- UI-39 withdrawn 2026-12-11: "visitor should find the store that sorts last on the last page of the directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-40 withdrawn 2026-12-11: "visitor should stay on the same page of stores after reloading" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-41 withdrawn 2026-12-11: "visitor should keep seeing the merch while paging the store directory" (the store directory is retired, app spec 006; Shop lists BJJ Éire merch only).
+- UI-42 · visitor should return to the same payment page from the basket while the order is held · `#6008`
+- UI-43 · visitor should be told a price changed before paying and see the basket updated · `#6010`
+- UI-44 · visitor should see checkout fit a phone · `#6006`
+- UI-45 · visitor should see the size they chose in the basket with its price and a running total · `#6005`
+- UI-46 · visitor should see the basket total follow a change of quantity · `#6005`
+- UI-47 · visitor should see an item leave the basket when removing it · `#6005`
+- UI-48 · visitor should not be able to put more of a size in the basket than is available · `#6005`
+- UI-49 · visitor should be told an item sold out before paying · `#6010`
+- UI-50 · visitor should see the items, the delivery fee and the full amount before paying · `#6006`
+- UI-51 · visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland · `#6006`
+- UI-52 · visitor should leave for the payment page without being asked to sign in · `#6012`, `#6006`
+- UI-53 · organiser should see a started order in the orders list with its items, amount and shopper · `#6018`
+- UI-54 · organiser should see only the orders of the status they filter by · `#6018`
+- UI-55 · organiser should download the orders as a CSV file that lists the started order · `#6018`
+- UI-56 · shopper should get a confirmed order after paying, with the stock of each size reduced · `#6007`
+- UI-57 · shopper should be charged nothing and see the stock back on sale after leaving the payment page · `#6008`
+- UI-58 · organiser should mark a paid order dispatched with a tracking reference · `#6019`
+- UI-59 · organiser should cancel a paid order with a full refund and see its stock back on sale · `#6020`
+- UI-60 · organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out · `#6020`
+- UI-61 · organiser should see the dates of the period they pick · `#6022`
+- UI-62 · organiser should see the stock left of each size with low and sold-out sizes marked · `#6024`
+- UI-63 · organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard · `#6024`
+- UI-64 · organiser should see the units and money of each size among the best sellers · `#6023`
+- UI-65 · organiser should see every admin tab on a phone · `#6022`, `#8005`
+- UI-66 · visitor should see the organiser sign-in when opening the dashboard without signing in · `#6025`
+- UI-67 · organiser should save a new product as a draft that visitors cannot see · `#6013`
+- UI-68 · organiser should publish a product so visitors see it, and hide it so they no longer do · `#6014`
+- UI-69 · organiser should see a size the shop shows as sold out straight after setting its stock to zero · `#6016`
+- UI-70 · organiser should see the hidden and draft products in the products list with their status · `#6013`, `#6014`
+- UI-71 · visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale · `#6002`
+- UI-72 · visitor should see no merch section on Shop when no product is on sale · `#6003`
+- UI-73 · visitor should not see a product while merch is switched off · `#6026`
+- UI-74 · visitor should see no basket while merch is switched off · `#6026`
+- UI-75 · visitor should not reach the shop admin while merch is switched off · `#6026`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
 spec 006). 20, 24, 25, 28, 29, 32, 33, 34, 35, 71 and 72 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
@@ -108,30 +101,29 @@ in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders
 
 ### API
 
-- 1 withdrawn 2026-12-11: "client should receive each published store with its details" (the store directory API is retired, app spec 006).
-- 2 withdrawn 2026-12-11: "client should receive stores ordered by name" (the store directory API is retired, app spec 006).
-- 3 withdrawn 2026-12-11: "client should page through the directory in distinct slices with correct links" (the store directory API is retired, app spec 006).
-- 4 withdrawn 2026-12-11: "client should get a bad request for <param> "<value>"" (the store directory API is retired, app spec 006).
-- 5 withdrawn 2026-12-11: "client should get a validation error on <param> when <param> <value> is out of range" (the store directory API is retired, app spec 006).
-- 6 withdrawn 2026-12-11: "client should find the Shop address and no Stores address in the site map" (the site map: platform API 15).
-- 7 withdrawn 2026-12-11: "client should receive an empty page when asking past the last page of the directory" (the store directory API is retired, app spec 006).
-- 8 withdrawn 2026-12-11: "client should not receive an unpublished store in the directory" (the store directory API is retired, app spec 006).
-
-9. client should receive the merch catalogue ordered by kind and then name · `#6001`
-10. client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue · `#6001`
-11. client should get not found for <resource> that does not exist · `#6002`
-12. client should be refused <action> in the shop admin without signing in · `#6017`
-13. client should be refused a checkout whose quantities are out of bounds <case> · `#6005`
-14. client should receive the delivery fee and the countries the shop delivers to · `#6006`
-15. client should receive a product photo as a long-lived image · `#6002`
-16. client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
-17. client should be refused delivery to an address outside Ireland and Northern Ireland <place> · `#6006`
-18. client should be refused dispatching or refunding an order that was never paid <action> · `#6019`, `#6020`
-19. client should be refused <action> in the orders admin without signing in · `#6025`
-20. client should receive dashboard totals that match the orders list for the same day · `#6022`
-21. client should get a validation error for a custom period <case> · `#6022`
-22. client should be refused the sales dashboard without signing in · `#6025`
-23. client should receive the published merch without stock counts · `#6001`, `#6002`
+- API-1 withdrawn 2026-12-11: "client should receive each published store with its details" (the store directory API is retired, app spec 006).
+- API-2 withdrawn 2026-12-11: "client should receive stores ordered by name" (the store directory API is retired, app spec 006).
+- API-3 withdrawn 2026-12-11: "client should page through the directory in distinct slices with correct links" (the store directory API is retired, app spec 006).
+- API-4 withdrawn 2026-12-11: "client should get a bad request for <param> "<value>"" (the store directory API is retired, app spec 006).
+- API-5 withdrawn 2026-12-11: "client should get a validation error on <param> when <param> <value> is out of range" (the store directory API is retired, app spec 006).
+- API-6 withdrawn 2026-12-11: "client should find the Shop address and no Stores address in the site map" (the site map: platform API 15).
+- API-7 withdrawn 2026-12-11: "client should receive an empty page when asking past the last page of the directory" (the store directory API is retired, app spec 006).
+- API-8 withdrawn 2026-12-11: "client should not receive an unpublished store in the directory" (the store directory API is retired, app spec 006).
+- API-9 · client should receive the merch catalogue ordered by kind and then name · `#6001`
+- API-10 · client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue · `#6001`
+- API-11 · client should get not found for <resource> that does not exist · `#6002`
+- API-12 · client should be refused <action> in the shop admin without signing in · `#6017`
+- API-13 · client should be refused a checkout whose quantities are out of bounds <case> · `#6005`
+- API-14 · client should receive the delivery fee and the countries the shop delivers to · `#6006`
+- API-15 · client should receive a product photo as a long-lived image · `#6002`
+- API-16 · client should start a guest checkout and receive a Stripe payment for the items plus delivery · `#6006`, `#6012`
+- API-17 · client should be refused delivery to an address outside Ireland and Northern Ireland <place> · `#6006`
+- API-18 · client should be refused dispatching or refunding an order that was never paid <action> · `#6019`, `#6020`
+- API-19 · client should be refused <action> in the orders admin without signing in · `#6025`
+- API-20 · client should receive dashboard totals that match the orders list for the same day · `#6022`
+- API-21 · client should get a validation error for a custom period <case> · `#6022`
+- API-22 · client should be refused the sales dashboard without signing in · `#6025`
+- API-23 · client should receive the published merch without stock counts · `#6001`, `#6002`
 
 Scenarios 1 to 8 were withdrawn on 2026-12-11 with their tests (the store directory API is retired, app spec 006; the
 site map is platform API 15). Scenario 16 is in `stores-merch-checkout.api.acceptance.spec.ts`; 9 to 15, 17 and 23 in
@@ -160,7 +152,7 @@ product is wholly sold out, so the card's "Out of stock" mark is owned at T4 by 
 `shop-page-merch.integration.test.tsx`. Test ids: `merch-featured*`, `merch-card-*`, `product-page-*`
 (`src/constants/merchDataTestIds.ts`). Blocks marked in `Scenarios` are claimed by tests in `tests/features/stores/`; the rest are still unclaimed.
 
-#### visitor should see BJJ Éire merch when opening Shop
+#### UI-28 · visitor should see BJJ Éire merch when opening Shop
 
 - Covers: `#6001`
 - Oracle: the app's product test seed (names, kinds, prices). Not a calculation shared with the app.
@@ -176,7 +168,7 @@ product is wholly sold out, so the card's "Out of stock" mark is owned at T4 by 
 
 Test design: UI · @acceptance @merch-on · seeded products · not mocked · default seed. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` when the real flag disagrees. The environment may hold more products than the seed: assert the seeded three are present and in kind order relative to each other, never that the section holds exactly three. The photo is checked as loaded (`naturalWidth > 0`). Planned again 2026-11-28 from the mutation audit `specs/mutation/2026-11-28-stores.md` (G1 to G4): this one desktop journey is the home for all four gaps, so no further merch-card block is added. The page object exposes per-field readers for the card: `expectMerchCardPhotoLoaded`, `expectMerchCardName`, `expectMerchCardKind`, `expectMerchCardPrice` and `expectMerchCardNotOutOfStock`; the spec calls them, one per assertion, and `SEEDED_RASHGUARD` carries `kind: 'Rashguard'`. The no-stock-mark check asserts both the stock mark test id's absence and no "Out of stock" text on the card. Changed 2026-12-11: the placement above the directory search and the directory below it were dropped with the store directory (app spec 006). "Out of stock" means no size can be bought: `specs/stc/shop/spec.md` § `#6001` and the app spec (`#6001`) say the card shows it "when no size can be bought". The seeded rashguard has XL at `stock: 0` but S, M and L in stock, so its card must show no mark, which also proves a single sold-out size does not mark the card. No seeded product is wholly sold out, so the positive mark stays at T4 (see the note under this section's intro). Photo identity (G4) moved to the product-page block "visitor should see a product's photos, description, price and sizes with sold-out sizes marked", because it needs the visitor to open the product; this block only checks the photo loaded. Keep the phone block for layout, and let it keep its content check.
 
-#### visitor should see a product's photos, description, price and sizes with sold-out sizes marked
+#### UI-29 · visitor should see a product's photos, description, price and sizes with sold-out sizes marked
 
 - Covers: `#6002`
 - Oracle: the seed file `acceptance-products.json` (`harp-rashguard`: S, M, L in stock; XL `stock: 0`). Not a calculation shared with the app.
@@ -194,7 +186,7 @@ Test design: UI · @acceptance @merch-on · seeded products · not mocked · def
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · default seed. Open it from its card, not by address, so the card link is proved too. The sizes are radio buttons; the sold-out one is named "XL, sold out". Photo identity (G4, from the mutation audit `specs/mutation/2026-11-28-stores.md`): on Shop, read the rashguard card image's `src` (`/api/v1/product/photo/<hash>`) before opening the product, then assert the product page's first photo has the same `src`; a card showing another product's photo then fails. No hash goes in `seeded.ts`.
 
-#### visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale
+#### UI-71 · visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale
 
 - Covers: `#6002`
 - Oracle: the app's STC overlay `#6002` (a draft, hidden or unknown product answers 404 and the page says "Product not found"). Not a calculation shared with the app.
@@ -208,7 +200,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · no data (a slug that is never seeded, such as `no-such-product-<unique>`) · not mocked.
 
-#### visitor should see no merch section on Shop when no product is on sale
+#### UI-72 · visitor should see no merch section on Shop when no product is on sale
 
 - Covers: `#6003`
 - Oracle: the app's STC overlay `#6003` (an empty catalogue means no section and no placeholder). Not a calculation shared with the app.
@@ -223,7 +215,7 @@ Test design: UI · @acceptance @merch-on · no data (a slug that is never seeded
 
 Test design: UI · @acceptance @merch-on · mocked catalogue (route `GET /api/v1/product` answered with an empty page), because the test dataset always seeds products and the suite never hides the seeded ones · default seed. Until 2026-12-31 the last result was "a seeded store's card is listed"; the store directory is retired (app spec 006), and the app's spec now says an empty Shop shows its heading only. The API half (an empty page) is owned at T2 by the app's `ProductIT`.
 
-#### client should receive the published merch without stock counts
+#### API-23 · client should receive the published merch without stock counts
 
 - Covers: `#6001`, `#6002`
 - Oracle: the seed file `acceptance-products.json` and the app's STC contract (sizes carry `available` and `soldOut`, never `stock` or `held`). Not a calculation shared with the app.
@@ -238,7 +230,7 @@ Test design: UI · @acceptance @merch-on · mocked catalogue (route `GET /api/v1
 
 Test design: API · @acceptance @merch-on · seeded products · not mocked · default seed. Use `productsPageSchema` and `productSchema` from `src/api/features/stores/products.schemas.ts` (re-exported from the generated contract). Assert the absence of `stock` and `held` on the raw JSON, not after schema parsing, which would strip them.
 
-#### visitor should not see a product while merch is switched off
+#### UI-73 · visitor should not see a product while merch is switched off
 
 - Covers: `#6026`
 - Oracle: ADR-0016 and the app's STC overlay `#6026`. Not a calculation shared with the app.
@@ -259,7 +251,7 @@ there. Test ids: `merch-admin-*`. Every block here creates its own product with 
 it afterwards (only a draft can be deleted; a published one is hidden). They never edit the three seeded products.
 Automated 2026-12-31.
 
-#### organiser should save a new product as a draft that visitors cannot see
+#### UI-67 · organiser should save a new product as a draft that visitors cannot see
 
 - Covers: `#6013`
 - Oracle: the product the test creates, with a unique name and slug.
@@ -276,7 +268,7 @@ Automated 2026-12-31.
 
 Test design: UI · @acceptance @merch-on @local-sign-in · creates its own draft (unique slug), deletes it afterwards · not mocked · local and docker only. Upload a small PNG fixture (under 5 MB). Check the visitor half in a second, signed-out browser context.
 
-#### organiser should publish a product so visitors see it, and hide it so they no longer do
+#### UI-68 · organiser should publish a product so visitors see it, and hide it so they no longer do
 
 - Covers: `#6014`
 - Oracle: the product the test creates.
@@ -292,7 +284,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · creates its own draft
 
 Test design: UI · @acceptance @merch-on @local-sign-in · creates its own product, hides it at the end · not mocked · local and docker only. A write evicts the catalogue cache on the API replica that served it; the other replicas' copy expires within 30 seconds, and the SPA refetches a merch read older than 30 seconds (SC-006: within a minute). On a single-replica stack the next read shows the change. On a multi-replica environment, poll the visitor page for up to 60 seconds rather than asserting on the first read.
 
-#### organiser should see a size the shop shows as sold out straight after setting its stock to zero
+#### UI-69 · organiser should see a size the shop shows as sold out straight after setting its stock to zero
 
 - Covers: `#6016`
 - Oracle: the product the test creates, published with stock in three sizes.
@@ -316,7 +308,7 @@ adds `description`, `photos` and `sizes` (`id`, `available`, `soldOut`); `GET /a
 image; `/api/v1/product/admin` answers 401 without a token; `/admin/shop` shows "Staff sign-in" ("Organiser sign-in" before app spec 007 slice 5). Seeded data gaps
 are listed in the report that accompanied this plan (no wholly sold-out product, no product with more than one photo).
 
-#### client should receive the merch catalogue ordered by kind and then name
+#### API-9 · client should receive the merch catalogue ordered by kind and then name
 
 - Covers: `#6001`
 - Oracle: the app spec Part 2 ("Products are listed by kind (rashguards, shorts, t-shirts), then name") and the seeded kinds `Harp Rashguard` (rashguard), `Competition Shorts` (shorts), `Logo T-Shirt` (t-shirt). Not a calculation shared with the app.
@@ -331,7 +323,7 @@ are listed in the report that accompanied this plan (no wholly sold-out product,
 
 Test design: API · @acceptance @merch-on · seeded products · not mocked · default seed. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` when the real flag disagrees (the catalogue answers 404 with Merch off). Request `pageSize=100` and assert only the relative order of the three seeded products (`expectRelativeOrder`), never that they are the only products. Prices: `4500`, `3500`, `2500` cents, `EUR`. Needs the `ProductSummaryDto` Zod schema noted in the stock-count block above. This owns ordering, so the UI merch block asserts presence and relative order once and no more.
 
-#### client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue
+#### API-10 · client should get a validation error on <param> when <param> <value> is out of range for the merch catalogue
 
 - Covers: `#6001`
 - Oracle: the same paging contract as the directory (`page` at least 1, `pageSize` 1 to 100) and the shared `OUT_OF_RANGE_PAGING_VALUES` data. Not a calculation shared with the app.
@@ -344,7 +336,7 @@ Test design: API · @acceptance @merch-on · seeded products · not mocked · de
 
 Test design: API · @acceptance @merch-on · data-driven over `OUT_OF_RANGE_PAGING_VALUES` from `tests/features/common/testdata/invalid-values.ts` · not mocked · no data. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` on a mismatch. Observed: `page=0&pageSize=101` answers 400 `urn:bjjeire:validation-error` with `errors` entries `{field: "Page"|"PageSize", errorCode: "VALUE_OUT_OF_RANGE"}`; assert through `expectProblem` with `ValidationErrorCode.ValueOutOfRange`. Add a non-numeric case only if the generator finds the shared `INVALID_INTEGER_QUERY_VALUES` behave the same (not yet probed).
 
-#### client should get not found for <resource> that does not exist
+#### API-11 · client should get not found for <resource> that does not exist
 
 - Covers: `#6002`
 - Oracle: the app's STC overlay `#6002` (a draft, hidden or unknown product answers 404) and the problem-document contract (`urn:bjjeire:not-found`). Not a calculation shared with the app.
@@ -358,7 +350,7 @@ Test design: API · @acceptance @merch-on · data-driven over `OUT_OF_RANGE_PAGI
 
 Test design: API · @acceptance @merch-on · data-driven over `a product` (`GET /api/v1/product/no-such-product-<unique>`) and `a photo` (`GET /api/v1/product/photo/` followed by 64 zeros) · not mocked · no data. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` on a mismatch. Assert with `expectProblem` (404, `ProblemType.NotFound`), never the `detail` wording. Observed on 2026-11-21: both answer 404 `urn:bjjeire:not-found` with `traceId`.
 
-#### client should be refused <action> in the shop admin without signing in
+#### API-12 · client should be refused <action> in the shop admin without signing in
 
 - Covers: `#6017`
 - Oracle: the app spec User Story 6 item 5 (a person who is not the organiser is refused) and `urn:bjjeire:unauthorized`. Not a calculation shared with the app.
@@ -372,7 +364,7 @@ Test design: API · @acceptance @merch-on · data-driven over `a product` (`GET 
 
 Test design: API · @acceptance @merch-on · data-driven over `listing the organiser's products` (`GET /api/v1/product/admin`), `creating a product` (`POST /api/v1/product/admin` with a valid-looking body and a unique slug; the planned `POST /api/v1/product` does not exist in the contract, create is on the admin path) and `publishing a product` (`POST /api/v1/product/admin/<seeded rashguard id>/publish`) · not mocked · seeded `harp-rashguard` is only the target of a refused call, so it is never changed. Route shapes confirmed against the OpenAPI contract and the app spec `#6017`; the seeded rashguard id comes from a GET by slug. No "unchanged" claim is asserted: the list is a read, the rashguard is already published and a create makes an invisible draft, so only the 401 can prove the refusal. A signed-in non-organiser case needs a second identity and is not planned here (see report).
 
-#### visitor should see the organiser sign-in when opening the shop admin without signing in
+#### UI-20 · visitor should see the organiser sign-in when opening the shop admin without signing in
 
 - Covers: `#6017`
 - Oracle: the app spec User Story 6 (the organiser signs in to `/admin/shop`) and the gate, which is the staff sign-in since app spec 007 slice 5 (ADR-0024): heading "Staff sign-in". Not a calculation shared with the app.
@@ -387,7 +379,7 @@ Test design: API · @acceptance @merch-on · data-driven over `listing the organ
 
 Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked · local and docker only (the `@local-sign-in` tag stays for now; the gate's Sign in button renders on every environment and only its message changes with the local sign-in). Use a signed-out context (no storage state from the agent seed). The admin address is `/admin/shop`, opened with `gotoRoute`.
 
-#### visitor should see the merch section fit a phone
+#### UI-22 · visitor should see the merch section fit a phone
 
 - Covers: `#6001`
 - Oracle: the seeded rashguard (name, "€45.00") and the app spec ("Product photos are never cropped"). Not a calculation shared with the app.
@@ -401,7 +393,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
 
 Test design: UI · `@mobile` · `@acceptance` · `@merch-on` · seeded `harp-rashguard` · not mocked · phone viewport (mobile-iphone and mobile-galaxy projects), in its own `@mobile` describe. Config grep-excludes `@merch-on` unless `MERCH_FLAG=on`; the Given step fails naming `MERCH_FLAG` on a mismatch. The photo counts as shown once it has loaded (natural width above zero). Reuse the page-fits-screen assertion the existing phone scenarios use. No pixel tolerances: check horizontal overflow only. Cropping of photos is a visual rule better held by a snapshot baseline (not planned).
 
-#### visitor should see a product page fit a phone
+#### UI-23 · visitor should see a product page fit a phone
 
 - Covers: `#6002`
 - Oracle: the seeded rashguard (sizes S, M, L, XL; XL is sold out and still listed) and the app spec ("Product photos are never cropped"). Not a calculation shared with the app.
@@ -428,7 +420,7 @@ organiser sets a fee on the shop admin's Settings tab (slice 4); read the fee fr
 assume it. Test ids: `basket-*`, `checkout-*`, `order-*`,
 `product-add-to-basket*`. Automated 2026-12-31, except "visitor should see no basket while merch is switched off".
 
-#### visitor should see the size they chose in the basket with its price and a running total
+#### UI-45 · visitor should see the size they chose in the basket with its price and a running total
 
 - Covers: `#6005`
 - Oracle: the seeded rashguard's name, price and an in-stock size. Not a calculation shared with the app.
@@ -445,7 +437,7 @@ assume it. Test ids: `basket-*`, `checkout-*`, `order-*`,
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · nothing reaches the API but reads. Start from an empty basket (clear `localStorage` in the fixture).
 
-#### visitor should see the basket total follow a change of quantity
+#### UI-46 · visitor should see the basket total follow a change of quantity
 
 - Covers: `#6005`
 - Oracle: the seeded rashguard's price.
@@ -459,7 +451,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked. Seed the basket through the product page, not by writing `localStorage`.
 
-#### visitor should see an item leave the basket when removing it
+#### UI-47 · visitor should see an item leave the basket when removing it
 
 - Covers: `#6005`
 - Oracle: the seeded `harp-rashguard` and `logo-t-shirt`.
@@ -474,7 +466,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · seeded products · not mocked.
 
-#### visitor should see the items, the delivery fee and the full amount before paying
+#### UI-50 · visitor should see the items, the delivery fee and the full amount before paying
 
 - Covers: `#6006`
 - Oracle: the seeded rashguard's price and the delivery fee the API reports (`GET /api/v1/order/delivery`; `€0.00` until slice 4).
@@ -490,7 +482,7 @@ Test design: UI · @acceptance @merch-on · seeded products · not mocked.
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · nothing is submitted.
 
-#### visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland
+#### UI-51 · visitor should be asked for a Northern Ireland postcode when choosing Northern Ireland
 
 - Covers: `#6006`
 - Oracle: the app spec (Northern Ireland postcodes start BT).
@@ -506,7 +498,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · the form refuses it before any request.
 
-#### client should be refused delivery to an address outside Ireland and Northern Ireland <place>
+#### API-17 · client should be refused delivery to an address outside Ireland and Northern Ireland <place>
 
 - Covers: `#6006`
 - Oracle: ADR-0016 and the app's STC overlay `#6006` (`urn:bjjeire:delivery-not-available`).
@@ -520,7 +512,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: API · @acceptance @merch-on · data-driven over `GB` with `SW1A 1AA` and `FR` with no postcode · `409 urn:bjjeire:delivery-not-available` · not mocked · nothing is held (the address is checked before any stock).
 
-#### visitor should leave for the payment page without being asked to sign in
+#### UI-52 · visitor should leave for the payment page without being asked to sign in
 
 - Covers: `#6012`, `#6006`
 - Oracle: the product the test creates; Stripe's hosted Checkout origin.
@@ -535,7 +527,7 @@ Test design: API · @acceptance @merch-on · data-driven over `GB` with `SW1A 1A
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product (unique slug) as the organiser and hides it afterwards; the order it starts holds that product's stock for 30 minutes and is never paid · not mocked · local and docker only, with Stripe test keys. Stop at the `checkout.stripe.com` navigation; do not interact with Stripe's page.
 
-#### visitor should be told an item sold out before paying
+#### UI-49 · visitor should be told an item sold out before paying
 
 - Covers: `#6010`
 - Oracle: the product the test creates.
@@ -557,7 +549,7 @@ block above it is kept as this note so no planner proposes it again. Re-checked 
 scenario in this file reads an order through a key, and the mail's "View your order" link, now `/account/orders/{id}`,
 is covered by the `#7018` order-link blocks in [accounts.md](accounts.md). The `#6011` id stays withdrawn._
 
-#### visitor should see no basket while merch is switched off
+#### UI-74 · visitor should see no basket while merch is switched off
 
 - Covers: `#6026`
 - Oracle: ADR-0016 and the app's STC overlay `#6026`.
@@ -582,7 +574,7 @@ stock for 30 minutes. Each block creates its own product with a unique slug as t
 The paid-order scenarios are under Held. Test ids: `merch-admin-tabs`, `merch-admin-orders*`, `merch-admin-order-*`,
 `merch-admin-settings*`. Automated 2026-12-31, except "visitor should pay the delivery fee the organiser set": the fee is one setting for every checkout on the stack, so its test needs to run apart from the others.
 
-#### organiser should see a started order in the orders list with its items, amount and shopper
+#### UI-53 · organiser should see a started order in the orders list with its items, amount and shopper
 
 - Covers: `#6018`
 - Oracle: the order the test starts: its product, size, quantity, the email and address it gives, and the total the checkout showed. Not a calculation shared with the app.
@@ -598,7 +590,7 @@ The paid-order scenarios are under Held. Test ids: `merch-admin-tabs`, `merch-ad
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`, so no browser reaches Stripe) · not mocked · local and docker only, with Stripe test keys. Find the row by the order's number or the unique email; the environment may hold other orders, so never assert the list's length or its first row.
 
-#### organiser should see only the orders of the status they filter by
+#### UI-54 · organiser should see only the orders of the status they filter by
 
 - Covers: `#6018`
 - Oracle: the unpaid order the test started.
@@ -613,7 +605,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order · not mocked · local and docker only. Use the "Show" select (`merch-admin-orders-filter`).
 
-#### organiser should download the orders as a CSV file that lists the started order
+#### UI-55 · organiser should download the orders as a CSV file that lists the started order
 
 - Covers: `#6018`
 - Oracle: the unpaid order the test started (its number and unique email), and the export's name `order-<today's Irish date>.csv`. Not a calculation shared with the app.
@@ -628,7 +620,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order · not mocked · local and docker only. Capture the download (`page.waitForEvent('download')`) and read its text; assert the header contains `number` and `email`, never the full column list (the app owns it, `OrderCsv.COLUMNS`). The SPA names the file by the browser's date, the API by the Irish date; they differ only between midnight UTC and midnight in Ireland, so accept either.
 
-#### client should be refused dispatching or refunding an order that was never paid <action>
+#### API-18 · client should be refused dispatching or refunding an order that was never paid <action>
 
 - Covers: `#6019`, `#6020`
 - Oracle: the app's STC overlay (`order-not-confirmed` for a dispatch, `order-not-refundable` for a refund of an unpaid order). Not a calculation shared with the app.
@@ -642,7 +634,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: API · @acceptance @merch-on @local-sign-in @stripe-paid · data-driven over `dispatch` (`POST /api/v1/order/admin/<id>/dispatch`, `{}`, expect `urn:bjjeire:order-not-confirmed`) and `refund` (`POST /api/v1/order/admin/<id>/refund`, `{"confirmDispatched":false}`, expect `urn:bjjeire:order-not-refundable`) · organiser token from the local sign-in · creates its own product and an unpaid order · not mocked. Assert with `expectProblem` (409 and `type`), never the `detail` wording. "Still waiting" is read back from `GET /api/v1/order/admin?status=AWAITING_PAYMENT`.
 
-#### client should be refused <action> in the orders admin without signing in
+#### API-19 · client should be refused <action> in the orders admin without signing in
 
 - Covers: `#6025`
 - Oracle: the app spec (only the organiser sees and changes orders) and `urn:bjjeire:unauthorized`. Not a calculation shared with the app.
@@ -655,7 +647,7 @@ Test design: API · @acceptance @merch-on @local-sign-in @stripe-paid · data-dr
 
 Test design: API · @acceptance @merch-on · data-driven over `the orders list` (`GET /api/v1/order/admin`), `the orders export` (`GET /api/v1/order/admin?format=csv`), `the shop settings` (`GET /api/v1/order/admin/settings`) and `changing the delivery fee` (`PUT /api/v1/order/admin/settings`, `{"deliveryFeeCents":0,"version":0}`) · not mocked · no data. Assert with `expectProblem` (401, `ProblemType.Unauthorized`). Dispatch and refund need an order id; the block above covers them for the organiser, and the app's `OrderAdminIT` owns the refusals by role.
 
-#### visitor should pay the delivery fee the organiser set
+#### UI-76 · visitor should pay the delivery fee the organiser set
 
 - Covers: `#6006`
 - Oracle: the fee the test sets, and the price of the product it creates.
@@ -680,7 +672,7 @@ are checked against the orders list, and the stock against a product the test cr
 some of it. Each block that creates a product uses a unique slug and hides
 it afterwards. Test ids: `merch-admin-dashboard*`. Automated 2026-12-31.
 
-#### organiser should see the stock left of each size with low and sold-out sizes marked
+#### UI-62 · organiser should see the stock left of each size with low and sold-out sizes marked
 
 - Covers: `#6024`
 - Oracle: the stock the test sets on its own product (M 20, L 3, XL 0) and the quantity its unpaid order holds; the low-stock level is 5, from the app spec. Not a calculation shared with the app. Scenario 38 ("organiser should see seeded stock either side of the low-stock line, including hidden and draft products") now covers the "Low" and "Sold out" marks on seeded products; this block keeps only the held-stock arithmetic (M 18 left) that needs its own product and unpaid order.
@@ -696,7 +688,7 @@ it afterwards. Test ids: `merch-admin-dashboard*`. Automated 2026-12-31.
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order (the checkout is started through the API, `POST /api/v1/order`) · not mocked · local and docker only, with Stripe test keys. Find the rows by the product's unique name within the "Stock left to sell" table (`merch-admin-dashboard-stock-row`); the environment may hold other products, so never assert the table's length.
 
-#### organiser should see the dates of the period they pick
+#### UI-61 · organiser should see the dates of the period they pick
 
 - Covers: `#6022`
 - Oracle: today's date in Ireland (`Europe/Dublin`), worked out by the test. Not a calculation shared with the app.
@@ -711,7 +703,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked. Read the period from `merch-admin-dashboard-range`. Around midnight UTC the browser's and Ireland's dates can differ; compute the date in `Europe/Dublin`.
 
-#### organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard
+#### UI-63 · organiser should see what is left of a size drop after a checkout holds it, on coming back to the dashboard
 
 - Covers: `#6024`
 - Oracle: the stock the test sets on its own product and the quantity its unpaid order holds.
@@ -726,7 +718,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and an unpaid order through the API · not mocked · local and docker only. Do not reload the page between the two visits: the point is the tab switch.
 
-#### organiser should see the units and money of each size among the best sellers
+#### UI-64 · organiser should see the units and money of each size among the best sellers
 
 - Covers: `#6023`
 - Oracle: what the test's own visitors bought (two of M, one of L) and the price the test set. Not a calculation shared with the app.
@@ -740,7 +732,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and orders, refunded in teardown (a refunded sale still counts as sold) · not mocked · local and docker only. The seeded sales are not used: they are dated by the seed run, so "This year" loses them on 1 January. Find the row by the product's name; never assert the table's length.
 
-#### organiser should see every admin tab on a phone
+#### UI-65 · organiser should see every admin tab on a phone
 
 - Covers: `#6022`, `#8005`
 - Oracle: the tab names (the admin area's Overview, Competitions, Shop and Sales, with both features on; the Shop admin's own Products, Orders and Settings) and the viewport width.
@@ -755,7 +747,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own prod
 
 Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked. Assert `document.documentElement.scrollWidth <= window.innerWidth` and each tab's bounding box inside the viewport. Found by browser QA on 2026-12-02, when the dashboard was a fourth Shop admin tab and the strip was 376 px wide; the dashboard has since moved to the admin area's own tab, so the admin area's tab bar now holds four.
 
-#### client should receive dashboard totals that match the orders list for the same day
+#### API-20 · client should receive dashboard totals that match the orders list for the same day
 
 - Covers: `#6022`
 - Oracle: the organiser's orders list (`GET /api/v1/order/admin`, every page): orders whose `paidAt` falls on today's Irish date, and refunds whose `refund.completedAt` does. Not a calculation shared with the app.
@@ -770,7 +762,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · no data · not mocked
 
 Test design: API · @acceptance @merch-on @local-sign-in · organiser token from the local sign-in @stripe-paid · own paid and refunded orders, so a day with no sales cannot pass as zero equals zero · not mocked. Another test may pay or refund an order between the reads, so read the dashboard before and after the list and start again if it moved; never retry on a mismatch with the list. Parse the response with the regenerated Zod schema for `DashboardDto`.
 
-#### client should get a validation error for a custom period <case>
+#### API-21 · client should get a validation error for a custom period <case>
 
 - Covers: `#6022`
 - Oracle: the app's STC overlay (400 `urn:bjjeire:bad-request`). Not a calculation shared with the app.
@@ -783,7 +775,7 @@ Test design: API · @acceptance @merch-on @local-sign-in · organiser token from
 
 Test design: API · @acceptance @merch-on @local-sign-in · data-driven over `no dates` (`period=CUSTOM`), `only a from date` (`period=CUSTOM&from=2026-05-01`), `from after to` (`period=CUSTOM&from=2026-05-02&to=2026-05-01`) and `an unknown period` (`period=FOREVER`) · no data · not mocked. Assert with `expectProblem` (400, `ProblemType.BadRequest`), never the `detail` wording.
 
-#### client should be refused the sales dashboard without signing in
+#### API-22 · client should be refused the sales dashboard without signing in
 
 - Covers: `#6025`
 - Oracle: the app spec (only the organiser sees the dashboard) and `urn:bjjeire:unauthorized`. Not a calculation shared with the app.
@@ -796,7 +788,7 @@ Test design: API · @acceptance @merch-on @local-sign-in · data-driven over `no
 
 Test design: API · @acceptance @merch-on · `GET /api/v1/order/admin/dashboard?period=TODAY` · no data · not mocked. Assert with `expectProblem` (401, `ProblemType.Unauthorized`). The app's `DashboardIT` owns the refusals by role (403 for an account holder or a reader).
 
-#### visitor should see the organiser sign-in when opening the dashboard without signing in
+#### UI-66 · visitor should see the organiser sign-in when opening the dashboard without signing in
 
 - Covers: `#6025`
 - Oracle: the app spec (the shop admin is behind the organiser sign-in).
@@ -830,7 +822,7 @@ The app repo's test dataset gained these on 2026-12-02 (`bjjeire-java/seeder/dat
 
 These records are shared by every run: assert them, never change them. Dispatching or refunding `SENDAA` or `SENDBB` would change them for every later test, so those journeys stay under Held.
 
-#### visitor should see a product marked "Out of stock" on Shop when none of its sizes can be bought
+#### UI-32 · visitor should see a product marked "Out of stock" on Shop when none of its sizes can be bought
 
 - Covers: `#6001`
 - Oracle: the seed file `acceptance-products.json` (Founders T-Shirt: S, M and L at 0) and the app spec (the card is marked when no size can be bought).
@@ -844,7 +836,7 @@ These records are shared by every run: assert them, never change them. Dispatchi
 
 Test design: UI · @acceptance @merch-on · `SEEDED_PRODUCT_FOUNDERS_T_SHIRT` (to add) · not mocked · default seed. Replaces the T4-only note under the merch section's intro: the positive mark now has seeded data.
 
-#### visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket
+#### UI-33 · visitor should see every size of a wholly sold-out product marked sold out and be unable to add it to the basket
 
 - Covers: `#6002`
 - Oracle: the seed file (Founders T-Shirt, S, M and L at 0).
@@ -858,7 +850,7 @@ Test design: UI · @acceptance @merch-on · `SEEDED_PRODUCT_FOUNDERS_T_SHIRT` (t
 
 Test design: UI · @acceptance @merch-on · seeded product · not mocked · default seed.
 
-#### visitor should see each of a product's photos on its page
+#### UI-34 · visitor should see each of a product's photos on its page
 
 - Covers: `#6002`
 - Oracle: the seed file (Grappling Shorts names three distinct photo hashes, in order).
@@ -871,7 +863,7 @@ Test design: UI · @acceptance @merch-on · seeded product · not mocked · defa
 
 Test design: UI · @acceptance @merch-on · seeded product · not mocked · default seed. Compare each `img` source's hash with the seed file's `photos`, and check `naturalWidth > 0`.
 
-#### visitor should see "Product not found" when opening a hidden product's address
+#### UI-35 · visitor should see "Product not found" when opening a hidden product's address
 
 - Covers: `#6002`, `#6014`
 - Oracle: the seed file (Archived Rashguard is hidden).
@@ -885,7 +877,7 @@ Test design: UI · @acceptance @merch-on · seeded product · not mocked · defa
 
 Test design: UI · @acceptance @merch-on · seeded product · not mocked · default seed. Unlike "visitor should see "Product not found" … not on sale", this needs no product of its own.
 
-#### organiser should see the hidden and draft products in the products list with their status
+#### UI-70 · organiser should see the hidden and draft products in the products list with their status
 
 - Covers: `#6013`, `#6014`
 - Oracle: the seed file (Archived Rashguard hidden, Women's Harp Rashguard a draft).
@@ -899,7 +891,7 @@ Test design: UI · @acceptance @merch-on · seeded product · not mocked · defa
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded products · not mocked · default seed. Read only: do not publish or show either product. The way to show a product again is the "Show again" button in its editor, which the row's "Manage" link opens; the row has no button of its own. The app's list shows only the first 100 products, by kind and then name, with no pager.
 
-#### organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list
+#### UI-36 · organiser should see a dispatched order with its tracking reference, and a refunded one, in the orders list
 
 - Covers: `#6018`
 - Oracle: the seed file `acceptance-order-states.json` (`BJE-20261201-DSPTCH`, tracking `AN123456789IE`; `BJE-20261201-RFNDED`, refund completed).
@@ -915,7 +907,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded products · no
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded orders · not mocked · re-seeded stack. Find the rows by number; never assert the list's length or first row.
 
-#### organiser should see a refund Stripe could not complete as "refund pending" and a late payment as "Paid late"
+#### UI-37 · organiser should see a refund Stripe could not complete as "refund pending" and a late payment as "Paid late"
 
 - Covers: `#6021`
 - Oracle: the seed file (`BJE-20261201-RFFAIL`: refund `FAILED`; `BJE-20261201-LATEPD`: expired, paid, automatic refund `FAILED`).
@@ -931,7 +923,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · seeded orders · not 
 
 Test design: UI · @acceptance @merch-on @local-sign-in · seeded orders · not mocked · re-seeded stack. Do not press "Retry refund": the retry would reach Stripe test mode with no payment behind it and change the order's attempt count. The overview count is "at least 2", because the stack may hold others. The refund note is matched by its leading sentence "Refund pending: Stripe could not complete it" (a substring match); the app's full note continues with a second sentence ("Resolve it by hand or retry.") that no spec states, so the test must not assert it. The overview is read on `/admin` after the list checks, so open it in its own step.
 
-#### organiser should see seeded stock either side of the low-stock line, including hidden and draft products
+#### UI-38 · organiser should see seeded stock either side of the low-stock line, including hidden and draft products
 
 - Covers: `#6024`
 - Oracle: the seed file (Grappling Shorts XL 6, XXL 5; Founders T-Shirt all 0; Archived Rashguard M 3; Women's Harp Rashguard XS 5, S 5) and the app spec (5 or fewer is low).
@@ -954,7 +946,7 @@ Probed on the Docker stack with every flag on: `GET /api/v1/order/delivery` answ
 Rules from `specs/stc/shop/spec.md` § `#6005`: a line holds at most 10, the basket at most 20, never more than is available.
 The seeded rashguard has S 10, M 10, L 8 available. No test claims these blocks yet.
 
-#### visitor should not be able to put more of a size in the basket than is available
+#### UI-48 · visitor should not be able to put more of a size in the basket than is available
 
 - Covers: `#6005`
 - Oracle: the stock the test sets on its own product, 5 of size M (below the line cap of 10). Not a calculation shared with the app.
@@ -970,7 +962,7 @@ The seeded rashguard has S 10, M 10, L 8 available. No test claims these blocks 
 
 Test design: UI · @acceptance @merch-on @local-sign-in · creates its own product, hides it at the end · not mocked. Raise via the quantity control, not by writing `localStorage`. Changed 2026-12-31: the seed now holds 10 of every rashguard size, which is also the line cap, so it can no longer show that stock is the limit; and the control is a list of quantities, not a button that can be disabled. Do not also assert the 10-line cap in the UI; the API block below owns it.
 
-#### visitor should still have their basket after reloading the page
+#### UI-24 · visitor should still have their basket after reloading the page
 
 - Covers: `#6005`
 - Oracle: the seeded rashguard and the item the test adds. The basket is kept in this browser.
@@ -986,7 +978,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in · creates its own produ
 
 Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · default seed. Each test has its own browser context, so the stored basket never leaks between tests. Add through the product page.
 
-#### visitor should see an empty basket with a way back to Shop when nothing has been added
+#### UI-25 · visitor should see an empty basket with a way back to Shop when nothing has been added
 
 - Covers: `#6005`
 - Oracle: the app spec (the basket is empty until something is added). Not a calculation shared with the app.
@@ -1001,7 +993,7 @@ Test design: UI · @acceptance @merch-on · seeded `harp-rashguard` · not mocke
 
 Test design: UI · @acceptance @merch-on · no data · not mocked · default seed. Not probed live (the browser seed pins `Merch` off, so the merch screens redirect); the generator confirms the copy and the test ids (`basket-*`) when rehearsing, and asserts by role and test id, not copy where it varies.
 
-#### client should be refused a checkout whose quantities are out of bounds <case>
+#### API-13 · client should be refused a checkout whose quantities are out of bounds <case>
 
 - Covers: `#6005`
 - Oracle: the app's STC overlay `#6005` (`POST /api/v1/order` refuses a quantity of 0 with 400 and more than the basket cap with 409 `basket-too-large`). Not a calculation shared with the app.
@@ -1015,7 +1007,7 @@ Test design: UI · @acceptance @merch-on · no data · not mocked · default see
 
 Test design: API · @acceptance @merch-on · data-driven over `a quantity of 0` (400 validation error) and `21 of one size` (409 `urn:bjjeire:basket-too-large`) · seeded `harp-rashguard` (id from a GET by slug, size `S`) · not mocked · nothing is held (both are refused before any stock is taken). Assert through `expectProblem` (status and `type`), never on `detail`. The exact `type` for the 400 and the request body shape are not probed live; the generator confirms them against the OpenAPI contract first. If the contract needs a delivery address in the body, use the Irish one from the delivery-refusal block above, which proves the address is accepted first.
 
-#### client should receive the delivery fee and the countries the shop delivers to
+#### API-14 · client should receive the delivery fee and the countries the shop delivers to
 
 - Covers: `#6006`
 - Oracle: the app spec ("The Republic of Ireland and Northern Ireland only, for one flat fee per order") and the slice-3 note that delivery is free until slice 4. Not a calculation shared with the app.
@@ -1029,7 +1021,7 @@ Test design: API · @acceptance @merch-on · data-driven over `a quantity of 0` 
 
 Test design: API · @acceptance @merch-on · no data · not mocked · default seed. `GET /api/v1/order/delivery`: assert `currency` `EUR` and `countries` equal to exactly `IE` and `GB-NIR` (as a set). Assert the fee as `0` only while slice 4 has not shipped; when the organiser's fee screen lands, change the oracle to the fee the test sets (it must then create and restore its own value), and never assert a stale `0`. Needs a Zod schema from the generated contract if it exports one; otherwise parse with a local `z.object` in `src/api/features/stores/`.
 
-#### client should receive a product photo as a long-lived image
+#### API-15 · client should receive a product photo as a long-lived image
 
 - Covers: `#6002`
 - Oracle: the seeded rashguard's photo hash read from its product page, and the app spec ("Product photos are never cropped", so served as uploaded). Not a calculation shared with the app.
@@ -1048,7 +1040,7 @@ Test design: API · @acceptance @merch-on · seeded `harp-rashguard` (hash taken
 Behaviour: `bjjeire-java/specs/features/shop.md` User Story 9 and `specs/stc/shop/spec.md` § `#6026`. The merch-off
 basket and product blocks above cover the rest of `#6026`'s visitor half. `#6028` is withdrawn (see Rejected).
 
-#### visitor should not reach the shop admin while merch is switched off
+#### UI-75 · visitor should not reach the shop admin while merch is switched off
 
 - Covers: `#6026`
 - Oracle: ADR-0016 and the app's STC overlay `#6026` (every merch address, `/admin/shop` included, lands on the default page).
@@ -1068,7 +1060,7 @@ Gap left by the sections above: the merch screens have no axe check (the route s
 `tests/accessibility/routes.a11y.acceptance.spec.ts` loads Shop with `Merch` pinned off). Both blocks below are
 covered by `stores-merch.a11y.acceptance.spec.ts`.
 
-#### visitor should find no accessibility violations on the merch section when opening Shop with merch on
+#### UI-26 · visitor should find no accessibility violations on the merch section when opening Shop with merch on
 
 - Covers: `#6001`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on Shop with the seeded rashguard listed. Not a calculation shared with the app.
@@ -1081,7 +1073,7 @@ covered by `stores-merch.a11y.acceptance.spec.ts`.
 
 Test design: A11y · @acceptance @merch-on · seeded `harp-rashguard` · not mocked · default seed · in `tests/features/stores/stores-merch.a11y.acceptance.spec.ts`. Use the suite's axe helper as `tests/accessibility/routes.a11y.acceptance.spec.ts` does, scanning after the merch card is visible. The scan runs before leaving Shop.
 
-#### visitor should find no accessibility violations on the seeded rashguard's product page
+#### UI-27 · visitor should find no accessibility violations on the seeded rashguard's product page
 
 - Covers: `#6002`
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the seeded rashguard's product page. Not a calculation shared with the app.
@@ -1103,7 +1095,7 @@ PaymentIntent behind it. Each test creates its own product (unique slug, hidden 
 seeded order or seeded stock changes. Never assert the seeded catalogue's stock. Automated 2026-12-31. Teardown refunds
 every paid order, so none is left waiting to be sent.
 
-#### shopper should get a confirmed order after paying, with the stock of each size reduced
+#### UI-56 · shopper should get a confirmed order after paying, with the stock of each size reduced
 
 - Covers: `#6007`
 - Oracle: the product the test creates (stock M 5) and the quantity the test buys (2); the app's copy "Your payment is confirmed and a receipt is on its way to your email."
@@ -1120,7 +1112,7 @@ every paid order, so none is left waiting to be sent.
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product as the organiser and hides it afterwards; guest checkout in the browser, stopped at the `checkout.stripe.com` navigation; payment by the signed event · not mocked · local, docker and minikube. The receipt mail is a separate scenario once Mailpit runs on every stack the tag covers (minikube has none).
 
-#### shopper should be charged nothing and see the stock back on sale after leaving the payment page
+#### UI-57 · shopper should be charged nothing and see the stock back on sale after leaving the payment page
 
 - Covers: `#6008`
 - Oracle: the product the test creates (stock M 5); the app's copy "This order was not paid, so nothing was charged." and "Back to basket".
@@ -1136,7 +1128,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates 
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product · the test expires the session at Stripe and sends the signed `checkout.session.expired`, then opens the page that reports the payment (the session's `success_url`; its `cancel_url` is the basket, which does not carry this copy) · not mocked. Before Stripe ends the session the page offers "Return to payment" instead; this block does not assert that state.
 
-#### organiser should mark a paid order dispatched with a tracking reference
+#### UI-58 · organiser should mark a paid order dispatched with a tracking reference
 
 - Covers: `#6019`
 - Oracle: the order the test pays for; the tracking reference the test types (`PW-` and the test id); the app's copy "<number> is marked dispatched and the shopper was emailed." and "Tracking: <reference>".
@@ -1150,7 +1142,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own prod
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and order; the order is placed through the API (`POST /api/v1/order`) and paid by the signed event · not mocked. The mail itself waits for Mailpit, as above.
 
-#### organiser should cancel a paid order with a full refund and see its stock back on sale
+#### UI-59 · organiser should cancel a paid order with a full refund and see its stock back on sale
 
 - Covers: `#6020`
 - Oracle: the order the test pays for and the amount its Stripe session charged; the product's stock before the order; the refund as Stripe holds it (`GET /v1/refunds?payment_intent=`); the app's copy for the confirmation and "Refund completed".
@@ -1166,7 +1158,7 @@ Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own prod
 
 Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · own product and order · the refund is real at Stripe test mode, which refunds a `pm_card_visa` payment at once · not mocked.
 
-#### organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out
+#### UI-60 · organiser should be warned that the goods left before refunding a dispatched order, and its stock should stay out
 
 - Covers: `#6020`
 - Oracle: the app's copy "<number> was already dispatched: the goods have left. Refund <amount> in full anyway? Its stock will not come back on sale."; the product's stock after the order.
@@ -1191,7 +1183,7 @@ comes from `src/config/content/merch.ts` in the app, and the generator confirms 
 Every block creates its own product as the organiser (unique slug), and ends the Stripe session it started so no hold
 outlives the test (the per-email and per-address limit of 3 unpaid orders is shared by every block that starts one).
 
-#### visitor should return to the same payment page from the basket while the order is held
+#### UI-42 · visitor should return to the same payment page from the basket while the order is held
 
 - Covers: `#6008`
 - Oracle: the order the test starts (its number and Stripe session) and the app's copy "Order <number> is waiting for payment. Its items are held for you until <time>." with the button "Return to payment".
@@ -1208,7 +1200,7 @@ outlives the test (the per-email and per-address limit of 3 unpaid orders is sha
 - Why: a shopper who closed Stripe's page by mistake must not have to start again or leave the stock to expire.
   Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product as the organiser and hides it afterwards; the session is expired at Stripe in teardown · not mocked · local (minikube) and docker only. Stop both navigations to `checkout.stripe.com` (do not load Stripe's page) and compare the two session addresses. The stock check reads `GET /api/v1/product/<slug>` after returning to payment: stock 5 less the one held. Same tab only: the app offers this "from the basket in the tab that started it". The account route to the same state is in `accounts.md`.
 
-#### visitor should be told a price changed before paying and see the basket updated
+#### UI-43 · visitor should be told a price changed before paying and see the basket updated
 
 - Covers: `#6010`
 - Oracle: the product the test creates (price €30.00, then €32.00 set by the organiser) and the app's STC overlay `#6010` (`basket-changed` lists `PRICE_CHANGED` with the new price; nothing is held or charged).
@@ -1225,7 +1217,7 @@ outlives the test (the per-email and per-address limit of 3 unpaid orders is sha
 - Why: nobody should pay a price they were not shown, and a shopper who is simply refused with no reason abandons the sale.
   Test design: UI · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and hides it afterwards; the price is changed through the organiser admin (UI or API, as the generator finds simpler) · not mocked · local (minikube) and docker only. Same caching note as the organiser blocks (another replica's copy of the price can live 30 seconds; on a multi-replica environment poll). The sold-out-in-the-basket half is the existing block "visitor should be told an item sold out before paying". The stock check reads `GET /api/v1/product/<slug>`, so a hold that leaked on the refused checkout fails the test. The delivery-fee-changed and off-sale lines are T2/T4.
 
-#### client should start a guest checkout and receive a Stripe payment for the items plus delivery
+#### API-16 · client should start a guest checkout and receive a Stripe payment for the items plus delivery
 
 - Covers: `#6006`, `#6012`
 - Oracle: the product the test creates (price, quantity bought), the delivery fee read from `GET /api/v1/order/delivery`, and Stripe's own record of the session (`GET /v1/checkout/sessions/{id}`). Not a calculation shared with the app.
@@ -1239,7 +1231,7 @@ outlives the test (the per-email and per-address limit of 3 unpaid orders is sha
 - Why: this is the hand-off that takes the shopper's money; a session at the wrong amount charges the wrong thing.
   Test design: API · @acceptance @merch-on @local-sign-in @stripe-paid · creates its own product and its own order; the session is expired at Stripe in teardown, which also returns the held stock · not mocked · local (minikube) and docker only. Assert amounts in cents, parsing the success body with `orderCheckoutSchema`: there is no generated order schema, so `orders.schemas.ts` is hand-written because `POST /order` is not in the contract. Stripe's session is read with the test secret key, as the paid-order blocks do. No token is sent, which is the `#6012` half (never asked to sign in). The delivery address is sent in the request but not asserted at Stripe: it travels on the PaymentIntent (`payment_intent_data.shipping`), which exists only after payment, so the session shows no shipping address before payment. Checking it after a test payment is deferred until a paying fixture exists.
 
-#### visitor should see checkout fit a phone
+#### UI-44 · visitor should see checkout fit a phone
 
 - Covers: `#6006`
 - Oracle: the seeded rashguard's price and the delivery fee the API reports (`GET /api/v1/order/delivery`). Not a calculation shared with the app.

@@ -4,7 +4,7 @@ import { HEADER_TEST_IDS } from '@ui/pages/sections/header.constants';
 
 /**
  * Boot-path measurement for the `perf` project (`*.perf.acceptance.spec.ts`).
- * Same model as `.agents/skills/devtools/scripts/boot-profile.js`, in typed form:
+ * Same model as `boot-profile.js` in the kit's `devtools` skill, in typed form:
  * throttle with CDP, open the route cold, time the shell and the first content,
  * then read LCP and CLS once the page has settled. Chromium only.
  */

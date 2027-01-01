@@ -1,0 +1,10 @@
+# The kit plugins in .grok/plugins/ are off until they are listed here and the folder is trusted.
+[plugins]
+enabled = [
+  "pw-agentic-core",
+  "pw-agentic-explore",
+  "pw-agentic-quality",
+  "pw-agentic-specs",
+  "pw-agentic-squash",
+  "pw-agentic-tracing",
+]

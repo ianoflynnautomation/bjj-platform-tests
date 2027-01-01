@@ -15,7 +15,7 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
 USER pwuser
 WORKDIR /home/pwuser/app
 
-COPY --chown=pwuser:pwuser package.json package-lock.json ./
+COPY --chown=pwuser:pwuser package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
 
 COPY --chown=pwuser:pwuser . .

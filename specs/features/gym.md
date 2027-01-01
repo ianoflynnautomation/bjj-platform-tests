@@ -54,35 +54,35 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 
 ### UI
 
-1. member should join the waitlist when a class is full · #9240
-2. front desk should see the total with tax after selling a drop-in for cash · #9250
-3. member should see a desk sale in their billing · #9252
-4. owner should see the belt systems the organisation provides (`@smoke`) · #9230
-5. coach should see a member on the readiness list when they have met the next stripe · #9231
-6. member should hold the same rank at a second location · #9235
-7. visitor should be told when no class is open for a trial · none
-8. visitor should be able to try again when the trial classes cannot be loaded · none
-9. member should see what is left for the next stripe · #9233
-10. member should be let in when their membership covers this time · #9260
-11. member should be refused entry when they are outside their hours · #9261
-12. member should see one attendance for a class however they check in · #9220
-13. member should be refused check-in when the membership does not cover the class · #9221
-14. member should be let in with the code on screen when the app has stayed open · #9220
-15. coach should be asked for a reason when letting a refused member in · #9221
-16. member should see the late-cancellation rule when booking · #9242
-17. member should see a new stripe after a coach promotes them · #9232
-18. member should be moved into a class when a place opens · #9241
-19. member should see their own gym when they open the phone app · #9270
-20. member should be charged for the plan they chose when they join online · #9211
-21. member should see the discount on the charge when they join with one · #9213
-22. member should see one family charge when joining with two children · #9212
-23. owner should see a member marked paid by hand when billing is off · #9210
-24. member should hold a private-lesson time after booking one · #9243
+- UI-1 · member should join the waitlist when a class is full · #9240
+- UI-2 · front desk should see the total with tax after selling a drop-in for cash · #9250
+- UI-3 · member should see a desk sale in their billing · #9252
+- UI-4 · owner should see the belt systems the organisation provides (`@smoke`) · #9230
+- UI-5 · coach should see a member on the readiness list when they have met the next stripe · #9231
+- UI-6 · member should hold the same rank at a second location · #9235
+- UI-7 · visitor should be told when no class is open for a trial · none
+- UI-8 · visitor should be able to try again when the trial classes cannot be loaded · none
+- UI-9 · member should see what is left for the next stripe · #9233
+- UI-10 · member should be let in when their membership covers this time · #9260
+- UI-11 · member should be refused entry when they are outside their hours · #9261
+- UI-12 · member should see one attendance for a class however they check in · #9220
+- UI-13 · member should be refused check-in when the membership does not cover the class · #9221
+- UI-14 · member should be let in with the code on screen when the app has stayed open · #9220
+- UI-15 · coach should be asked for a reason when letting a refused member in · #9221
+- UI-16 · member should see the late-cancellation rule when booking · #9242
+- UI-17 · member should see a new stripe after a coach promotes them · #9232
+- UI-18 · member should be moved into a class when a place opens · #9241
+- UI-19 · member should see their own gym when they open the phone app · #9270
+- UI-20 · member should be charged for the plan they chose when they join online · #9211
+- UI-21 · member should see the discount on the charge when they join with one · #9213
+- UI-22 · member should see one family charge when joining with two children · #9212
+- UI-23 · owner should see a member marked paid by hand when billing is off · #9210
+- UI-24 · member should hold a private-lesson time after booking one · #9243
 
 ### A11y
 
-25. visitor should find no accessibility violations on the trial class page · none
-26. visitor should find no accessibility violations on the join page · none
+- A11Y-25 · visitor should find no accessibility violations on the trial class page · none
+- A11Y-26 · visitor should find no accessibility violations on the join page · none
 
 ## Constraints
 
@@ -95,7 +95,7 @@ Staff run the gym day to day, and members book, check in and see their rank. The
 
 ### Members and plans (`#9210`–`#9213`)
 
-#### owner should see a member marked paid by hand when billing is off
+#### UI-23 · owner should see a member marked paid by hand when billing is off
 
 - Covers: `#9210`
 - Oracle: the membership this scenario creates, and the app spec `#9210` (Billing off records paid, unpaid and method by hand, and asks for no card). Not a calculation shared with the app.
@@ -108,11 +108,10 @@ Staff run the gym day to day, and members book, check in and see their rank. The
   - Then the member is active
   - And the month shows as paid in cash
   - And no card is asked for
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member created in the test and removed afterwards · not mocked · gym seed from slice S2
 
-#### member should be charged for the plan they chose when they join online
+#### UI-20 · member should be charged for the plan they chose when they join online
 
 - Covers: `#9211`
 - Oracle: the plan this scenario publishes, and the app spec `#9211` (join picks a plan, a waiver and a payment method, then a charge each period). The first charge is that plan's price plus its sign-up fee, read from the plan record. Not a calculation shared with the app.
@@ -124,11 +123,10 @@ Test design: UI · @acceptance @local-sign-in · member created in the test and 
 - Expected results:
   - Then they are an active member of that plan
   - And their billing shows a paid first charge of the plan price plus the sign-up fee
-- Status: approved
 
 Test design: UI · @acceptance · plan created in the test · card on the payment provider's hosted page in test mode; the charge shows only once the provider's event reaches the app, so the run needs event forwarding to the control plane · not mocked · gym seed from slice S6
 
-#### member should see one family charge when joining with two children
+#### UI-22 · member should see one family charge when joining with two children
 
 - Covers: `#9212`
 - Oracle: the family plan this scenario publishes, and the app spec `#9212` (two children are members, and the parent receives one charge per period). Not a calculation shared with the app.
@@ -139,11 +137,10 @@ Test design: UI · @acceptance · plan created in the test · card on the paymen
 - Expected results:
   - Then both children are members
   - And the parent sees one charge for the period, with a line for each child
-- Status: approved
 
 Test design: UI · @acceptance · family plan created in the test · not mocked · gym seed from slice S6
 
-#### member should see the discount on the charge when they join with one
+#### UI-21 · member should see the discount on the charge when they join with one
 
 - Covers: `#9213`
 - Oracle: the discount this scenario creates (a fixed amount off), and the app spec `#9213` (the charge and the receipt show it). The expected charge is the plan price minus that amount, taken from the discount record, not from the app's proration code.
@@ -154,13 +151,12 @@ Test design: UI · @acceptance · family plan created in the test · not mocked 
 - Expected results:
   - Then the charge is the plan price minus the discount
   - And the receipt names the discount
-- Status: approved
 
 Test design: UI · @acceptance · plan and discount created in the test · not mocked · gym seed from slice S6
 
 ### Check-in (`#9220`, `#9221`)
 
-#### member should see one attendance for a class however they check in
+#### UI-12 · member should see one attendance for a class however they check in
 
 - Covers: `#9220`
 - Oracle: the class this scenario creates, and the app spec `#9220` (tablet, code, app and roll call record one attendance). Not a calculation shared with the app.
@@ -172,11 +168,10 @@ Test design: UI · @acceptance · plan and discount created in the test · not m
 - Expected results:
   - Then the class list shows the member once
   - And the member's history shows one attendance for that class
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member created in the test · not mocked · checks in at the tablet, then as the member's app would (`POST /api/v1/me/check-in`), because the phone app has no check-in button, and staff use the roll through the API (`POST /api/v1/attendance/admin/roll-call`), because no page offers it · gym seed from slice S3
 
-#### member should be refused check-in when the membership does not cover the class
+#### UI-13 · member should be refused check-in when the membership does not cover the class
 
 - Covers: `#9221`
 - Oracle: the app spec `#9221` (a membership that does not cover the location or class is refused with the reason, and staff can override only with a reason). Not a calculation shared with the app.
@@ -187,11 +182,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · class and member
 - Expected results:
   - Then the member is told why check-in was refused
   - And after the coach's reason, the class list shows them
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class created in the test · not mocked · the plan is a class pack with no classes left, which covers no class · gym seed from slice S3
 
-#### member should be let in with the code on screen when the app has stayed open
+#### UI-14 · member should be let in with the code on screen when the app has stayed open
 
 - Covers: `#9220`
 - Oracle: the app spec's rotating code (the phone home shows the code the tablet accepts, and a code is accepted only for its 30-second window and the window on either side), so an open app has to replace it. Not a calculation shared with the app.
@@ -201,11 +195,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class
   3. And show the code now on screen at the front-desk tablet
 - Expected results:
   - Then they are let in
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member created in the test · not mocked · waits up to 40 seconds for the real code to change, and never reopens the app · guards bjj-platform issue 429
 
-#### coach should be asked for a reason when letting a refused member in
+#### UI-15 · coach should be asked for a reason when letting a refused member in
 
 - Covers: `#9221`
 - Oracle: the app spec `#9221` (staff can override a refusal only with a recorded reason). Not a calculation shared with the app.
@@ -215,13 +208,12 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member created i
 - Expected results:
   - Then the coach is asked for a reason
   - And the member is still refused
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class created in the test · not mocked · the plan is a class pack with no classes left · one empty reason only, the API's validation is `CheckInIT`
 
 ### Belts (`#9230`–`#9233`, `#9235`)
 
-#### owner should see the belt systems the organisation provides
+#### UI-4 · owner should see the belt systems the organisation provides
 
 - Covers: `#9230`
 - Oracle: the app spec `#9230` (adult and children's systems are provided, and the owner chooses which each location uses). Not a calculation shared with the app.
@@ -231,11 +223,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and class
 - Expected results:
   - Then the adult system and the children's system are both listed
   - And this location shows which of those systems it uses
-- Status: approved
 
 Test design: UI · @smoke @acceptance @local-sign-in · writes nothing and needs only seeded features · organisation with no custom belts yet · not mocked · gym seed from slice S4
 
-#### coach should see a member on the readiness list when they have met the next stripe
+#### UI-5 · coach should see a member on the readiness list when they have met the next stripe
 
 - Covers: `#9231`
 - Oracle: the requirement this scenario sets (a class count), and the attendance recorded for the member. The app spec `#9231` says meeting it lists them and awards nothing. The count comes from the attendance this scenario records, not from the app's readiness function.
@@ -246,11 +237,10 @@ Test design: UI · @smoke @acceptance @local-sign-in · writes nothing and needs
 - Expected results:
   - Then the member is listed, with the classes they met
   - And their rank is unchanged
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member, requirement and attendances created in the test · not mocked · gym seed from slice S4
 
-#### member should see a new stripe after a coach promotes them
+#### UI-17 · member should see a new stripe after a coach promotes them
 
 - Covers: `#9232`
 - Oracle: the promotion this scenario records, and the app spec `#9232` (the profile shows the date and the coach, and the member is told). Not a calculation shared with the app.
@@ -261,11 +251,10 @@ Test design: UI · @acceptance @local-sign-in · member, requirement and attenda
 - Expected results:
   - Then the member's profile shows the new stripe, today's date and that coach
   - And the member is told
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · member created in the test · not mocked · gym seed from slice S4
 
-#### member should see what is left for the next stripe
+#### UI-9 · member should see what is left for the next stripe
 
 - Covers: `#9233`
 - Oracle: the requirement this scenario sets and the member's recorded attendances. The page shows what is still to do as those attendances out of that requirement, such as "1 of 3 classes" (accepted by the owner on 2026-12-23). The app spec `#9233` also shows rank and history.
@@ -275,11 +264,10 @@ Test design: UI · @acceptance @local-sign-in · member created in the test · n
 - Expected results:
   - Then they see their rank and their promotion history
   - And they see, as still to do, how many of the required classes they have done
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @mobile · member created in the test · not mocked · gym seed from slice S4
 
-#### member should hold the same rank at a second location
+#### UI-6 · member should hold the same rank at a second location
 
 - Covers: `#9235`
 - Oracle: the promotion recorded at the first location, and the app spec `#9235` (the same rank shows at every location of the organisation). Not a calculation shared with the app.
@@ -288,13 +276,12 @@ Test design: UI · @acceptance @local-sign-in @mobile · member created in the t
   2. When a coach at another location of the same organisation opens that member
 - Expected results:
   - Then the member holds the same rank there
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · two locations and one member created in the test · not mocked · gym seed from slice S4
 
 ### Booking (`#9240`–`#9244`)
 
-#### member should join the waitlist when a class is full
+#### UI-1 · member should join the waitlist when a class is full
 
 - Covers: `#9240`
 - Oracle: the class capacity this scenario sets, and the app spec `#9240` (a free place is held; a full class offers the waitlist, which the member joins only by choosing it). Not a calculation shared with the app.
@@ -307,11 +294,10 @@ Test design: UI · @acceptance @local-sign-in · two locations and one member cr
   - Then the first member holds the place
   - And the second member was told the class is full
   - And the second member is first on the waitlist
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · class created in the test with capacity 1 · not mocked · gym seed from slice S7
 
-#### member should be moved into a class when a place opens
+#### UI-18 · member should be moved into a class when a place opens
 
 - Covers: `#9241`
 - Oracle: the waitlist order this scenario creates, and the app spec `#9241` (the first person waiting takes the freed place and is told). Not a calculation shared with the app.
@@ -321,11 +307,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · class created in
 - Expected results:
   - Then the waiting member holds the place
   - And they are told
-- Status: approved
 
 Test design: UI · @acceptance · class, booking and waitlist created in the test · not mocked · gym seed from slice S7
 
-#### member should see the late-cancellation rule when booking
+#### UI-16 · member should see the late-cancellation rule when booking
 
 - Covers: `#9242`
 - Oracle: the cancellation rule the owner set for this scenario (a late cancel counts as a used class), and the app spec `#9242`. Not a calculation shared with the app.
@@ -336,11 +321,10 @@ Test design: UI · @acceptance · class, booking and waitlist created in the tes
 - Expected results:
   - Then the booking showed that a late cancel counts as a used class
   - And the class is counted as used
-- Status: approved
 
 Test design: UI · @acceptance · class and rule created in the test · not mocked · gym seed from slice S7
 
-#### member should hold a private-lesson time after booking one
+#### UI-24 · member should hold a private-lesson time after booking one
 
 - Covers: `#9243`
 - Oracle: the coach's offered time this scenario creates, and the app spec `#9243` (the time is held, and the coach and member are told). With Billing off the lesson is marked to pay, not charged. Not a calculation shared with the app.
@@ -352,11 +336,10 @@ Test design: UI · @acceptance · class and rule created in the test · not mock
   - Then the member holds that time
   - And the coach and the member are both told
   - And the lesson is marked to pay, with no card asked for
-- Status: approved
 
 Test design: UI · @acceptance · offered time created in the test · not mocked · gym seed from slice S7
 
-#### visitor should see a trial confirmation after booking a trial class
+#### UI-25 · visitor should see a trial confirmation after booking a trial class
 
 - Covers: `#9244`
 - Oracle: the trial class this scenario publishes, and the app spec `#9244` (the visitor gets a confirmation, staff see the trial, and membership is offered after the class). Not a calculation shared with the app.
@@ -368,13 +351,12 @@ Test design: UI · @acceptance · offered time created in the test · not mocked
   - Then the visitor sees a confirmation
   - And staff see that trial on the class list
   - And the visitor is offered membership
-- Status: approved
 
 Test design: UI · @acceptance · trial class created in the test · not mocked · gym seed from slice S7
 
 ### Point of sale (`#9250`, `#9252`)
 
-#### front desk should see the total with tax after selling a drop-in for cash
+#### UI-2 · front desk should see the total with tax after selling a drop-in for cash
 
 - Covers: `#9250`
 - Oracle: the drop-in price and the location's tax rule this scenario sets, and the app spec `#9250` (the till shows the lines, the tax and the total before payment, and cash completes the sale at once). The expected tax is worked out from that price and rule, whether prices include tax or not. Not the app's till code.
@@ -386,11 +368,10 @@ Test design: UI · @acceptance · trial class created in the test · not mocked 
 - Expected results:
   - Then the till showed the drop-in, the tax and the total before payment
   - And the sale shows as paid by cash
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · drop-in plan, tax rule and member created in the test · cash, not a card reader · not mocked · `/admin/till` from slice S9
 
-#### member should see a desk sale in their billing
+#### UI-3 · member should see a desk sale in their billing
 
 - Covers: `#9252`
 - Oracle: the sale this scenario completes for that member, and the app spec `#9252` (it appears in their billing history with its payment, and once paid a receipt can be emailed from the till). Not a calculation shared with the app.
@@ -401,13 +382,12 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · drop-in plan, ta
 - Expected results:
   - Then the till says the receipt was sent
   - And the sale's invoice and cash payment are listed in the member's billing
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and sale created in the test · the receipt mail itself is not read · not mocked · `/admin/till` from slice S9
 
 ### Facility access (`#9260`, `#9261`)
 
-#### member should be let in when their membership covers this time
+#### UI-10 · member should be let in when their membership covers this time
 
 - Covers: `#9260`
 - Oracle: the plan's allowed hours and the location's clock for this scenario, and the app spec `#9260` (a covering membership is let in and the entry is logged). Not a calculation shared with the app.
@@ -417,11 +397,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and sale 
 - Expected results:
   - Then they are let in
   - And the owner can see that entry in the access log
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and open-mat plan created in the test · kiosk page · not mocked · gym seed from slice S3
 
-#### member should be refused entry when they are outside their hours
+#### UI-11 · member should be refused entry when they are outside their hours
 
 - Covers: `#9261`
 - Oracle: the plan's allowed hours for this scenario, and the app spec `#9261` (outside those hours the member is refused and staff see why). Not a calculation shared with the app.
@@ -431,13 +410,12 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · member and open-
 - Expected results:
   - Then they are refused
   - And staff see that the reason is the hours
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · open-mat-only plan created in the test · kiosk page · not mocked · gym seed from slice S3
 
 ### Members' app (`#9270`, `#9273`)
 
-#### member should see their own gym when they open the phone app
+#### UI-19 · member should see their own gym when they open the phone app
 
 - Covers: `#9270`
 - Oracle: the organisation name and logo from the tenant's public config, the member's membership, and the app spec `#9270` (the phone app shows that name, the timetable, bookings, membership and progress). Not a calculation shared with the app.
@@ -447,11 +425,10 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · open-mat-only pl
 - Expected results:
   - Then they see the organisation's name and logo
   - And they see the timetable for their locations, their bookings, their membership and their progress
-- Status: approved
 
 Test design: UI · @acceptance @mobile · member created in the test · not mocked · gym seed from slice S8
 
-#### member should not see a switched-off feature in the phone app
+#### UI-26 · member should not see a switched-off feature in the phone app
 
 - Covers: `#9273`
 - Oracle: the owner setting for this scenario (Booking off), and the app spec `#9273` (a feature that is off does not appear). Not a calculation shared with the app.
@@ -460,13 +437,12 @@ Test design: UI · @acceptance @mobile · member created in the test · not mock
   2. When a member opens the phone app
 - Expected results:
   - Then booking is not offered
-- Status: approved
 
 Test design: UI · @acceptance @mobile · feature setting created in the test · not mocked · gym seed from slice S8
 
 ### Agents (`#9330`–`#9333`)
 
-#### coach should get an answer only from what they may see
+#### UI-27 · coach should get an answer only from what they may see
 
 - Covers: `#9330`
 - Oracle: the app spec `#9330` and umbrella FR-070 (the agent answers only from what that person may see). The coach's locations are the ones on their login. Not a calculation shared with the app.
@@ -476,11 +452,10 @@ Test design: UI · @acceptance @mobile · feature setting created in the test ·
   3. When they ask the agent about another location
 - Expected results:
   - Then the answer uses only their own location
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · two locations created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
 
-#### owner should see a proposal left unchanged until they confirm it
+#### UI-28 · owner should see a proposal left unchanged until they confirm it
 
 - Covers: `#9331`
 - Oracle: the record before the proposal, and the app spec `#9331` (nothing changes until the person confirms). Not a calculation shared with the app.
@@ -489,11 +464,10 @@ Test design: UI · @acceptance @local-sign-in · two locations created in the te
   2. When the owner has not confirmed it
 - Expected results:
   - Then the class is unchanged
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · class created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
 
-#### owner should still use a feature when its agent is off
+#### UI-29 · owner should still use a feature when its agent is off
 
 - Covers: `#9332`
 - Oracle: the app spec `#9332` (switching the agent off keeps the feature working). Not a calculation shared with the app.
@@ -503,11 +477,10 @@ Test design: UI · @acceptance @local-sign-in · class created in the test · no
 - Expected results:
   - Then the member holds the place
   - And no agent is offered
-- Status: approved
 
 Test design: UI · @acceptance · feature and agent settings created in the test · not mocked · gym seed from slice S13
 
-#### owner should see each feature's AI use against the monthly allowance
+#### UI-30 · owner should see each feature's AI use against the monthly allowance
 
 - Covers: `#9333`
 - Oracle: the metered use recorded for this scenario and the plan's allowance, and the app spec `#9333` (the owner sees use per feature, and a spent allowance stops only the agents). The figures are those meter records, not a model estimate.
@@ -519,7 +492,6 @@ Test design: UI · @acceptance · feature and agent settings created in the test
   - Then they see each feature's use against the allowance
   - And the agents stop
   - And the features themselves still work
-- Status: approved
 
 Test design: UI · @acceptance @local-sign-in · meter records created in the test · not mocked · gym seed from slice S13. Needs the AI foundation (sub-record 012)
 
@@ -527,7 +499,7 @@ Test design: UI · @acceptance @local-sign-in · meter records created in the te
 
 No requirement issue names these. They are the suite's one empty state, one failed-and-retried load and the sweep of the two gym pages a visitor reaches without signing in. None of them proves `#9211` or `#9244`: no form is submitted.
 
-#### visitor should be told when no class is open for a trial
+#### UI-7 · visitor should be told when no class is open for a trial
 
 - Covers: none, no requirement issue names the empty trial page
 - Oracle: a fixed mock body with no classes, for a location with Booking on. The page must say that none is open this week.
@@ -538,11 +510,10 @@ No requirement issue names these. They are the suite's one empty state, one fail
   - Then they are told there are no classes open to a trial this week
   - And no trial booking form is offered
 - Why: A blank page reads as broken, and the visitor does not come back.
-- Status: approved
 
 Test design: UI · @acceptance · mocked location list (the seeded location, Booking on) and an empty mocked trial list, so leftover locations and the calendar do not matter · mocked · slice keeps its own body schema (the generated schemas have no trial route)
 
-#### visitor should be able to try again when the trial classes cannot be loaded
+#### UI-8 · visitor should be able to try again when the trial classes cannot be loaded
 
 - Covers: none, no requirement issue names the failed trial page
 - Oracle: a fixed server failure followed by a fixed mock body with one class. The class offered after trying again is that body.
@@ -554,11 +525,10 @@ Test design: UI · @acceptance · mocked location list (the seeded location, Boo
   - Then the class from the fixed body is offered
   - And the load failure is no longer shown
 - Why: One brief failure should not cost the gym a new member.
-- Status: approved
 
 Test design: UI · @acceptance · mocked location list (the seeded location, Booking on) · mocked trial list that answers 500 until the test lifts it, then one class (the page does not retry by itself) · mocked · slice keeps its own body schema
 
-#### visitor should find no accessibility violations on the trial class page
+#### A11Y-25 · visitor should find no accessibility violations on the trial class page
 
 - Covers: none, a cross-cutting accessibility sweep; no requirement issue names it
 - Oracle: the WCAG 2.1 A and AA rules axe checks, with a seeded class offered. Not a calculation shared with the app.
@@ -568,11 +538,10 @@ Test design: UI · @acceptance · mocked location list (the seeded location, Boo
 - Expected results:
   - Then the trial class page has no accessibility violations
 - Why: It is the gym's public way in, linked from every page's navigation.
-- Status: approved
 
 Test design: A11y · @acceptance · seeded classes (`Sunday Gi` at BJJ Éire, `Monday Kids` at New York Open; either one is enough, because each drops out for some hours a week) · not mocked · `@gym-extras-on`: needs the server's Booking switch on, which the seed does not set · `tests/features/gym/gym.a11y.acceptance.spec.ts`, describe tags `@gym @a11y @desktop @squash` · scan after the booking form lists a class; the page asks each Booking location in turn, so allow the boot budget · the form is not submitted
 
-#### visitor should find no accessibility violations on the join page
+#### A11Y-26 · visitor should find no accessibility violations on the join page
 
 - Covers: none, a cross-cutting accessibility sweep; no requirement issue names it
 - Oracle: the WCAG 2.1 A and AA rules axe checks, on the join form with the seeded plans. Not a calculation shared with the app.
@@ -582,7 +551,6 @@ Test design: A11y · @acceptance · seeded classes (`Sunday Gi` at BJJ Éire, `M
 - Expected results:
   - Then the join page has no accessibility violations
 - Why: A visitor who cannot use the form cannot become a member online.
-- Status: approved
 
 Test design: A11y · @acceptance · seeded plans · not mocked · `@gym-extras-on`: needs the server's Billing switch on, which the seed does not set · `tests/features/gym/gym.a11y.acceptance.spec.ts` · scan after the plan choices have loaded · the form is not submitted, so no connected payment account is needed
 

@@ -3,74 +3,20 @@
   "permissions": {
     "deny": ["Read(./.env.*.local)", "Read(./playwright/.auth/**)", "Bash(git commit*)", "Bash(git push*)"]
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|Monitor|PowerShell|run_terminal_command|Shell|Read|read_file|view_file|Grep|grep|Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/pre-tool-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "^mcp__.+__browser_(navigate|tabs)$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/pre-tool-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/guard-edit.mjs\"",
-            "timeout": 10
-          }
-        ]
+  "extraKnownMarketplaces": {
+    "playwright-agentic-kit": {
+      "source": {
+        "source": "directory",
+        "path": "./node_modules/playwright-agentic-kit"
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|MultiEdit|Write|Delete|search_replace|write|delete_file|NotebookEdit|StrReplace",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/format-after-write.mjs\"",
-            "timeout": 90
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "matcher": "playwright-(api-tester|exploratory-tester|flake-hunter|mutation-auditor|test-generator|test-healer|test-planner|test-reviewer)",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/subagent-stop.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "matcher": "manual|auto",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/agentic-kit/plugins/pw-agentic-core/hooks/scripts/precompact-workflow.mjs\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
+    }
+  },
+  "enabledPlugins": {
+    "pw-agentic-core@playwright-agentic-kit": true,
+    "pw-agentic-explore@playwright-agentic-kit": true,
+    "pw-agentic-quality@playwright-agentic-kit": true,
+    "pw-agentic-specs@playwright-agentic-kit": true,
+    "pw-agentic-squash@playwright-agentic-kit": true,
+    "pw-agentic-tracing@playwright-agentic-kit": true
   }
 }

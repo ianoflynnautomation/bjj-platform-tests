@@ -116,11 +116,11 @@ scope is stored alongside the token.
 
 ## Browser tooling
 
-The CLI skill is the official one bundled with this Playwright pin. Its canonical copy is [`.agents/skills/playwright-cli/SKILL.md`](../playwright-cli/SKILL.md). Refresh it with `npx playwright cli install --skills`. That writes through the `.claude/skills` symlink into `.agents/skills/playwright-cli/`. Do not also pass `--skills=agents`; that path is the same directory. Delete `.agents/skills/playwright-cli` first when the refresh must not keep stale files (the copy does not remove extras). Playwright MCP remains available when that server is connected. Specs generated from a session still follow the feature-slice rules below; snapshot refs are session-only.
+The CLI skill is `playwright-cli` from the agentic kit. The kit refreshes it from Playwright's own copy, so do not run `npx playwright cli install --skills` here: it would add a second skill of the same name. Playwright MCP remains available when that server is connected. Specs generated from a session still follow the feature-slice rules below; snapshot refs are session-only.
 
 The planner and generator use the `playwright-test` MCP server in `.mcp.json`
 (`npx playwright run-test-mcp-server`, UI config, headless): their loops lean on
-its seed, recorder log and per-step introspection. The healer uses
+its seed, recorder log and per-step introspection. The investigator uses
 `npx playwright cli` instead: it runs the failing test with `--debug=cli` and
 attaches, which gives the same paused page at a fraction of the tokens (snapshots
 go to files, and no MCP tool schemas load), and it runs in any shell. The server sets
@@ -131,7 +131,7 @@ timeout, so the exploratory tester's `--debug=cli` session lasts as long as its 
 exist, so suite and CI runs never see the seed. The living spec is the plan: no
 `specs/*.plan.md`. The CLI skill's `references/spec-driven-testing.md` describes
 Playwright's own plan files and allows `test.fixme`. This suite's templates and
-the healer win where they disagree. When `npx playwright init-agents` is re-run
+the investigator win where they disagree. When `npx playwright init-agents` is re-run
 after a Playwright bump, compare its output with these files and carry over new
 tool names only; do not overwrite them. Keep `docs/agents.md` in step with the
 agent files.
@@ -145,7 +145,7 @@ GitHub Agentic Workflows (sources under `.github/workflows-aw/`, compiled to
 
 - `spec-review` — PR comment when tests and `specs/features/` disagree
 - `playwright-fix` — test-only heal from atest / Playwright JSON evidence,
-  reproduced on a local Docker stack by the `playwright-test-healer` subagent
+  reproduced on a local Docker stack (its prompt still names agents from before kit 3.0)
   (`workflow_dispatch`; not hooked to this repo's lint `CI`). An app defect
   that run reproduced is an issue on `ianoflynnautomation/bjj-platform`
 

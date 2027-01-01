@@ -16,7 +16,7 @@ This suite does not use the TypeScript `enum` keyword. A wire enum is an `as con
 - **Map name:** SCREAMING_SNAKE for a group that is not a wire enum (`API_ROUTES`, `TEST_IDS`, `NO_DATA_COPY`). Keys on those maps are camelCase (`bjjEvents`, `headerTitle`).
 - **Location:** wire enums live in `src/api/features/<feature>/<feature>.types.ts`. Paths live in `src/api/support/routes.ts`. Problem URIs live in `src/api/support/problem.ts`. UI test ids and copy live in `src/ui/pages/<feature>/<feature>.constants.ts`, or under `src/ui/pages/sections/` and `src/ui/pages/common/` when more than one feature shares them. Do not add an `enums/` directory.
 - **Repeated strings** that the app defines (paths, wire values, test ids, empty-state copy) come from those modules. A string used in one place stays inline.
-- **UI copy** matches the rendered app. Read it from the live page with `npx playwright cli` before writing a new value. The skill is `.agents/skills/playwright-cli/SKILL.md`.
+- **UI copy** matches the rendered app. Read it from the live page with `npx playwright cli` before writing a new value. Use the kit's `playwright-cli` skill.
 - **Changing a key or a wire value** is a search across specs, seeded fixtures, page objects, and badge maps. There is no separate refactor skill.
 
 ## File locations
@@ -109,7 +109,7 @@ Wire-enum values come from the Java enum and `zod.gen.ts`, not from a guess abou
 
 UI copy and test ids come from the rendered app. `NO_DATA_COPY` on gyms is the pattern: the strings are what the empty state shows, and the page object passes them to `expectNoDataState`.
 
-1. Read `.agents/skills/playwright-cli/SKILL.md`.
+1. Load the kit's `playwright-cli` skill.
 2. From the repo root, run `npx playwright cli`, open the route, and snapshot the text or `data-testid`.
 3. Put that exact string on the feature constants object.
 4. The page object consumes it. Specs call the page object. They do not repeat the sentence.
@@ -189,5 +189,5 @@ That is `env` in `src/shared/config`. The api project sets `baseURL` from `env.a
 ## See Also
 
 - `api-testing` skill — `API_ROUTES`, `ProblemType`, `expectProblem`, and `invalid-values.ts`.
-- `.agents/skills/playwright-cli/SKILL.md` — how to read rendered copy and `data-testid`s. Invoke it as `npx playwright cli` from the repo root.
+- the kit's `playwright-cli` skill — how to read rendered copy and `data-testid`s. Invoke it as `npx playwright cli` from the repo root.
 - `AGENTS.md` and the `suite-conventions` skill — feature slice layout and the rule that paths live in `src/api/support/routes.ts`.

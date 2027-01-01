@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "feature": "layout",
+  "scenarios": {
+    "UI-13": { "hash": "2194eab3bc71e836", "at": "2027-01-01", "migrated": true },
+    "UI-22": { "hash": "7b67b223dd775fab", "at": "2027-01-01", "migrated": true },
+    "UI-23": { "hash": "1cf6afd2df4ab7ee", "at": "2027-01-01", "migrated": true },
+    "UI-24": { "hash": "d18f4004649d8281", "at": "2027-01-01", "migrated": true },
+    "UI-25": { "hash": "1c37550b01d09000", "at": "2027-01-01", "migrated": true },
+    "UI-26": { "hash": "14f3afa127e71128", "at": "2027-01-01", "migrated": true },
+    "UI-27": { "hash": "99ede79b4ada27e5", "at": "2027-01-01", "migrated": true }
+  }
+}

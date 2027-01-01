@@ -38,20 +38,20 @@ Owners and managers see where the gym stands. Coaches see attendance and member 
 
 ### UI
 
-1. owner should see where the gym stands today · #9280
-2. front desk should see a check-in on the dashboard as soon as it is recorded · #9280, #9281
-3. owner should see the people behind a dashboard figure · #9281
-4. manager should see only their own locations on the dashboard · #9282
-5. coach should see no money on the dashboard · #9282
-6. owner should see revenue this month once Billing is on · #9280
-7. owner should see the revenue report for a chosen period · #9290
-8. owner should receive a spreadsheet of a report · #9291
-9. coach should not be able to open reports · #9293
-10. owner should see which hours are busiest · #9300
-11. owner should see which classes fill · #9301
-12. owner should see expected revenue to the financial year end · #9310
-13. owner should be told the forecast is uncertain when history is short · #9311
-14. member should be told about health labels when they join · #9324
+- UI-1 · owner should see where the gym stands today · #9280
+- UI-2 · front desk should see a check-in on the dashboard as soon as it is recorded · #9280, #9281
+- UI-3 · owner should see the people behind a dashboard figure · #9281
+- UI-4 · manager should see only their own locations on the dashboard · #9282
+- UI-5 · coach should see no money on the dashboard · #9282
+- UI-6 · owner should see revenue this month once Billing is on · #9280
+- UI-7 · owner should see the revenue report for a chosen period · #9290
+- UI-8 · owner should receive a spreadsheet of a report · #9291
+- UI-9 · coach should not be able to open reports · #9293
+- UI-10 · owner should see which hours are busiest · #9300
+- UI-11 · owner should see which classes fill · #9301
+- UI-12 · owner should see expected revenue to the financial year end · #9310
+- UI-13 · owner should be told the forecast is uncertain when history is short · #9311
+- UI-14 · member should be told about health labels when they join · #9324
 
 Titles 6 and 7 are tagged `@billing-off` and run only with `npm run test:billing-off`. Each block under Planned without a title here is work for `/cover-spec insights`, and a title is listed only in the change that adds its test.
 
@@ -69,7 +69,7 @@ Titles 6 and 7 are tagged `@billing-off` and run only with `npm run test:billing
 
 The dashboard is the admin area's Dashboard tab, `/admin/dashboard`, shown while the `Dashboard` feature is on, to every staff role (app spec slice S5). `GET /api/v1/dashboard/admin` answers the figures; `GET /api/v1/dashboard/admin/figure/{key}` answers the records behind one. Figures are cards, each a button named "Show the records behind {figure}": "Classes today", "Check-ins today", "Active members", "New members this week", "Trials this week", and with Billing on "Revenue this month" (with "Last month: {amount}") and "Failed payments this month". Test ids: `insights-dashboard`, `insights-figure`, `insights-figure-value`, `insights-sessions`, `insights-session-row`, `insights-checkin-trend`, `insights-drilldown`, `insights-drilldown-row`, `insights-nothing-on`. "Today" and "this week" are the location's day in `Europe/Dublin`. With Member insights on (slice S12), an owner, a manager or a coach also sees "Members drifting"; the front desk does not. While `Dashboard` is off and merch is on, `/admin/dashboard` leads to the shop's sales dashboard at `/admin/shop/dashboard` (`shop.md`).
 
-#### owner should see where the gym stands today
+#### UI-1 · owner should see where the gym stands today
 
 - Covers: `#9280`
 - Oracle: the members, classes and trials this scenario creates for today and this week, and the app spec `#9280` (the dashboard shows today's classes, active members, new members and trials). Counts are the size of those records.
@@ -83,7 +83,7 @@ The dashboard is the admin area's Dashboard tab, `/admin/dashboard`, shown while
 
 Test design: UI · @acceptance @local-sign-in · members and a class created in the test · not mocked. The owner sees every location, where parallel tests add and erase members, so a before-and-after difference is not stable. The test finds the created members by name behind the figure, and checks that the list's count equals the figure.
 
-#### front desk should see a check-in on the dashboard as soon as it is recorded
+#### UI-2 · front desk should see a check-in on the dashboard as soon as it is recorded
 
 - Covers: `#9280`, `#9281`
 - Oracle: the one check-in this scenario records, and the app spec `#9280` and `#9281` (check-ins today, the class's checked-in count and the last day of the seven-day chart all count the same records). The expected values are each read before the check-in plus one.
@@ -100,7 +100,7 @@ Test design: UI · @acceptance @local-sign-in · members and a class created in 
 
 Test design: UI · @acceptance @local-sign-in · a member and a session for today created in the test, front-desk login · not mocked. The chart's table (`insights-checkin-trend`, caption "Check-ins on each of the last 7 days") holds the numbers; read its last row rather than measuring bars. The rollup behind the chart is written after the check-in commits, so poll the reload for a few seconds.
 
-#### owner should see revenue this month once Billing is on
+#### UI-6 · owner should see revenue this month once Billing is on
 
 - Covers: `#9280`
 - Oracle: the cash payment this scenario records, and the app spec `#9280` (revenue this month and failed payments appear when Billing is on). The expected revenue is the figure read before the payment plus the payment's amount.
@@ -114,7 +114,7 @@ Test design: UI · @acceptance @local-sign-in · a member and a session for toda
 
 Test design: UI · @acceptance @local-sign-in · @gym-extras-on @billing-off · a member on a plan and a cash payment created in the test, at a new location with Billing off there only; the staff API switches Billing back on for every location · not mocked. Nothing else runs in that project, so the difference is exact. Members drifting join this scenario in slice S12; the dashboard shows no drifting figure before then.
 
-#### owner should see the people behind a dashboard figure
+#### UI-3 · owner should see the people behind a dashboard figure
 
 - Covers: `#9281`
 - Oracle: the same members the dashboard count was taken from. The app spec `#9281` says the list and the figure match. The expected count is the number of those records.
@@ -127,7 +127,7 @@ Test design: UI · @acceptance @local-sign-in · @gym-extras-on @billing-off · 
 
 Test design: UI · @acceptance @local-sign-in · the members from the dashboard scenario's pattern, created in this test · not mocked. The list is `insights-drilldown`, its rows `insights-drilldown-row`, and its count reads "{count} records"; find the created members by their unique names and compare the count with `insights-figure-value` on the same card.
 
-#### manager should see only their own locations on the dashboard
+#### UI-4 · manager should see only their own locations on the dashboard
 
 - Covers: `#9282`
 - Oracle: the locations on the manager's login, and the app spec `#9282` (a manager sees only those locations). Not a calculation shared with the app.
@@ -140,7 +140,7 @@ Test design: UI · @acceptance @local-sign-in · the members from the dashboard 
 
 Test design: UI · @acceptance @local-sign-in · two locations and a scoped manager created in the test · not mocked. Open each figure's list and check every row belongs to the manager's location.
 
-#### coach should see no money on the dashboard
+#### UI-5 · coach should see no money on the dashboard
 
 - Covers: `#9282`
 - Oracle: the app spec `#9282` (a coach and front desk see no money figures). Not a calculation shared with the app.
@@ -152,7 +152,7 @@ Test design: UI · @acceptance @local-sign-in · two locations and a scoped mana
 
 Test design: UI · @acceptance @local-sign-in · @gym-extras-on · coach login and a cash till sale created in the test, at a new location · not mocked. The owner's revenue there is read first, so there is money the coach is not shown. Billing stays on.
 
-#### owner should see the dashboard without a switched-off feature's figures
+#### UI-15 · owner should see the dashboard without a switched-off feature's figures
 
 - Covers: `#9283`
 - Oracle: the owner setting for this scenario (Billing off), and the app spec `#9283` (figures of a feature that is off are left out, and the page still opens). Not a calculation shared with the app.
@@ -165,7 +165,7 @@ Test design: UI · @acceptance @local-sign-in · @gym-extras-on · coach login a
 
 Test design: UI · @acceptance @local-sign-in · Billing left off · not mocked
 
-#### coach should see members drifting on the dashboard and the front desk should not
+#### UI-16 · coach should see members drifting on the dashboard and the front desk should not
 
 - Covers: `#9280`
 - Oracle: the adult member this scenario makes drift, and the app spec `#9280` with slice S12 (members drifting counts members labelled drifting at the caller's locations, shown only to roles that may see member insights). The expected value is the figure read before the calculation plus one.
@@ -183,7 +183,7 @@ Test design: UI · @acceptance @local-sign-in · member and attendance created i
 
 Reports are the admin area's Reports tab, `/admin/reports`, shown while the `Reporting` feature is on, to owners and managers only (app spec slice S10). A coach or front desk login has no tab, and the page says "Not allowed". `GET /api/v1/report/admin/{report}` answers `revenue`, `retention` or `attendance` for `from`, `to` (at most 366 days) and any `locationId`; `GET /api/v1/report/admin/drilldown` answers the records behind one row; `GET /api/v1/report/admin/{report}/export` answers the CSV (UTF-8 with a byte-order mark, header `metric,dimension,key,label,value,count,base,currency`). The page has report buttons "Revenue", "Retention" and "Attendance" (Revenue only with Billing on), "From", "To" and "Location" fields (last full month by default), "Split revenue by" (Location, Plan, Item, Payment method), a table whose records column has buttons named "Show the records behind {figure}, {part}", and "Export to a spreadsheet". Revenue rows start with a total per currency ("Total (EUR)"). Scheduled emails are a form under the report: "Name", "How often", the day, and "Send to" (an owner chooses among active owners and managers; a manager sends only to themselves), then "Save schedule". Test ids: `insights-reports`, `insights-report-table`, `insights-report-row`, `insights-report-drilldown`, `insights-report-drilldown-row`, `insights-report-export`, `insights-schedules`, `insights-schedule-row`, `insights-schedule-form`.
 
-#### owner should see the revenue report for a chosen period
+#### UI-7 · owner should see the revenue report for a chosen period
 
 - Covers: `#9290`
 - Oracle: the payments this scenario records in that period, and the app spec `#9290` (revenue can be read by plan, location, item and payment method). The total is the sum of those payment records.
@@ -197,7 +197,7 @@ Reports are the admin area's Reports tab, `/admin/reports`, shown while the `Rep
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on @billing-off · two cash payments on one plan at a new location, taken by hand while Billing is off there. A till sale will not do: the report puts it under "Not a plan" · not mocked · insights seed from slice S10
 
-#### owner should receive a spreadsheet of a report
+#### UI-8 · owner should receive a spreadsheet of a report
 
 - Covers: `#9291`
 - Oracle: the same report the owner is looking at. The app spec `#9291` says the file holds only what that person may see. The rows match the report on screen.
@@ -210,7 +210,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on @billing-off · two
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · a cash till sale at a new location · not mocked · insights seed from slice S10
 
-#### owner should see a report's figure when they ask in plain language
+#### UI-17 · owner should see a report's figure when they ask in plain language
 
 - Covers: `#9292`
 - Oracle: the fixed revenue report for the same period and locations. The app spec `#9292` says the answer's figure equals that report and is never estimated. The expected figure is the report's, not the model's.
@@ -224,7 +224,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · a cash till sale
 
 Test design: UI · @acceptance @local-sign-in · payments created in the test · not mocked · insights seed from slice S13. Needs the AI foundation (sub-record 012)
 
-#### coach should be told a revenue question is outside their role
+#### UI-18 · coach should be told a revenue question is outside their role
 
 - Covers: `#9293`
 - Oracle: the app spec `#9293` (a coach who asks about revenue is told it is outside their role, and is given nothing). Not a calculation shared with the app.
@@ -237,7 +237,7 @@ Test design: UI · @acceptance @local-sign-in · payments created in the test ·
 
 Test design: UI · @acceptance @local-sign-in · coach login · not mocked · insights seed from slice S10
 
-#### coach should not be able to open reports
+#### UI-9 · coach should not be able to open reports
 
 - Covers: `#9293`
 - Oracle: the app spec `#9293` as built in slice S10 (coach and front desk get no reports; `GET /api/v1/report/admin/revenue` refuses them with 403 `reason` `role`). Not a calculation shared with the app.
@@ -256,7 +256,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · coach login at a
 
 Attendance patterns are the admin area's "Attendance patterns" tab, `/admin/attendance-analytics`, shown while the `AttendanceAnalytics` feature is on (it needs `Attendance`), to owners and managers only. `GET /api/v1/attendance-analytics/admin/peak-hours` answers check-ins by weekday and hour in each location's time zone, and by month; `GET /api/v1/attendance-analytics/admin/classes` answers each class's average fill for `below` and `fills` levels (25 and 80 by default). Each location has a heatmap table named "Check-ins by weekday and hour at {location}", each cell holding its count, a line "Busiest: {weekday} at {HH:00}, {count} check-ins.", and a "Check-ins by month" table. Class fill is a table with "Average fill" (against the session's capacity, else the class's, else its usual size, shown "of usual size"), "By week" and a status word: "Fills", "Runs under" or "In between". Test ids: `insights-analytics`, `insights-peak-hours`, `insights-peak-busiest`, `insights-class-fill`, `insights-class-fill-row`.
 
-#### owner should see which hours are busiest
+#### UI-10 · owner should see which hours are busiest
 
 - Covers: `#9300`
 - Oracle: the attendance this scenario records by hour and weekday, and the app spec `#9300` (the page shows attendance by hour and weekday for each location). The busiest hour is the one with the most of those records.
@@ -270,7 +270,7 @@ Attendance patterns are the admin area's "Attendance patterns" tab, `/admin/atte
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · two classes today at a new location, at 00:00 and 01:00, with different numbers checked in. A check-in cannot be in the future, so it needs to be after 01:05 in Dublin · not mocked · insights seed from slice S10
 
-#### owner should see which classes fill
+#### UI-11 · owner should see which classes fill
 
 - Covers: `#9301`
 - Oracle: the class capacities and the check-ins this scenario records (bookings do not count toward fill). The app spec `#9301` says each class shows its average fill. Fill is attendances divided by capacity, from those records.
@@ -287,7 +287,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · classes and atte
 
 The forecast is the admin area's "Forecast" tab, `/admin/forecast`, shown while the `RevenueForecasting` feature is on (it needs `Billing`), to owners and managers only. `GET /api/v1/forecast/admin` answers each month from this month to the financial year end, with `expected`, `low` and `high` in minor units, and `uncertain` with `reasons` `historyShort` under three months of billing. The year end is 31 December until the owner sets another with `PUT /api/v1/organisation/admin/financial-year-end` (the "Financial year end" form on the same page, owner only). The page says "To the financial year end, {date}." and shows, per currency, a chart and a table "Expected revenue each month in {currency}" with "Month", "Expected", "Range" ("{low} to {high}") rows. "What it is based on" lists the memberships renewing on their own schedule, the monthly cancellation rate and members joining a month. Under three months it says "This forecast is uncertain: there are fewer than three months of billing history, so it counts scheduled renewals only, with no cancellations, joiners or class packs." Test ids: `admin-tab-forecast`, `insights-forecast`, `insights-forecast-row`, `insights-forecast-basis`, `insights-forecast-uncertain`, `insights-forecast-new-location`, `insights-forecast-what-if`, `insights-forecast-year-end`.
 
-#### owner should see expected revenue to the financial year end
+#### UI-12 · owner should see expected revenue to the financial year end
 
 - Covers: `#9310`
 - Oracle: the membership schedules this scenario creates and the financial year end the owner set. The app spec `#9310` says each month to that date is shown, with a low and a high. The months shown run to that date. The range itself is the app's forecast, so this journey checks the months and the basis, not the percentile arithmetic (that stays T1).
@@ -302,7 +302,7 @@ The forecast is the admin area's "Forecast" tab, `/admin/forecast`, shown while 
 
 Test design: UI · @acceptance @local-sign-in @gym-extras-on · one monthly membership at a new location, which the page shows under New locations. The year end is one shared setting, so the test only reads it. In December the months run to the end of the next year (app spec) · not mocked · insights seed from slice S11
 
-#### owner should be told the forecast is uncertain when history is short
+#### UI-13 · owner should be told the forecast is uncertain when history is short
 
 - Covers: `#9311`
 - Oracle: the billing history this scenario creates (under three months), and the app spec `#9311` (the forecast is marked uncertain and uses scheduled renewals only). Not a calculation shared with the app.
@@ -320,7 +320,7 @@ Test design: UI · @acceptance @local-sign-in @gym-extras-on · one monthly memb
 
 Member insights is the admin area's Member insights tab, `/admin/member-insights`, shown while the `MemberInsights` feature is on, to an owner, a manager or a coach; the front desk gets "not allowed" (app spec slice S12). `GET /api/v1/member-insights/admin` answers the labels; `GET /api/v1/member-insights/admin/member/{memberId}` answers one member's view. The page opens on drifting members; filter buttons are named "Drifting ({count})", "Thriving ({count})", "Steady ({count})", "Opted out ({count})" and "Everyone". Each member's name is a button "Show {name}". The attendance reason reads "Attending {n} a week, down from a usual {m}". The member's view shows the label, the reasons, "Over the last 26 weeks", and for a drifting member a read-only text box labelled "Drafted message" with a "Copy message" button and "Nothing is sent from here."; there is no send button. Test ids: `insights-member-insights`, `insights-member-health-row`, `insights-member-health`, `insights-member-insights-look-back`, `admin-tab-member-insights`. The join page shows the notice (`gym-insights-notice`) with a link "Open my settings" to `/m/settings`, where a signed-in member's checkbox "Leave me out of member insights" (`gym-settings`) sets `PUT /api/v1/me/insights-opt-out`. Labels are worked out by a nightly run (04:00 UTC); a journey that needs a fresh calculation runs against a stack whose `BJJPLATFORM_MEMBERHEALTH_SWEEPCRON` is set to run every minute (app config `bjj-platform.member-health.sweep-cron`), and waits for the page's "Worked out on {date}." to change. Members under 18 are never labelled, nor is a member with no date of birth whom someone else pays for, so every member these journeys create is an adult with a date of birth. Only members holding a live membership (trial, active, frozen, past due or cancelling) are labelled, so each member also needs a membership.
 
-#### coach should see who is thriving and who is drifting
+#### UI-19 · coach should see who is thriving and who is drifting
 
 - Covers: `#9320`
 - Oracle: the attendance pattern this scenario records against each member's own usual attendance, and the app spec `#9320` (labels are thriving, steady or drifting, each with reasons). The drifting member is the one whose recent attendance fell off that usual. The label rule's arithmetic stays T1. This journey checks that the named member appears with a reason.
@@ -334,7 +334,7 @@ Member insights is the admin area's Member insights tab, `/admin/member-insights
 
 Test design: UI · @acceptance @local-sign-in · two adult members and their attendance created in the test · not mocked · insights seed from slice S12
 
-#### coach should see a draft message that has not been sent
+#### UI-20 · coach should see a draft message that has not been sent
 
 - Covers: `#9321`
 - Oracle: the drifting member from this scenario, and the app spec `#9321` (a draft is shown and is sent only if a person sends it). The member's messages before the scenario are the oracle that nothing was sent.
@@ -347,7 +347,7 @@ Test design: UI · @acceptance @local-sign-in · two adult members and their att
 
 Test design: UI · @acceptance @local-sign-in · member created in the test · not mocked · insights seed from slice S12
 
-#### member should be told about health labels when they join
+#### UI-14 · member should be told about health labels when they join
 
 - Covers: `#9324`
 - Oracle: the organisation's privacy notice, and the app spec `#9324` (joining tells an adult that staff see a health label from attendance, bookings and payments). Not a calculation shared with the app.
@@ -359,7 +359,7 @@ Test design: UI · @acceptance @local-sign-in · member created in the test · n
 
 Test design: UI · @acceptance @gym-extras-on · the join page, where the notice stands above the form. Nothing is submitted · not mocked · insights seed from slice S12
 
-#### member should be left out of health labels after opting out
+#### UI-21 · member should be left out of health labels after opting out
 
 - Covers: `#9324`
 - Oracle: the member's opt-out, and the app spec `#9324` (from the next calculation they are left out, and staff see only that they opted out). Not a calculation shared with the app.

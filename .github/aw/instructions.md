@@ -33,9 +33,10 @@ Use `@aplaytest/*` (the `atest` repo) for classify / heal / score. Do not
 re-run the full suite inside the agent job.
 
 `playwright-fix` may re-run the **failing tests only**, against the Docker
-stack its `steps:` start on loopback (`APP_ENV=docker`, no auth). Delegate UI
-failures to the `playwright-test-healer` subagent (Playwright CLI, not MCP) and
-API failures to `playwright-api-tester`. A test that passes on the stack but
+stack its `steps:` start on loopback (`APP_ENV=docker`, no auth). Send each
+failure to the `playwright-test-investigator` subagent (Playwright CLI, not MCP),
+which changes nothing. When the test is at fault, give its diagnosis to
+`playwright-test-generator` (UI) or `playwright-api-tester` (API). A test that passes on the stack but
 failed upstream is environment or flake evidence, not a clean bill of health.
 
 ## Specs

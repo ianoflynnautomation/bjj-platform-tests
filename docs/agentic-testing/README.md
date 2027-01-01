@@ -3,35 +3,34 @@
 This folder documents the operating model for the BJJ Platform's Playwright test
 agents. It complements, rather than replaces, the existing guides:
 
-- [`../agents.md`](../agents.md): how to run the eight specialist agents.
+- [`../agents.md`](../agents.md): how to run the specialist agents.
 - [`../spec-guide.md`](../spec-guide.md): how behaviour is specified and mapped to tests.
-- [`.claude/agent-handoff-contract.md`](../../.claude/agent-handoff-contract.md): canonical agent report format.
+- `references/handoff-contract.md` in the kit's `agentic-testing` skill: canonical agent report format.
 - `.agentic/state.md` (local, gitignored): orchestrator-maintained workflow ledger.
 
 ## Recommended repository layout
 
 ```text
-agentic-kit/                          # shared kit: submodule pinned to a release tag
+node_modules/playwright-agentic-kit/  # shared kit: dev dependency pinned to a release tag
 └── plugins/pw-agentic-core/
-    ├── agents/                       # the eight specialists
+    ├── agents/                       # the five core specialists
     ├── commands/cover-spec.md     # acceptance-coverage orchestrator
     ├── commands/resume-spec.md    # approved scenarios that have no test
     ├── commands/triage.md         # failed-run classification orchestrator
     ├── commands/audit.md          # mutation audit, outside cover-spec
-    ├── commands/explore.md        # one exploratory session, outside cover-spec
     ├── hooks/scripts/*.mjs           # guardrail hooks
     └── skills/agentic-testing/       # policy, hand-off contract, templates
+                                      # plugins/pw-agentic-explore: /explore, its agent and skill
 
 .claude/
-├── settings.json                     # registers the kit's hook scripts
-├── agent-handoff-contract.md  -> kit
-├── agents/                    -> kit
-├── commands/cover-spec.md  -> kit
-├── commands/resume-spec.md -> kit
-├── commands/triage.md      -> kit
-├── commands/audit.md       -> kit
-├── commands/explore.md     -> kit
-└── rules/playwright-agent-policy.md -> kit
+├── settings.json                     # turns the kit's plugins on; permission denials
+├── commands/                         # this repository's own commands
+└── skills -> .agents/skills          # this repository's own skills
+
+.grok/
+├── config.toml                       # turns the same plugins on for Grok
+├── plugins/ -> kit
+└── agents   -> kit
 
 .agentic/
 └── state.md                          # workflow ledger (paths.workflowLedger), gitignored
@@ -46,7 +45,7 @@ docs/
     └── troubleshooting.md
 ```
 
-Keep hook scripts, agents and the canonical hand-off contract in the kit; `.claude/` links to them.
+Keep hook scripts, agents and the canonical hand-off contract in the kit.
 Keep explanatory documentation under `docs/`. Do not maintain a second, competing
 copy of the contract in this documentation folder.
 

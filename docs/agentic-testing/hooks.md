@@ -10,7 +10,7 @@ and preserve diagnostics, not attempt to perform the agents' testing work.
 | `pre-tool-guard.mjs`      | `PreToolUse`   | Shared command guards plus named-agent scope restrictions.                    |
 | `guard-edit.mjs`          | `PreToolUse`   | Protects sensitive/generated paths and blocks selected prohibited edits.      |
 | `format-after-write.mjs`  | `PostToolUse`  | Formats successfully changed supported files with Prettier.                   |
-| `subagent-stop.mjs`       | `SubagentStop` | Requires a structured handoff from the eight named specialists.               |
+| `subagent-stop.mjs`       | `SubagentStop` | Requires a structured handoff from the named specialists.                     |
 | `precompact-workflow.mjs` | `PreCompact`   | Preserves the current ledger and workflow instructions in compaction context. |
 
 ## Event responsibilities
@@ -26,17 +26,17 @@ and preserve diagnostics, not attempt to perform the agents' testing work.
 ## Installation checklist
 
 The scripts live in the shared kit, in
-[`agentic-kit/plugins/pw-agentic-core/hooks/scripts/`](../../agentic-kit/plugins/pw-agentic-core/hooks/scripts/).
+`node_modules/playwright-agentic-kit/plugins/pw-agentic-core/hooks/scripts/`.
 
-- **Another repository** installs the `pw-agentic-core` plugin; its
-  [`hooks.json`](../../agentic-kit/plugins/pw-agentic-core/hooks/hooks.json) registers the
-  scripts with `${CLAUDE_PLUGIN_ROOT}`. It adds `agentic.config.json` and does not register
-  the hooks again in its own settings.
-- **This repository** registers the same scripts by path in `.claude/settings.json`,
-  because it holds the kit as a submodule. Do not also enable the plugin here.
+- **The plugin registers them** in its `hooks/hooks.json`. This repository turns the plugin on in
+  `.claude/settings.json` (Claude Code) and `.grok/config.toml` (Grok). Do not register the scripts
+  again in either place.
+- **They need two things:** `npm ci`, and a folder the user has trusted. Otherwise no hook runs, and no
+  message says so. `npx agentic-doctor` fails when a plugin's folder is missing. The `permissions.deny`
+  rules in `.claude/settings.json` apply in either case.
 - **To change a hook,** change it in the kit repository, run `npm test` there (hook
   decisions for sample repositories), validate the behaviour in the target Claude Code
-  version, release a tag, then move this repository's `agentic-kit` pin to it.
+  version, release a tag, then update the dependency here.
 
 ## Important limitations
 

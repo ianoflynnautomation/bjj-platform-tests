@@ -1,5 +1,5 @@
 {
-  "$schema": "./agentic.config.schema.json",
+  "$schema": "./node_modules/playwright-agentic-kit/plugins/pw-agentic-core/schema/agentic.config.schema.json",
   "paths": {
     "featureSpecs": "specs/features",
     "specTemplates": "specs/templates",
@@ -24,6 +24,7 @@
     "typecheck": "npm run typecheck",
     "lint": "npm run lint",
     "mutationAudit": "npm run mutation:audit",
+    "agentic": "npm run agentic --",
     "traceCorrelate": "npm run trace:correlate"
   },
   "specCheck": {
@@ -40,6 +41,10 @@
     "specPattern": "{featureTests}/{feature}/{feature}.ui.acceptance.spec.ts"
   },
   "protectedPaths": [
+    {
+      "glob": "node_modules/**",
+      "reason": "installed packages, the agentic kit and its hooks included; change the kit in its own repository"
+    },
     {
       "glob": "src/api/generated/**",
       "reason": "generated from OpenAPI; use the API schema generation command"

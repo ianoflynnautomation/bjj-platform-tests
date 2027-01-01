@@ -3,7 +3,7 @@
 One report per exploratory session, written by the `playwright-exploratory-tester`
 agent (or by hand, from the same template):
 `<YYYY-MM-DD>-<charter-slug>.md`. Template and method:
-[`.agents/skills/exploratory-testing/`](../../.agents/skills/exploratory-testing/SKILL.md).
+the kit's `exploratory-testing` skill.
 
 These reports are evidence, not the spec. **Candidate scenarios** in a report enter
 `specs/features/<feature>.md` only when `playwright-test-planner` (or you) accepts

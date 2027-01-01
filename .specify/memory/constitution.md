@@ -19,8 +19,9 @@ layer; a UI scenario does not re-prove a rule an API scenario owns.
 ### II. Spec is the oracle; seeded data is the fixture
 
 Feature behaviour is specified in `specs/features/` here and in
-`bjjeire-java/specs/`. The numbered titles in a feature spec **are** the test
-titles, and `npm run spec:check` fails when they differ. Every scenario names
+`bjjeire-java/specs/`. Each scenario has a permanent id, and its title **is** the test
+title; `npm run spec:check` fails when they differ, or when an approved scenario
+was edited and not approved again. Every scenario names
 the requirement it covers (`Covers:`): the GitLab requirement issue (`#142`
 in `bjjeire/requirements`), or `none` with the reason. The epic stays on the
 spec's **Requirements** line. It also names
