@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoRoute } from '@ui/support';
 import { COMPETITION_ADMIN_COPY as COPY, COMPETITION_ADMIN_TEST_IDS as IDS } from './competitions.constants';
@@ -76,6 +77,51 @@ export class CompetitionAdminPage {
     const row = this.page.getByTestId(IDS.listItem).filter({ has: this.page.getByText(name, { exact: true }) });
     await expect(row).toHaveCount(1);
     await expect(row.getByTestId(IDS.listItemStatus)).toHaveText(status);
+  }
+
+  private get signUps(): Locator {
+    return this.page.getByTestId(IDS.signUps);
+  }
+
+  /** Opens one competition's own screen and waits for its first sign-up. */
+  async openSignUps(competitionId: string): Promise<void> {
+    await gotoRoute(this.page, `${COPY.route}/${competitionId}`, this.signUps.getByTestId(IDS.signUpRow).first());
+  }
+
+  /** Downloads the sign-ups as the screen offers them and returns the file's text. */
+  async downloadSignUps(): Promise<string> {
+    const downloaded = this.page.waitForEvent('download');
+    await this.page.getByTestId(IDS.signUpsExport).click();
+    return readFile(await (await downloaded).path(), 'utf8');
+  }
+
+  /** One sign-up is listed, with the athlete's name, division and academy. */
+  async expectOnlySignUp({ name, division, academy }: Record<'name' | 'division' | 'academy', string>): Promise<void> {
+    const row = this.signUps.getByTestId(IDS.signUpRow);
+    await expect(row).toHaveCount(1);
+    await expect(row.getByText(name, { exact: true })).toBeVisible();
+    await expect(row.getByTestId(IDS.signUpDivision)).toHaveText(division);
+    await expect(row.getByText(academy, { exact: true })).toBeVisible();
+  }
+
+  /** Nothing in the page's main area matches `details`. */
+  async expectNowhere(details: RegExp): Promise<void> {
+    await expect(this.page.getByRole('main')).not.toContainText(details);
+  }
+
+  /** The open competition has no edit form and no button to cancel it, or to move, cancel or refund a sign-up. */
+  async expectNoCompetitionControls(): Promise<void> {
+    await expect(this.signUps).toBeVisible();
+    for (const id of [IDS.form, IDS.cancel, IDS.signUpMove, IDS.signUpCancel]) {
+      await expect(this.page.getByTestId(id)).toHaveCount(0);
+    }
+    await expect(this.page.getByRole('main').getByRole('button', { name: /refund/i })).toHaveCount(0);
+  }
+
+  /** The competitions list is shown without the create form. */
+  async expectListWithoutCreateForm(): Promise<void> {
+    await this.goToSignedIn();
+    await expect(this.form).toHaveCount(0);
   }
 
   async expectSignInPrompt(): Promise<void> {

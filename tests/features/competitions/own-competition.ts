@@ -52,6 +52,9 @@ export type OwnCompetition = Readonly<{
   closeRegistration: () => Promise<void>;
 }>;
 
+/** How a test's competition may differ: its places (no limit unless set) and its seeded location (BJJ Éire unless set). */
+export type OwnCompetitionOptions = Readonly<{ places?: number | undefined; locationId?: string | undefined }>;
+
 /** A unique name and address for a competition a test creates. */
 export function newCompetitionIdentity(prefix = 'PW'): Readonly<{ name: string; slug: string }> {
   const token = faker.string.alphanumeric({ length: TOKEN_LENGTH, casing: 'lower' });
@@ -68,7 +71,7 @@ export function newCompetitionIdentity(prefix = 'PW'): Readonly<{ name: string; 
 export async function withOwnCompetition(
   playwright: PlaywrightApi,
   use: (competition: OwnCompetition) => Promise<void>,
-  places?: number,
+  { places, locationId = SEEDED_HOME_LOCATION.id }: OwnCompetitionOptions = {},
 ): Promise<void> {
   const api = await newLocalApiContext(playwright);
   try {
@@ -78,7 +81,7 @@ export async function withOwnCompetition(
     const created = await createCompetition(api, authHeaders, {
       slug,
       name,
-      locationId: SEEDED_HOME_LOCATION.id,
+      locationId,
       description: `Created by an acceptance test (${slug}).`,
       date: '2035-06-02',
       venue: { venue: 'PW Hall', address: '1 Main Street, Dublin' },
@@ -104,7 +107,7 @@ export async function withOwnCompetition(
         slug,
         name,
         feeCents,
-        fee: '€25.00',
+        fee: created.currency === 'USD' ? 'US$25.00' : '€25.00',
         divisions: [own(0), own(1), own(2)],
         closeRegistration: () => closeRegistration(api, authHeaders, created.id, new Date(Date.now() - MINUTE_MS)),
       });

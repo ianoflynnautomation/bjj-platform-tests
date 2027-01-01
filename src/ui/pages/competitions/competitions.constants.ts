@@ -128,6 +128,13 @@ export const COMPETITION_ADMIN_TEST_IDS = {
   divisionRow: 'bjjeire-competition-admin-division-row',
   publish: 'bjjeire-competition-admin-publish',
   status: 'bjjeire-competition-admin-status',
+  cancel: 'bjjeire-competition-admin-cancel',
+  signUps: 'bjjeire-competition-admin-sign-ups',
+  signUpRow: 'bjjeire-competition-admin-sign-ups-row',
+  signUpDivision: 'bjjeire-competition-admin-sign-ups-row-division',
+  signUpMove: 'bjjeire-competition-admin-sign-ups-row-move',
+  signUpCancel: 'bjjeire-competition-admin-sign-ups-row-cancel',
+  signUpsExport: 'bjjeire-competition-admin-sign-ups-export',
 } as const;
 
 export const COMPETITION_ADMIN_COPY = {

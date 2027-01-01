@@ -89,6 +89,28 @@ export async function closeRegistration(
   await expectOk('PUT competition', response);
 }
 
+const adminSignUpsPageSchema = z.looseObject({
+  data: z.array(
+    z.looseObject({
+      displayName: z.string(),
+      email: z.string().nullish(),
+      phone: z.string().nullish(),
+      dateOfBirth: z.string().nullish(),
+    }),
+  ),
+});
+export type AdminSignUp = z.infer<typeof adminSignUpsPageSchema>['data'][number];
+
+/** `GET /competition/{id}/registration`: the sign-ups as the signed-in staff member may see them (first page). */
+export async function readAdminSignUps(
+  request: APIRequestContext,
+  headers: Headers,
+  id: string,
+): Promise<readonly AdminSignUp[]> {
+  const response = await request.get(`${resourcePath(API_ROUTES.competition, id)}/registration`, { headers });
+  return expectSchema(adminSignUpsPageSchema, await expectOk('GET sign-ups', response)).data;
+}
+
 /** `POST /competition/{id}/cancel`: takes a test's competition off the site again (there is no delete). */
 export async function cancelCompetition(request: APIRequestContext, headers: Headers, id: string): Promise<void> {
   await expectOk('POST cancel', await request.post(`${resourcePath(API_ROUTES.competition, id)}/cancel`, { headers }));

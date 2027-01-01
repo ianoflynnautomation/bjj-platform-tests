@@ -1288,6 +1288,18 @@
           ]
         },
         {
+          "id": "#9107",
+          "ownedBy": null,
+          "elsewhere": false,
+          "scenarios": [
+            {
+              "title": "coach should see sign-ups without athletes' contact details",
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-coach.ui.acceptance.spec.ts"
+            }
+          ]
+        },
+        {
           "id": "none",
           "ownedBy": null,
           "elsewhere": false,
@@ -2681,11 +2693,6 @@
           "elsewhere": false,
           "scenarios": [
             {
-              "title": "coach should see sign-ups without athletes' contact details",
-              "state": "planned",
-              "test": null
-            },
-            {
               "title": "front desk should see an order's delivery details without the shopper's email or phone",
               "state": "tested",
               "test": "tests/features/platform/platform-staff-front-desk.ui.acceptance.spec.ts"
@@ -2811,8 +2818,8 @@
             },
             {
               "title": "client should be refused the staff profile with an account holder's token",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/platform/platform.api.acceptance.spec.ts"
             }
           ]
         },
@@ -3133,14 +3140,6 @@
         },
         {
           "kind": "scenario-without-test",
-          "title": "coach should see sign-ups without athletes' contact details",
-          "state": "planned",
-          "requirements": [
-            "#9107"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
           "title": "owner should be taken to Stripe to connect the organisation's payment account",
           "state": "planned",
           "requirements": [
@@ -3153,14 +3152,6 @@
           "state": "planned",
           "requirements": [
             "#9120"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused the staff profile with an account holder's token",
-          "state": "planned",
-          "requirements": [
-            "#9131"
           ]
         },
         {

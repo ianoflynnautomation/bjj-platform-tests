@@ -89,6 +89,7 @@ with their BJJ Éire account (`accounts.md`), gives competitor details and signs
 58. competitor should be told the competition is full and not be charged when it has reached its limit · `#5020`
 59. competitor should be warned that no refund is due before cancelling after registration closes · `#5023`
 60. competitor should move to another division at no extra charge while registration is open · `#5024`
+61. coach should see sign-ups without athletes' contact details · `#9107`
 
 Scenarios 1–19, 22 and 24 were withdrawn on 2026-12-11 with their tests (the directory list is retired, app spec 006).
 The scenario for the BJJ Éire logo on each featured card was withdrawn on 2026-12-31 with its test: `#3006`, as amended by
@@ -100,7 +101,8 @@ Scenarios 20, 21 and 23 are in `competitions-featured.ui.acceptance.spec.ts` (21
 `competitions-registration.ui.acceptance.spec.ts` (data-driven over `not open yet` and `closed`); 31 in
 `competitions-finished.ui.acceptance.spec.ts`; 32 in `competitions-competitors.ui.acceptance.spec.ts`; 47 in `competitions-sign-up.ui.acceptance.spec.ts`; 33 and 48 to 51 in `competitions-finished.ui.acceptance.spec.ts`; 52 to 55 in
 `competitions-paid.ui.acceptance.spec.ts` (`@stripe-paid`); 56 in `competitions-admin.ui.acceptance.spec.ts`; 57 to 60 in
-`competitions-paid-changes.ui.acceptance.spec.ts` (`@stripe-paid`).
+`competitions-paid-changes.ui.acceptance.spec.ts` (`@stripe-paid`); 61 in
+`competitions-coach.ui.acceptance.spec.ts` (`@stripe-paid`).
 Scenarios 34 to 46 came from the tournaments spec (see [Folded from the tournaments spec](#folded-from-the-tournaments-spec-2026-11-17)):
 34 to 36 are in `competitions-navigation.ui.acceptance.spec.ts` (34 pins the flag off in the browser, so it runs on any
 environment), 37 to 39 in `competitions-detail.ui.acceptance.spec.ts`, 40 to 43 in
@@ -1272,6 +1274,23 @@ Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · o
 - Status: approved
 
 Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition, fresh account · moves between two gi weight classes · not mocked. Refusals (not eligible, already held) stay at T2.
+
+#### coach should see sign-ups without athletes' contact details
+
+- Covers: `#9107`
+- Oracle: the app spec `#9107` (a coach sees no email, phone or date of birth) and FR-001b (name, division, academy and team only). The private details are the ones the test gave its athlete.
+- Steps:
+  1. Given competitions are switched on
+  2. And a competition at the coach's location has a paid sign-up with an email, phone and date of birth (setup)
+  3. When `coach@bjjeire.test` reads its sign-ups and their CSV
+- Expected results:
+  - Then each sign-up shows the athlete's name, division and academy
+  - And no email, phone or date of birth appears in the page or the CSV
+  - And the competition offers no edit form, cancel, move or refund, and the competitions list offers no create form
+- Why: an athlete's contact details and birthday must not reach staff who do not need them.
+- Status: approved
+
+Test design: UI · @acceptance @competitions-on @local-sign-in @stripe-paid · own competition at New York Open, the seeded coach's only location (`competitionLocationId`), one paid sign-up · not mocked. Moved from `platform.md` on 2027-01-01: it was held because no seeded sign-up is at that location. The setup reads the sign-up as an owner first, so the details are there to hide.
 
 ## Held for a product decision
 
