@@ -2175,8 +2175,8 @@
           "scenarios": [
             {
               "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/assets.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2216,8 +2216,8 @@
           "scenarios": [
             {
               "title": "visitor on a phone should reach the basket from the header",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/mobile-nav.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2228,8 +2228,8 @@
           "scenarios": [
             {
               "title": "visitor should get the site's fonts from the site itself",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/assets.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2240,8 +2240,8 @@
           "scenarios": [
             {
               "title": "visitor should keep their theme when moving between public, account and admin pages",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/theme.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2264,8 +2264,8 @@
           "scenarios": [
             {
               "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/assets.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2276,8 +2276,8 @@
           "scenarios": [
             {
               "title": "visitor on a phone should reach the basket from the header",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/layout/mobile-nav.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -2379,42 +2379,7 @@
           ]
         }
       ],
-      "gaps": [
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see a neutral placeholder on a competition card when the organisation has no logo",
-          "state": "planned",
-          "requirements": [
-            "#3006",
-            "#9198"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor on a phone should reach the basket from the header",
-          "state": "planned",
-          "requirements": [
-            "#9192",
-            "#9199"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should get the site's fonts from the site itself",
-          "state": "planned",
-          "requirements": [
-            "#9193"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should keep their theme when moving between public, account and admin pages",
-          "state": "planned",
-          "requirements": [
-            "#9195"
-          ]
-        }
-      ]
+      "gaps": []
     },
     {
       "feature": "performance",

@@ -8,6 +8,10 @@ import { squash } from '@squash/annotations';
 const mobileToggle = 'navigation-mobile-toggle';
 const mobilePanel = 'navigation-mobile-panel';
 
+const NARROWEST_PHONE_WIDTH = 320;
+const COMMON_PHONE_WIDTH = 390;
+const PHONE_HEIGHT = 700;
+
 test.describe(
   'Mobile navigation UI acceptance',
   { tag: ['@layout', '@navigation', '@ui', '@mobile', '@squash'] },
@@ -33,6 +37,39 @@ test.describe(
           for (const { name, path } of HEADER_NAV_LINKS) {
             await expect(panel.getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
           }
+        });
+      },
+    );
+
+    test(
+      'visitor on a phone should reach the basket from the header',
+      {
+        tag: '@acceptance',
+        annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+      },
+      async ({ page, headerSection }) => {
+        const atEachWidth = async (check: () => Promise<void>) => {
+          for (const width of [NARROWEST_PHONE_WIDTH, COMMON_PHONE_WIDTH]) {
+            await page.setViewportSize({ width, height: PHONE_HEIGHT });
+            await check();
+          }
+        };
+
+        await test.step('Given merch is on and the viewport is 320px, then 390px, wide', async () => {
+          // The auto fixture pins `Merch` on. Both widths are checked on the one page below.
+          await page.setViewportSize({ width: NARROWEST_PHONE_WIDTH, height: PHONE_HEIGHT });
+        });
+
+        await test.step('When the visitor opens the default page', async () => {
+          await gotoAppShell(page, '/');
+        });
+
+        await test.step('Then the basket link is visible in the header bar without opening the menu', async () => {
+          await atEachWidth(() => headerSection.expectBasketInBar());
+        });
+
+        await test.step('And there is no Support button in the header', async () => {
+          await atEachWidth(() => headerSection.expectNoSupportControl());
         });
       },
     );

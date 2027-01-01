@@ -1,9 +1,12 @@
 // spec: specs/features/layout.md
 // seed: tests/agents/seed.spec.ts
 import { expect, test } from '@ui/fixtures';
-import { RETIRED_THEME_VALUE, THEME_SWITCH_LABELS, Theme } from '@ui/pages/sections/header.constants';
-import { gotoAppShell } from '@ui/support';
+import { ADMIN_NAV_LINK, RETIRED_THEME_VALUE, THEME_SWITCH_LABELS, Theme } from '@ui/pages/sections/header.constants';
+import { gotoAppShell, LOCAL_ACCOUNT_SESSION_KEY, seedLocalSession } from '@ui/support';
 import { squash } from '@squash/annotations';
+
+/** Roots of the signed-in account page and the admin overview; neither is there on a sign-in form. */
+const SIGNED_IN_PAGES = { account: 'competitor-profile-page', admin: 'admin-overview' } as const;
 
 test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@desktop', '@squash'] }, () => {
   test(
@@ -138,6 +141,37 @@ test.describe('Theme UI acceptance', { tag: ['@layout', '@theme', '@ui', '@deskt
       await test.step('And after a reload it is still dark mode', async () => {
         await page.reload();
         await headerSection.expectTheme(Theme.Dark);
+      });
+    },
+  );
+
+  test(
+    'visitor should keep their theme when moving between public, account and admin pages',
+    {
+      tag: ['@acceptance', '@local-sign-in', '@competitions-or-merch-on'],
+      annotation: squash({ weight: 'medium', status: 'work in progress', nature: 'functional', type: 'regression' }),
+    },
+    async ({ page, headerSection, account, organiser: _organiser }) => {
+      const themes: Record<string, Theme> = {};
+
+      await test.step('Given a visitor in light mode on the default page', async () => {
+        // Signed in to an account and as the organiser, so the real account and admin pages open, not their sign-in forms.
+        await seedLocalSession(page, LOCAL_ACCOUNT_SESSION_KEY, account.session);
+        await gotoAppShell(page, '/');
+        await headerSection.switchTheme(Theme.Light);
+      });
+
+      await test.step('When they open the account area and then the admin area', async () => {
+        await headerSection.openAccount();
+        await page.getByTestId(SIGNED_IN_PAGES.account).waitFor();
+        themes['account'] = (await headerSection.readThemeView()).theme;
+        await gotoAppShell(page, ADMIN_NAV_LINK.path);
+        await page.getByTestId(SIGNED_IN_PAGES.admin).waitFor();
+        themes['admin'] = (await headerSection.readThemeView()).theme;
+      });
+
+      await test.step('Then each page is in light mode', () => {
+        expect(themes).toEqual({ account: Theme.Light, admin: Theme.Light });
       });
     },
   );
