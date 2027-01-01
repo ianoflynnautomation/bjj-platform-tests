@@ -344,3 +344,6 @@ export const SEEDED_FINISHED_LEADERBOARD = {
 } as const satisfies Pick<Leaderboard, 'academyRanking' | 'affiliationRanking' | 'winners'> & {
   pointsAwardedByDivision: readonly (readonly [string, boolean])[];
 };
+
+/** The seeded location that hosts the seeded competitions; a test hosts its own competition there too. */
+export const SEEDED_HOME_LOCATION = { id: 'bbbbbbbbbbbbbbbbbbbbbbbb', name: 'BJJ Éire' } as const;

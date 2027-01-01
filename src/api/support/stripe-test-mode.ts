@@ -118,6 +118,7 @@ const sessionDetailSchema = z.looseObject({
   currency: z.string(),
   customer_email: z.string().nullish(),
   success_url: z.string().nullish(),
+  cancel_url: z.string().nullish(),
 });
 export type StripeSessionDetail = z.infer<typeof sessionDetailSchema>;
 
@@ -149,7 +150,16 @@ export function stripeSignatureHeader(
   return `t=${atSeconds},v1=${signature}`;
 }
 
-/** Posts a signed event of `type` carrying `session` to the shop's webhook and waits for its 2xx: the order has changed by then. */
+const sessionKindSchema = z.looseObject({ metadata: z.looseObject({ bjjeireKind: z.string() }) });
+
+/** The webhook that owns the session: the sign-ups' for a competition entry, the shop's for everything else. */
+function webhookRouteOf(session: StripeSession): string {
+  const parsed = sessionKindSchema.safeParse(session);
+  const isSignUp = parsed.success && parsed.data.metadata.bjjeireKind === 'registration';
+  return `${isSignUp ? API_ROUTES.registrations : API_ROUTES.order}/stripe-webhook`;
+}
+
+/** Posts a signed event of `type` carrying `session` to the webhook that owns it and waits for its 2xx: the order or sign-up has changed by then. */
 async function sendSessionEvent(
   request: APIRequestContext,
   keys: StripeTestKeys,
@@ -162,17 +172,18 @@ async function sendSessionEvent(
     type,
     data: { object: session },
   });
-  const response = await request.post(`${env.apiUrl}${API_ROUTES.order}/stripe-webhook`, {
+  const route = webhookRouteOf(session);
+  const response = await request.post(`${env.apiUrl}${route}`, {
     headers: {
       'content-type': 'application/json',
       'stripe-signature': stripeSignatureHeader(payload, keys.webhookSecret),
     },
     data: payload,
   });
-  if (!response.ok()) throw new Error(`POST ${API_ROUTES.order}/stripe-webhook → ${response.status()}`);
+  if (!response.ok()) throw new Error(`POST ${route} → ${response.status()}`);
 }
 
-/** Sends a signed `checkout.session.expired` for `session` to the shop's webhook, so the order's hold ends at once. */
+/** Sends a signed `checkout.session.expired` for `session` to the webhook that owns it, so the hold ends at once. */
 export function sendSessionExpiredEvent(
   request: APIRequestContext,
   keys: StripeTestKeys,
@@ -257,7 +268,7 @@ export async function listStripeRefunds(
   return refundListSchema.parse(await listed.json()).data;
 }
 
-/** Ends an unpaid order's hold: expires its session at Stripe, then tells the app, as Stripe would. */
+/** Ends an unpaid order's or sign-up's hold: expires its session at Stripe, then tells the app, as Stripe would. */
 export async function releaseCheckoutHold(
   request: APIRequestContext,
   keys: StripeTestKeys,

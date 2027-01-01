@@ -102,11 +102,6 @@
           "elsewhere": false,
           "scenarios": [
             {
-              "title": "account holder should be saved with a gym from the directory as their academy",
-              "state": "planned",
-              "test": null
-            },
-            {
               "title": "account holder should see the details they changed, with an academy typed by hand, after signing back in",
               "state": "tested",
               "test": "tests/features/accounts/accounts-details.ui.acceptance.spec.ts"
@@ -591,14 +586,6 @@
           "kind": "requirement-without-scenario",
           "requirement": "#7017",
           "ownedBy": "Preview only: the account tenant's codes (app docs/account-operations.md); tenant task T005 and app task T039 still open"
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "account holder should be saved with a gym from the directory as their academy",
-          "state": "planned",
-          "requirements": [
-            "#5008"
-          ]
         }
       ]
     },
@@ -757,57 +744,6 @@
       "slice": "tests/features/competitions/",
       "requirements": [
         {
-          "id": "#3002",
-          "ownedBy": null,
-          "elsewhere": false,
-          "scenarios": [
-            {
-              "title": "client should receive finished competitions when asking to include inactive ones",
-              "state": "planned",
-              "test": null
-            }
-          ]
-        },
-        {
-          "id": "#3003",
-          "ownedBy": null,
-          "elsewhere": false,
-          "scenarios": [
-            {
-              "title": "visitor should not find a competition by anything other than its name",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see every competition again after clearing the search",
-              "state": "planned",
-              "test": null
-            }
-          ]
-        },
-        {
-          "id": "#3004",
-          "ownedBy": null,
-          "elsewhere": false,
-          "scenarios": [
-            {
-              "title": "client should receive an empty page with valid pagination for a page beyond the last",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see the competition list after retrying when competitions failed to load",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see the same page of competitions after reloading",
-              "state": "planned",
-              "test": null
-            }
-          ]
-        },
-        {
           "id": "#3006",
           "ownedBy": null,
           "elsewhere": false,
@@ -848,23 +784,6 @@
               "title": "visitor should see an error with a way to retry when BJJ Éire competitions cannot be loaded",
               "state": "tested",
               "test": "tests/features/competitions/competitions-featured.ui.acceptance.spec.ts"
-            }
-          ]
-        },
-        {
-          "id": "#3008",
-          "ownedBy": null,
-          "elsewhere": false,
-          "scenarios": [
-            {
-              "title": "visitor should keep the featured BJJ Éire competitions while paging the competition list",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should keep the featured BJJ Éire competitions while searching the competition list",
-              "state": "planned",
-              "test": null
             }
           ]
         },
@@ -961,8 +880,8 @@
             },
             {
               "title": "organiser should manage BJJ Éire competitions at the competitions admin address",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-admin.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should be asked to sign in as an organiser when opening competition management",
@@ -1129,8 +1048,8 @@
             },
             {
               "title": "competitor should be signed up and listed after paying for a division",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see each division's confirmed competitors with their academy and affiliation",
@@ -1146,8 +1065,8 @@
           "scenarios": [
             {
               "title": "competitor should be charged nothing and able to try again after leaving the payment page",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1158,8 +1077,8 @@
           "scenarios": [
             {
               "title": "client should be refused a second sign-up in a division the competitor already holds",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.api.acceptance.spec.ts"
             }
           ]
         },
@@ -1187,8 +1106,8 @@
           "scenarios": [
             {
               "title": "competitor should see each sign-up with its competition, division, amount and status",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1199,8 +1118,8 @@
           "scenarios": [
             {
               "title": "competitor should be refunded in full and leave the competitor list when cancelling before registration closes",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -1315,8 +1234,8 @@
           "scenarios": [
             {
               "title": "client should be refused a third unpaid sign-up in one competition",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.api.acceptance.spec.ts"
             }
           ]
         },
@@ -1337,13 +1256,13 @@
             },
             {
               "title": "client should be refused cancelling an unpaid sign-up",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.api.acceptance.spec.ts"
             },
             {
               "title": "client should be refused cancelling another competitor's sign-up",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/competitions/competitions-paid.api.acceptance.spec.ts"
             },
             {
               "title": "client should be refused the Stripe webhook when requesting it with <method>",
@@ -1414,226 +1333,11 @@
               "title": "visitor should keep their theme when opening a BJJ Éire competition",
               "state": "tested",
               "test": "tests/features/competitions/competitions-address.ui.acceptance.spec.ts"
-            },
-            {
-              "title": "visitor should reach a competition's website and registration from its card",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see a competition's dates in Irish time wherever they are",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see a competition's dates on its card",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see how many competitions were found",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see the shared search when opening a search link",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see website unavailable when a competition has no safe links",
-              "state": "planned",
-              "test": null
             }
           ]
         }
       ],
-      "gaps": [
-        {
-          "kind": "scenario-without-test",
-          "title": "client should receive finished competitions when asking to include inactive ones",
-          "state": "planned",
-          "requirements": [
-            "#3002"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should not find a competition by anything other than its name",
-          "state": "planned",
-          "requirements": [
-            "#3003"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see every competition again after clearing the search",
-          "state": "planned",
-          "requirements": [
-            "#3003"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should receive an empty page with valid pagination for a page beyond the last",
-          "state": "planned",
-          "requirements": [
-            "#3004"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the competition list after retrying when competitions failed to load",
-          "state": "planned",
-          "requirements": [
-            "#3004"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the same page of competitions after reloading",
-          "state": "planned",
-          "requirements": [
-            "#3004"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should keep the featured BJJ Éire competitions while paging the competition list",
-          "state": "planned",
-          "requirements": [
-            "#3008"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should keep the featured BJJ Éire competitions while searching the competition list",
-          "state": "planned",
-          "requirements": [
-            "#3008"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "organiser should manage BJJ Éire competitions at the competitions admin address",
-          "state": "planned",
-          "requirements": [
-            "#3013"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "competitor should be signed up and listed after paying for a division",
-          "state": "planned",
-          "requirements": [
-            "#5015"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "competitor should be charged nothing and able to try again after leaving the payment page",
-          "state": "planned",
-          "requirements": [
-            "#5016"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused a second sign-up in a division the competitor already holds",
-          "state": "planned",
-          "requirements": [
-            "#5017"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "competitor should see each sign-up with its competition, division, amount and status",
-          "state": "planned",
-          "requirements": [
-            "#5021"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "competitor should be refunded in full and leave the competitor list when cancelling before registration closes",
-          "state": "planned",
-          "requirements": [
-            "#5022"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused a third unpaid sign-up in one competition",
-          "state": "planned",
-          "requirements": [
-            "#5042"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused cancelling an unpaid sign-up",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should be refused cancelling another competitor's sign-up",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should reach a competition's website and registration from its card",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see a competition's dates in Irish time wherever they are",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see a competition's dates on its card",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see how many competitions were found",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see the shared search when opening a search link",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see website unavailable when a competition has no safe links",
-          "state": "planned",
-          "requirements": [
-            "none"
-          ]
-        }
-      ]
+      "gaps": []
     },
     {
       "feature": "gym",

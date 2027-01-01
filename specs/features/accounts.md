@@ -752,25 +752,6 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · empt
 
 Test design: UI · @acceptance @competitions-on @local-sign-in · own account created with `accountProfile` `{ gender: 'MALE', belt: 'BLUE', dateOfBirth: '1990-05-15' }` (competitor details exist, so Details shows the full form), deleted afterwards · typed academy `PW <token> Academy`, so it does not depend on the gym seed · not mocked. Moved from competitions and merged: `competitions-account.ui.acceptance.spec.ts`, "competitor should see their saved profile again after signing back in" and "competitor should be saved with an academy typed by hand when theirs is not listed" (both removed 2026-11-30). Changed: both filled the whole form on a new account's create form, which now asks for names only, so the account starts with details through the API and the test edits them. They also proved the same thing, that a typed academy is saved and shown back, so one journey ends after signing back in. The sign-out and sign-in again are the visitor's own steps, not setup. Never press save on the seeded accounts.
 
-#### account holder should be saved with a gym from the directory as their academy
-
-Withdrawn 2026-12-11 with its test: the gym directory is retired (app spec 006). Kept for the record; platform `#9013` covers choosing an academy.
-
-- Covers: `#5008`
-- Oracle: a gym from the app's test dataset, "Blackwater Valley BJJ", found by part of its name (`SEEDED_DIRECTORY_GYM_*` in `seeded.ts`, recorded there because a feature never imports another feature).
-- Steps:
-  1. Given BJJ Éire competitions are switched on
-  2. And an account holder signed in with a fresh account that has competitor details and no academy
-  3. When the account holder says their academy is in the gym directory
-  4. And the account holder searches for part of a seeded gym's name and picks it
-  5. And the account holder saves their details
-  6. And the account holder reloads Details
-- Expected results:
-  - Then the details show that gym as their academy
-- Why: points are added up per academy; an account holder who cannot find their gym splits its points across spellings.
-
-Test design: UI · @acceptance @competitions-on @local-sign-in · own account created with `accountProfile` (no academy), deleted afterwards · seeded gym · not mocked. After picking, the page shows "Selected: <gym name>", which is form state and proves nothing was saved. Step 6 reloads the Details page so the form is filled again from the API, and the Expected result reads that saved account. Chosen over signing out and back in (the typed-academy block does that) because a reload already forces a fresh read of the stored account, and the sign-in round trip is proven once there. Assert the gym by its name in the reloaded form (a saved gym academy is shown as a selected gym; the exact display is to confirm when generating) and never read "Selected: …" as the saved proof. Moved from competitions: `competitions-account.ui.acceptance.spec.ts`, "competitor should be saved with a gym from the directory as their academy" (removed 2026-11-30). Changed: the old journey filled a new account's create form, which no longer has these controls; the account now starts with details through the API and the academy is chosen by editing them. The same picker is reached at the first sign-up step in the `#7004` block, which gives no academy, so this is not a repeat.
-
 #### account holder should see no medals and no competitions entered before any results
 
 - Covers: `#5039`, `#3011`

@@ -142,7 +142,7 @@ Test design: UI · @acceptance @competitions-on · no data · not mocked · defa
   - And there is no search box
   - And no card links to another organiser's website
 
-Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire competitions (seeded) · not mocked · default seed
+Test design: UI · @acceptance @competitions-on · `acceptance-*` BJJ Éire competitions (seeded) · not mocked · default seed. Competition tests publish their own for a few seconds, so check the seeded names and their order, and that every card is a BJJ Éire one, never the exact list.
 
 #### visitor should still sign up for a BJJ Éire competition from Competitions
 

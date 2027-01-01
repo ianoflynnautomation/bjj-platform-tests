@@ -76,9 +76,8 @@ export function requestEligibleDivisions(
 }
 
 /**
- * A sign-up for a division with both consents. Only for a request the API must refuse before it takes a place (a
- * competition outside its registration window, or one that exists nowhere): a 201 here takes a place that cannot be
- * given back.
+ * A sign-up for a division with both consents. On a seeded competition, only for a request the API must refuse before it
+ * takes a place. On a competition the test created it may succeed: the `signUps` fixture gives the place back.
  */
 export function requestSignUp(
   request: APIRequestContext,

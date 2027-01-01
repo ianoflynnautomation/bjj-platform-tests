@@ -1,10 +1,14 @@
 import { mockCompetitionSummaries, mockCompetitionSummariesServerError } from './mocks';
+import { withOwnCompetition, type OwnCompetition } from './own-competition';
+import { useSignUpsInBrowser, type SignUpsInBrowser } from './sign-ups-ui';
 import type { LocalAccount } from '@api/support';
 import { CompetitionCopyPage } from '@ui/pages/competitions/competition-copy.page';
 import { CompetitionAdminPage } from '@ui/pages/competitions/competition-admin.page';
 import { CompetitionPage } from '@ui/pages/competitions/competition.page';
 import { CompetitionsPage } from '@ui/pages/competitions/competitions.page';
 import { CompetitorSignInPage } from '@ui/pages/competitions/competitor-sign-in.page';
+import { MySignUpsPage } from '@ui/pages/competitions/my-sign-ups.page';
+import { SignUpCompletePage } from '@ui/pages/competitions/sign-up-complete.page';
 import { SignUpPage } from '@ui/pages/competitions/sign-up.page';
 import { test as core } from '@ui/fixtures';
 import { ALL_FEATURES_ENABLED } from '@ui/fixtures/feature-flags.fixture';
@@ -18,6 +22,8 @@ export type CompetitionsUiFixtures = {
   competitionsPage: CompetitionsPage;
   competitorSignInPage: CompetitorSignInPage;
   signUpPage: SignUpPage;
+  signUpCompletePage: SignUpCompletePage;
+  mySignUpsPage: MySignUpsPage;
   mockCompetitionSummaries: (body: unknown) => Promise<void>;
   mockCompetitionSummariesServerError: () => Promise<void>;
   /**
@@ -25,6 +31,10 @@ export type CompetitionsUiFixtures = {
    * competitor is the account the test owns, signed in, with `accountProfile` saved, deleted afterwards.
    */
   competitor: LocalAccount;
+  /** A published competition the test made, open for sign-up; cancelled afterwards, which refunds its paid sign-ups. */
+  ownCompetition: OwnCompetition;
+  /** For `@stripe-paid` specs: the competitor's sign-ups on `ownCompetition`, started in the page or the API and paid at Stripe. */
+  signUps: SignUpsInBrowser;
 };
 
 export const test = core.extend<CompetitionsUiFixtures>({
@@ -35,6 +45,12 @@ export const test = core.extend<CompetitionsUiFixtures>({
   competitionsPage: pageFixture(CompetitionsPage),
   competitorSignInPage: pageFixture(CompetitorSignInPage),
   signUpPage: pageFixture(SignUpPage),
+  signUpCompletePage: pageFixture(SignUpCompletePage),
+  mySignUpsPage: pageFixture(MySignUpsPage),
+  // After `competitor`, so the competition is cancelled before the account is deleted (an active sign-up blocks that).
+  ownCompetition: ({ playwright, competitor: _competitor }, use) => withOwnCompetition(playwright, use),
+  signUps: ({ page, playwright, ownCompetition, competitor }, use) =>
+    useSignUpsInBrowser({ page, playwright, competition: ownCompetition, competitor }, use),
   mockCompetitionSummaries: mockFixture(mockCompetitionSummaries),
   mockCompetitionSummariesServerError: mockFixture(mockCompetitionSummariesServerError),
 });

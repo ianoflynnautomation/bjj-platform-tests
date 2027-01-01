@@ -139,12 +139,18 @@ export class PlatformPage {
     await expect(this.page.getByTestId(PLATFORM_TEST_IDS.featuredSection)).toBeVisible();
   }
 
-  /** The BJJ Éire competition cards are exactly `names`, in order, and the page lists nothing else. */
+  /**
+   * `names` are each listed once, in that order, and every entry on the page is a BJJ Éire competition card. Cards of
+   * competitions that other tests have published at the same moment may stand between them.
+   */
   async expectCompetitionNames(names: readonly string[]): Promise<void> {
     const cards = this.page.getByTestId(PLATFORM_TEST_IDS.featuredCard);
-    await expect(cards.getByRole('heading', { level: 3 })).toHaveText([...names]);
+    const expected = names.map(name => cards.getByRole('heading', { level: 3, name, exact: true }));
+    const [first, ...rest] = expected;
+    if (!first) throw new Error('Name at least one competition to look for.');
+    await expect(rest.reduce((found, heading) => found.or(heading), first)).toHaveText([...names]);
     await this.expectOnlySection(PLATFORM_SECTION_HEADINGS.competitions);
-    await expect(this.main.getByRole('article')).toHaveCount(names.length);
+    await expect(this.main.locator(`article:not([data-testid="${PLATFORM_TEST_IDS.featuredCard}"])`)).toHaveCount(0);
     await expect(this.page.getByTestId(PLATFORM_TEST_IDS.directoryListItem)).toHaveCount(0);
   }
 

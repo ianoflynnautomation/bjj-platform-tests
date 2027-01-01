@@ -65,6 +65,12 @@ export class HeaderSection {
     await expect(this.navigation.getByRole('link', { name: ADMIN_NAV_LINK.name, exact: true })).toHaveCount(0);
   }
 
+  /** No navigation entry leads to an address starting with `prefix`. Waits for a page link first, so an empty header cannot pass. */
+  async expectNoEntryUnder(prefix: string): Promise<void> {
+    await expect(this.pageLinks.first()).toBeVisible();
+    await expect(this.navigation.locator(`a[href^="${prefix}"]`)).toHaveCount(0);
+  }
+
   /** The navigation shows the Admin link, leading to `/admin`. */
   async expectAdminLink(): Promise<void> {
     await this.expectPageLink(ADMIN_NAV_LINK.name, ADMIN_NAV_LINK.path);
