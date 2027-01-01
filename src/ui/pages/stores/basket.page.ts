@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { gotoRoute } from '@ui/support';
+import { gotoRedirectedRoute, gotoRoute } from '@ui/support';
 import {
   BASKET_LINE_SOLD_OUT,
   BASKET_RESUME_BUTTON,
@@ -41,6 +41,19 @@ export class BasketPage {
 
   async expectNoCheckoutControl(): Promise<void> {
     await expect(this.root.getByTestId(BASKET_TEST_IDS.checkout)).toHaveCount(0);
+  }
+
+  /** Opens the basket's address while the shop is switched off, and waits until the app has left it. */
+  async goToWhileShopIsOff(): Promise<void> {
+    await gotoRedirectedRoute(this.page, BASKET_ROUTE);
+  }
+
+  async expectNoBasket(): Promise<void> {
+    await expect(this.root).toHaveCount(0);
+  }
+
+  async expectNoBasketInNavigation(): Promise<void> {
+    await expect(this.page.getByTestId(BASKET_TEST_IDS.badge)).toHaveCount(0);
   }
 
   /** Follows the basket icon in the navigation. */

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { expectImageLoaded, gotoRoute } from '@ui/support';
+import { expectImageLoaded, gotoRedirectedRoute, gotoRoute } from '@ui/support';
 import { PRODUCT_NOT_FOUND_COPY, PRODUCT_PAGE_TEST_IDS, productRoute, SHOP_ROUTE } from './stores.constants';
 
 /** A merch product page (`/shop/products/<slug>`), reached from a merch card. */
@@ -110,6 +110,16 @@ export class ProductPage {
   /** Opens a published product's address and waits for its page to mount. */
   async goToPublishedProduct(slug: string): Promise<void> {
     await gotoRoute(this.page, productRoute(slug), this.root);
+  }
+
+  /** Opens a product's address while the shop is switched off, and waits until the app has left it. */
+  async goToWhileShopIsOff(slug: string): Promise<void> {
+    await gotoRedirectedRoute(this.page, productRoute(slug));
+  }
+
+  async expectNotShown(name: string): Promise<void> {
+    await expect(this.root).toHaveCount(0);
+    await expect(this.page.getByRole('heading', { name, exact: true })).toHaveCount(0);
   }
 
   private get notFound(): Locator {

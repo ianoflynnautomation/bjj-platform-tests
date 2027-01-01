@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type Locator, type Page } from '@playwright/test';
-import { gotoRoute, sidewaysOverflow } from '@ui/support';
+import { gotoRedirectedRoute, gotoRoute, sidewaysOverflow } from '@ui/support';
 import { goToNextListPage, isOnLastListPage } from '../common/pagination.page';
 import { SHOP_ADMIN } from './stores.constants';
 import type {
@@ -23,6 +23,20 @@ export class ShopAdminPage {
   /** The gate's prompt is the anchor: an anonymous browser holds no organiser account. */
   async goTo(): Promise<void> {
     await gotoRoute(this.page, SHOP_ADMIN.route, this.signInPrompt);
+  }
+
+  /** Opens the shop admin's address while the shop is switched off, and waits until the app has left it. */
+  async goToWhileShopIsOff(): Promise<void> {
+    await gotoRedirectedRoute(this.page, SHOP_ADMIN.route);
+  }
+
+  async expectNoAdminScreen(): Promise<void> {
+    await expect(this.page.getByTestId(SHOP_ADMIN.adminTabsTestId)).toHaveCount(0);
+    await expect(this.page.getByTestId(SHOP_ADMIN.tabsTestId)).toHaveCount(0);
+  }
+
+  async expectNoSignInPrompt(): Promise<void> {
+    await expect(this.signInPrompt).toHaveCount(0);
   }
 
   /** For a signed-in organiser (the session is seeded before navigation): the tab bar is the anchor, not the sign-in prompt. */

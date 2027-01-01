@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { expectImageLoaded, gotoRoute } from '@ui/support';
+import { expectImageLoaded, gotoRedirectedRoute, gotoRoute } from '@ui/support';
 import { TIMEOUTS } from '@shared/config/timeouts';
 import {
   MERCH_CARD_TEST_IDS,
@@ -43,6 +43,11 @@ export class StoresPage {
           });
         }),
     );
+  }
+
+  /** Opens Shop's address while the shop is switched off, and waits until the app has left it. */
+  async goToWhileShopIsOff(): Promise<void> {
+    await gotoRedirectedRoute(this.page, SHOP_ROUTE);
   }
 
   private get merchSection(): Locator {

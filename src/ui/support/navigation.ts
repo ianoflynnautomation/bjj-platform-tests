@@ -42,6 +42,15 @@ export async function gotoAppShell(page: Page, path: string): Promise<void> {
 }
 
 /**
+ * Open an address the app sends elsewhere, and wait until it has left it. For specs about a page that is not there:
+ * "nothing is shown" means something only once the app has decided where to go.
+ */
+export async function gotoRedirectedRoute(page: Page, path: string): Promise<void> {
+  await gotoAppShell(page, path);
+  await expect(page).not.toHaveURL(url => url.pathname === path);
+}
+
+/**
  * The address is exactly `path`, ignoring the origin, with an optional trailing slash, query or hash. So
  * `/admin/gyms` and `/gyms/some-page` do not satisfy `/gyms`.
  */
