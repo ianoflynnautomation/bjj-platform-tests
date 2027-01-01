@@ -2370,7 +2370,7 @@
             },
             {
               "title": "visitor should see a page from its start when opening it from the footer",
-              "state": "held",
+              "state": "tested",
               "test": "tests/layout/footer.ui.acceptance.spec.ts"
             },
             {
@@ -2396,16 +2396,7 @@
           ]
         }
       ],
-      "gaps": [
-        {
-          "kind": "scenario-held",
-          "title": "visitor should see a page from its start when opening it from the footer",
-          "state": "held",
-          "requirements": [
-            "none"
-          ]
-        }
-      ]
+      "gaps": []
     },
     {
       "feature": "performance",
