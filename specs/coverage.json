@@ -4177,24 +4177,19 @@
           "elsewhere": false,
           "scenarios": [
             {
-              "title": "client should not reach the merch shop while merch is switched off <route>",
-              "state": "planned",
-              "test": null
+              "title": "visitor should not reach the shop admin while merch is switched off",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-off.ui.acceptance.spec.ts"
             },
             {
-              "title": "visitor should not reach the shop admin while merch is switched off",
-              "state": "planned",
-              "test": null
+              "title": "visitor should not see a product while merch is switched off",
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-off.ui.acceptance.spec.ts"
             },
             {
               "title": "visitor should see no basket while merch is switched off",
-              "state": "planned",
-              "test": null
-            },
-            {
-              "title": "visitor should see only the store directory on Shop while merch is switched off",
-              "state": "planned",
-              "test": null
+              "state": "tested",
+              "test": "tests/features/stores/stores-merch-off.ui.acceptance.spec.ts"
             }
           ]
         },
@@ -4406,38 +4401,6 @@
           "state": "planned",
           "requirements": [
             "#6006"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "client should not reach the merch shop while merch is switched off <route>",
-          "state": "planned",
-          "requirements": [
-            "#6026"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should not reach the shop admin while merch is switched off",
-          "state": "planned",
-          "requirements": [
-            "#6026"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see no basket while merch is switched off",
-          "state": "planned",
-          "requirements": [
-            "#6026"
-          ]
-        },
-        {
-          "kind": "scenario-without-test",
-          "title": "visitor should see only the store directory on Shop while merch is switched off",
-          "state": "planned",
-          "requirements": [
-            "#6026"
           ]
         },
         {

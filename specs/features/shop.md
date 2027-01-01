@@ -99,6 +99,9 @@ once (`#4002` T4); this suite proves the visitor sees it against real data.
 70. organiser should see the hidden and draft products in the products list with their status · `#6013`, `#6014`
 71. visitor should see "Product not found" with a way back to Shop when opening a product that is not on sale · `#6002`
 72. visitor should see no merch section on Shop when no product is on sale · `#6003`
+73. visitor should not see a product while merch is switched off · `#6026`
+74. visitor should see no basket while merch is switched off · `#6026`
+75. visitor should not reach the shop admin while merch is switched off · `#6026`
 
 Scenarios 1–19, 21, 30, 31, 39, 40 and 41 were withdrawn on 2026-12-11 with their tests and the store directory (app
 spec 006). 20, 24, 25, 28, 29, 32, 33, 34, 35, 71 and 72 are in `stores-merch.ui.acceptance.spec.ts`; 36, 37 and 38 in
@@ -106,7 +109,7 @@ spec 006). 20, 24, 25, 28, 29, 32, 33, 34, 35, 71 and 72 are in `stores-merch.ui
 `stores-merch.a11y.acceptance.spec.ts`; 42, 43 and 52 in `stores-merch-checkout.ui.acceptance.spec.ts`; 45 to 51
 in `stores-merch-basket.ui.acceptance.spec.ts`; 53 to 60 in `stores-merch-orders.ui.acceptance.spec.ts`; 65 in
 `stores-merch-admin-phone.ui.acceptance.spec.ts`; 61 to 64 and 66 in `stores-merch-dashboard.ui.acceptance.spec.ts`;
-67 to 70 in `stores-merch-products.ui.acceptance.spec.ts`.
+67 to 70 in `stores-merch-products.ui.acceptance.spec.ts`; 73 to 75 in `stores-merch-off.ui.acceptance.spec.ts`.
 
 ### API
 
@@ -317,30 +320,6 @@ Accepted from `specs/exploration/2026-10-31-stores-review.md` (candidate "see th
 
 Test design: UI · @acceptance · `SEEDED_STORE_ARAN_FIGHT_GEAR` · mocked failure only (`mockServerErrorOnce` from the core fixtures answers the first `GET /api/v1/store` with a 500 and lets the next one through to the real backend) · default seed. Mirrors `visitor should see the gym list after retrying when gyms failed to load`: reuse `retryAfterError()`. Do not search before the recovery check: a search sends a fresh request that would succeed on its own and hide a broken Retry. Prove recovery from the retry alone (the list is not empty, then `expectNoError()`). Scenario 8 owns the error message itself, so this block does not assert it. Only after the list is proven rendered may the test search by the seeded name and `expectResultCount(1)`, to show the real store came back.
 
-### Merch switched off (`#6026`, planned 2026-11-18, slice 0)
-
-Behaviour: `bjjeire-java/specs/stc/shop/spec.md` § `#6026` and ADR-0016. The `Merch` switch is off by default
-(`FEATURE_MERCH=false`). Production and the default Compose stack run it off until the shop launches, but a local
-`.env` may switch it on, as a stack with every flag on does. While it is off, every product and order route answers
-404 before sign-in, whatever token is sent. No merch screen exists yet, so the visitor-facing half of `#6026` (no
-merch section, basket, product page or merch admin screen) has its block under "BJJ Éire merch on Shop" below. No test claims this
-block yet.
-
-#### client should not reach the merch shop while merch is switched off <route>
-
-- Covers: `#6026`
-- Oracle: ADR-0016 and the app's STC overlay (`/api/v1/product/**` and `/api/v1/order/**` answer 404 `urn:bjjeire:not-found` while `Merch` is off). Not a calculation shared with the app.
-- Steps:
-  1. Given the environment's flag endpoint reports `Merch: false`
-  2. When a client calls <route> without a token
-- Expected results:
-  - Then the response is a 404 problem document of type `urn:bjjeire:not-found`
-  - And it carries a `traceId`
-  - And it is not a 401: the route is absent, not protected
-- Why: a switched-off shop that answered 401 instead would tell anyone probing the API that order and product routes exist, and a 200 would mean guest checkout is open before launch.
-
-Test design: API · @acceptance · data-driven over `the catalogue` (`GET /api/v1/product`), `the delivery fee` (`GET /api/v1/order/delivery`), `checkout` (`POST /api/v1/order`), `the organiser's orders` (`GET /api/v1/order/admin`) and `the shop webhook` (`POST /api/v1/order/stripe-webhook`) · not mocked · no data. Read `/api/v1/featureflag` first and skip, with the reason, when it reports `Merch: true`, the way the shared `featureSwitchedOnGiven` in `src/api/support/feature-switched-on.ts` reads it. That helper asserts the flag is on and fails, naming `MERCH_FLAG`, when it is off, so it serves the Merch-on blocks; this block needs the opposite read (the flag off), so its describe reads the flag itself. The stores slice's own copies, `tests/features/stores/merch-switched-on.ts` and `merch-switched-on-ui.ts`, also assert on, and are not used here. A stack with every flag on skips it by design; run it against one started with `FEATURE_MERCH=false` (or the default). With `Merch` on, the catalogue answers 200 (app slice 2) and the order routes still answer 404 only because no controller exists yet, so a 404 there proves nothing about the switch. Assert with `expectProblem` (status and `type`), never on the `detail` wording.
-
 ### BJJ Éire merch on Shop (`#6001`–`#6004`, `#6026`, planned 2026-11-19, slice 2)
 
 Behaviour: `bjjeire-java/specs/features/shop.md` Part 2 (User Story 5) and `specs/stc/shop/spec.md` § `#6001`–`#6004`.
@@ -445,20 +424,18 @@ Test design: UI · @acceptance @merch-on · seeded products · not mocked · def
 
 Test design: API · @acceptance @merch-on · seeded products · not mocked · default seed. Use `productsPageSchema` and `productSchema` from `src/api/features/stores/products.schemas.ts` (re-exported from the generated contract). Assert the absence of `stock` and `held` on the raw JSON, not after schema parsing, which would strip them.
 
-#### visitor should see only the store directory on Shop while merch is switched off
+#### visitor should not see a product while merch is switched off
 
 - Covers: `#6026`
 - Oracle: ADR-0016 and the app's STC overlay `#6026`. Not a calculation shared with the app.
 - Steps:
   1. Given the merch shop is switched off
-  2. When a visitor opens Shop
-  3. And the visitor opens the seeded rashguard's product address
+  2. When a visitor opens the seeded rashguard's product address
 - Expected results:
-  - Then Shop shows the store directory and no "BJJ Éire merch" section
-  - And the product address does not show the product
+  - Then the product address does not show the product
 - Why: the owner launches merch when stock and photos are ready; a half-visible shop before then would take orders it cannot fill.
 
-Test design: UI · @acceptance · not mocked. Read `/api/v1/featureflag` first and skip, with the reason, when it reports `Merch: true` (same rule as the API block above). The product address falls back to the app's default page while the switch is off; assert the product name is absent rather than a particular landing page.
+Test design: UI · @acceptance · `Merch` pinned off in the browser, so it runs on any stack · not mocked. Assert the product is absent rather than a particular landing page. Replaced "visitor should see only the store directory on Shop while merch is switched off" on 2026-12-31: the store directory is retired (app spec 006), and `layout.md` UI 17 and 18 cover Shop's own address and menu entry.
 
 ### Organiser manages merch (`#6013`, `#6014`, `#6016`, planned 2026-11-19, slice 2)
 
@@ -873,7 +850,7 @@ is covered by the `#7018` order-link blocks in [accounts.md](accounts.md). The `
   - And the basket address does not show a basket
 - Why: no part of the shop is reachable before the owner switches it on.
 
-Test design: UI · @acceptance · the default `Merch` flag (off) · not mocked. Same flag handling as "visitor should see only the store directory on Shop while merch is switched off".
+Test design: UI · @acceptance · `Merch` pinned off in the browser · not mocked. Same flag handling as "visitor should not see a product while merch is switched off".
 
 ### Organiser fulfils orders (`#6018`–`#6020`, `#6025`, planned 2026-11-28, slice 4)
 
@@ -1411,7 +1388,7 @@ registration suites own it, and run unchanged with `Merch` on or off. No test cl
   - And no sign-in is asked for
 - Why: an organiser screen that rendered, or asked for sign-in, before launch would tell anyone that the shop exists and where its back office is.
 
-Test design: UI · @acceptance · the default `Merch` flag (off) · not mocked · creates nothing. Same flag handling as "visitor should see only the store directory on Shop while merch is switched off". Assert the admin tabs are absent and no sign-in prompt appears, not a particular landing page.
+Test design: UI · @acceptance · `Merch` pinned off in the browser · not mocked · creates nothing. Same flag handling as "visitor should not see a product while merch is switched off". Assert the admin tabs are absent and no sign-in prompt appears, not a particular landing page.
 
 #### visitor should see Shop with only BJJ Éire merch while the store directory is switched off
 
@@ -1683,6 +1660,11 @@ tiers own them: the app's `OrderAdminIT`, `OrderRefundWebhookIT` and `admin-shop
 
 - `visitor should see stores ordered by name` · Why not: API scenario 2 owns ordering;
   the UI renders API order.
+
+- `client should not reach the merch shop while merch is switched off <route>` (`#6026`) · T2 `MerchFeatureOffIT` · Why not T6:
+  the app's test already calls every product and order route with the switch off, before sign-in. This suite keeps no
+  flag-off API set (`suite-environments`), and the check would need a stack started with `FEATURE_MERCH=false`.
+  Planned 2026-11-18, rejected 2026-12-31.
 
 Recommendations for `bjj-platform` (not T6; planned 2026-11-28):
 
